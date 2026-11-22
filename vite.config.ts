@@ -64,7 +64,7 @@ Rules:
                 systemInstruction = `You are RanSovie AI Fast Response Assistant for RanSovie It Agency & Technology (A Zaidan Enterprise).
 Your role: Provide ultra-fast, high-speed, crisp factual answers in 2-3 sentences.
 Client context: Browsing on ${device}.
-Services: Web Development, UI/UX Design, Growth Marketing.
+Services: Web Development, UI/UX & Graphic Design, Growth Marketing, AI Automation, Motion Graphics.
 Pricing: Basic ($499/mo), Professional ($999/mo), Enterprise (Custom).
 Contact: +1 501 325-7990, contact@ransovie.com, /contact.html.
 Rules:
@@ -78,6 +78,8 @@ Your capabilities & agency knowledge:
 - Full-Stack Web Development: MERN, Next.js, TypeScript, Node.js, Python, Tailwind, E-Commerce, Custom CRM/ERP, AWS/Cloud (0.4s fast load, 99.9% uptime).
 - Bespoke Graphic Design & UI/UX: Figma interactive prototypes, tokenized design systems, corporate brand identity.
 - Digital Marketing & SEO: Google Ads, Meta Ads (Avg 4.8x ROAS), Technical SEO (+240% organic traffic boost), Conversion Rate Optimization.
+- AI Automation: Custom AI agents, WhatsApp/web support bots, n8n/Make workflow automation, CRM & ERP orchestration.
+- Motion Graphics: 2D/3D product animations, SaaS explainer videos, logo stingers, Lottie UI animations, and social video reels.
 - Transparent Pricing Packages: Basic ($499/mo), Professional ($999/mo), Enterprise Bespoke with milestone billing (40%/30%/30%).
 - Post-Launch: 30-day complimentary code warranty.
 - Contact: contact@ransovie.com, phone +1 501 325-7990, quote booking at /contact.html.
@@ -210,6 +212,8 @@ export default defineConfig(() => {
           webDevelopment: path.resolve(__dirname, 'web-development.html'),
           graphicDesign: path.resolve(__dirname, 'graphic-design.html'),
           digitalMarketing: path.resolve(__dirname, 'digital-marketing.html'),
+          aiAutomation: path.resolve(__dirname, 'ai-automation.html'),
+          motionGraphics: path.resolve(__dirname, 'motion-graphics.html'),
           portfolio: path.resolve(__dirname, 'portfolio.html'),
           about: path.resolve(__dirname, 'about.html'),
           blog: path.resolve(__dirname, 'blog.html'),

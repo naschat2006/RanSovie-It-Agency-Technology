@@ -35,28 +35,46 @@
     <h2 class="text-3xl font-black text-white mb-12"><%= lang === 'bn' ? 'আমাদের নেতৃত্ব' : 'Our Leadership' %></h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
       <!-- Chairman & Founder -->
-      <div class="bg-slate-950 p-8 rounded-2xl border border-slate-800 space-y-4">
-        <img src="/assets/aistudio/src_pages_chairman_1eb7fec7.png" alt="Md. Ashraful Alam" class="w-48 h-48 rounded-full mx-auto object-cover border-4 border-yellow-500">
-        <h3 class="text-xl font-bold text-white"><%= lang === 'bn' ? 'মুহাঃ আশরাফুল আলম' : 'Md. Ashraful Alam' %></h3>
-        <p class="text-yellow-400 font-semibold"><%= lang === 'bn' ? 'চেয়ারম্যান ও প্রতিষ্ঠাতা' : 'Chairman & Founder' %></p>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          <%= lang === 'bn' ? 'মুহাঃ আশরাফুল আলম RanSovie IT Agency & Technology-এর চেয়ারম্যান ও প্রতিষ্ঠাতা। তিনি প্রতিষ্ঠানের দীর্ঘমেয়াদি লক্ষ্য ও দিকনির্দেশনা ঠিক করেন, এবং ক্লায়েন্ট ও টিমের সাথে এমন সম্পর্ক গড়েন যা সবার বড় হতে সাহায্য করে।' : 'Md. Ashraful Alam is the Chairman and Founder of RanSovie IT Agency & Technology. He sets the company’s long-term vision and direction, and builds the partnerships that help our clients and our team grow.' %>
-        </p>
-        <p class="text-white italic text-sm">
-          <%= lang === 'bn' ? '"ভালো ব্যবসা দাঁড়ায় বিশ্বাসের ওপর, আর বিশ্বাস গড়ে ওঠে একটা একটা কাজের মধ্য দিয়ে。"' : '"A good business is built on trust, and trust is built one project at a time."' %>
-        </p>
+      <div class="bg-slate-950 p-8 rounded-2xl border border-slate-800 space-y-4 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-xl font-bold text-white"><%= lang === 'bn' ? 'মুহাঃ আশরাফুল আলম' : 'Md. Ashraful Alam' %></h3>
+            <p class="text-yellow-400 font-semibold mt-1"><%= lang === 'bn' ? 'চেয়ারম্যান ও প্রতিষ্ঠাতা' : 'Chairman & Founder' %></p>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed text-justify">
+            <%= lang === 'bn' ? 'মুহাঃ আশরাফুল আলম RanSovie IT Agency & Technology-এর চেয়ারম্যান ও প্রতিষ্ঠাতা। তিনি প্রতিষ্ঠানের দীর্ঘমেয়াদি লক্ষ্য ও দিকনির্দেশনা ঠিক করেন, এবং ক্লায়েন্ট ও টিমের সাথে এমন সম্পর্ক গড়েন যা সবার বড় হতে সাহায্য করে।' : 'Md. Ashraful Alam is the Chairman and Founder of RanSovie IT Agency & Technology. He sets the company’s long-term vision and direction, and builds the partnerships that help our clients and our team grow.' %>
+          </p>
+        </div>
+        <div class="space-y-4 pt-4 border-t border-slate-800">
+          <p class="text-white italic text-sm">
+            <%= lang === 'bn' ? '"ভালো ব্যবসা দাঁড়ায় বিশ্বাসের ওপর, আর বিশ্বাস গড়ে ওঠে একটা একটা কাজের মধ্য দিয়ে।"' : '"A good business is built on trust, and trust is built one project at a time."' %>
+          </p>
+          <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20connect%20with%20Chairman%20Md.%20Ashraful%20Alam." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow-md">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span><%= lang === 'bn' ? 'হোয়াটসঅ্যাপ' : 'WhatsApp' %></span>
+          </a>
+        </div>
       </div>
       <!-- CEO & Founder -->
-      <div class="bg-slate-950 p-8 rounded-2xl border border-slate-800 space-y-4">
-        <img src="/assets/aistudio/src_pages_ceo_c8341b89.png" alt="Nafis Iqbal" class="w-48 h-48 rounded-full mx-auto object-cover border-4 border-yellow-500">
-        <h3 class="text-xl font-bold text-white"><%= lang === 'bn' ? 'নাফিস ইকবাল' : 'Nafis Iqbal' %></h3>
-        <p class="text-yellow-400 font-semibold"><%= lang === 'bn' ? 'সিইও ও প্রতিষ্ঠাতা' : 'CEO & Founder' %></p>
-        <p class="text-gray-400 text-sm leading-relaxed">
-          <%= lang === 'bn' ? 'নাফিস ইকবাল RanSovie IT Agency & Technology-এর সিইও ও প্রতিষ্ঠাতা। তিনি প্রতিষ্ঠানের প্রতিদিনের কাজ পরিচালনা করেন, এবং নিশ্চিত করেন প্রতিটা প্রজেক্ট ভালোভাবে পরিকল্পনা হোক, সময়মতো শেষ হোক এবং যত্নের সাথে হস্তান্তর হোক।' : 'Nafis Iqbal is the CEO and Founder of RanSovie IT Agency & Technology. He leads the day-to-day work of the company, making sure every project is planned well, delivered on time and handed over with care.' %>
-        </p>
-        <p class="text-white italic text-sm">
-          <%= lang === 'bn' ? '"আমরা শুধু ওয়েবসাইট তৈরি করি না, আমরা ডিজিটাল ব্যবসা তৈরি করি।"' : '"We don’t just build websites, we build digital businesses."' %>
-        </p>
+      <div class="bg-slate-950 p-8 rounded-2xl border border-slate-800 space-y-4 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-xl font-bold text-white"><%= lang === 'bn' ? 'নাফিস ইকবাল' : 'Nafis Iqbal' %></h3>
+            <p class="text-yellow-400 font-semibold mt-1"><%= lang === 'bn' ? 'সিইও ও প্রতিষ্ঠাতা' : 'CEO & Founder' %></p>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed text-justify">
+            <%= lang === 'bn' ? 'নাফিস ইকবাল RanSovie IT Agency & Technology-এর সিইও ও প্রতিষ্ঠাতা। তিনি প্রতিষ্ঠানের প্রতিদিনের কাজ পরিচালনা করেন, এবং নিশ্চিত করেন প্রতিটা প্রজেক্ট ভালোভাবে পরিকল্পনা হোক, সময়মতো শেষ হোক এবং যত্নের সাথে হস্তান্তর হোক।' : 'Nafis Iqbal is the CEO and Founder of RanSovie IT Agency & Technology. He leads the day-to-day work of the company, making sure every project is planned well, delivered on time and handed over with care.' %>
+          </p>
+        </div>
+        <div class="space-y-4 pt-4 border-t border-slate-800">
+          <p class="text-white italic text-sm">
+            <%= lang === 'bn' ? '"আমরা শুধু ওয়েবসাইট তৈরি করি না, আমরা ডিজিটাল ব্যবসা তৈরি করি।"' : '"We don’t just build websites, we build digital businesses."' %>
+          </p>
+          <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20connect%20with%20CEO%20Nafis%20Iqbal." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow-md">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span><%= lang === 'bn' ? 'হোয়াটসঅ্যাপ' : 'WhatsApp' %></span>
+          </a>
+        </div>
       </div>
     </div>
   </div>

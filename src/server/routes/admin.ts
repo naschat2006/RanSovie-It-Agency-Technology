@@ -43,7 +43,7 @@ router.post('/login', async (req, res) => {
   const user = await getAsync(`SELECT * FROM users WHERE LOWER(email) = LOWER(?) AND status = 'active'`, [email]);
   if (!user || !bcrypt.compareSync(password, user.password_hash)) {
     console.warn('Login failed for email:', email);
-    return res.render('admin/login', { error: 'Invalid email or password. Default super admin is mdnafijusman@gmail.com with password adminrsrs2026.' });
+    return res.render('admin/login', { error: 'Invalid email or password. Please check your credentials and try again.', layout: false });
   }
 
   (req as any).session.userId = user.id;

@@ -334,7 +334,9 @@ export async function initDatabase() {
       ['Custom Web Development', 'কাস্টম ওয়েব ডেভেলপমেন্ট', 'web-development', 'High-performance scalable web apps built with modern frameworks.', 'আধুনিক ফ্রেমওয়ার্ক দিয়ে তৈরি উচ্চ কার্যক্ষমতাসম্পন্ন স্কেলেবল ওয়েব অ্যাপ।', 'Code', 1],
       ['Graphic & UI/UX Design', 'গ্রাফিক ও ইউআই/ইউএক্স ডিজাইন', 'graphic-design', 'Stunning brand identities and intuitive user interfaces.', 'আকর্ষণীয় ব্র্যান্ড আইডেন্টিটি এবং স্বজ্ঞাত ইউজার ইন্টারফেস।', 'Palette', 2],
       ['Digital Marketing & SEO', 'ডিজিটাল মার্কেটিং ও এসইও', 'digital-marketing', 'Data-driven marketing strategies to scale your revenue.', 'আপনার আয় বাড়াতে ডেটা-চালিত মার্কেটিং স্ট্র্যাটেজি।', 'TrendingUp', 3],
-      ['Mobile App Development', 'মোবাইল অ্যাপ ডেভেলপমেন্ট', 'app-development', 'Cross-platform native iOS & Android applications.', 'ক্রস-প্ল্যাটফর্ম নেটিভ আইওএস এবং অ্যান্ড্রয়েড অ্যাপ্লিকেশন।', 'Smartphone', 4]
+      ['Mobile App Development', 'মোবাইল অ্যাপ ডেভেলপমেন্ট', 'app-development', 'Cross-platform native iOS & Android applications.', 'ক্রস-প্ল্যাটফর্ম নেটিভ আইওএস এবং অ্যান্ড্রয়েড অ্যাপ্লিকেশন।', 'Smartphone', 4],
+      ['AI Automation & Agents', 'এআই অটোমেশন ও এজেন্টস', 'ai-automation', 'Custom AI support agents, WhatsApp bots, CRM pipelines, and n8n/Make workflow automation.', 'কাস্টম এআই এজেন্ট, হোয়াটসঅ্যাপ বট, সিআরএম পাইপলাইন এবং এপিআই ওয়ার্কফ্লো অটোমেশন।', 'Bot', 5],
+      ['Motion Graphics & 2D/3D Animation', 'মোশন গ্রাফিক্স ও অ্যানিমেশন', 'motion-graphics', '2D/3D product animations, SaaS explainer videos, logo stingers, Lottie UI animations, and reels.', '২ডি/৩ডি প্রোডাক্ট অ্যানিমেশন, এক্সপ্লেইনার ভিডিও, লোগো ইন্ট্রো এবং সোশ্যাল ভিডিও রিলস।', 'Film', 6]
     ];
     for (const [tEn, tBn, slug, dEn, dBn, icon, order] of defaultServices) {
       await runAsync(

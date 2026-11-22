@@ -14,7 +14,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Transparent Pricing | RanSovie IT Agency</title>
   <meta name="description" content="Transparent pricing and engagement models for business web portals, SaaS, and custom projects at RanSovie." />
-  <link rel="icon" type="image/png" href="/01.png">
+  <!-- Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,6 +49,8 @@
             brandNavyCard: '#111827',
             brandGold: '#D4AF37',
             brandGoldHover: '#FBBF24',
+            brandRed: '#EF4444',
+            brandBlack: '#000000',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -57,8 +65,8 @@
     body { font-family: 'Inter', sans-serif; }
     
     .card-hover:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -10px rgba(11, 21, 40, 0.14);
       border-color: #D4AF37;
     }
     
@@ -66,7 +74,34 @@
       background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-image: linear-gradient(to right, #D4AF37, #FDE047);
+      background-image: linear-gradient(to right, #D4AF37, #B38F1D);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: transform 0.2s ease, color 0.2s ease;
+      display: inline-block;
+    }
+    .nav-link:hover {
+      transform: translateY(-2px);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #D4AF37;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #D4AF37 !important;
+      font-weight: 700;
     }
   </style>
 
@@ -94,74 +129,96 @@
 </head>
 <body class="bg-[#FAF9F6] text-gray-900 transition-colors duration-300 antialiased overflow-x-hidden">
 
-  <!-- Navigation Bar -->
-  <nav id="navbar" class="bg-[#FAF9F6]/95 backdrop-blur-md sticky top-0 z-50 shadow-sm border-b border-gray-200/80 transition-colors duration-300">
+    <!-- Navigation Bar -->
+  <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 shadow-md border-b border-[#1E2E4A] transition-colors duration-300">
     <div class="w-full px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
         <!-- Logo -->
         <a href="/" class="flex items-center gap-3 group">
           <div class="relative w-11 h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.35)]" />
+            <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.45)]" />
           </div>
           <div class="flex flex-col">
-            <span class="font-extrabold text-brandNavyDark text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
-            <span class="text-[9px] font-semibold text-gray-600 tracking-widest uppercase">IT Agency & Technology</span>
+            <span class="font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
+            <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency & Technology</span>
           </div>
         </a>
         
         <!-- Desktop Links -->
         <div class="hidden lg:flex items-center space-x-7">
-          <a href="/" class="nav-link active text-brandNavyDark font-semibold text-sm hover:text-brandGold transition">Home</a>
+          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Home</a>
           
-          <!-- Services Dropdown (Clean, name-only without bulky paragraphs) -->
+          <!-- Services Dropdown -->
           <div class="relative group" id="services-nav-group">
-            <a href="/services" class="nav-link text-brandNavyDark font-semibold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4">
+            <a href="/services" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4">
               <span>Services</span>
-              <i class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200 group-hover:rotate-180 text-gray-500 group-hover:text-brandGold"></i>
+              <i class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-brandGold"></i>
             </a>
             
             <!-- Clean Dropdown Menu -->
-            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-72 bg-white border border-gray-200 rounded-2xl shadow-2xl p-3 z-50">
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-72 bg-[#0B1528] border border-[#1E2E4A] rounded-2xl shadow-2xl p-3 z-50">
               <div class="space-y-1.5">
                 
                 <!-- 1. Web Development -->
-                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-red-500/10 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-red-500/10 text-brandRed flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandRed group-hover/item:text-white transition-colors">
+                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-red-500/15 text-brandRed flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandRed group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-code"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-gray-900 group-hover/item:text-brandRed transition-colors">Web Development</div>
-                    <div class="text-[11px] text-gray-500">Custom Apps & Systems</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-brandRed transition-colors">Web Development</div>
+                    <div class="text-[11px] text-slate-400">Custom Apps & Systems</div>
                   </div>
                 </a>
 
                 <!-- 2. Graphic Design -->
-                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-yellow-500/10 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-yellow-500/10 text-brandGold flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandGold group-hover/item:text-brandBlack transition-colors">
+                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-yellow-500/15 text-brandGold flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandGold group-hover/item:text-brandNavyDark transition-colors">
                     <i class="fa-solid fa-pen-nib"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-gray-900 group-hover/item:text-brandGold transition-colors">Graphic Design</div>
-                    <div class="text-[11px] text-gray-500">Brand Identity & UI/UX</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-brandGold transition-colors">Graphic Design</div>
+                    <div class="text-[11px] text-slate-400">Brand Identity & UI/UX</div>
                   </div>
                 </a>
 
                 <!-- 3. Digital Marketing -->
-                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-green-500/10 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-green-500/10 text-green-600 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-green-600 group-hover/item:text-white transition-colors">
+                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-green-500/15 text-green-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-green-500 group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-chart-line"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-gray-900 group-hover/item:text-green-600 transition-colors">Digital Marketing</div>
-                    <div class="text-[11px] text-gray-500">SEO, Ads & Growth</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-green-400 transition-colors">Digital Marketing</div>
+                    <div class="text-[11px] text-slate-400">SEO, Ads & Growth</div>
+                  </div>
+                </a>
+
+                <!-- 4. AI Automation -->
+                <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-cyan-500 group-hover/item:text-white transition-colors">
+                    <i class="fa-solid fa-robot"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-cyan-400 transition-colors">AI Automation</div>
+                    <div class="text-[11px] text-slate-400">Workflows, Agents & Bots</div>
+                  </div>
+                </a>
+
+                <!-- 5. Motion Graphics -->
+                <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-purple-500 group-hover/item:text-white transition-colors">
+                    <i class="fa-solid fa-film"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-purple-400 transition-colors">Motion Graphics</div>
+                    <div class="text-[11px] text-slate-400">2D/3D Animation & Reels</div>
                   </div>
                 </a>
 
               </div>
 
               <!-- Dropdown Footer -->
-              <div class="mt-2 pt-2 border-t border-gray-100">
-                <a href="/services" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold text-brandGold hover:bg-brandGold/10 transition-colors">
+              <div class="mt-2 pt-2 border-t border-[#1E2E4A]">
+                <a href="/services" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold text-brandGold hover:bg-white/5 transition-colors">
                   <span>View Services Hub</span>
                   <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
@@ -169,46 +226,46 @@
             </div>
           </div>
 
-          <a href="/portfolio" class="nav-link text-brandNavyDark font-semibold text-sm hover:text-brandGold transition">Portfolio</a>
-          <a href="/pricing" class="nav-link text-brandNavyDark font-semibold text-sm hover:text-brandGold transition">Pricing</a>
-          <a href="/about" class="nav-link text-brandNavyDark font-semibold text-sm hover:text-brandGold transition">About Us</a>
-          <a href="/contact" class="nav-link text-brandNavyDark font-semibold text-sm hover:text-brandGold transition">Contact Us</a>
-          <a href="/blog" class="nav-link text-brandNavyDark font-semibold text-sm hover:text-brandGold transition">Blog</a>
+          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Portfolio</a>
+          <a href="/pricing" class="nav-link active text-brandGold font-bold text-sm hover:text-brandGold transition">Pricing</a>
+          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">About Us</a>
+          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Contact Us</a>
+          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Blog</a>
         </div>
         
         <!-- Actions (Search + Language + CTA) -->
         <div class="hidden lg:flex items-center space-x-3">
           <!-- Search Modal Trigger Button -->
-          <button id="search-modal-trigger" class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-300 bg-white hover:border-brandGold hover:text-brandGold text-xs font-semibold text-gray-700 transition shadow-2xs group cursor-pointer" title="Search RanSovie & Leadership (Ctrl+K)">
+          <button id="search-modal-trigger" class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#1E2E4A] bg-[#111C32] hover:border-brandGold hover:text-brandGold text-xs font-semibold text-slate-200 transition shadow-sm group cursor-pointer" title="Search RanSovie & Leadership (Ctrl+K)">
             <i class="fa-solid fa-magnifying-glass text-brandGold group-hover:scale-110 transition-transform"></i>
             <span class="search-btn-label">Search...</span>
-            <kbd class="text-[10px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded border border-gray-200 font-mono">⌘K</kbd>
+            <kbd class="text-[10px] bg-[#0B1528] text-slate-400 px-1.5 py-0.5 rounded border border-[#1E2E4A] font-mono">⌘K</kbd>
           </button>
 
           <!-- Language Toggle (EN / BN) -->
-          <button id="lang-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gray-300 bg-white text-xs font-bold transition-all shadow-sm hover:border-brandGold focus:outline-none" title="Switch Language / ভাষা পরিবর্তন (EN / BN)">
+          <button id="lang-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#1E2E4A] bg-[#111C32] text-xs font-bold transition-all shadow-sm hover:border-brandGold focus:outline-none" title="Switch Language / ভাষা পরিবর্তন (EN / BN)">
             <i class="fa-solid fa-globe text-[11px] text-brandGold"></i>
             <span id="lang-badge-en" class="text-brandGold font-black">EN</span>
-            <span class="text-gray-400 text-[10px]">/</span>
-            <span id="lang-badge-bn" class="text-gray-500 font-medium">BN</span>
+            <span class="text-slate-500 text-[10px]">/</span>
+            <span id="lang-badge-bn" class="text-slate-400 font-medium">BN</span>
           </button>
 
-          <a href="/contact.html?type=quote" class="bg-brandGold hover:bg-yellow-500 text-brandNavyDark font-bold px-5 py-2.5 rounded text-sm transition shadow-lg flex items-center gap-2">
+          <a href="/contact.html?type=quote" class="bg-brandGold hover:bg-yellow-400 text-brandNavyDark font-extrabold px-5 py-2.5 rounded-lg text-sm transition shadow-lg shadow-brandGold/20 flex items-center gap-2">
             Request a Quote
           </a>
         </div>
         
         <!-- Mobile Menu Toggle & Search -->
         <div class="lg:hidden flex items-center gap-2">
-          <button id="search-modal-trigger-mobile" class="w-8 h-8 rounded-full border border-gray-300 bg-white flex items-center justify-center text-xs text-gray-700 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
+          <button id="search-modal-trigger-mobile" class="w-9 h-9 rounded-full border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
             <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
           </button>
-          <button id="lang-toggle-mobile-header" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-gray-300 bg-white text-xs font-bold hover:text-brandGold transition-colors" title="Switch Language (EN / BN)">
+          <button id="lang-toggle-mobile-header" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[#1E2E4A] bg-[#111C32] text-xs font-bold hover:text-brandGold transition-colors text-slate-200" title="Switch Language (EN / BN)">
             <span id="lang-badge-en-mobile" class="text-brandGold font-black">EN</span>
-            <span class="text-gray-400 text-[10px]">/</span>
-            <span id="lang-badge-bn-mobile" class="text-gray-500 font-medium">BN</span>
+            <span class="text-slate-500 text-[10px]">/</span>
+            <span id="lang-badge-bn-mobile" class="text-slate-400 font-medium">BN</span>
           </button>
-          <button id="mobile-menu-btn" class="p-1.5 text-2xl text-brandNavyDark focus:outline-none hover:text-brandGold transition-colors">
+          <button id="mobile-menu-btn" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors">
             <i class="fa-solid fa-bars"></i>
           </button>
         </div>
@@ -216,33 +273,36 @@
     </div>
 
     <!-- Mobile Menu Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-gray-200 shadow-xl px-4 py-6 space-y-3 transition-all">
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0B1528] border-b border-[#1E2E4A] shadow-2xl px-4 py-6 space-y-3 transition-all">
       <!-- Mobile Search Button -->
       <div class="px-2 pb-2">
-        <button id="search-modal-trigger-drawer" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-xl text-xs font-semibold text-gray-700 transition">
+        <button id="search-modal-trigger-drawer" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#111C32] hover:bg-[#162544] border border-[#1E2E4A] rounded-xl text-xs font-semibold text-slate-200 transition">
           <span class="flex items-center gap-2">
             <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
             <span>Search Agency & Leadership...</span>
           </span>
-          <span class="text-[10px] bg-white px-2 py-0.5 rounded border border-gray-300 font-mono">⌘K</span>
+          <span class="text-[10px] bg-[#0B1528] px-2 py-0.5 rounded border border-[#1E2E4A] font-mono text-slate-400">⌘K</span>
         </button>
       </div>
-      <a href="/" class="block px-4 py-2 text-brandGold font-bold rounded-lg hover:bg-gray-50:bg-gray-800">Home</a>
+      <a href="/" class="block px-4 py-2 text-brandGold font-bold rounded-lg hover:bg-white/5">Home</a>
       <div class="px-4 py-2">
-        <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Services</span>
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Services</span>
         <div class="mt-2 space-y-1 pl-2 border-l-2 border-brandGold/40">
-          <a href="/web-development" class="block py-1 text-sm text-gray-700 hover:text-brandGold">Web Development</a>
-          <a href="/graphic-design" class="block py-1 text-sm text-gray-700 hover:text-brandGold">Graphic Design</a>
-          <a href="/digital-marketing" class="block py-1 text-sm text-gray-700 hover:text-brandGold">Digital Marketing</a>
+          <a href="/web-development" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Web Development</a>
+          <a href="/graphic-design" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Graphic Design</a>
+          <a href="/digital-marketing" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Digital Marketing</a>
+          <a href="/ai-automation" class="block py-1 text-sm text-slate-200 hover:text-brandGold">AI Automation</a>
+          <a href="/motion-graphics" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Motion Graphics</a>
           <a href="/services" class="block py-1 text-xs text-brandGold font-semibold">View All Services →</a>
         </div>
       </div>
-      <a href="/portfolio" class="block px-4 py-2 font-semibold text-gray-800 hover:text-brandGold hover:bg-gray-50:bg-gray-800 rounded-lg">Portfolio</a>
-      <a href="/pricing" class="block px-4 py-2 font-semibold text-gray-800 hover:text-brandGold hover:bg-gray-50:bg-gray-800 rounded-lg">Pricing</a>
-      <a href="/about" class="block px-4 py-2 font-semibold text-gray-800 hover:text-brandGold hover:bg-gray-50:bg-gray-800 rounded-lg">About Us</a>
-      <a href="/contact" class="block px-4 py-2 font-semibold text-gray-800 hover:text-brandGold hover:bg-gray-50:bg-gray-800 rounded-lg">Contact Us</a>
-      <div class="pt-3 border-t border-gray-100 flex items-center justify-between px-4">
-        <button id="lang-toggle-mobile" class="flex items-center gap-2 text-sm font-semibold text-gray-700 hover:text-brandGold">
+      <a href="/portfolio" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Portfolio</a>
+      <a href="/pricing" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Pricing</a>
+      <a href="/about" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">About Us</a>
+      <a href="/contact" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Contact Us</a>
+      <a href="/blog" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Blog</a>
+      <div class="pt-3 border-t border-[#1E2E4A] flex items-center justify-between px-4">
+        <button id="lang-toggle-mobile" class="flex items-center gap-2 text-sm font-semibold text-slate-200 hover:text-brandGold">
           <i class="fa-solid fa-globe text-brandGold"></i>
           <span>Language:</span>
           <span id="lang-badge-drawer" class="font-bold text-brandGold">EN / BN</span>
@@ -252,124 +312,544 @@
     </div>
   </nav>
 
-  <!-- Pricing Section -->
-  <section class="py-24 bg-gray-50 transition-colors">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h3 class="text-sm font-bold text-gray-500 mb-2 uppercase tracking-widest">Pricing</h3>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-brandNavyDark mb-16 tracking-tight">Simple, Transparent Pricing</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white p-10 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition">
-          <h3 class="text-xl font-bold text-brandNavyDark mb-2">Basic</h3>
-          <p class="text-4xl font-extrabold text-brandGold mb-6">$499<span class="text-sm text-gray-400 font-medium">/mo</span></p>
-          <ul class="text-left space-y-4 mb-8 text-gray-600">
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> Custom Web Design</li>
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> Basic SEO</li>
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> 1 Month Support</li>
-          </ul>
-          <a href="/contact.html?type=quote&plan=Basic" class="block w-full border border-brandGold text-brandGold font-bold py-3 rounded hover:bg-brandGold hover:text-white transition">Choose Plan</a>
+  <!-- Pricing Hero & Tier Cards Section -->
+  <section class="py-20 sm:py-24 bg-[#EEF2F6] border-b border-slate-300/70 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-xs font-bold text-brandGold mb-2 uppercase tracking-widest">
+          <span class="lang-text" data-en="Transparent Investment Plans" data-bn="স্বচ্ছ ও স্পষ্ট প্রাইসিং প্ল্যান">Transparent Investment Plans</span>
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-[#0B1528] mb-4 tracking-tight text-balance">
+          <span class="lang-text" data-en="Simple, Structured Pricing" data-bn="সহজ ও সুনির্দিষ্ট মূল্যতালিকা">Simple, Structured Pricing</span>
+        </h1>
+        <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+          <span class="lang-text" data-en="Every tier is separated by scope, delivery timeline, and support level so you know exactly what is included before kickoff." data-bn="প্রতিটি প্যাকেজের কাজের পরিধি, ডেলিভারি সময় এবং সাপোর্ট সুবিধা আলাদাভাবে সাজানো হয়েছে, যাতে শুরু করার আগেই সব পরিষ্কার থাকে।">Every tier is separated by scope, delivery timeline, and support level so you know exactly what is included before kickoff.</span>
+        </p>
+
+        <!-- Interactive Billing Cycle Switcher -->
+        <div class="mt-8 inline-flex items-center p-1.5 bg-white border border-slate-300 rounded-xl shadow-sm" role="group" aria-label="Billing Cycle">
+          <button type="button" id="billing-btn-monthly" class="px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-[#0B1528] text-white shadow-sm transition-all whitespace-nowrap">
+            <span class="lang-text" data-en="Monthly" data-bn="মাসিক">Monthly</span>
+          </button>
+          <button type="button" id="billing-btn-annual" class="px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-[#0B1528] transition-all whitespace-nowrap">
+            <span class="lang-text" data-en="Annual (Save 20%)" data-bn="বার্ষিক (২০% সাশ্রয়)">Annual (Save 20%)</span>
+          </button>
         </div>
-        <div class="bg-brandNavyDark p-10 rounded-xl shadow-xl border-2 border-brandGold transform md:-translate-y-4 relative">
-          <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-brandGold text-brandNavyDark font-bold px-4 py-1 rounded-full text-xs uppercase tracking-wider">Most Popular</div>
-          <h3 class="text-xl font-bold text-white mb-2">Professional</h3>
-          <p class="text-4xl font-extrabold text-brandGold mb-6">$999<span class="text-sm text-gray-400 font-medium">/mo</span></p>
-          <ul class="text-left space-y-4 mb-8 text-gray-300">
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> Advanced Web App</li>
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> Comprehensive SEO</li>
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> API Integrations</li>
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> 6 Months Support</li>
-          </ul>
-          <a href="/contact.html?type=quote&plan=Professional" class="block w-full bg-brandGold text-brandNavyDark font-bold py-3 rounded hover:bg-white transition">Choose Plan</a>
+      </div>
+
+      <!-- 3 Clearly Separated Pricing Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+        <!-- Plan 1: Basic -->
+        <div class="bg-white rounded-2xl border border-slate-300 shadow-lg flex flex-col justify-between overflow-hidden card-hover transition-all duration-200">
+          <div class="h-1.5 bg-slate-700 w-full"></div>
+          <div class="p-8 flex-1 flex flex-col">
+            <!-- Zone 1: Header -->
+            <div class="pb-5 border-b border-slate-200">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h2 class="text-2xl font-extrabold text-[#0B1528]">
+                  <span class="lang-text" data-en="Basic" data-bn="বেসিক">Basic</span>
+                </h2>
+                <span class="text-xs font-bold text-slate-600 uppercase tracking-wider">01 · Starter</span>
+              </div>
+              <p class="text-sm text-slate-600">
+                <span class="lang-text" data-en="For small businesses launching a fast, credible online presence." data-bn="নতুন ও ছোট ব্যবসার জন্য দ্রুত ও মানসম্মত ওয়েবসাইট।">For small businesses launching a fast, credible online presence.</span>
+              </p>
+            </div>
+
+            <!-- Zone 2: Highlighted Price Block -->
+            <div class="my-6 bg-slate-100 border border-slate-200 rounded-xl p-5">
+              <div class="flex items-baseline gap-1.5">
+                <span id="price-basic-amount" class="text-4xl font-extrabold text-[#0B1528] tabular-nums">$499</span>
+                <span class="text-sm font-semibold text-slate-600">/ <span class="lang-text" data-en="mo" data-bn="মাস">mo</span></span>
+              </div>
+              <div class="mt-2 pt-2 border-t border-slate-200/80 flex items-center gap-2 text-xs font-medium text-slate-600">
+                <span id="billing-note-basic" class="lang-text" data-en="Billed monthly · 10–14 days delivery" data-bn="মাসিক বিলিং · ১০–১৪ দিনে ডেলিভারি">Billed monthly · 10–14 days delivery</span>
+              </div>
+            </div>
+
+            <!-- Zone 3: Distinct Feature Rows -->
+            <ul class="divide-y divide-slate-200 text-sm text-slate-800 font-medium flex-1">
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Custom 3–5 Page Responsive Website" data-bn="কাস্টম ৩–৫ পেজের রেসপনসিভ ওয়েবসাইট">Custom 3–5 Page Responsive Website</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Basic On-Page SEO & Google Indexing" data-bn="বেসিক অন-পেজ এসইও ও গুগল ইনডেক্সিং">Basic On-Page SEO & Google Indexing</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Mobile Speed & Security SSL Setup" data-bn="মোবাইল স্পিড অপটিমাইজেশন ও SSL সিকিউরিটি">Mobile Speed & Security SSL Setup</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Contact Form & WhatsApp Integration" data-bn="কন্টাক্ট ফর্ম ও হোয়াটসঅ্যাপ ইন্টিগ্রেশন">Contact Form & WhatsApp Integration</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="1 Month Dedicated Bug-Fix Support" data-bn="১ মাসের ডেডিকেটেড টেকনিক্যাল সাপোর্ট">1 Month Dedicated Bug-Fix Support</span>
+              </li>
+            </ul>
+
+            <!-- Zone 4: Primary Action -->
+            <div class="pt-6 mt-4 border-t border-slate-200 space-y-3">
+              <a id="cta-basic" href="/contact.html?type=quote&plan=Basic&billing=monthly" class="block w-full bg-[#0B1528] hover:bg-[#162544] text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-center text-sm">
+                <span class="lang-text" data-en="Choose Basic Plan" data-bn="বেসিক প্ল্যান বেছে নিন">Choose Basic Plan</span>
+              </a>
+              <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20am%20interested%20in%20the%20Basic%20Plan." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-xs font-bold text-emerald-700 hover:text-emerald-800 py-1 transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span class="lang-text" data-en="Ask on WhatsApp" data-bn="হোয়াটসঅ্যাপে জিজ্ঞাসা করুন">Ask on WhatsApp</span>
+              </a>
+            </div>
+          </div>
         </div>
-        <div class="bg-white p-10 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition">
-          <h3 class="text-xl font-bold text-brandNavyDark mb-2">Enterprise</h3>
-          <p class="text-4xl font-extrabold text-brandGold mb-6">Custom</p>
-          <ul class="text-left space-y-4 mb-8 text-gray-600">
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> Full-Stack Development</li>
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> Growth Marketing</li>
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> UI/UX Re-design</li>
-            <li><i class="fa-solid fa-check text-brandGold mr-2"></i> 24/7 Dedicated Support</li>
-          </ul>
-          <a href="/contact.html?type=quote&plan=Enterprise" class="block w-full border border-brandGold text-brandGold font-bold py-3 rounded hover:bg-brandGold hover:text-white transition">Contact Us</a>
+
+        <!-- Plan 2: Professional (Focal Highlighted Card) -->
+        <div class="bg-[#0B1528] text-white rounded-2xl border-2 border-brandGold shadow-2xl flex flex-col justify-between relative lg:-translate-y-3 card-hover transition-all duration-200">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-brandGold text-[#0B1528] font-extrabold px-5 py-1 rounded-full text-xs uppercase tracking-wider shadow-md whitespace-nowrap">
+            <span class="lang-text" data-en="Most Popular" data-bn="সবচেয়ে জনপ্রিয়">Most Popular</span>
+          </div>
+          <div class="p-8 pt-10 flex-1 flex flex-col">
+            <!-- Zone 1: Header -->
+            <div class="pb-5 border-b border-[#1E2E4A]">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h2 class="text-2xl font-extrabold text-white">
+                  <span class="lang-text" data-en="Professional" data-bn="প্রফেশনাল">Professional</span>
+                </h2>
+                <span class="text-xs font-bold text-brandGold uppercase tracking-wider">02 · Growth</span>
+              </div>
+              <p class="text-sm text-slate-300">
+                <span class="lang-text" data-en="For growing brands scaling web applications, e-commerce, and revenue." data-bn="ক্রমবর্ধমান ব্র্যান্ডের ওয়েব অ্যাপ, ই-কমার্স ও ব্যবসার প্রসারের জন্য সেরা।">For growing brands scaling web applications, e-commerce, and revenue.</span>
+              </p>
+            </div>
+
+            <!-- Zone 2: Highlighted Price Block -->
+            <div class="my-6 bg-[#13213D] border border-[#253B63] rounded-xl p-5">
+              <div class="flex items-baseline gap-1.5">
+                <span id="price-pro-amount" class="text-4xl font-extrabold text-brandGold tabular-nums">$999</span>
+                <span class="text-sm font-semibold text-slate-300">/ <span class="lang-text" data-en="mo" data-bn="মাস">mo</span></span>
+              </div>
+              <div class="mt-2 pt-2 border-t border-[#253B63] flex items-center gap-2 text-xs font-medium text-slate-300">
+                <span id="billing-note-pro" class="lang-text" data-en="Billed monthly · Priority engineering SLA" data-bn="মাসিক বিলিং · প্রায়োরিটি ইঞ্জিনিয়ারিং সুবিধা">Billed monthly · Priority engineering SLA</span>
+              </div>
+            </div>
+
+            <!-- Zone 3: Distinct Feature Rows -->
+            <ul class="divide-y divide-[#1E2E4A] text-sm text-slate-100 font-medium flex-1">
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-brandGold mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Full-Stack Web App or E-Commerce Store" data-bn="ফুল-স্ট্যাক ওয়েব অ্যাপ অথবা ই-কমার্স স্টোর">Full-Stack Web App or E-Commerce Store</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-brandGold mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Comprehensive Technical SEO & Analytics" data-bn="সম্পূর্ণ টেকনিক্যাল এসইও ও অ্যানালিটিক্স">Comprehensive Technical SEO & Analytics</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-brandGold mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Payment Gateway, CRM & REST API Integrations" data-bn="পেমেন্ট গেটওয়ে, সিআরএম ও এপিআই ইন্টিগ্রেশন">Payment Gateway, CRM & REST API Integrations</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-brandGold mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Custom UI/UX Design System & Prototype" data-bn="কাস্টম ইউআই/ইউএক্স ডিজাইন ও প্রোটোটাইপ">Custom UI/UX Design System & Prototype</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-brandGold mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="6 Months Priority Support & Updates" data-bn="৬ মাসের প্রায়োরিটি সাপোর্ট ও আপডেট">6 Months Priority Support & Updates</span>
+              </li>
+            </ul>
+
+            <!-- Zone 4: Primary Action -->
+            <div class="pt-6 mt-4 border-t border-[#1E2E4A] space-y-3">
+              <a id="cta-pro" href="/contact.html?type=quote&plan=Professional&billing=monthly" class="block w-full bg-brandGold hover:bg-yellow-400 text-[#0B1528] font-extrabold py-3.5 px-6 rounded-xl shadow-lg transition text-center text-sm">
+                <span class="lang-text" data-en="Choose Professional Plan" data-bn="প্রফেশনাল প্ল্যান বেছে নিন">Choose Professional Plan</span>
+              </a>
+              <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20am%20interested%20in%20the%20Professional%20Plan." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 py-1 transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span class="lang-text" data-en="Ask on WhatsApp" data-bn="হোয়াটসঅ্যাপে জিজ্ঞাসা করুন">Ask on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Plan 3: Enterprise -->
+        <div class="bg-white rounded-2xl border border-slate-300 shadow-lg flex flex-col justify-between overflow-hidden card-hover transition-all duration-200">
+          <div class="h-1.5 bg-brandGold w-full"></div>
+          <div class="p-8 flex-1 flex flex-col">
+            <!-- Zone 1: Header -->
+            <div class="pb-5 border-b border-slate-200">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h2 class="text-2xl font-extrabold text-[#0B1528]">
+                  <span class="lang-text" data-en="Enterprise" data-bn="এন্টারপ্রাইজ">Enterprise</span>
+                </h2>
+                <span class="text-xs font-bold text-brandGold uppercase tracking-wider">03 · Custom</span>
+              </div>
+              <p class="text-sm text-slate-600">
+                <span class="lang-text" data-en="Bespoke digital architecture and dedicated squads for large-scale systems." data-bn="বড় প্রতিষ্ঠানের জন্য কাস্টম সফটওয়্যার আর্কিটেকচার ও ডেডিকেটেড টিম।">Bespoke digital architecture and dedicated squads for large-scale systems.</span>
+              </p>
+            </div>
+
+            <!-- Zone 2: Highlighted Price Block -->
+            <div class="my-6 bg-slate-100 border border-slate-200 rounded-xl p-5">
+              <div class="flex items-baseline gap-2">
+                <span class="text-4xl font-extrabold text-[#0B1528]">
+                  <span class="lang-text" data-en="Custom" data-bn="কাস্টম">Custom</span>
+                </span>
+              </div>
+              <div class="mt-2 pt-2 border-t border-slate-200/80 flex items-center gap-2 text-xs font-medium text-slate-600">
+                <span class="lang-text" data-en="Milestone quote · Dedicated engineering squad" data-bn="মাইলস্টোন ভিত্তিক কোটেশন · ডেডিকেটেড টিম">Milestone quote · Dedicated engineering squad</span>
+              </div>
+            </div>
+
+            <!-- Zone 3: Distinct Feature Rows -->
+            <ul class="divide-y divide-slate-200 text-sm text-slate-800 font-medium flex-1">
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Custom Multi-Platform SaaS & ERP Systems" data-bn="কাস্টম মাল্টি-প্ল্যাটফর্ম স্যাস ও ইআরপি সিস্টেম">Custom Multi-Platform SaaS & ERP Systems</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Full UI/UX Redesign & Design Tokens" data-bn="সম্পূর্ণ ইউআই/ইউএক্স রি-ডিজাইন ও ডিজাইন সিস্টেম">Full UI/UX Redesign & Design Tokens</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Growth Marketing & Conversion Funnel" data-bn="গ্রোথ মার্কেটিং ও কনভার্সন ফানেল">Growth Marketing & Conversion Funnel</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="Cloud Infrastructure, DevOps & Security Audit" data-bn="ক্লাউড ইনফ্রাস্ট্রাকচার, ডেভঅপস ও সিকিউরিটি">Cloud Infrastructure, DevOps & Security Audit</span>
+              </li>
+              <li class="py-3 flex items-start gap-3">
+                <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                <span class="lang-text" data-en="24/7 Dedicated Support & Uptime SLA" data-bn="২৪/৭ ডেডিকেটেড সাপোর্ট ও আপটাইম গ্যারান্টি">24/7 Dedicated Support & Uptime SLA</span>
+              </li>
+            </ul>
+
+            <!-- Zone 4: Primary Action -->
+            <div class="pt-6 mt-4 border-t border-slate-200 space-y-3">
+              <a href="/contact.html?type=quote&plan=Enterprise" class="block w-full bg-[#0B1528] hover:bg-[#162544] text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition text-center text-sm">
+                <span class="lang-text" data-en="Request Custom Quote" data-bn="কাস্টম কোটেশন নিন">Request Custom Quote</span>
+              </a>
+              <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20discuss%20an%20Enterprise%20project." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 text-xs font-bold text-emerald-700 hover:text-emerald-800 py-1 transition">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span class="lang-text" data-en="Chat on WhatsApp" data-bn="হোয়াটসঅ্যাপে কথা বলুন">Chat on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan Comparison Matrix Section (Distinct White Band) -->
+  <section class="py-20 bg-white border-b border-slate-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-bold text-brandGold uppercase tracking-widest mb-2">
+          <span class="lang-text" data-en="Side-by-Side Breakdown" data-bn="তুলনামূলক বিবরণ">Side-by-Side Breakdown</span>
+        </p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0B1528] tracking-tight">
+          <span class="lang-text" data-en="Compare Plan Deliverables" data-bn="প্ল্যানগুলোর সুবিধাসমূহ তুলনা করুন">Compare Plan Deliverables</span>
+        </h2>
+      </div>
+
+      <div class="border border-slate-300 rounded-2xl overflow-hidden shadow-sm bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[680px]">
+            <thead>
+              <tr class="bg-[#0B1528] text-white text-xs sm:text-sm uppercase tracking-wider">
+                <th class="py-4 px-6 font-bold border-r border-[#1E2E4A]"><span class="lang-text" data-en="Deliverable" data-bn="সুবিধাসমূহ">Deliverable</span></th>
+                <th class="py-4 px-6 font-bold border-r border-[#1E2E4A] text-center"><span class="lang-text" data-en="Basic" data-bn="বেসিক">Basic</span></th>
+                <th class="py-4 px-6 font-extrabold border-r border-[#1E2E4A] text-center text-brandGold"><span class="lang-text" data-en="Professional" data-bn="প্রফেশনাল">Professional</span></th>
+                <th class="py-4 px-6 font-bold text-center"><span class="lang-text" data-en="Enterprise" data-bn="এন্টারপ্রাইজ">Enterprise</span></th>
+              </tr>
+            </thead>
+            <tbody class="text-sm text-slate-800 divide-y divide-slate-200 tabular-nums">
+              <tr class="bg-white divide-x divide-slate-200">
+                <td class="py-4 px-6 font-bold text-[#0B1528]"><span class="lang-text" data-en="Architecture & Pages" data-bn="আর্কিটেকচার ও পেজ">Architecture & Pages</span></td>
+                <td class="py-4 px-6 text-center text-slate-700"><span class="lang-text" data-en="Up to 5 Pages" data-bn="সর্বোচ্চ ৫ পেজ">Up to 5 Pages</span></td>
+                <td class="py-4 px-6 text-center font-semibold text-[#0B1528] bg-amber-50/40"><span class="lang-text" data-en="Full Web App / Store" data-bn="সম্পূর্ণ ওয়েব অ্যাপ / স্টোর">Full Web App / Store</span></td>
+                <td class="py-4 px-6 text-center text-slate-700"><span class="lang-text" data-en="Unlimited / Multi-App" data-bn="আনলিমিটেড / মাল্টি-অ্যাপ">Unlimited / Multi-App</span></td>
+              </tr>
+              <tr class="bg-slate-50 divide-x divide-slate-200">
+                <td class="py-4 px-6 font-bold text-[#0B1528]"><span class="lang-text" data-en="Estimated Delivery" data-bn="সম্ভাব্য ডেলিভারি সময়">Estimated Delivery</span></td>
+                <td class="py-4 px-6 text-center text-slate-700"><span class="lang-text" data-en="10–14 Days" data-bn="১০–১৪ দিন">10–14 Days</span></td>
+                <td class="py-4 px-6 text-center font-semibold text-[#0B1528] bg-amber-50/50"><span class="lang-text" data-en="3–4 Weeks" data-bn="৩–৪ সপ্তাহ">3–4 Weeks</span></td>
+                <td class="py-4 px-6 text-center text-slate-700"><span class="lang-text" data-en="Custom Roadmap" data-bn="কাস্টম রোডম্যাপ">Custom Roadmap</span></td>
+              </tr>
+              <tr class="bg-white divide-x divide-slate-200">
+                <td class="py-4 px-6 font-bold text-[#0B1528]"><span class="lang-text" data-en="UI/UX Design System" data-bn="ইউআই/ইউএক্স ডিজাইন">UI/UX Design System</span></td>
+                <td class="py-4 px-6 text-center text-slate-700"><span class="lang-text" data-en="Brand-Matched UI" data-bn="ব্র্যান্ড-ম্যাচড ইউআই">Brand-Matched UI</span></td>
+                <td class="py-4 px-6 text-center font-semibold text-[#0B1528] bg-amber-50/40"><span class="lang-text" data-en="Custom Figma Prototype" data-bn="কাস্টম ফিগমা প্রোটোটাইপ">Custom Figma Prototype</span></td>
+                <td class="py-4 px-6 text-center text-slate-700"><span class="lang-text" data-en="Full Design System" data-bn="পূর্ণাঙ্গ ডিজাইন সিস্টেম">Full Design System</span></td>
+              </tr>
+              <tr class="bg-slate-50 divide-x divide-slate-200">
+                <td class="py-4 px-6 font-bold text-[#0B1528]"><span class="lang-text" data-en="API & Payment Gateways" data-bn="এপিআই ও পেমেন্ট গেটওয়ে">API & Payment Gateways</span></td>
+                <td class="py-4 px-6 text-center text-slate-500"><span class="lang-text" data-en="Contact / Lead Form" data-bn="কন্টাক্ট ও লিড ফর্ম">Contact / Lead Form</span></td>
+                <td class="py-4 px-6 text-center font-semibold text-[#0B1528] bg-amber-50/50"><span class="lang-text" data-en="Included (Stripe / SSLCommerz)" data-bn="অন্তর্ভুক্ত (Stripe / SSLCommerz)">Included (Stripe / SSLCommerz)</span></td>
+                <td class="py-4 px-6 text-center text-slate-700"><span class="lang-text" data-en="Custom Microservices" data-bn="কাস্টম মাইক্রোসার্ভিস">Custom Microservices</span></td>
+              </tr>
+              <tr class="bg-white divide-x divide-slate-200">
+                <td class="py-4 px-6 font-bold text-[#0B1528]"><span class="lang-text" data-en="Source Code & IP Rights" data-bn="সোর্স কোড ও মালিকানা">Source Code & IP Rights</span></td>
+                <td class="py-4 px-6 text-center text-emerald-700 font-semibold"><span class="lang-text" data-en="100% Client Owned" data-bn="১০০% ক্লায়েন্টের মালিকানা">100% Client Owned</span></td>
+                <td class="py-4 px-6 text-center text-emerald-700 font-bold bg-amber-50/40"><span class="lang-text" data-en="100% Client Owned" data-bn="১০০% ক্লায়েন্টের মালিকানা">100% Client Owned</span></td>
+                <td class="py-4 px-6 text-center text-emerald-700 font-semibold"><span class="lang-text" data-en="100% Client Owned" data-bn="১০০% ক্লায়েন্টের মালিকানা">100% Client Owned</span></td>
+              </tr>
+              <tr class="bg-slate-50 divide-x divide-slate-200">
+                <td class="py-4 px-6 font-bold text-[#0B1528]"><span class="lang-text" data-en="Post-Launch Support" data-bn="লঞ্চ-পরবর্তী সাপোর্ট">Post-Launch Support</span></td>
+                <td class="py-4 px-6 text-center text-slate-700"><span class="lang-text" data-en="1 Month" data-bn="১ মাস">1 Month</span></td>
+                <td class="py-4 px-6 text-center font-semibold text-[#0B1528] bg-amber-50/50"><span class="lang-text" data-en="6 Months Priority" data-bn="৬ মাস প্রায়োরিটি">6 Months Priority</span></td>
+                <td class="py-4 px-6 text-center text-slate-700"><span class="lang-text" data-en="24/7 Dedicated SLA" data-bn="২৪/৭ ডেডিকেটেড এসএলএ">24/7 Dedicated SLA</span></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
   </section>
-  <section class="relative bg-brandNavyDark pt-24 pb-16 overflow-hidden">
-    <!-- Abstract background shape -->
-    <div class="absolute right-0 bottom-0 w-1/2 h-full bg-gradient-to-tl from-[#D4AF37]/20 to-transparent -skew-x-12 translate-x-1/4"></div>
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-      <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-10 tracking-tight leading-tight">
-        READY TO TRANSFORM YOUR <br class="hidden md:block" /> BUSINESS DIGITALLY?
-      </h2>
-      <a href="/contact" class="inline-flex items-center gap-2 bg-transparent border-2 border-brandGold text-brandGold font-bold px-10 py-3.5 rounded hover:bg-brandGold hover:text-brandNavyDark transition duration-300 shadow-[0_0_20px_rgba(212,175,55,0.2)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
-        Contact Us
-      </a>
-      <p class="text-brandGold mt-6 font-bold tracking-wide">+1 501 325-7990</p>
+
+  <!-- Milestone Billing Breakdown Section (Distinct Light Slate Band) -->
+  <section class="py-20 bg-[#EEF2F6]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-bold text-brandGold uppercase tracking-widest mb-2">
+          <span class="lang-text" data-en="Payment Structure" data-bn="পেমেন্ট কাঠামো">Payment Structure</span>
+        </p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0B1528] tracking-tight">
+          <span class="lang-text" data-en="Clear 3-Stage Milestone Billing" data-bn="সহজ ৩ ধাপের মাইলস্টোন পেমেন্ট">Clear 3-Stage Milestone Billing</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white border border-slate-300 rounded-2xl p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider"><span class="lang-text" data-en="Stage 01" data-bn="ধাপ ০১">Stage 01</span></span>
+              <span class="text-2xl font-extrabold text-[#0B1528] tabular-nums">40%</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#0B1528] mb-2">
+              <span class="lang-text" data-en="Project Kickoff & Architecture" data-bn="প্রজেক্ট শুরু ও আর্কিটেকচার">Project Kickoff & Architecture</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <span class="lang-text" data-en="Formalizes technical roadmap, sprint schedule, and dedicated engineering allocation." data-bn="টেকনিক্যাল রোডম্যাপ, স্প্রিন্ট শিডিউল এবং ডেডিকেটেড টিম নির্ধারণ করা হয়।">Formalizes technical roadmap, sprint schedule, and dedicated engineering allocation.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-300 rounded-2xl p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider"><span class="lang-text" data-en="Stage 02" data-bn="ধাপ ০২">Stage 02</span></span>
+              <span class="text-2xl font-extrabold text-brandGold tabular-nums">30%</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#0B1528] mb-2">
+              <span class="lang-text" data-en="UI/UX & Staging Approval" data-bn="ইউআই/ইউএক্স ও স্টেজিং অনুমোদন">UI/UX & Staging Approval</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <span class="lang-text" data-en="Triggered only after you review interactive layouts and live staging build progress." data-bn="ডিজাইন এবং লাইভ স্টেজিং প্রিভিউ দেখে অনুমোদন দেওয়ার পর এই ধাপ শুরু হয়।">Triggered only after you review interactive layouts and live staging build progress.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-300 rounded-2xl p-8 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider"><span class="lang-text" data-en="Stage 03" data-bn="ধাপ ০৩">Stage 03</span></span>
+              <span class="text-2xl font-extrabold text-emerald-700 tabular-nums">30%</span>
+            </div>
+            <h3 class="text-xl font-bold text-[#0B1528] mb-2">
+              <span class="lang-text" data-en="Go-Live & Full IP Handover" data-bn="লাইভ লঞ্চ ও সোর্স কোড হস্তান্তর">Go-Live & Full IP Handover</span>
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              <span class="lang-text" data-en="Completed upon production deployment, QA verification, and 100% source code ownership transfer." data-bn="প্রোডাকশন ডিপ্লয়মেন্ট, QA যাচাই এবং সম্পূর্ণ সোর্স কোড বুঝিয়ে দেওয়ার পর সমাপ্ত হয়।">Completed upon production deployment, QA verification, and 100% source code ownership transfer.</span>
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
+
+  <!-- Bottom Conversion CTA Band -->
+  <section class="relative bg-[#0B1528] pt-20 pb-16 border-t border-[#1E2E4A] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 tracking-tight leading-tight text-balance">
+        <span class="lang-text" data-en="Ready to Start Your Project?" data-bn="আপনার প্রজেক্ট শুরু করতে প্রস্তুত?">Ready to Start Your Project?</span>
+      </h2>
+      <p class="text-slate-300 max-w-xl mx-auto mb-8 text-base">
+        <span class="lang-text" data-en="Talk to our engineering directors for a custom scope breakdown and fixed timeline." data-bn="কাস্টম প্রজেক্ট রোডম্যাপ ও নির্দিষ্ট সময়সীমার জন্য আমাদের টিমের সাথে কথা বলুন।">Talk to our engineering directors for a custom scope breakdown and fixed timeline.</span>
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/contact.html?type=quote" class="inline-flex items-center gap-2 bg-brandGold hover:bg-yellow-400 text-[#0B1528] font-extrabold px-8 py-3.5 rounded-xl transition duration-200 shadow-xl shadow-brandGold/20 text-sm">
+          <span class="lang-text" data-en="Request a Quote" data-bn="কোটেশন নিন">Request a Quote</span>
+        </a>
+        <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%20IT%20Agency%2C%20I%20would%20like%20to%20discuss%20pricing." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold px-8 py-3.5 rounded-xl transition duration-200 shadow-lg text-sm">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span class="lang-text" data-en="WhatsApp" data-bn="হোয়াটসঅ্যাপ">WhatsApp</span>
+        </a>
+      </div>
+      <p class="text-brandGold mt-6 font-bold tracking-wide tabular-nums">+8809638661612</p>
+    </div>
+  </section>
+
+  <!-- Billing Cycle Toggle Script -->
+  <script>
+    (function () {
+      const btnMonthly = document.getElementById('billing-btn-monthly');
+      const btnAnnual = document.getElementById('billing-btn-annual');
+      const priceBasic = document.getElementById('price-basic-amount');
+      const pricePro = document.getElementById('price-pro-amount');
+      const noteBasic = document.getElementById('billing-note-basic');
+      const notePro = document.getElementById('billing-note-pro');
+      const ctaBasic = document.getElementById('cta-basic');
+      const ctaPro = document.getElementById('cta-pro');
+
+      let currentCycle = 'monthly';
+
+      function applyBillingCycle(cycle) {
+        currentCycle = cycle === 'annual' ? 'annual' : 'monthly';
+        const isAnnual = currentCycle === 'annual';
+        const isBn = (localStorage.lang || localStorage.preferred_lang || 'EN') === 'BN';
+
+        if (btnMonthly && btnAnnual) {
+          if (isAnnual) {
+            btnMonthly.className = 'px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-[#0B1528] transition-all whitespace-nowrap';
+            btnAnnual.className = 'px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-[#0B1528] text-white shadow-sm transition-all whitespace-nowrap';
+          } else {
+            btnMonthly.className = 'px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-[#0B1528] text-white shadow-sm transition-all whitespace-nowrap';
+            btnAnnual.className = 'px-5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-700 hover:text-[#0B1528] transition-all whitespace-nowrap';
+          }
+        }
+
+        if (priceBasic) priceBasic.textContent = isAnnual ? '$399' : '$499';
+        if (pricePro) pricePro.textContent = isAnnual ? '$799' : '$999';
+
+        if (noteBasic) {
+          noteBasic.setAttribute('data-en', isAnnual ? 'Billed annually (Save 20%) · 10–14 days delivery' : 'Billed monthly · 10–14 days delivery');
+          noteBasic.setAttribute('data-bn', isAnnual ? 'বার্ষিক বিলিং (২০% ছাড়) · ১০–১৪ দিনে ডেলিভারি' : 'মাসিক বিলিং · ১০–১৪ দিনে ডেলিভারি');
+          noteBasic.textContent = noteBasic.getAttribute(isBn ? 'data-bn' : 'data-en');
+        }
+        if (notePro) {
+          notePro.setAttribute('data-en', isAnnual ? 'Billed annually (Save 20%) · Priority engineering SLA' : 'Billed monthly · Priority engineering SLA');
+          notePro.setAttribute('data-bn', isAnnual ? 'বার্ষিক বিলিং (২০% ছাড়) · প্রায়োরিটি ইঞ্জিনিয়ারিং সুবিধা' : 'মাসিক বিলিং · প্রায়োরিটি ইঞ্জিনিয়ারিং সুবিধা');
+          notePro.textContent = notePro.getAttribute(isBn ? 'data-bn' : 'data-en');
+        }
+
+        if (ctaBasic) ctaBasic.href = `/contact.html?type=quote&plan=Basic&billing=${currentCycle}`;
+        if (ctaPro) ctaPro.href = `/contact.html?type=quote&plan=Professional&billing=${currentCycle}`;
+      }
+
+      if (btnMonthly) btnMonthly.addEventListener('click', () => applyBillingCycle('monthly'));
+      if (btnAnnual) btnAnnual.addEventListener('click', () => applyBillingCycle('annual'));
+      window.addEventListener('ransovieLangChanged', () => applyBillingCycle(currentCycle));
+    })();
+  </script>
 
   <!-- Footer -->
-  <footer class="bg-[#070b15] text-white pt-16 pb-8 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-12">
-        <!-- Col 1: Brand -->
-        <div class="lg:col-span-1">
-          <div class="flex items-center gap-3 mb-6 group">
-            <div class="relative w-12 h-12 flex items-center justify-center">
-              <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_10px_rgba(212,175,55,0.4)]" />
-            </div>
-            <div class="flex flex-col">
-              <span class="font-extrabold text-lg tracking-tight leading-tight">RanSovie</span>
-              <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency & Technology</span>
-            </div>
-          </div>
-          <p class="text-sm text-gray-400 leading-relaxed pr-4">
-            Strategic Design, Advanced Tech & Targeted Growth. We engineer bespoke digital solutions for bold visions.
-          </p>
+    <!-- Comprehensive Footer -->
+  <footer class="bg-[#0B1528] text-white pt-24 border-t border-[#1E2E4A] overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Newsletter Subscription -->
+      <div class="bg-[#111C32] border border-[#1E2E4A] rounded-2xl p-8 md:p-14 mb-20 flex flex-col lg:flex-row items-center justify-between gap-10 relative overflow-hidden shadow-2xl">
+        <div class="absolute inset-0 bg-gradient-to-r from-brandGold/5 to-transparent pointer-events-none"></div>
+        <div class="relative z-10 lg:w-1/2 text-center lg:text-left">
+          <h3 class="text-3xl md:text-4xl font-bold mb-4 text-white">Stay ahead of the curve.</h3>
+          <p class="text-slate-300 font-medium text-lg">Subscribe to our newsletter for the latest insights in strategy, tech, and design.</p>
         </div>
-
-        <!-- Col 2: Site Map -->
-        <div>
-          <h4 class="text-white font-bold mb-5 uppercase tracking-widest text-xs">Site Map</h4>
-          <ul class="space-y-3 text-sm text-gray-400 font-medium">
-            <li><a href="/" class="hover:text-brandGold transition-colors">Home</a></li>
-            <li><a href="/services" class="hover:text-brandGold transition-colors">Services</a></li>
-            <li><a href="#" class="hover:text-brandGold transition-colors">Pricing</a></li>
-            <li><a href="#" class="hover:text-brandGold transition-colors">Companies</a></li>
-            <li><a href="#" class="hover:text-brandGold transition-colors">Web Creators</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 3: Useful Links -->
-        <div>
-          <h4 class="text-white font-bold mb-5 uppercase tracking-widest text-xs">Useful Links</h4>
-          <ul class="space-y-3 text-sm text-gray-400 font-medium">
-            <li><a href="/about" class="hover:text-brandGold transition-colors">About Us</a></li>
-            <li><a href="/blog" class="hover:text-brandGold transition-colors">Blog</a></li>
-            <li><a href="/contact" class="hover:text-brandGold transition-colors">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 4: Contact & Social -->
-        <div>
-          <div class="flex gap-3 mb-8">
-            <a href="#" class="w-9 h-9 rounded-full bg-brandGold text-brandNavyDark flex items-center justify-center hover:bg-white hover:-translate-y-1 transition-all"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
-            <a href="#" class="w-9 h-9 rounded-full bg-brandGold text-brandNavyDark flex items-center justify-center hover:bg-white hover:-translate-y-1 transition-all"><i class="fa-brands fa-twitter text-sm"></i></a>
-            <a href="#" class="w-9 h-9 rounded-full bg-brandGold text-brandNavyDark flex items-center justify-center hover:bg-white hover:-translate-y-1 transition-all"><i class="fa-brands fa-facebook-f text-sm"></i></a>
-            <a href="#" class="w-9 h-9 rounded-full bg-brandGold text-brandNavyDark flex items-center justify-center hover:bg-white hover:-translate-y-1 transition-all"><i class="fa-brands fa-instagram text-sm"></i></a>
-          </div>
-          <ul class="space-y-3 text-sm text-gray-400 font-medium">
-            <li class="flex items-center gap-3"><i class="fa-solid fa-envelope text-brandGold w-4 text-center"></i> contact@ransovie.com</li>
-            <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brandGold w-4 text-center"></i> +1 501 325-7990</li>
-            <li class="flex items-center gap-3"><i class="fa-solid fa-globe text-brandGold w-4 text-center"></i> www.ransovie.com</li>
-          </ul>
+        <div class="relative z-10 lg:w-1/2 w-full">
+          <form action="https://formspree.io/f/placeholder" method="POST" class="flex flex-col sm:flex-row gap-3">
+            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-4 text-white outline-none transition-colors font-medium placeholder-slate-400">
+            <button type="submit" class="bg-brandRed hover:bg-red-600 text-white px-8 py-4 rounded-lg font-bold transition-colors shadow-lg shadow-brandRed/20 whitespace-nowrap">Subscribe Now</button>
+          </form>
         </div>
       </div>
-
-      <div class="text-center text-[11px] text-gray-500 pt-8 border-t border-white/10 font-medium tracking-wide flex flex-col sm:flex-row items-center justify-between gap-2">
-        <span>&copy; 2026 RanSovie It Agency & Technology. All rights reserved.</span>
-        <span class="text-brandGold/80 flex items-center gap-1.5"><i class="fa-solid fa-gem text-[10px]"></i> A Ar Raiyan International Group of Company</span>
+      
+      <!-- Footer Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+        
+        <!-- Column 1: Brand -->
+        <div class="lg:col-span-4">
+          <a href="/" class="flex items-center gap-3 mb-6 group">
+            <div class="relative w-12 h-12 flex items-center justify-center">
+              <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(212,175,55,0.4)]" />
+            </div>
+            <div class="flex flex-col">
+              <span class="font-bold text-2xl tracking-tight text-white leading-tight">RanSovie</span>
+              <span class="text-xs text-brandGold font-semibold uppercase tracking-widest">IT Agency & Technology</span>
+            </div>
+          </a>
+          <p class="text-slate-300 mb-8 leading-relaxed font-medium pr-4">
+            Strategic Design, Advanced Tech & Targeted Growth. We partner with ambitious leaders to build exceptional digital experiences.
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" aria-label="LinkedIn" class="w-11 h-11 rounded-full bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-linkedin-in text-lg"></i></a>
+            <a href="#" aria-label="Twitter" class="w-11 h-11 rounded-full bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-twitter text-lg"></i></a>
+            <a href="#" aria-label="Instagram" class="w-11 h-11 rounded-full bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-instagram text-lg"></i></a>
+            <a href="#" aria-label="Facebook" class="w-11 h-11 rounded-full bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+          </div>
+        </div>
+        
+        <!-- Column 2: Quick Links -->
+        <div class="lg:col-span-2 lg:col-start-6">
+          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Explore</h4>
+          <ul class="space-y-4 text-slate-300 font-medium">
+            <li><a href="/" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Home</a></li>
+            <li><a href="/services" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Services</a></li>
+            <li><a href="/about" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">About</a></li>
+            <li><a href="/portfolio" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Portfolio</a></li>
+            <li><a href="/blog" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Blog</a></li>
+            <li><a href="/contact" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Contact</a></li>
+          </ul>
+        </div>
+        
+        <!-- Column 3: Legal -->
+        <div class="lg:col-span-2">
+          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Legal</h4>
+          <ul class="space-y-4 text-slate-300 font-medium">
+            <li><a href="/privacy" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Privacy Policy</a></li>
+            <li><a href="/terms" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Terms of Service</a></li>
+            <li><a href="/refund" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Refund Policy</a></li>
+            <li><a href="#" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Cookie Policy</a></li>
+          </ul>
+        </div>
+        
+        <!-- Column 4: Contact -->
+        <div class="lg:col-span-3" id="contact">
+          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Get in Touch</h4>
+          <ul class="space-y-5 text-slate-300 mb-8 font-medium">
+            <li class="flex items-start gap-4">
+              <i class="fa-solid fa-location-dot mt-1 text-brandGold text-lg"></i>
+              <span class="leading-relaxed">IMUM Madani Chattar, BGB Battalion-35, Pathalia, Jamalpur-2000.</span>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fa-solid fa-envelope text-brandGold text-lg"></i>
+              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-brandGold transition-colors">ransovieiatechnologybd@gmail.com</a>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fa-solid fa-phone text-brandGold text-lg"></i>
+              <a href="tel:+8809638661612" class="hover:text-brandGold transition-colors">+8809638661612</a>
+            </li>
+            <li class="flex items-center gap-4">
+              <i class="fa-solid fa-clock text-brandGold text-lg"></i>
+              <span>9am - 10pm</span>
+            </li>
+          </ul>
+          <a href="https://calendly.com/placeholder" target="_blank" rel="noopener noreferrer" class="inline-block border-2 border-brandGold text-brandGold hover:bg-brandGold hover:text-brandNavyDark px-8 py-3 rounded-lg font-bold transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+            Book a 15-Min Call
+          </a>
+        </div>
+      </div>
+      
+      <!-- Bottom Bar -->
+      <div class="border-t border-[#1E2E4A] py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-sm font-medium">
+        <p>&copy; 2026 RanSovie It Agency & Technology. All rights reserved.</p>
+        <p class="tracking-wide flex items-center gap-2 text-brandGold">
+          <i class="fa-solid fa-gem text-brandGold"></i>
+          A Ar Raiyan International Group of Company
+        </p>
       </div>
     </div>
   </footer>

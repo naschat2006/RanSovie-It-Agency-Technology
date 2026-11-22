@@ -1,24 +1,24 @@
 <div class="space-y-8">
-  <div class="flex items-center justify-between">
+  <div class="flex flex-wrap items-center justify-between gap-2">
     <h1 class="text-2xl font-black text-white">Dashboard Overview</h1>
-    <span class="text-xs text-gray-400">Welcome back, <%= session.name || session.email %></span>
+    <span class="text-xs font-medium text-slate-300">Welcome back, <%= (typeof session !== 'undefined' && session) ? (session.name || session.email || 'Admin') : 'Admin' %></span>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
     <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-2">
-      <p class="text-xs text-gray-400 font-semibold uppercase">New Messages & Quotes</p>
+      <p class="text-xs text-slate-300 font-semibold uppercase tracking-wide">New Messages & Quotes</p>
       <div class="text-3xl font-black text-yellow-400"><%= stats.messagesCount %></div>
     </div>
     <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-2">
-      <p class="text-xs text-gray-400 font-semibold uppercase">Newsletter Subscribers</p>
+      <p class="text-xs text-slate-300 font-semibold uppercase tracking-wide">Newsletter Subscribers</p>
       <div class="text-3xl font-black text-yellow-400"><%= stats.subscribersCount %></div>
     </div>
     <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-2">
-      <p class="text-xs text-gray-400 font-semibold uppercase">Published Blog Posts</p>
+      <p class="text-xs text-slate-300 font-semibold uppercase tracking-wide">Published Blog Posts</p>
       <div class="text-3xl font-black text-yellow-400"><%= stats.postsCount %></div>
     </div>
     <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-2">
-      <p class="text-xs text-gray-400 font-semibold uppercase">Active Services</p>
+      <p class="text-xs text-slate-300 font-semibold uppercase tracking-wide">Active Services</p>
       <div class="text-3xl font-black text-yellow-400"><%= stats.servicesCount %></div>
     </div>
   </div>

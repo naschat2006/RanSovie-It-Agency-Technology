@@ -58,10 +58,10 @@
     parent: 'A Zaidan Enterprise',
     motto: 'Strategic Design, Advanced Tech & Targeted Growth',
     contact: {
-      phone: '+1 (234) 567-890',
-      whatsapp: 'https://wa.me/1234567890?text=Hello%20RanSovie%20IT%20Agency,%20I%20want%20to%20discuss%20a%20project',
-      email: 'contact@ransovie.com',
-      office: 'Tech District, Innovation Drive & Global Remote Operations'
+      phone: '+8809638661612',
+      whatsapp: 'https://wa.me/8809638661612?text=Hello%20RanSovie%20IT%20Agency,%20I%20want%20to%20discuss%20a%20project',
+      email: 'ransovieiatechnologybd@gmail.com',
+      office: 'IMUM Madani Chattar, BGB Battalion-35, Pathalia, Jamalpur-2000'
     },
     services: {
       web: {
@@ -78,6 +78,16 @@
         title: 'Targeted Digital Marketing, Ads & Precision SEO',
         details: 'উচ্চ আরওআই (Avg 4.8x ROAS) গুগল ও মেটা (ফেসবুক/ইনস্টাগ্রাম) পেইড ক্যাম্পেইন, টেকনিক্যাল ও লোকাল এসইও (+২৪০% অর্গানিক গ্রোথ), কনভার্সন রেট অপ্টিমাইজেশন (CRO) এবং লিড জেনারেশন।',
         packages: 'Monthly Growth: $399/mo থেকে শুরু।'
+      },
+      aiAutomation: {
+        title: 'AI Automation, Custom Agents & Autonomous Workflows',
+        details: 'কাস্টম এআই চ্যাটবট, হোয়াটসঅ্যাপ ও ওয়েব সাপোর্ট এজেন্ট, n8n/Make ওয়ার্কফ্লো অর্কেস্ট্রেশন, অটোমেটেড সিআরএম ও ইনভয়েস পার্সিং।',
+        packages: 'Automation Setup: $399-$1,200 থেকে শুরু।'
+      },
+      motionGraphics: {
+        title: 'Motion Graphics & 2D/3D Brand Animation',
+        details: '২ডি/৩ডি প্রোডাক্ট অ্যানিমেশন, SaaS এক্সপ্লেইনার ভিডিও, লোগো স্টিনজার, লটি ইউআই অ্যানিমেশন ও সোশ্যাল মিডিয়া রিলস।',
+        packages: 'Motion Reels & Intros: $149-$699 থেকে শুরু।'
       }
     }
   };
@@ -141,14 +151,15 @@
         {
           id: 'msg_welcome',
           role: 'bot',
-          text: `👋 **আসসালামু আলাইকুম! আমি RanSovie AI** — RanSovie It Agency & Technology (A Zaidan Enterprise) এর অফিশিয়াল এআই সহকারী।\n\nআপনি **${currentDevice.type}** থেকে ভিজিট করছেন। আমাদের ওয়েব ডেভেলপমেন্ট, ইউআই/ইউএক্স গ্রাফিক ডিজাইন, ডিজিটাল মার্কেটিং সার্ভিস বা প্রজেক্ট কোটেশন সম্পর্কে যেকোনো তথ্য জানতে আমাকে নির্দ্বিধায় জিজ্ঞেস করুন!`,
+          text: `👋 **আসসালামু আলাইকুম! আমি RanSovie AI** — RanSovie It Agency & Technology (A Zaidan Enterprise) এর অফিশিয়াল এআই সহকারী।\n\nআপনি **${currentDevice.type}** থেকে ভিজিট করছেন। আমাদের ওয়েব ডেভেলপমেন্ট, ইউআই/ইউএক্স গ্রাফিক ডিজাইন, ডিজিটাল মার্কেটিং, **এআই অটোমেশন** ও **মোশন গ্রাফিক্স** সার্ভিস বা প্রজেক্ট কোটেশন সম্পর্কে যেকোনো তথ্য জানতে আমাকে নির্দ্বিধায় জিজ্ঞেস করুন!`,
           time: formatTime(new Date()),
           quickChips: [
             '🚀 ওয়েব ডেভেলপমেন্ট সার্ভিস ও খরচ',
+            '🤖 AI Automation ও স্মার্ট বট',
+            '🎬 Motion Graphics ও ২ডি/৩ডি ভিডিও',
             '🎨 UI/UX ও ব্র্যান্ড ডিজাইন',
             '📈 ডিজিটাল মার্কেটিং ও এসইও',
-            '💰 প্রজেক্টের ফ্রি কোটেশন চাই',
-            '📞 এজেন্সির সাথে সরাসরি যোগাযোগ'
+            '💰 প্রজেক্টের ফ্রি কোটেশন চাই'
           ]
         }
       ]
@@ -1149,6 +1160,28 @@
   function generateLocalResponse(query) {
     const q = query.toLowerCase();
 
+    // 0. AI Automation & Smart Agents
+    if (q.includes('automation') || q.includes('অটোমেশন') || q.includes('n8n') || q.includes('workflow') || q.includes('ওয়ার্কফ্লো') || q.includes('এজেন্ট') || q.includes('agent') || q.includes('বট')) {
+      return {
+        text: `🤖 **RanSovie AI Automation & Autonomous Workflows**\n\nব্যবসার সময় বাঁচাতে ও ম্যানুয়াল কাজ কমাতে আমাদের রয়েছে আধুনিক AI Automation সেবা:\n\n• **কাস্টম AI সাপোর্ট এজেন্ট:** ওয়েবসাইট ও WhatsApp Cloud API ভিত্তিক ২৪/৭ স্মার্ট কাস্টমার সাপোর্ট ও লিড কোয়ালিফিকেশন বট\n• **Workflow Orchestration:** n8n, Make, Zapier এবং কাস্টম API দিয়ে ফর্ম, Google Sheets, CRM ও পেমেন্ট অটোমেশন\n• **ডকুমেন্ট ও ইনভয়েস পার্সিং:** PDF ও ইনভয়েস থেকে স্বয়ংক্রিয়ভাবে ডেটা সংগ্রহ করে ডাটাবেজে এন্ট্রি\n• **ফলাফল:** ম্যানুয়াল কাজ ৮০% পর্যন্ত হ্রাস ও ২ সেকেন্ডের কম সময়ে রেসপন্স!`,
+        actionButtons: [
+          { label: 'AI Automation দেখুন', url: '/ai-automation', bg: '#06B6D4', color: '#FFFFFF', icon: 'fa-solid fa-robot' },
+          { label: 'অটোমেশন কোটেশন নিন', url: '/contact.html?type=quote&service=AI+Automation', bg: '#D4AF37', color: '#090D16', icon: 'fa-solid fa-bolt' }
+        ]
+      };
+    }
+
+    // 0.5 Motion Graphics & 2D/3D Animation
+    if (q.includes('motion') || q.includes('মোশন') || q.includes('animation') || q.includes('অ্যানিমেশন') || q.includes('video') || q.includes('ভিডিও') || q.includes('reel') || q.includes('রিলস') || q.includes('lottie') || q.includes('3d') || q.includes('2d')) {
+      return {
+        text: `🎬 **RanSovie Motion Graphics & 2D/3D Brand Animation**\n\nআপনার ব্র্যান্ড ও প্রোডাক্টকে ভিজ্যুয়ালি আকর্ষণীয় করতে আমাদের Motion Graphics সেবাসমূহ:\n\n• **SaaS ও প্রোডাক্ট এক্সপ্লেইনার:** স্মুথ UI ওয়াকথ্রু ও ফিচার লঞ্চ ভিডিও\n• **লোগো অ্যানিমেশন ও ইন্ট্রো:** প্রিমিয়াম লোগো স্টিনজার ও ব্র্যান্ড ট্রানজিশন\n• **সোশ্যাল রিলস ও ভিডিও অ্যাডস:** Meta Reels, TikTok ও YouTube Shorts এর জন্য হাই-রিটেনশন অ্যাডস\n• **3D রেন্ডার ও Lottie UI:** ওয়েবসাইট ও অ্যাপের জন্য লাইটওয়েট Lottie JSON অ্যানিমেশন (4K 60fps ডেলিভারি)!`,
+        actionButtons: [
+          { label: 'Motion Graphics দেখুন', url: '/motion-graphics', bg: '#7C3AED', color: '#FFFFFF', icon: 'fa-solid fa-film' },
+          { label: 'প্রজেক্ট শুরু করুন', url: '/contact.html?type=quote&service=Motion+Graphics', bg: '#D4AF37', color: '#090D16', icon: 'fa-solid fa-clapperboard' }
+        ]
+      };
+    }
+
     // 1. Web Development / Tech
     if (q.includes('web') || q.includes('ওয়েব') || q.includes('website') || q.includes('ডেভেলপমেন্ট') || q.includes('software') || q.includes('ecommerce') || q.includes('ইকমার্স') || q.includes('react') || q.includes('next')) {
       return {
@@ -1218,9 +1251,11 @@
 
     // 7. General fallback in friendly Bengali / English
     return {
-      text: `ধন্যবাদ আপনার বার্তার জন্য! আমি **RanSovie AI**, RanSovie IT Agency এর যেকোনো সেবা সম্পর্কে আপনাকে পূর্ণাঙ্গ সহায়তা করতে প্রস্তুত।\n\nআপনি কি **ওয়েব ডেভেলপমেন্ট**, **UI/UX গ্রাফিক ডিজাইন**, অথবা **ডিজিটাল মার্কেটিং ও এসইও** নিয়ে জানতে চান? নিচের অপশনগুলোতে ক্লিক করতে পারেন অথবা সরাসরি আমাদের সাথে কথা বলতে পারেন।`,
+      text: `ধন্যবাদ আপনার বার্তার জন্য! আমি **RanSovie AI**, RanSovie IT Agency এর যেকোনো সেবা সম্পর্কে আপনাকে পূর্ণাঙ্গ সহায়তা করতে প্রস্তুত।\n\nআপনি কি **ওয়েব ডেভেলপমেন্ট**, **UI/UX গ্রাফিক ডিজাইন**, **ডিজিটাল মার্কেটিং**, **এআই অটোমেশন** অথবা **মোশন গ্রাফিক্স** নিয়ে জানতে চান? নিচের অপশনগুলোতে ক্লিক করতে পারেন অথবা সরাসরি আমাদের সাথে কথা বলতে পারেন।`,
       quickChips: [
         'ওয়েব ডেভেলপমেন্ট প্যাকেজ ও খরচ',
+        '🤖 AI Automation ও স্মার্ট বট',
+        '🎬 Motion Graphics ও ২ডি/৩ডি ভিডিও',
         'UI/UX ও গ্রাফিক ডিজাইন সার্ভিস',
         'ডিজিটাল মার্কেটিং ও এসইও',
         'ফ্রি কনসালটেশন ও যোগাযোগ'

@@ -17,12 +17,23 @@
     "Web Development": "ওয়েব ডেভেলপমেন্ট",
     "Graphic Design": "গ্রাফিক ডিজাইন",
     "Digital Marketing": "ডিজিটাল মার্কেটিং",
+    "AI Automation": "এআই অটোমেশন",
+    "Motion Graphics": "মোশন গ্রাফিক্স",
+    "Workflows, Agents & Bots": "ওয়ার্কফ্লো, এজেন্ট ও বট",
+    "2D/3D Animation & Reels": "২ডি/৩ডি অ্যানিমেশন ও রিলস",
+    "AI AUTOMATION": "এআই অটোমেশন",
+    "MOTION GRAPHICS": "মোশন গ্রাফিক্স",
+    "Deploy intelligent AI agents and autonomous workflows.": "স্মার্ট এআই এজেন্ট ও অটোমেটেড ওয়ার্কফ্লো তৈরি করি।",
+    "Craft 2D/3D product animations and video reels.": "২ডি/৩ডি প্রোডাক্ট অ্যানিমেশন ও ভিডিও রিলস তৈরি করি।",
+    "AI Automation & Agents": "এআই অটোমেশন ও এজেন্টস",
+    "Motion Graphics & Animation": "মোশন গ্রাফিক্স ও অ্যানিমেশন",
     "Portfolio": "পোর্টফোলিও",
     "Pricing": "প্রাইসিং",
     "About Us": "আমাদের সম্পর্কে",
     "About": "আমাদের সম্পর্কে",
     "Contact Us": "যোগাযোগ করুন",
     "Contact": "যোগাযোগ",
+    "WhatsApp": "হোয়াটসঅ্যাপ",
     "Blog": "ব্লগ",
     "Search": "সার্চ",
     "Search...": "সার্চ করুন...",
@@ -357,6 +368,8 @@
     ["Web Development", "ওয়েব ডেভেলপমেন্ট"],
     ["Graphic Design", "গ্রাফিক ডিজাইন"],
     ["Digital Marketing", "ডিজিটাল মার্কেটিং"],
+    ["AI Automation", "এআই অটোমেশন"],
+    ["Motion Graphics", "মোশন গ্রাফিক্স"],
     ["Brand Identity", "ব্র্যান্ড আইডেন্টিটি"],
     ["UI/UX Design", "ইউআই/ইউএক্স ডিজাইন"],
     ["Completed Projects", "সম্পন্ন প্রজেক্ট"],
@@ -503,6 +516,15 @@
         }
       }
 
+      // Explicit bilingual .lang-text elements (data-en / data-bn)
+      if (node.classList && node.classList.contains('lang-text') && node.hasAttribute('data-en') && node.hasAttribute('data-bn')) {
+        const val = node.getAttribute(lang === 'BN' ? 'data-bn' : 'data-en');
+        if (val !== null && node.textContent !== val) {
+          node.textContent = val;
+        }
+        return;
+      }
+
       // Recursively walk child nodes
       for (let i = 0; i < node.childNodes.length; i++) {
         translateNode(node.childNodes[i], lang);
@@ -540,11 +562,11 @@
     const badgeBn = document.getElementById('lang-badge-bn');
     if (badgeEn && badgeBn) {
       if (isBn) {
-        badgeEn.className = 'text-gray-500 dark:text-gray-400 font-medium';
+        badgeEn.className = 'text-slate-400 font-medium';
         badgeBn.className = 'text-brandGold font-black';
       } else {
         badgeEn.className = 'text-brandGold font-black';
-        badgeBn.className = 'text-gray-500 dark:text-gray-400 font-medium';
+        badgeBn.className = 'text-slate-400 font-medium';
       }
     }
 
@@ -552,11 +574,11 @@
     const badgeBnMob = document.getElementById('lang-badge-bn-mobile');
     if (badgeEnMob && badgeBnMob) {
       if (isBn) {
-        badgeEnMob.className = 'text-gray-500 dark:text-gray-400 font-medium';
+        badgeEnMob.className = 'text-slate-400 font-medium';
         badgeBnMob.className = 'text-brandGold font-black';
       } else {
         badgeEnMob.className = 'text-brandGold font-black';
-        badgeBnMob.className = 'text-gray-500 dark:text-gray-400 font-medium';
+        badgeBnMob.className = 'text-slate-400 font-medium';
       }
     }
 

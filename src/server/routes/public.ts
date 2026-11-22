@@ -23,6 +23,14 @@ router.get('/digital-marketing', (req, res) => {
   res.sendFile(path.join(process.cwd(), 'digital-marketing.html'));
 });
 
+router.get('/ai-automation', (req, res) => {
+  res.sendFile(path.join(process.cwd(), 'ai-automation.html'));
+});
+
+router.get('/motion-graphics', (req, res) => {
+  res.sendFile(path.join(process.cwd(), 'motion-graphics.html'));
+});
+
 router.get('/portfolio', (req, res) => {
   res.sendFile(path.join(process.cwd(), 'portfolio.html'));
 });

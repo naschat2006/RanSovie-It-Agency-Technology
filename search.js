@@ -87,6 +87,32 @@
       tags: ['marketing', 'seo', 'ads', 'growth', 'social', 'মার্কেটিং', 'এসইও']
     },
     {
+      id: 'srv-ai-automation',
+      title: 'AI Automation & Autonomous Workflows',
+      titleBn: 'এআই অটোমেশন ও স্মার্ট ওয়ার্কফ্লো',
+      category: 'Services',
+      categoryBn: 'সার্ভিসসমূহ',
+      badge: 'Service',
+      desc: 'Custom AI support agents, WhatsApp bots, CRM pipelines, n8n/Make workflows, and automated document parsing.',
+      descBn: 'কাস্টম এআই চ্যাটবট, হোয়াটসঅ্যাপ ও ওয়েব এজেন্ট, সিআরএম পাইপলাইন এবং এপিআই ওয়ার্কফ্লো অটোমেশন।',
+      url: '/ai-automation',
+      icon: 'fa-solid fa-robot',
+      tags: ['ai', 'automation', 'agent', 'bot', 'n8n', 'workflow', 'chatbot', 'crm', 'এআই', 'অটোমেশন']
+    },
+    {
+      id: 'srv-motion-graphics',
+      title: 'Motion Graphics & 2D/3D Animation',
+      titleBn: 'মোশন গ্রাফিক্স ও ২ডি/৩ডি অ্যানিমেশন',
+      category: 'Services',
+      categoryBn: 'সার্ভিসসমূহ',
+      badge: 'Service',
+      desc: 'SaaS & product explainers, 2D/3D animations, logo stingers, Lottie UI animations, and high-CTR social video reels.',
+      descBn: '২ডি/৩ডি প্রোডাক্ট অ্যানিমেশন, এক্সপ্লেইনার ভিডিও, লোগো ইন্ট্রো, লটি অ্যানিমেশন ও সোশ্যাল ভিডিও রিলস।',
+      url: '/motion-graphics',
+      icon: 'fa-solid fa-film',
+      tags: ['motion', 'graphics', 'animation', 'video', 'reels', 'lottie', '3d', '2d', 'after effects', 'মোশন', 'অ্যানিমেশন', 'ভিডিও']
+    },
+    {
       id: 'port-attitude',
       title: 'Attitude Fashion DNJ (E-Commerce Platform)',
       titleBn: 'অ্যাটিটিউড ফ্যাশন ডিএনজে (ই-কমার্স প্ল্যাটফর্ম)',
@@ -245,49 +271,35 @@
 
                 <!-- Person 1: Chairman & Founder -->
                 <div class="p-3.5 rounded-2xl bg-[#FAF9F6] border border-gray-200/90 shadow-2xs hover:border-brandGold/50 transition">
-                  <div class="flex items-start gap-3.5">
-                    <img 
-                      src="/assets/aistudio/src_pages_chairman_1eb7fec7.png" 
-                      alt="Md. Ashraful Alam" 
-                      class="w-16 h-20 rounded-xl object-cover border-2 border-brandGold shadow-md shrink-0"
-                    />
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center justify-between">
-                        <h5 class="text-sm font-extrabold text-brandNavyDark truncate" id="kp-chairman-name">Md. Ashraful Alam</h5>
-                        <span class="text-[10px] bg-brandGold/15 text-brandNavyDark font-black px-2 py-0.5 rounded-md uppercase">Chairman</span>
-                      </div>
-                      <p class="text-[11px] text-brandGold font-bold mb-1" id="kp-chairman-role">Chairman & Founder</p>
-                      <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed" id="kp-chairman-bio">
-                        Sets the company's long-term vision, direction, and executive business partnerships.
-                      </p>
-                      <p class="text-[11px] text-gray-800 italic mt-1.5 font-medium border-t border-gray-200/60 pt-1" id="kp-chairman-quote">
-                        “A good business is built on trust, and trust is built one project at a time.”
-                      </p>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between">
+                      <h5 class="text-sm font-extrabold text-brandNavyDark truncate" id="kp-chairman-name">Md. Ashraful Alam</h5>
+                      <span class="text-[10px] bg-brandGold/15 text-brandNavyDark font-black px-2 py-0.5 rounded-md uppercase">Chairman</span>
                     </div>
+                    <p class="text-[11px] text-brandGold font-bold mb-1" id="kp-chairman-role">Chairman & Founder</p>
+                    <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed" id="kp-chairman-bio">
+                      Sets the company's long-term vision, direction, and executive business partnerships.
+                    </p>
+                    <p class="text-[11px] text-gray-800 italic mt-1.5 font-medium border-t border-gray-200/60 pt-1" id="kp-chairman-quote">
+                      “A good business is built on trust, and trust is built one project at a time.”
+                    </p>
                   </div>
                 </div>
 
                 <!-- Person 2: CEO & Founder -->
                 <div class="p-3.5 rounded-2xl bg-[#FAF9F6] border border-gray-200/90 shadow-2xs hover:border-brandGold/50 transition">
-                  <div class="flex items-start gap-3.5">
-                    <img 
-                      src="/assets/aistudio/image_3a862a15.png" 
-                      alt="Nafis Iqbal" 
-                      class="w-16 h-20 rounded-xl object-cover border-2 border-brandGold shadow-md shrink-0"
-                    />
-                    <div class="flex-1 min-w-0">
-                      <div class="flex items-center justify-between">
-                        <h5 class="text-sm font-extrabold text-brandNavyDark truncate" id="kp-ceo-name">Nafis Iqbal</h5>
-                        <span class="text-[10px] bg-brandGold/15 text-brandNavyDark font-black px-2 py-0.5 rounded-md uppercase">CEO</span>
-                      </div>
-                      <p class="text-[11px] text-brandGold font-bold mb-1" id="kp-ceo-role">CEO & Founder</p>
-                      <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed" id="kp-ceo-bio">
-                        Leads day-to-day operations, technical system architecture, and timely project delivery.
-                      </p>
-                      <p class="text-[11px] text-gray-800 italic mt-1.5 font-medium border-t border-gray-200/60 pt-1" id="kp-ceo-quote">
-                        “We don’t just build websites, we build digital businesses.”
-                      </p>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between">
+                      <h5 class="text-sm font-extrabold text-brandNavyDark truncate" id="kp-ceo-name">Nafis Iqbal</h5>
+                      <span class="text-[10px] bg-brandGold/15 text-brandNavyDark font-black px-2 py-0.5 rounded-md uppercase">CEO</span>
                     </div>
+                    <p class="text-[11px] text-brandGold font-bold mb-1" id="kp-ceo-role">CEO & Founder</p>
+                    <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed" id="kp-ceo-bio">
+                      Leads day-to-day operations, technical system architecture, and timely project delivery.
+                    </p>
+                    <p class="text-[11px] text-gray-800 italic mt-1.5 font-medium border-t border-gray-200/60 pt-1" id="kp-ceo-quote">
+                      “We don’t just build websites, we build digital businesses.”
+                    </p>
                   </div>
                 </div>
               </div>
@@ -309,12 +321,13 @@
               </div>
 
               <!-- Direct CTA Actions -->
-              <div class="pt-2 flex items-center gap-2">
+              <div class="pt-2 flex flex-wrap items-center gap-2">
                 <a href="/about" class="flex-1 text-center py-2 px-3 rounded-xl bg-brandNavyDark text-white hover:bg-gray-800 text-xs font-bold transition shadow-sm">
                   <span id="kp-btn-leadership">Full About & Team</span>
                 </a>
-                <a href="/contact" class="flex-1 text-center py-2 px-3 rounded-xl bg-brandGold text-brandNavyDark hover:bg-yellow-500 text-xs font-bold transition shadow-sm">
-                  <span id="kp-btn-contact">Contact Leaders</span>
+                <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%20IT%20Agency%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-xl bg-[#16A34A] text-white hover:bg-[#15803D] text-xs font-bold transition shadow-sm inline-flex items-center justify-center gap-1.5">
+                  <i class="fa-brands fa-whatsapp text-sm"></i>
+                  <span id="kp-btn-whatsapp">WhatsApp</span>
                 </a>
               </div>
 
@@ -539,7 +552,7 @@
     const kpCeoQuote = document.getElementById('kp-ceo-quote');
 
     const kpBtnLeadership = document.getElementById('kp-btn-leadership');
-    const kpBtnContact = document.getElementById('kp-btn-contact');
+    const kpBtnWhatsapp = document.getElementById('kp-btn-whatsapp');
     const searchFooterHint = document.getElementById('search-footer-hint');
     const searchInput = document.getElementById('ransovie-search-input');
 
@@ -565,7 +578,7 @@
       : '“We don’t just build websites, we build digital businesses.”';
 
     if (kpBtnLeadership) kpBtnLeadership.textContent = isBn ? 'সম্পূর্ণ পরিচিতি দেখুন' : 'Full About & Team';
-    if (kpBtnContact) kpBtnContact.textContent = isBn ? 'সরাসরি যোগাযোগ' : 'Contact Leaders';
+    if (kpBtnWhatsapp) kpBtnWhatsapp.textContent = isBn ? 'হোয়াটসঅ্যাপ' : 'WhatsApp';
     if (searchFooterHint) searchFooterHint.textContent = isBn ? 'পরামর্শ: "RanSovie", "Founder", "CEO" অথবা যেকোনো সার্ভিস সার্চ করুন' : 'Tip: Type "RanSovie", "Founder", "CEO", or any service';
 
     if (searchInput) {

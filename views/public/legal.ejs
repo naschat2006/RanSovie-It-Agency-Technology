@@ -1,7 +1,13 @@
-<section class="py-20 bg-slate-950">
+<section class="py-20 bg-white border-b border-slate-200">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-    <h1 class="text-3xl sm:text-4xl font-black text-white"><%= title %></h1>
-    <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-gray-300 leading-relaxed space-y-6">
+    <div>
+      <a href="/" class="inline-flex items-center gap-2 text-xs font-bold text-[#2563EB] hover:underline mb-4">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Back to Home</span>
+      </a>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1222] tracking-tight"><%= title %></h1>
+    </div>
+    <div class="bg-[#F6F6F6] border border-slate-200 p-8 rounded-2xl text-slate-700 leading-relaxed space-y-5">
       <%- content %>
     </div>
   </div>

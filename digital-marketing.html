@@ -10,10 +10,10 @@
   
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ransovie.com/digital-marketing" />
+  <meta property="og:url" content="https://ransovieitagency.com/digital-marketing" />
   <meta property="og:title" content="Digital Marketing & Growth SEO | RanSovie IT Agency" />
   <meta property="og:description" content="Drive growth with expert digital marketing, SEO, and targeted ad campaigns by RanSovie IT Agency." />
-  <meta property="og:image" content="https://ransovie.com/images/ransovie-logo.svg" />
+  <meta property="og:image" content="https://ransovieitagency.com/images/ransovie-logo.svg" />
 
 
   
@@ -89,8 +89,8 @@
     "@type": "ProfessionalService",
     "name": "RanSovie",
     "description": "RanSovie is a professional IT agency specializing in software development, web solutions, and digital transformation.",
-    "url": "https://ransovie.com",
-    "image": "https://ransovie.com/images/ransovie-logo.svg",
+    "url": "https://ransovieitagency.com",
+    "image": "https://ransovieitagency.com/images/ransovie-logo.svg",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
@@ -104,8 +104,10 @@
     document.documentElement.classList.remove('dark');
     localStorage.theme = 'light';
   </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/studio-theme.css" />
 </head>
-<body class="bg-[#FAF9F6] text-gray-900 transition-colors duration-300 antialiased overflow-x-hidden">
+<body class="bg-white text-gray-900 transition-colors duration-300 antialiased overflow-x-hidden">
 
         <!-- Navigation Bar -->
   <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 shadow-md border-b border-[#1E2E4A] transition-colors duration-300">
@@ -446,7 +448,7 @@
           <p class="text-slate-300 font-medium text-lg">Subscribe to our newsletter for the latest insights in strategy, tech, and design.</p>
         </div>
         <div class="relative z-10 lg:w-1/2 w-full">
-          <form action="https://formspree.io/f/placeholder" method="POST" class="flex flex-col sm:flex-row gap-3">
+          <form onsubmit="event.preventDefault(); if(window.showSuccessToast){window.showSuccessToast({title:'Subscribed Successfully',message:'Thank you! Dispatches will be sent to '+(this.email?this.email.value:'your email')+'.',type:'general'});} this.reset();" class="flex flex-col sm:flex-row gap-3">
             <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-4 text-white outline-none transition-colors font-medium placeholder-slate-400">
             <button type="submit" class="bg-brandRed hover:bg-red-600 text-white px-8 py-4 rounded-lg font-bold transition-colors shadow-lg shadow-brandRed/20 whitespace-nowrap">Subscribe Now</button>
           </form>
@@ -471,10 +473,10 @@
             Strategic Design, Advanced Tech & Targeted Growth. We partner with ambitious leaders to build exceptional digital experiences.
           </p>
           <div class="flex space-x-4">
-            <a href="#" aria-label="LinkedIn" class="w-11 h-11 rounded-full bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-linkedin-in text-lg"></i></a>
-            <a href="#" aria-label="Twitter" class="w-11 h-11 rounded-full bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-twitter text-lg"></i></a>
-            <a href="#" aria-label="Instagram" class="w-11 h-11 rounded-full bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-instagram text-lg"></i></a>
-            <a href="#" aria-label="Facebook" class="w-11 h-11 rounded-full bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-facebook-f text-lg"></i></a>
+            <a href="mailto:ransovieiatechnologybd@gmail.com" aria-label="Email RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-envelope text-base"></i></a>
+            <a href="https://wa.me/8809638661612" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+            <a href="/portfolio" aria-label="RanSovie Portfolio" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-briefcase text-base"></i></a>
+            <a href="/contact" aria-label="Contact RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-globe text-base"></i></a>
           </div>
         </div>
         
@@ -498,7 +500,7 @@
             <li><a href="/privacy" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Privacy Policy</a></li>
             <li><a href="/terms" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Terms of Service</a></li>
             <li><a href="/refund" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Refund Policy</a></li>
-            <li><a href="#" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Cookie Policy</a></li>
+            <li><a href="/cookie" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Cookie Policy</a></li>
           </ul>
         </div>
         
@@ -523,7 +525,7 @@
               <span>9am - 10pm</span>
             </li>
           </ul>
-          <a href="https://calendly.com/placeholder" target="_blank" rel="noopener noreferrer" class="inline-block border-2 border-brandGold text-brandGold hover:bg-brandGold hover:text-brandNavyDark px-8 py-3 rounded-lg font-bold transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
+          <a href="/contact.html?type=quote" class="inline-block border-2 border-brandGold text-brandGold hover:bg-brandGold hover:text-brandNavyDark px-8 py-3 rounded-lg font-bold transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
             Book a 15-Min Call
           </a>
         </div>

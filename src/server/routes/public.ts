@@ -55,36 +55,63 @@ router.get('/sitemap.xml', (req, res) => {
   res.sendFile(path.join(process.cwd(), 'sitemap.xml'));
 });
 
+const defaultLegalSettings = {
+  site_name: 'RanSovie IT Agency & Technology',
+  footer_text: 'Strategic Design, Advanced Engineering & Targeted Global Growth.',
+  phone: '+8809638661612',
+  email: 'ransovieiatechnologybd@gmail.com',
+  address: 'IMUM Madani Chattar, BGB Battalion-35, Pathalia, Jamalpur-2000.',
+  working_hours: '9am - 10pm',
+  concern_of: 'A Ar Raiyan International Group of Company',
+  copyright: '© 2026 RanSovie IT Agency & Technology. All rights reserved.',
+  calendly: '/contact.html?type=quote',
+  facebook: '',
+  linkedin: '',
+  github: ''
+};
+
 router.get('/privacy', (req, res) => {
-  res.render('public/legal', { 
-    title: 'Privacy Policy', 
-    content: '<p>RanSovie IT Agency is committed to protecting your privacy...</p>',
+  const lang = (req.query.lang as string) === 'bn' ? 'bn' : 'en';
+  res.render('public/legal', {
+    lang,
+    settings: defaultLegalSettings,
+    title: 'Privacy Policy',
+    content: '<p>RanSovie IT Agency &amp; Technology is committed to protecting your privacy, organizational records, and project confidentiality across all global jurisdictions.</p><p>Information collected through contact forms or consultation bookings is used strictly to evaluate project scope, provide technical estimates, and deliver contracted engineering services.</p>',
     currentPath: '/privacy'
   });
 });
 
 router.get('/terms', (req, res) => {
-  res.render('public/legal', { 
-    title: 'Terms of Service', 
-    content: `<p><strong>Payment Policy:</strong> 40% Kickoff, 30% UI/UX, 30% Handover.</p>
-              <p><strong>Ownership:</strong> Full IP transfer upon final payment.</p>
-              <p><strong>Support:</strong> 12 months complimentary bug-fix support.</p>`,
+  const lang = (req.query.lang as string) === 'bn' ? 'bn' : 'en';
+  res.render('public/legal', {
+    lang,
+    settings: defaultLegalSettings,
+    title: 'Terms of Service',
+    content: `<p><strong>Milestone Billing:</strong> 40% Project Kickoff, 30% UI/UX Prototype Approval, 30% Production Handover.</p>
+              <p><strong>Intellectual Property:</strong> 100% source code, design tokens, and brand asset ownership transfers upon final milestone completion.</p>
+              <p><strong>Post-Launch Warranty:</strong> Complimentary bug-fix warranty and technical escalation support.</p>`,
     currentPath: '/terms'
   });
 });
 
 router.get('/refund', (req, res) => {
-  res.render('public/legal', { 
-    title: 'Refund Policy', 
-    content: '<p>60% refund if project is cancelled before delivery.</p>',
+  const lang = (req.query.lang as string) === 'bn' ? 'bn' : 'en';
+  res.render('public/legal', {
+    lang,
+    settings: defaultLegalSettings,
+    title: 'Refund Policy',
+    content: '<p>Projects cancelled prior to engineering handover qualify for prorated milestone evaluation, with up to a 60% refund on unstarted scope phases in accordance with signed statement-of-work agreements.</p>',
     currentPath: '/refund'
   });
 });
 
 router.get('/cookie', (req, res) => {
-  res.render('public/legal', { 
-    title: 'Cookie Policy', 
-    content: '<p>We use cookies to improve your browsing experience.</p>',
+  const lang = (req.query.lang as string) === 'bn' ? 'bn' : 'en';
+  res.render('public/legal', {
+    lang,
+    settings: defaultLegalSettings,
+    title: 'Cookie Policy',
+    content: '<p>RanSovie uses essential functional storage solely to preserve your preferred interface language (English / Bengali), session integrity, and site performance.</p>',
     currentPath: '/cookie'
   });
 });

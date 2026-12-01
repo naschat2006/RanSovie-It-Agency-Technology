@@ -275,10 +275,23 @@
         display: flex;
         flex-direction: column;
         align-items: flex-end;
-        pointer-events: none;
+        pointer-events: auto;
         transform-origin: center center;
         /* উঁকি মারার নিখুঁত ট্রানজিশন স্পিড */
         transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease;
+      }
+
+      /* Hover to show straight and visible */
+      #robot-container:hover {
+        transform: translateX(-15px) translateY(0) rotate(0deg) !important;
+      }
+      #robot-container:hover .speech-bubble {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+        pointer-events: auto !important;
+      }
+      #robot-container:hover .energy-pedestal {
+        opacity: 1 !important;
       }
 
       /* When chat modal is open, slide robot out smoothly */
@@ -773,8 +786,8 @@
     root.id = 'albaraqah-ai-root';
     root.innerHTML = `
       <!-- রোবট চ্যাটবট -->
-      <div id="robot-container" class="robot-idle" title="RanSovie AI Assistant - Click to Chat">
-        <div class="speech-bubble" id="speechBubble">আমি কি সাহায্য করব? 👋</div>
+      <div id="robot-container" class="robot-peeking" title="RanSovie AI Assistant - Hover to Show">
+        <div class="speech-bubble" id="speechBubble">How can we help?</div>
         <div class="robot-wrapper" id="robotWrapper">
           <!-- আপনার থ্রিডি রোবটের ছবি এখানে বসাবেন -->
           <img src="${BOT_AVATAR_IMG}" onerror="this.src='${FALLBACK_AVATAR_IMG}'" alt="3D Robot" class="robot-img" />
@@ -1081,6 +1094,11 @@
       modal.setAttribute('aria-hidden', 'false');
       if (root) root.classList.add('modal-open');
       if (nudge) nudge.classList.remove('is-visible');
+      const robotContainer = document.getElementById('robot-container');
+      if (robotContainer) {
+        robotContainer.classList.remove('robot-peeking');
+        robotContainer.classList.add('robot-idle');
+      }
       // Set focus to input
       setTimeout(() => {
         const input = document.getElementById('albaraqah-user-input');
@@ -1092,6 +1110,11 @@
       modal.setAttribute('aria-hidden', 'true');
       if (root) root.classList.remove('modal-open');
       closeHistoryDrawer();
+      const robotContainer = document.getElementById('robot-container');
+      if (robotContainer && !robotContainer.matches(':hover')) {
+        robotContainer.classList.remove('robot-idle');
+        robotContainer.classList.add('robot-peeking');
+      }
     }
   }
 
@@ -1113,47 +1136,44 @@
   }
 
   // ============================================================
-  // PEEKING & IDLE LOGIC (USER IMPLEMENTATION)
+  // PEEKING & HOVER LOGIC (User Request: Browse = Hide/Peek, Hover = Straight & Visible)
   // ============================================================
-  const IDLE_DELAY = 2200; // ২.২ সেকেন্ড (২২০০ মিলি-সেকেন্ড)
-
-  // ইউজার সক্রিয়/কাজ শুরু করলে যে ফাংশন চলবে (উঁকি মারা স্টেট)
   function setRobotPeeking() {
     if (isOpen) return;
     const robotContainer = document.getElementById('robot-container');
     if (!robotContainer) return;
-
-    if (robotContainer.classList.contains('robot-idle') || !robotContainer.classList.contains('robot-peeking')) {
+    if (!robotContainer.matches(':hover')) {
       robotContainer.classList.remove('robot-idle');
       robotContainer.classList.add('robot-peeking');
     }
-
-    // পূর্বের টাইমার রিকল করা যাতে ঘনঘন স্টেট পরিবর্তন না হয়
-    clearTimeout(idleTimer);
-
-    // ২.২ সেকেন্ড পর ইউজার নিষ্ক্রিয় হলে আবার আইডল স্টেটে নেওয়া
-    idleTimer = setTimeout(setRobotIdle, IDLE_DELAY);
   }
 
-  // ইউজার স্থির/Idle থাকলে যে ফাংশন চলবে (সামনে আসার স্টেট)
   function setRobotIdle() {
-    if (isOpen) return;
     const robotContainer = document.getElementById('robot-container');
     if (!robotContainer) return;
-
     robotContainer.classList.remove('robot-peeking');
     robotContainer.classList.add('robot-idle');
   }
 
-  // ইউজারের ইন্টারঅ্যাকশন ট্র্যাকিং (স্ক্রোল, মাউস মুভ, টাইপ, টাচ)
   function setupIdleAndPeekingListener() {
-    window.addEventListener('scroll', setRobotPeeking, { passive: true });
-    window.addEventListener('mousemove', setRobotPeeking, { passive: true });
-    window.addEventListener('keydown', setRobotPeeking, { passive: true });
-    window.addEventListener('touchstart', setRobotPeeking, { passive: true });
+    const robotContainer = document.getElementById('robot-container');
+    if (!robotContainer) return;
 
-    // প্রাথমিক অবস্থায় টাইমার চালু রাখা
-    idleTimer = setTimeout(setRobotIdle, IDLE_DELAY);
+    // Default state: peeking (hidden/tilted) while browsing the site
+    robotContainer.classList.remove('robot-idle');
+    robotContainer.classList.add('robot-peeking');
+
+    // Hover over chatbot -> slide out and stand straight
+    robotContainer.addEventListener('mouseenter', () => {
+      setRobotIdle();
+    });
+
+    // Mouse leave chatbot -> hide/peek again (unless chat modal is open)
+    robotContainer.addEventListener('mouseleave', () => {
+      if (!isOpen) {
+        setRobotPeeking();
+      }
+    });
   }
 
   // Agency Local Intelligence Knowledge Engine (Instant Bilingual Response)

@@ -153,6 +153,8 @@ h1, h2, h3, h4, .font-display {
   display: inline-block;
   color: #CBD5E1;
   opacity: 0.36;
+  margin-top: 0.04em;
+  margin-bottom: 0.04em;
   transform: translateX(34px);
   transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity, color;
@@ -462,6 +464,7 @@ h1, h2, h3, h4, .font-display {
 
 .rs-wm-bottom-track {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 3.75rem;
   width: max-content;
@@ -502,16 +505,15 @@ h1, h2, h3, h4, .font-display {
   100% { transform: translateY(-50%); }
 }
 
-/* Signature Animated Button Gradient (#A2BADB <-> #C299A3) + Smooth 360° Hover Rollover */
+/* Signature Atelier Champagne Gold Button CTA + Smooth 360° Hover Rollover */
 .rs-btn-gradient {
-  background: linear-gradient(110deg, #A2BADB 0%, #C299A3 34%, #A2BADB 68%, #C299A3 100%);
-  background-size: 260% 100%;
+  background: linear-gradient(115deg, #C89D28 0%, #E8C96B 36%, #D4AF37 68%, #E8C96B 100%);
+  background-size: 240% 100%;
   color: #0B1222 !important;
   font-weight: 800;
-  border: 1px solid rgba(11, 21, 40, 0.16);
-  box-shadow: 0 8px 22px -6px rgba(162, 186, 219, 0.55), 0 4px 14px -4px rgba(194, 153, 163, 0.45);
-  animation: rsBtnShimmer 5.5s ease-in-out infinite;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, filter 0.22s ease;
+  border: 1px solid rgba(11, 21, 40, 0.14);
+  box-shadow: 0 10px 24px -10px rgba(180, 126, 18, 0.48);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, filter 0.22s ease, background-position 0.45s ease;
   perspective: 900px;
 }
 
@@ -526,7 +528,8 @@ h1, h2, h3, h4, .font-display {
 
 .rs-btn-gradient:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -6px rgba(162, 186, 219, 0.72), 0 6px 18px -4px rgba(194, 153, 163, 0.58);
+  background-position: 100% 50%;
+  box-shadow: 0 14px 30px -10px rgba(180, 126, 18, 0.62);
   filter: brightness(1.03);
 }
 
@@ -546,11 +549,6 @@ h1, h2, h3, h4, .font-display {
 
 .rs-btn-gradient i {
   color: #0B1222 !important;
-}
-
-@keyframes rsBtnShimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

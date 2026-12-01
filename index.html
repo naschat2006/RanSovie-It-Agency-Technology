@@ -27,7 +27,107 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="/studio-theme.css?v=20261130-5" />
+  <link rel="stylesheet" href="/studio-theme.css?v=20261201-5" />
+  <style id="ransovie-core-styles">
+    :root { --rs-white:#FFFFFF; --rs-gray:#F6F6F6; --rs-ink:#0B1222; --rs-ink-muted:#475569; --rs-navy:#0B1528; --rs-navy-card:#111C32; --rs-navy-border:#1E2E4A; --rs-gold:#D4AF37; --rs-gold-bright:#EAB308; --rs-sapphire:#2563EB; }
+    body { font-family:'DM Sans',system-ui,-apple-system,sans-serif; color:var(--rs-ink); background-color:var(--rs-white); }
+    h1,h2,h3,h4,.font-display { font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; text-wrap:balance; }
+    .font-manifesto { font-family:'Outfit','Plus Jakarta Sans',system-ui,sans-serif; }
+    .font-editorial-serif { font-family:'Playfair Display',Georgia,serif; }
+    .font-mono-tabular { font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif !important; font-variant-numeric:tabular-nums !important; font-feature-settings:"zero" 0 !important; }
+    .font-code-mono { font-family:'DM Sans','Plus Jakarta Sans',ui-monospace,monospace; font-variant-numeric:tabular-nums; font-feature-settings:"zero" 0; }
+    .nav-link { position:relative; transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s ease; display:inline-block; white-space:nowrap; }
+    .nav-link:hover { transform:translateY(-1px); }
+    .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-4px; left:0; background:linear-gradient(90deg,#D4AF37,#EAB308); transition:width .22s cubic-bezier(.16,1,.3,1); }
+    .nav-link:hover::after,.nav-link.active::after { width:100%; }
+    .nav-link.active { color:#D4AF37 !important; font-weight:700; }
+    .studio-card { transition:transform .24s cubic-bezier(.16,1,.3,1),box-shadow .24s ease,border-color .24s ease; }
+    .studio-card:hover { transform:translateY(-4px); box-shadow:0 18px 36px -12px rgba(11,21,40,.12); border-color:rgba(212,175,55,.75); }
+    .hero-type-char { display:inline; color:#94A3B8; transition:color .7s cubic-bezier(.16,1,.3,1); }
+    .hero-type-char.is-colored { color:#0B1222; }
+    .hero-type-char.is-accent.is-colored { color:var(--hero-accent-color,#D4AF37); }
+    .hero-type-caret { display:inline-block; width:3px; height:.9em; margin-left:4px; vertical-align:-.08em; background-color:#D4AF37; animation:rsCaretBlink .9s steps(2,start) infinite; }
+    @keyframes rsCaretBlink { 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+    .testimonial-marquee-viewport { overflow:hidden; position:relative; width:100%; mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%); -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%); }
+    .testimonial-marquee-track { display:flex; gap:1.5rem; width:max-content; animation:ransovieTestimonialsGlide 48s linear infinite; will-change:transform; }
+    .testimonial-marquee-viewport:hover .testimonial-marquee-track,.testimonial-marquee-track.is-paused { animation-play-state:paused; }
+    @keyframes ransovieTestimonialsGlide { 0%{transform:translateX(-50%);} 100%{transform:translateX(0%);} }
+    .rs-scrub-word { display:inline-block; color:#CBD5E1; opacity:.36; margin-top:.04em; margin-bottom:.04em; transform:translateX(34px); transition:color .35s cubic-bezier(.16,1,.3,1),opacity .35s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1); will-change:transform,opacity,color; }
+    .rs-scrub-word.is-lit { color:#0B1222; opacity:1; transform:translateX(0); }
+    #hero-studio { transition:background-color .9s cubic-bezier(.16,1,.3,1); }
+    #hero-ambient-aura,#hero-mouse-aura { transition:background-color .85s cubic-bezier(.16,1,.3,1); will-change:transform,background-color; }
+    #hero-dynamic-desc { transition:opacity .35s ease,transform .35s cubic-bezier(.16,1,.3,1); }
+    .rs-studio-grid { background-color:#F8FAFC; background-image:radial-gradient(rgba(15,23,42,.08) 1px,transparent 1px); background-size:18px 18px; }
+    .rs-float-a { animation:rsFloatA 6.5s ease-in-out infinite; }
+    .rs-float-b { animation:rsFloatB 7.5s ease-in-out infinite; }
+    @keyframes rsFloatA { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-7px) rotate(.6deg);} }
+    @keyframes rsFloatB { 0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(7px) rotate(-.6deg);} }
+    .rs-stage-enter { animation:rsStageEnter .48s cubic-bezier(.16,1,.3,1); }
+    @keyframes rsStageEnter { from{opacity:0;transform:translateY(14px) scale(.985);} to{opacity:1;transform:translateY(0) scale(1);} }
+    .rs-flow-wire { stroke-dasharray:6 5; animation:rsWireFlow 1.4s linear infinite; }
+    @keyframes rsWireFlow { from{stroke-dashoffset:22;} to{stroke-dashoffset:0;} }
+    .rs-reel-sweep { animation:rsReelSweep 4.5s ease-in-out infinite; }
+    @keyframes rsReelSweep { 0%,100%{transform:translateX(-35%) skewX(-18deg);opacity:.25;} 50%{transform:translateX(135%) skewX(-18deg);opacity:.7;} }
+    @keyframes rsClipCutWipe { 0%{transform:translate3d(28%,0,0) scale(1.04);opacity:0;} 100%{transform:translate3d(0,0,0) scale(1);opacity:1;} }
+    .rs-clip-cut-in { animation:rsClipCutWipe .62s cubic-bezier(.22,1,.36,1) both; }
+    .rs-enter-bottom { animation:rsEnterBottom .48s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes rsEnterBottom { from{opacity:0;transform:translateY(28px) scale(.97);} to{opacity:1;transform:translateY(0) scale(1);} }
+    .rs-enter-left { animation:rsEnterLeft .48s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes rsEnterLeft { from{opacity:0;transform:translateX(-30px) scale(.97);} to{opacity:1;transform:translateX(0) scale(1);} }
+    .rs-enter-right { animation:rsEnterRight .48s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes rsEnterRight { from{opacity:0;transform:translateX(30px) scale(.97);} to{opacity:1;transform:translateX(0) scale(1);} }
+    .rs-figma-cursor-live { transition:transform .62s cubic-bezier(.22,1,.36,1); will-change:transform; }
+    .rs-eq-bar { animation:rsEqBounce 1.1s ease-in-out infinite alternate; transform-origin:bottom; }
+    @keyframes rsEqBounce { 0%{transform:scaleY(.32);} 50%{transform:scaleY(.95);} 100%{transform:scaleY(.55);} }
+    .rs-packet-dot { animation:rsPacketGlide 1.9s linear infinite; }
+    @keyframes rsPacketGlide { 0%{left:4%;opacity:0;} 15%{opacity:1;} 85%{opacity:1;} 100%{left:92%;opacity:0;} }
+    .rs-brush-draw { stroke-dasharray:260; animation:rsBrushDraw 3.4s ease-in-out infinite; }
+    @keyframes rsBrushDraw { 0%{stroke-dashoffset:260;opacity:.4;} 45%{stroke-dashoffset:0;opacity:1;} 85%{stroke-dashoffset:0;opacity:1;} 100%{stroke-dashoffset:-260;opacity:.4;} }
+    .rs-grid-draw { stroke-dasharray:180; animation:rsGridDraw 2.6s cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes rsGridDraw { from{stroke-dashoffset:180;opacity:.15;} to{stroke-dashoffset:0;opacity:.85;} }
+    .rs-foil-card { position:relative; overflow:hidden; }
+    .rs-foil-card::after { content:''; position:absolute; inset:-40% auto -40% -65%; width:55%; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.24) 48%,rgba(212,175,55,.32) 52%,transparent 80%); transform:skewX(-18deg); animation:rsFoilSheen 3.2s ease-in-out infinite; pointer-events:none; }
+    @keyframes rsFoilSheen { 0%{left:-65%;} 45%{left:135%;} 100%{left:135%;} }
+    .rs-pen-glide { animation:rsPenGlide 3.4s ease-in-out infinite; }
+    @keyframes rsPenGlide { 0%,100%{transform:translate(0,0) rotate(-10deg);} 33%{transform:translate(26px,-18px) rotate(6deg);} 66%{transform:translate(-18px,-10px) rotate(-16deg);} }
+    .rs-photo-drift { animation:rsPhotoDrift 10s ease-in-out infinite alternate; will-change:transform; }
+    @keyframes rsPhotoDrift { 0%{transform:scale(1) translate3d(0,0,0);} 100%{transform:scale(1.045) translate3d(-.6%,-.6%,0);} }
+    .rs-icon-sketch { display:inline-flex; animation:rsIconSketch 2.6s ease-in-out infinite; transform-origin:bottom left; }
+    @keyframes rsIconSketch { 0%,100%{transform:rotate(-6deg) translate(0,0);} 35%{transform:rotate(8deg) translate(2px,-2px);} 65%{transform:rotate(-3deg) translate(1px,1px);} }
+    .rs-icon-code { display:inline-flex; animation:rsIconCode 2.4s ease-in-out infinite; }
+    @keyframes rsIconCode { 0%,100%{transform:scale(1);} 50%{transform:scale(1.16);} }
+    .rs-icon-chart { display:inline-flex; animation:rsIconChart 2.6s ease-in-out infinite; }
+    @keyframes rsIconChart { 0%,100%{transform:translateY(1px) scale(.96);} 50%{transform:translateY(-3px) scale(1.08);} }
+    .rs-icon-bot { display:inline-flex; animation:rsIconBot 2.8s ease-in-out infinite; }
+    @keyframes rsIconBot { 0%,100%{transform:translateY(0) rotate(0deg);} 30%{transform:translateY(-2.5px) rotate(-6deg);} 70%{transform:translateY(-2.5px) rotate(6deg);} }
+    .rs-icon-film { display:inline-flex; animation:rsIconFilm 4.2s linear infinite; }
+    @keyframes rsIconFilm { 0%{transform:rotate(0deg) scale(1);} 50%{transform:rotate(10deg) scale(1.08);} 100%{transform:rotate(0deg) scale(1);} }
+    .rs-icon-mobile { display:inline-flex; animation:rsIconMobile 3s ease-in-out infinite; }
+    @keyframes rsIconMobile { 0%,60%,100%{transform:rotate(0deg);} 70%{transform:rotate(-10deg);} 80%{transform:rotate(10deg);} 90%{transform:rotate(-6deg);} }
+    .rs-icon-figma { display:inline-flex; animation:rsIconFigma 3.2s ease-in-out infinite; }
+    @keyframes rsIconFigma { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-3px) scale(1.1);} }
+    .rs-icon-api { display:inline-flex; animation:rsIconApi 2.8s ease-in-out infinite; }
+    @keyframes rsIconApi { 0%,100%{transform:scale(1) rotate(0deg);} 50%{transform:scale(1.12) rotate(8deg);} }
+    .rs-wm-bottom-viewport { overflow:hidden; position:relative; width:100%; mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%); -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 5%,#000 95%,transparent 100%); }
+    .rs-wm-bottom-track { display:flex; flex-wrap:nowrap; align-items:center; gap:3.75rem; width:max-content; animation:rsWmSlideLeft 40s linear infinite; will-change:transform; }
+    .rs-wm-bottom-viewport:hover .rs-wm-bottom-track,.rs-wm-left-viewport:hover .rs-wm-left-track { animation-play-state:paused; }
+    @keyframes rsWmSlideLeft { 0%{transform:translateX(0%);} 100%{transform:translateX(-50%);} }
+    .rs-wm-left-viewport { overflow:hidden; position:absolute; inset:0; width:100%; height:100%; mask-image:linear-gradient(to bottom,transparent 0%,#000 10%,#000 90%,transparent 100%); -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 10%,#000 90%,transparent 100%); }
+    .rs-wm-left-track { display:flex; flex-direction:column; gap:.9rem; animation:rsWmRiseUp 26s linear infinite; will-change:transform; }
+    @keyframes rsWmRiseUp { 0%{transform:translateY(0%);} 100%{transform:translateY(-50%);} }
+    .rs-btn-gradient { background:linear-gradient(115deg,#C89D28 0%,#E8C96B 36%,#D4AF37 68%,#E8C96B 100%); background-size:240% 100%; color:#0B1222 !important; font-weight:800; border:1px solid rgba(11,21,40,.14); box-shadow:0 10px 24px -10px rgba(180,126,18,.48); transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,filter .22s ease,background-position .45s ease; perspective:900px; }
+    .rs-btn-gradient > span,.rs-btn-gradient > i { display:inline-block; transform-origin:center center; transform-style:preserve-3d; backface-visibility:visible; will-change:transform; }
+    .rs-btn-gradient:hover { transform:translateY(-2px); background-position:100% 50%; box-shadow:0 14px 30px -10px rgba(180,126,18,.62); filter:brightness(1.03); }
+    .rs-btn-gradient:hover > span { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1); }
+    .rs-btn-gradient:hover > i { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1) .05s; }
+    @keyframes rsBtnTextFlipStand { 0%{transform:rotateX(0deg) translateY(0);} 50%{transform:rotateX(180deg) translateY(-1px);} 100%{transform:rotateX(360deg) translateY(0);} }
+    .rs-btn-gradient i { color:#0B1222 !important; }
+    @media (prefers-reduced-motion:reduce) {
+      .hero-type-char,.rs-scrub-word,.rs-figma-cursor-live{transition:none;}
+      .hero-type-caret,.rs-float-a,.rs-float-b,.rs-stage-enter,.rs-enter-bottom,.rs-enter-left,.rs-enter-right,.rs-flow-wire,.rs-reel-sweep,.rs-clip-cut-in,.rs-eq-bar,.rs-packet-dot,.rs-brush-draw,.rs-grid-draw,.rs-foil-card::after,.rs-pen-glide,.rs-photo-drift,.rs-icon-sketch,.rs-icon-code,.rs-icon-chart,.rs-icon-bot,.rs-icon-film,.rs-icon-mobile,.rs-icon-figma,.rs-icon-api,.rs-wm-bottom-track,.rs-wm-left-track,.rs-btn-gradient,.rs-btn-gradient:hover > span,.rs-btn-gradient:hover > i{animation:none;}
+      .testimonial-marquee-track{animation:none;flex-wrap:wrap;width:100%;}
+    }
+  </style>
 
   <!-- Immediate Light Mode Initializer -->
   <script>
@@ -240,12 +340,6 @@
             <kbd class="text-[10px] bg-[#0B1528] text-slate-400 px-1.5 py-0.5 rounded border border-[#1E2E4A] font-mono">⌘K</kbd>
           </button>
 
-          <button id="lang-toggle" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#1E2E4A] bg-[#111C32] text-xs font-bold transition-all hover:border-brandGold focus:outline-none cursor-pointer" title="Switch Language / ভাষা পরিবর্তন (EN / BN)">
-            <i class="fa-solid fa-globe text-[11px] text-brandGold"></i>
-            <span id="lang-badge-en" class="text-brandGold font-black">EN</span>
-            <span class="text-slate-500 text-[10px]">/</span>
-            <span id="lang-badge-bn" class="text-slate-400 font-medium">BN</span>
-          </button>
 
           <a href="/contact.html?type=quote" class="rs-btn-gradient px-5 py-2.5 rounded-lg text-sm whitespace-nowrap inline-flex items-center">
             Request a Quote
@@ -256,11 +350,6 @@
         <div class="lg:hidden flex items-center gap-2">
           <button id="search-modal-trigger-mobile" type="button" class="w-9 h-9 rounded-lg border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
             <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
-          </button>
-          <button id="lang-toggle-mobile-header" type="button" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#1E2E4A] bg-[#111C32] text-xs font-bold hover:text-brandGold transition-colors text-slate-200" title="Switch Language (EN / BN)">
-            <span id="lang-badge-en-mobile" class="text-brandGold font-black">EN</span>
-            <span class="text-slate-500 text-[10px]">/</span>
-            <span id="lang-badge-bn-mobile" class="text-slate-400 font-medium">BN</span>
           </button>
           <button id="mobile-menu-btn" type="button" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors" aria-label="Toggle Menu">
             <i class="fa-solid fa-bars"></i>
@@ -297,13 +386,8 @@
       <a href="/about" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">About Us</a>
       <a href="/contact" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Contact Us</a>
       <a href="/blog" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Blog</a>
-      <div class="pt-3 border-t border-[#1E2E4A] flex items-center justify-between px-4">
-        <button id="lang-toggle-mobile" type="button" class="flex items-center gap-2 text-sm font-semibold text-slate-200 hover:text-brandGold">
-          <i class="fa-solid fa-globe text-brandGold"></i>
-          <span>Language:</span>
-          <span id="lang-badge-drawer" class="font-bold text-brandGold">EN / BN</span>
-        </button>
-        <a href="/contact.html?type=quote" class="rs-btn-gradient px-4 py-2 rounded-lg text-xs">Request Quote</a>
+      <div class="pt-3 border-t border-[#1E2E4A] px-4">
+        <a href="/contact.html?type=quote" class="rs-btn-gradient block text-center w-full px-4 py-2.5 rounded-lg text-xs">Request Quote</a>
       </div>
     </div>
   </nav>
@@ -366,19 +450,19 @@
   </section>
 
   <!-- Pinned Scroll-Scrub Right-Slide & Pure Black Ink-Fill Editorial Manifesto -->
-  <section id="hero-manifesto" class="bg-white border-b border-slate-200 relative min-h-[1250px] lg:min-h-[1550px]">
-    <div id="hero-manifesto-pin" class="sticky top-20 h-[calc(100vh-5rem)] min-h-[420px] flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8">
+  <section id="hero-manifesto" class="bg-white border-b border-slate-200 relative min-h-[760px] lg:min-h-[960px]">
+    <div id="hero-manifesto-pin" class="sticky top-20 h-[calc(100vh-5rem)] min-h-[400px] flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8">
       <div id="hero-scrub-slider" class="max-w-6xl mx-auto text-center transition-transform duration-150 ease-out">
         <div class="inline-flex items-center justify-center gap-3 mb-6 text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-slate-500">
           <span class="w-8 h-[1.5px] bg-slate-300"></span>
           <span>RanSovie Engineering Standard</span>
           <span class="w-8 h-[1.5px] bg-slate-300"></span>
         </div>
-        <p id="hero-scrub-paragraph" class="font-manifesto font-bold text-3xl sm:text-4xl lg:text-[3.05rem] xl:text-[3.35rem] leading-[1.24] tracking-[-0.02em] text-[#0B1222]">
+        <p id="hero-scrub-paragraph" class="font-manifesto font-bold text-3xl sm:text-4xl lg:text-[3.05rem] xl:text-[3.35rem] leading-[1.42] sm:leading-[1.44] tracking-[-0.02em] text-[#0B1222]">
           We turn complex business goals into iconic brands, high-speed software, intelligent automation, and measurable global growth crafted with obsessive precision from concept to launch.
         </p>
         <div class="mt-9 w-52 h-1.5 mx-auto bg-slate-200 rounded-full overflow-hidden" aria-hidden="true">
-          <div id="hero-manifesto-progress" class="h-full rounded-full transition-all duration-150" style="width:0%; background: linear-gradient(90deg, #A2BADB, #C299A3);"></div>
+          <div id="hero-manifesto-progress" class="h-full rounded-full transition-all duration-150" style="width:0%; background: linear-gradient(90deg, #0B1528, #D4AF37);"></div>
         </div>
       </div>
     </div>
@@ -416,14 +500,14 @@
 
     <!-- Wide Studio Runway: Far-Left Vertical Watermarks + Docked 01..08 Rail + Main Showcase Card + Large Bottom Strip -->
     <div class="max-w-[1740px] mx-auto px-4 sm:px-6 lg:px-8">
-      <div id="services-scroll-runway" class="relative lg:min-h-[2100px]">
-        <div class="lg:sticky lg:top-24">
+      <div id="services-scroll-runway" class="relative lg:min-h-[1320px]">
+        <div class="lg:sticky lg:top-20">
           <div class="flex flex-col lg:flex-row items-stretch gap-4 xl:gap-5">
 
             <!-- COL 1: FAR-LEFT SIDE VERTICAL WATERMARK CORRIDOR (Beside 01..08 cards, Pauses on Hover) -->
             <div class="hidden lg:block lg:w-40 xl:w-48 2xl:w-56 shrink-0 relative overflow-hidden" aria-hidden="true">
-              <div class="rs-wm-left-viewport">
-                <div id="rs-left-watermark-track" class="rs-wm-left-track px-1"></div>
+              <div class="rs-wm-left-viewport overflow-hidden">
+                <div id="rs-left-watermark-track" class="rs-wm-left-track flex flex-col gap-3.5 px-1"></div>
               </div>
             </div>
 
@@ -535,7 +619,7 @@
                         <!-- VIEW 1: Hand-Drawn Logo Sketch & Vector Construction -->
                         <div class="brand-phase-view hidden w-full h-full" data-bview="1">
                           <div class="w-full h-full relative overflow-hidden bg-[#0B1528] rs-enter-right">
-                            <img src="/src/assets/images/brand_sketch_grid_1796062646738.jpg" alt="Hand-Drawn Logo Sketch and Drafting Grid" class="w-full h-full object-cover object-center rs-photo-drift" />
+                            <img src="/images/brand_sketch_grid_1796062646738.jpg" alt="Hand-Drawn Logo Sketch and Drafting Grid" class="w-full h-full object-cover object-center rs-photo-drift" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0B1222]/95 via-[#0B1222]/25 to-transparent pointer-events-none"></div>
                             <!-- Live Vector Bezier Precision Preview Overlay -->
                             <div class="hidden sm:flex absolute top-3.5 right-3.5 w-32 h-32 rounded-xl bg-[#0B1528]/90 backdrop-blur-md border border-white/20 shadow-xl items-center justify-center p-2">
@@ -565,7 +649,7 @@
                         <!-- VIEW 2: Luxury Stationery, Business Cards & Corporate ID -->
                         <div class="brand-phase-view hidden w-full h-full" data-bview="2">
                           <div class="w-full h-full relative overflow-hidden bg-[#0B1528] rs-foil-card rs-enter-bottom">
-                            <img src="/src/assets/images/brand_foil_stationery_1796062647122.jpg" alt="Embossed Gold Foil Business Cards and Corporate Stationery" class="w-full h-full object-cover object-center rs-photo-drift" />
+                            <img src="/images/brand_foil_stationery_1796062647122.jpg" alt="Embossed Gold Foil Business Cards and Corporate Stationery" class="w-full h-full object-cover object-center rs-photo-drift" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0B1222]/95 via-[#0B1222]/20 to-transparent pointer-events-none"></div>
                             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
                               <div class="flex items-center justify-between gap-3 mb-1">
@@ -581,7 +665,7 @@
                         <!-- VIEW 3: Custom Rigid Packaging & Physical Retail Craft -->
                         <div class="brand-phase-view hidden w-full h-full" data-bview="3">
                           <div class="w-full h-full relative overflow-hidden bg-[#0B1528] rs-foil-card rs-enter-left">
-                            <img src="/src/assets/images/brand_packaging_box_1796062647315.jpg" alt="Custom Rigid Product Packaging and Foil Carry Bag" class="w-full h-full object-cover object-center rs-photo-drift" />
+                            <img src="/images/brand_packaging_box_1796062647315.jpg" alt="Custom Rigid Product Packaging and Foil Carry Bag" class="w-full h-full object-cover object-center rs-photo-drift" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0B1222]/95 via-[#0B1222]/25 to-transparent pointer-events-none"></div>
                             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
                               <div class="flex items-center justify-between gap-3 mb-1">
@@ -597,7 +681,7 @@
                         <!-- VIEW 4: Printed Brand Identity Book & Master Handover -->
                         <div class="brand-phase-view hidden w-full h-full" data-bview="4">
                           <div class="w-full h-full relative overflow-hidden bg-[#0B1528] rs-enter-right">
-                            <img src="/src/assets/images/brand_guidelines_book_1796062648376.jpg" alt="Printed Brand Identity Guidelines Book and Pantone Swatches" class="w-full h-full object-cover object-center rs-photo-drift" />
+                            <img src="/images/brand_guidelines_book_1796062648376.jpg" alt="Printed Brand Identity Guidelines Book and Pantone Swatches" class="w-full h-full object-cover object-center rs-photo-drift" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#0B1222]/95 via-[#0B1222]/25 to-transparent pointer-events-none"></div>
                             <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
                               <div class="flex items-center justify-between gap-3 mb-1">
@@ -820,92 +904,132 @@
                     </div>
                   </div>
 
-                  <!-- SIM 4: MOTION GRAPHICS (Real NLE Timeline, Real Keyframe Diamonds ◆ & Razor Blade Cuts ✂) -->
+                  <!-- SIM 4: MOTION GRAPHICS (Synced NLE Video Editing Timeline, Filmstrip Cuts, Playhead & Live Monitor) -->
                   <div class="rs-sim-panel rs-stage-enter hidden w-full h-full" data-sim-index="4">
                     <div class="w-full h-full relative flex flex-col justify-between gap-2">
-                      <div class="bg-[#181826] text-white rounded-xl px-3.5 py-2 flex items-center justify-between shadow-md">
+                      <!-- NLE Top Transport Header -->
+                      <div class="bg-[#121624] text-white rounded-xl px-3.5 py-2 flex items-center justify-between shadow-md border border-[#242B42]">
                         <div class="flex items-center gap-2">
-                          <span class="w-5 h-5 rounded bg-[#4F46E5] text-white font-display font-black text-[10px] flex items-center justify-center">Ae</span>
-                          <span class="text-[11px] font-mono-tabular font-bold">Motion Graphics · Real Keyframes &amp; Cuts</span>
+                          <span class="w-5 h-5 rounded bg-[#4F46E5] text-white font-display font-black text-[10px] flex items-center justify-center">Pr</span>
+                          <span class="text-[11px] font-mono-tabular font-bold">NLE Video Edit · 4K 60fps Master</span>
                         </div>
-                        <span id="motion-scene-badge" class="text-[10px] font-mono-tabular text-indigo-300 font-bold">Clip 01 / 04 · 60fps</span>
+                        <div class="flex items-center gap-2">
+                          <button type="button" id="motion-play-toggle" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[9.5px] font-mono-tabular font-bold text-amber-300 transition cursor-pointer">⏸ Pause</button>
+                          <span id="motion-scene-badge" class="text-[10px] font-mono-tabular text-indigo-300 font-bold">Cut 01 / 04</span>
+                        </div>
                       </div>
 
-                      <!-- Cinema Monitor Stage -->
-                      <div class="relative bg-[#0B1528] rounded-xl overflow-hidden flex-1 text-white shadow-xl border border-[#1E2E4A]">
-                        <img id="motion-bg-img" src="/images/hero_design_uiux_1788153499618.jpg" alt="Motion Graphics Scene" class="absolute inset-0 w-full h-full object-cover opacity-35 transition-opacity duration-500" />
-                        <div class="rs-reel-sweep absolute inset-y-0 w-36 bg-gradient-to-r from-transparent via-indigo-400/30 to-transparent pointer-events-none"></div>
-                        <div id="motion-slide-content" class="relative z-10 w-full h-full flex flex-col items-center justify-center px-3 rs-enter-right">
-                          <div class="relative w-11 h-11 flex items-center justify-center mb-1">
-                            <div class="rs-reel-orbit absolute inset-0 rounded-full border-2 border-dashed border-[#D4AF37]/85"></div>
-                            <img src="/images/ransovie-logo.svg" alt="Motion Graphics Reel" class="w-6 h-6 object-contain" />
+                      <!-- Program Video Editing Monitor (Zero Spinning Logo — Real Live Cut Viewport) -->
+                      <div class="relative bg-[#080C18] rounded-xl overflow-hidden flex-1 min-h-0 text-white shadow-xl border border-[#1E2E4A]">
+                        <img id="motion-prev-img" src="/images/motion_cinema_studio_1796128122528.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-center opacity-50" />
+                        <img id="motion-bg-img" src="/images/motion_cinema_studio_1796128122528.jpg" alt="4K Video Editing Program Monitor" class="absolute inset-0 w-full h-full object-cover object-center rs-clip-cut-in" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#080C18]/90 via-transparent to-[#080C18]/45 pointer-events-none"></div>
+
+                        <!-- Subtle Broadcast Safe-Zone Reticles -->
+                        <span class="absolute top-2.5 left-2.5 w-3 h-3 border-t border-l border-amber-300/70 pointer-events-none"></span>
+                        <span class="absolute top-2.5 right-2.5 w-3 h-3 border-t border-r border-amber-300/70 pointer-events-none"></span>
+                        <span class="absolute bottom-2.5 left-2.5 w-3 h-3 border-b border-l border-amber-300/70 pointer-events-none"></span>
+                        <span class="absolute bottom-2.5 right-2.5 w-3 h-3 border-b border-r border-amber-300/70 pointer-events-none"></span>
+
+                        <!-- Top Monitor Metadata & Timecode -->
+                        <div class="relative z-10 flex items-center justify-between px-3 pt-2.5">
+                          <span class="inline-flex items-center gap-1.5 bg-[#0B1528]/85 border border-white/15 rounded px-2 py-0.5 text-[9px] font-mono-tabular font-bold text-emerald-300">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>PROGRAM · REC.709
+                          </span>
+                          <span class="bg-black/80 border border-white/15 rounded px-2 py-0.5 text-[10px] font-mono-tabular font-bold text-amber-300">
+                            <span id="motion-timecode">00:00:00</span> <span class="text-slate-400">/ 00:24:00</span>
+                          </span>
+                        </div>
+
+                        <!-- Live Stereo Audio Meter Bars (Right Edge) -->
+                        <div class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 flex items-end gap-0.5 h-12 bg-black/55 px-1 py-1 rounded border border-white/10">
+                          <span class="rs-eq-bar w-1 h-7 bg-emerald-400 rounded-t-sm" style="animation-delay:0s"></span>
+                          <span class="rs-eq-bar w-1 h-9 bg-amber-300 rounded-t-sm" style="animation-delay:.18s"></span>
+                          <span class="rs-eq-bar w-1 h-8 bg-emerald-400 rounded-t-sm" style="animation-delay:.32s"></span>
+                        </div>
+
+                        <!-- Bottom Active Cut Overlay -->
+                        <div id="motion-slide-content" class="absolute inset-x-3 bottom-2.5 z-10 flex items-end justify-between gap-2">
+                          <div class="min-w-0">
+                            <div id="motion-reel-caption" class="font-display font-extrabold text-xs sm:text-sm tracking-wide text-white truncate">SCENE 01 · STORYBOARD &amp; TIMELINE CUT</div>
+                            <div id="motion-reel-sub" class="text-[9.5px] font-mono-tabular text-amber-200 truncate">✂ Cut @ 00:00 · ◆ Keyframe Speed Ramp</div>
                           </div>
-                          <div id="motion-reel-caption" class="font-display font-extrabold text-sm tracking-wide text-center drop-shadow">4K PRODUCT MOTION REEL</div>
-                          <div id="motion-reel-sub" class="text-[9.5px] font-mono-tabular text-indigo-200 mt-0.5">◆ Keyframe: Scale 100%→118% · ✂ Cut @ 00:12</div>
+                          <span id="motion-lut-tag" class="shrink-0 px-2 py-0.5 rounded bg-[#4F46E5] text-white font-mono-tabular text-[9px] font-bold">LUT Grade ✓</span>
                         </div>
-                        <div class="absolute top-2 left-2.5 bg-indigo-600/95 rounded px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider">● Motion Render</div>
-                        <div class="absolute top-2 right-2.5 bg-black/75 rounded px-2 py-0.5 text-[10px] font-code-mono"><span id="motion-timecode">00:08:12</span> / 00:30:00</div>
                       </div>
 
-                      <!-- Real NLE Timeline With Ruler, Keyframe Diamonds (◆), Razor Cut Seams (✂) & Playhead -->
-                      <div class="bg-[#131622] text-white border border-[#2D3348] rounded-xl p-2 shadow-md relative overflow-hidden space-y-1">
-                        <!-- Timecode Ruler -->
+                      <!-- Real Synced Multi-Track NLE Timeline (Clickable Clips + Live Playhead) -->
+                      <div id="motion-timeline-box" class="bg-[#111522] text-white border border-[#2A314A] rounded-xl p-2 shadow-md relative overflow-hidden space-y-1.5">
+                        <!-- Ruler -->
                         <div class="flex items-center gap-2 border-b border-white/10 pb-1">
-                          <span class="w-12 text-[8px] font-mono-tabular text-slate-400">RULER</span>
-                          <div class="flex-1 flex justify-between text-[8px] font-mono-tabular text-slate-400 px-1">
-                            <span>00:00</span><span>00:06</span><span>00:12</span><span>00:18</span><span>00:24</span><span>00:30</span>
+                          <span class="w-11 text-[8px] font-mono-tabular font-bold text-slate-400 shrink-0">TIME</span>
+                          <div class="flex-1 flex justify-between text-[8px] font-mono-tabular text-slate-400 relative">
+                            <span>00:00</span><span>00:06</span><span>00:12</span><span>00:18</span><span>00:24</span>
                           </div>
                         </div>
 
-                        <!-- Scrubbing Golden Playhead -->
-                        <div class="rs-playhead absolute top-1 bottom-1 w-0.5 bg-[#EAB308] z-20 pointer-events-none">
-                          <span class="absolute -top-0.5 -left-[4px] w-2.5 h-2.5 bg-[#EAB308] rotate-45 rounded-[1px]"></span>
-                        </div>
-
-                        <!-- V3 Keyframe Track (◆ Diamonds) -->
-                        <div class="flex items-center gap-2">
-                          <span class="w-12 text-[9px] font-mono-tabular font-bold text-indigo-300">V3 Keys</span>
-                          <div class="flex-1 h-4 bg-[#0B1528] rounded flex items-center relative px-1">
-                            <div class="h-2.5 w-[44%] bg-[#6366F1]/80 rounded-sm relative flex items-center justify-between px-1.5">
-                              <span class="w-2 h-2 bg-[#FCD34D] rotate-45 inline-block" title="Keyframe In"></span>
-                              <span class="w-2 h-2 bg-[#FCD34D] rotate-45 inline-block" title="Ease Peak"></span>
+                        <!-- Track Container With Exact-Synced Scrubbing Playhead -->
+                        <div class="relative space-y-1">
+                          <div class="flex items-center gap-2">
+                            <span class="w-11 text-[8.5px] font-mono-tabular font-bold text-amber-300 shrink-0">V1 Video</span>
+                            <div class="flex-1 relative">
+                              <!-- Playhead Overlay Bounded Strictly Inside Track Area -->
+                              <div id="motion-playhead" class="absolute -top-2 bottom-0 w-0.5 bg-[#EAB308] z-30 pointer-events-none shadow-[0_0_8px_#EAB308]" style="left:2%;">
+                                <span class="absolute -top-1 -left-[4px] w-2.5 h-2.5 bg-[#EAB308] rotate-45 rounded-[1px]"></span>
+                              </div>
+                              <!-- 4 Clickable Filmstrip Clip Blocks -->
+                              <div class="grid grid-cols-4 gap-1">
+                                <button type="button" data-motion-clip="0" class="motion-clip-btn relative h-7 rounded overflow-hidden border-2 border-[#EAB308] cursor-pointer text-left">
+                                  <img src="/images/motion_cinema_studio_1796128122528.jpg" alt="" class="w-full h-full object-cover opacity-80" />
+                                  <span class="absolute inset-x-0 bottom-0 bg-black/70 text-[7.5px] font-mono-tabular px-1 truncate">01 Intro ✂</span>
+                                </button>
+                                <button type="button" data-motion-clip="1" class="motion-clip-btn relative h-7 rounded overflow-hidden border border-white/20 cursor-pointer text-left">
+                                  <img src="/images/motion_reel_showcase_1796128122471.jpg" alt="" class="w-full h-full object-cover opacity-75" />
+                                  <span class="absolute inset-x-0 bottom-0 bg-black/70 text-[7.5px] font-mono-tabular px-1 truncate">02 3D Pop ✂</span>
+                                </button>
+                                <button type="button" data-motion-clip="2" class="motion-clip-btn relative h-7 rounded overflow-hidden border border-white/20 cursor-pointer text-left">
+                                  <img src="/images/hero_design_uiux_1788153499618.jpg" alt="" class="w-full h-full object-cover opacity-75" />
+                                  <span class="absolute inset-x-0 bottom-0 bg-black/70 text-[7.5px] font-mono-tabular px-1 truncate">03 UI Cut ✂</span>
+                                </button>
+                                <button type="button" data-motion-clip="3" class="motion-clip-btn relative h-7 rounded overflow-hidden border border-white/20 cursor-pointer text-left">
+                                  <img src="/images/agency_web_dashboard_ui_1796135580960.jpg" alt="" class="w-full h-full object-cover opacity-75" />
+                                  <span class="absolute inset-x-0 bottom-0 bg-black/70 text-[7.5px] font-mono-tabular px-1 truncate">04 Final 4K</span>
+                                </button>
+                              </div>
                             </div>
-                            <span class="mx-1 text-[9px] text-amber-300 font-bold" title="Blade Razor Cut">✂</span>
-                            <div class="h-2.5 flex-1 bg-[#818CF8]/85 rounded-sm relative flex items-center justify-between px-1.5">
-                              <span class="w-2 h-2 bg-[#FCD34D] rotate-45 inline-block"></span>
-                              <span class="w-2 h-2 bg-[#FCD34D] rotate-45 inline-block"></span>
+                          </div>
+
+                          <!-- FX Keyframe Track -->
+                          <div class="flex items-center gap-2">
+                            <span class="w-11 text-[8.5px] font-mono-tabular font-bold text-indigo-300 shrink-0">FX Ease</span>
+                            <div class="flex-1 h-3.5 bg-[#080C18] rounded flex items-center justify-between px-3 border border-white/5">
+                              <span class="motion-kf-dot w-2 h-2 bg-amber-300 rotate-45 inline-block transition-transform"></span>
+                              <span class="h-[1px] flex-1 mx-1 bg-indigo-500/50"></span>
+                              <span class="motion-kf-dot w-2 h-2 bg-slate-500 rotate-45 inline-block transition-transform"></span>
+                              <span class="h-[1px] flex-1 mx-1 bg-indigo-500/50"></span>
+                              <span class="motion-kf-dot w-2 h-2 bg-slate-500 rotate-45 inline-block transition-transform"></span>
+                              <span class="h-[1px] flex-1 mx-1 bg-indigo-500/50"></span>
+                              <span class="motion-kf-dot w-2 h-2 bg-slate-500 rotate-45 inline-block transition-transform"></span>
                             </div>
                           </div>
-                        </div>
 
-                        <!-- V2 Cut Clips Track (Real Split Clips) -->
-                        <div class="flex items-center gap-2">
-                          <span class="w-12 text-[9px] font-mono-tabular font-bold text-amber-300">V2 Cuts</span>
-                          <div class="flex-1 h-3.5 bg-[#0B1528] rounded flex items-center gap-1 px-1">
-                            <div class="h-2.5 w-[28%] bg-[#D4AF37] rounded-sm"></div>
-                            <span class="text-[8px] text-rose-400 font-bold">✂</span>
-                            <div class="h-2.5 w-[35%] bg-[#4F46E5] rounded-sm"></div>
-                            <span class="text-[8px] text-rose-400 font-bold">✂</span>
-                            <div class="h-2.5 flex-1 bg-[#0EA5E9] rounded-sm"></div>
-                          </div>
-                        </div>
-
-                        <!-- A1 Audio Waveform -->
-                        <div class="flex items-center gap-2">
-                          <span class="w-12 text-[9px] font-mono-tabular font-bold text-emerald-300">A1 Audio</span>
-                          <div class="flex-1 h-3.5 bg-[#0B1528] rounded px-1.5 flex items-end justify-between gap-0.5 py-0.5">
-                            <span class="rs-eq-bar w-1.5 h-2 bg-emerald-400 rounded-t-sm" style="animation-delay:0s"></span>
-                            <span class="rs-eq-bar w-1.5 h-3 bg-emerald-400 rounded-t-sm" style="animation-delay:.15s"></span>
-                            <span class="rs-eq-bar w-1.5 h-2 bg-emerald-400 rounded-t-sm" style="animation-delay:.3s"></span>
-                            <span class="rs-eq-bar w-1.5 h-3 bg-cyan-400 rounded-t-sm" style="animation-delay:.1s"></span>
-                            <span class="rs-eq-bar w-1.5 h-2.5 bg-emerald-400 rounded-t-sm" style="animation-delay:.25s"></span>
-                            <span class="rs-eq-bar w-1.5 h-3 bg-emerald-400 rounded-t-sm" style="animation-delay:.4s"></span>
-                            <span class="rs-eq-bar w-1.5 h-2 bg-cyan-400 rounded-t-sm" style="animation-delay:.2s"></span>
-                            <span class="rs-eq-bar w-1.5 h-3 bg-emerald-400 rounded-t-sm" style="animation-delay:.35s"></span>
-                            <span class="rs-eq-bar w-1.5 h-2 bg-emerald-400 rounded-t-sm" style="animation-delay:.05s"></span>
-                            <span class="rs-eq-bar w-1.5 h-2.5 bg-cyan-400 rounded-t-sm" style="animation-delay:.28s"></span>
-                            <span class="rs-eq-bar w-1.5 h-2 bg-emerald-400 rounded-t-sm" style="animation-delay:.18s"></span>
-                            <span class="rs-eq-bar w-1.5 h-3 bg-emerald-400 rounded-t-sm" style="animation-delay:.45s"></span>
+                          <!-- A1 Audio Track -->
+                          <div class="flex items-center gap-2">
+                            <span class="w-11 text-[8.5px] font-mono-tabular font-bold text-emerald-300 shrink-0">A1 Mix</span>
+                            <div class="flex-1 h-3.5 bg-[#080C18] rounded px-1.5 flex items-end justify-between gap-0.5 py-0.5 border border-white/5">
+                              <span class="rs-eq-bar w-1.5 h-2 bg-emerald-400 rounded-t-sm" style="animation-delay:0s"></span>
+                              <span class="rs-eq-bar w-1.5 h-3 bg-emerald-400 rounded-t-sm" style="animation-delay:.12s"></span>
+                              <span class="rs-eq-bar w-1.5 h-2 bg-cyan-400 rounded-t-sm" style="animation-delay:.24s"></span>
+                              <span class="rs-eq-bar w-1.5 h-3 bg-emerald-400 rounded-t-sm" style="animation-delay:.08s"></span>
+                              <span class="rs-eq-bar w-1.5 h-2.5 bg-emerald-400 rounded-t-sm" style="animation-delay:.2s"></span>
+                              <span class="rs-eq-bar w-1.5 h-3 bg-cyan-400 rounded-t-sm" style="animation-delay:.35s"></span>
+                              <span class="rs-eq-bar w-1.5 h-2 bg-emerald-400 rounded-t-sm" style="animation-delay:.15s"></span>
+                              <span class="rs-eq-bar w-1.5 h-3 bg-emerald-400 rounded-t-sm" style="animation-delay:.28s"></span>
+                              <span class="rs-eq-bar w-1.5 h-2 bg-cyan-400 rounded-t-sm" style="animation-delay:.04s"></span>
+                              <span class="rs-eq-bar w-1.5 h-2.5 bg-emerald-400 rounded-t-sm" style="animation-delay:.3s"></span>
+                              <span class="rs-eq-bar w-1.5 h-2 bg-emerald-400 rounded-t-sm" style="animation-delay:.18s"></span>
+                              <span class="rs-eq-bar w-1.5 h-3 bg-emerald-400 rounded-t-sm" style="animation-delay:.4s"></span>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -924,38 +1048,39 @@
                       </div>
 
                       <div class="flex-1 grid grid-cols-12 gap-2.5 items-stretch min-h-0">
-                        <!-- Clickable Interactive Smartphone (Play Store Search -> Install -> Inside App -> Store Release) -->
                         <div class="col-span-6 h-full flex items-center justify-center">
-                          <div id="app-phone-screen" role="button" tabindex="0" title="Click to view inside A-Z mobile build steps" class="w-full max-w-[230px] h-full bg-[#0B1528] text-white border-[3px] border-slate-800 rounded-[24px] p-2.5 shadow-2xl flex flex-col justify-between overflow-hidden cursor-pointer rs-enter-bottom">
-                            <div class="flex items-center justify-between text-[9px] font-mono-tabular text-slate-400 px-1">
+                          <div id="app-phone-screen" role="button" tabindex="0" title="Click to inspect A-Z mobile build steps" class="w-full max-w-[238px] h-full bg-[#0B1528] text-white border-[3px] border-slate-800 rounded-[24px] p-2.5 shadow-2xl flex flex-col justify-between gap-1.5 overflow-hidden cursor-pointer rs-enter-bottom">
+                            <div class="flex items-center justify-between text-[9px] font-mono-tabular text-slate-400 px-1 shrink-0">
                               <span>9:41</span>
                               <span class="w-11 h-2 bg-black rounded-full"></span>
                               <span>5G</span>
                             </div>
 
-                            <!-- Simulated Google Play Search / In-App Header -->
-                            <div id="app-search-bar" class="bg-white text-[#0B1222] rounded-lg px-2 py-1 flex items-center justify-between gap-1 text-[9.5px] font-semibold">
-                              <span class="truncate"><i class="fa-solid fa-magnifying-glass text-emerald-600 mr-1"></i><span id="app-search-query">RanSovie Store App</span></span>
-                              <span class="text-[8px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Play Store</span>
+                            <!-- Simulated Store Search / Live Mobile Header -->
+                            <div id="app-search-bar" class="bg-white text-[#0B1222] rounded-lg px-2 py-1 flex items-center justify-between gap-1 text-[9.5px] font-semibold shrink-0">
+                              <span class="truncate"><i class="fa-solid fa-magnifying-glass text-[#B45309] mr-1"></i><span id="app-search-query">RanSovie FinTech App</span></span>
+                              <span class="text-[8px] font-bold text-[#0B1528] bg-amber-100 px-1.5 py-0.5 rounded">App Store</span>
                             </div>
 
-                            <div id="app-screen-card" class="bg-[#111C32] rounded-xl overflow-hidden border border-white/15 flex-1 my-1 flex flex-col justify-between">
-                              <img id="app-screen-img" src="/images/ar_raiyan_restaurant_1795348917719.jpg" alt="Mobile App Screen" class="w-full h-16 object-cover" />
-                              <div class="p-2 space-y-1">
-                                <div class="flex items-center justify-between gap-1">
+                            <!-- Edge-to-Edge Full-Bleed Mobile Screen Preview (Zero Empty Box) -->
+                            <div id="app-screen-card" class="relative rounded-xl overflow-hidden border border-white/15 flex-1 min-h-0 bg-[#080F1D]">
+                              <img id="app-screen-img" src="/images/luxury_fintech_mobile_ui_1796135576971.jpg" alt="Luxury FinTech Mobile App Screen" class="w-full h-full object-cover object-center" />
+                              <div class="absolute inset-0 bg-gradient-to-t from-[#070E1B]/95 via-[#070E1B]/30 to-transparent pointer-events-none"></div>
+                              <div class="absolute inset-x-0 bottom-0 p-2.5 space-y-1">
+                                <div class="flex items-center justify-between gap-1.5">
                                   <div class="min-w-0">
-                                    <div id="app-card-title" class="text-[10.5px] font-extrabold truncate text-white">Search &amp; Install 4.9★</div>
-                                    <div id="app-card-sub" class="text-[9px] text-amber-300 font-bold truncate">RanSovie Mobile · 18 MB</div>
+                                    <div id="app-card-title" class="text-[10.5px] font-extrabold truncate text-white">FinTech &amp; Commerce · 4.9★</div>
+                                    <div id="app-card-sub" class="text-[9px] text-amber-300 font-bold truncate">iOS &amp; Android Native · 60fps</div>
                                   </div>
-                                  <span id="app-card-pill" class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-[9px] font-bold shrink-0">Install</span>
+                                  <span id="app-card-pill" class="px-2 py-0.5 rounded bg-[#D4AF37] text-[#0B1222] text-[8.5px] font-extrabold shrink-0">Install</span>
                                 </div>
-                                <div id="app-inside-note" class="text-[8.5px] text-slate-300 leading-snug truncate">Tap phone or steps → A–Z Build inside</div>
+                                <div id="app-inside-note" class="text-[8.5px] text-slate-200 leading-snug truncate">Tap phone or steps → A–Z Build inside</div>
                               </div>
                             </div>
 
-                            <div class="bg-[#070E1B] rounded-lg px-2 py-1 space-y-1">
-                              <div class="flex justify-between text-[8.5px]"><span id="app-sync-label" class="text-slate-300">Play Store Search</span><span id="app-progress-pct" class="text-emerald-400 font-bold font-mono-tabular">25%</span></div>
-                              <div class="w-full h-1.5 bg-[#111C32] rounded-full overflow-hidden"><div id="app-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 25%"></div></div>
+                            <div class="bg-[#070E1B] rounded-lg px-2 py-1 space-y-1 shrink-0">
+                              <div class="flex justify-between text-[8.5px]"><span id="app-sync-label" class="text-slate-300">Store Discovery</span><span id="app-progress-pct" class="text-amber-300 font-bold font-mono-tabular">25%</span></div>
+                              <div class="w-full h-1.5 bg-[#111C32] rounded-full overflow-hidden"><div id="app-progress-bar" class="h-full bg-[#D4AF37] rounded-full transition-all duration-500" style="width: 25%"></div></div>
                             </div>
                           </div>
                         </div>
@@ -1175,9 +1300,9 @@
           </div>
 
           <!-- FULL-WIDTH LARGE BOTTOM WATERMARK CONVEYOR STRIP (Pauses on Mouse Hover) -->
-          <div class="mt-4 pt-2 border-t border-slate-200/80">
-            <div class="rs-wm-bottom-viewport py-3 sm:py-4" aria-hidden="true">
-              <div id="rs-bottom-watermark-track" class="rs-wm-bottom-track"></div>
+          <div class="mt-4 pt-2 border-t border-slate-200/80 overflow-hidden">
+            <div class="rs-wm-bottom-viewport overflow-hidden py-3 sm:py-4" aria-hidden="true">
+              <div id="rs-bottom-watermark-track" class="rs-wm-bottom-track flex flex-nowrap items-center gap-14 w-max"></div>
             </div>
           </div>
         </div>
@@ -2095,7 +2220,7 @@
           accent: 'UI/UX Systems.',
           color: '#7C3AED',
           bgTint: '#F5F3FF',
-          auraColor: '#C4B5FD',
+          auraColor: '#FDE68A',
           iconHtml: figmaIconSvg,
           desc: 'Interactive Figma prototypes, multi-token design systems, auto-layout component kits, and WCAG AAA accessibility workflows.'
         },
@@ -2105,7 +2230,7 @@
           accent: 'API Pipelines.',
           color: '#0B1528',
           bgTint: '#F1F5FA',
-          auraColor: '#A2BADB',
+          auraColor: '#DBEAFE',
           iconHtml: '<i class="fa-solid fa-network-wired rs-icon-api"></i>',
           desc: 'Fault-tolerant middleware linking Stripe, PayPal, bKash, SSLCommerz, Steadfast/DHL couriers, and ERP webhooks with zero downtime.'
         }
@@ -2503,7 +2628,7 @@
         const loopSet = halfSet.concat(halfSet);
         if (bottomWmTrack) {
           bottomWmTrack.innerHTML = loopSet.map((p) => (
-            '<span class="inline-flex items-center gap-4 text-slate-400/75 hover:text-[#0B1222] transition text-2xl sm:text-3xl lg:text-[2.15rem] font-display font-extrabold tracking-tight select-none whitespace-nowrap py-2 cursor-pointer">' +
+            '<span class="inline-flex items-center gap-4 shrink-0 text-slate-400/75 hover:text-[#0B1222] transition text-2xl sm:text-3xl lg:text-[2.15rem] font-display font-extrabold tracking-tight select-none whitespace-nowrap py-2 cursor-pointer">' +
             '<i class="' + p.icon + ' text-3xl sm:text-4xl opacity-85"></i>' +
             '<span>' + p.name + '</span>' +
             '</span>'
@@ -2635,11 +2760,13 @@
         if (shouldScrollRunway && runway) {
           programmaticScrollUntil = Date.now() + 750;
           if (window.innerWidth >= 1024) {
-            const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight * 0.85);
-            const targetTop = runway.getBoundingClientRect().top + window.scrollY - 92 + ((clamped + 0.15) / 8) * scrollable;
+            const stickyBox = runway.firstElementChild;
+            const stickyH = stickyBox ? stickyBox.offsetHeight : (window.innerHeight * 0.78);
+            const scrollable = Math.max(1, runway.offsetHeight - stickyH);
+            const targetTop = runway.getBoundingClientRect().top + window.scrollY - 84 + ((clamped + 0.12) / 8) * scrollable;
             window.scrollTo({ top: targetTop, behavior: 'smooth' });
           } else {
-            const showcaseTop = runway.getBoundingClientRect().top + window.scrollY - 88;
+            const showcaseTop = runway.getBoundingClientRect().top + window.scrollY - 84;
             window.scrollTo({ top: showcaseTop, behavior: 'smooth' });
           }
         }
@@ -2674,9 +2801,11 @@
             scrollTicking = false;
             if (Date.now() < programmaticScrollUntil) return;
             const rect = runway.getBoundingClientRect();
-            const scrollable = Math.max(1, runway.offsetHeight - window.innerHeight * 0.85);
-            if (rect.top <= 160 && rect.bottom >= 260) {
-              const progress = Math.max(0, Math.min(0.9999, (-rect.top + 110) / scrollable));
+            const stickyBox = runway.firstElementChild;
+            const stickyH = stickyBox ? stickyBox.offsetHeight : (window.innerHeight * 0.78);
+            const scrollable = Math.max(1, runway.offsetHeight - stickyH);
+            if (rect.top <= 160 && rect.bottom >= 220) {
+              const progress = Math.max(0, Math.min(0.9999, (-rect.top + 96) / scrollable));
               const idx = Math.min(7, Math.max(0, Math.floor(progress * 8)));
               if (idx !== activeServiceIndex) {
                 setActiveService(idx, false);
@@ -2799,25 +2928,25 @@
         // Mobile Apps A-to-Z Interactive View (Play Store Search -> Inside App -> How We Build -> Publish Stores)
         const appLifecycleSteps = [
           {
-            badge: '01 / 04 · Play Search',
-            query: 'RanSovie Store App',
-            img: '/images/ar_raiyan_restaurant_1795348917719.jpg',
-            title: 'Search Play Store · 4.9★',
-            sub: 'RanSovie Mobile · 18 MB · Verified',
-            note: 'Step 1: Clients search & click Install on Play Store',
+            badge: '01 / 04 · Store Discovery',
+            query: 'RanSovie FinTech App',
+            img: '/images/luxury_fintech_mobile_ui_1796135576971.jpg',
+            title: 'FinTech & Commerce · 4.9★',
+            sub: 'iOS & Android Native · 60fps',
+            note: 'Step 1: Search ranking & instant 1-tap mobile install',
             pill: 'Install',
-            syncLabel: 'Play Store Search',
+            syncLabel: 'Store Discovery',
             pct: '25%',
             playStatus: 'ASO Ranked #1',
             dir: 'rs-enter-bottom'
           },
           {
             badge: '02 / 04 · Inside App UX',
-            query: 'app://ransovie/home',
-            img: '/assets/aistudio/image_71155404.png',
-            title: 'Inside Live Mobile App',
-            sub: 'FaceID Login · Cart · Live Order GPS',
-            note: 'Step 2: Smooth 60fps UI & instant push notifications',
+            query: 'app://atelier/wealth',
+            img: '/images/agency_web_dashboard_ui_1796135580960.jpg',
+            title: 'Inside Live Mobile UX',
+            sub: 'FaceID Login · Instant Checkout · Sync',
+            note: 'Step 2: Smooth 60fps gestures & biometric vault access',
             pill: 'Open ✓',
             syncLabel: 'In-App Experience',
             pct: '55%',
@@ -2830,7 +2959,7 @@
             img: '/images/hero_web_dev_1788153516769.jpg',
             title: 'Code → API → QA Testing',
             sub: 'Flutter UI + Firebase + Payment SDK',
-            note: 'Step 3: Full A–Z coding, REST sync & device QA',
+            note: 'Step 3: Full A–Z architecture, REST sync & device QA',
             pill: 'Building',
             syncLabel: 'A–Z Build Ready',
             pct: '80%',
@@ -3044,11 +3173,95 @@
         ];
 
         const motionScenes = [
-          { badge: 'Clip 01 / 04 · 60fps', img: '/images/hero_design_uiux_1788153499618.jpg', cap: '4K PRODUCT MOTION REEL', sub: '◆ Keyframe: Scale 100%→118% · ✂ Cut @ 00:08', dir: 'rs-enter-right' },
-          { badge: 'Clip 02 / 04 · Logo Reveal', img: '/images/hero_agency_tech_1788153476741.jpg', cap: 'DYNAMIC GOLD LOGO STINGER', sub: '◆ Keyframe: Light Sweep 0→360° · ✂ Cut @ 00:14', dir: 'rs-enter-bottom' },
-          { badge: 'Clip 03 / 04 · UI Motion', img: '/images/hero_web_dev_1788153516769.jpg', cap: 'SAAS EXPLAINER & KINETIC TYPE', sub: '◆ Keyframe: Cubic Bezier Slide · ✂ Cut @ 00:21', dir: 'rs-enter-left' },
-          { badge: 'Clip 04 / 04 · Commercial', img: '/images/ar_raiyan_restaurant_1795348917719.jpg', cap: 'COMMERCIAL 4K AD CUTS', sub: '◆ Keyframe: DaVinci Color Grade · ✂ Cut @ 00:28', dir: 'rs-enter-right' }
+          { badge: 'Cut 01 / 04', img: '/images/motion_cinema_studio_1796128122528.jpg', cap: 'SCENE 01 · STORYBOARD & TIMELINE CUT', sub: '✂ Cut @ 00:00 · ◆ Speed Ramp Curve 100%→118%', lut: 'Cinema LUT ✓' },
+          { badge: 'Cut 02 / 04', img: '/images/motion_reel_showcase_1796128122471.jpg', cap: 'SCENE 02 · 3D PRODUCT METALLIC REVEAL', sub: '✂ Cut @ 00:06 · ◆ Bezier Camera Dolly + Foley', lut: '16-Bit 3D ✓' },
+          { badge: 'Cut 03 / 04', img: '/images/hero_design_uiux_1788153499618.jpg', cap: 'SCENE 03 · KINETIC UI & TEXT ANIMATION', sub: '✂ Cut @ 00:12 · ◆ Keyframe Motion Blur 180°', lut: '60fps Lock ✓' },
+          { badge: 'Cut 04 / 04', img: '/images/agency_web_dashboard_ui_1796135580960.jpg', cap: 'SCENE 04 · 4K COLOR GRADE & MASTER EXPORT', sub: '✂ Cut @ 00:18 · ◆ -14 LUFS Stereo + Rec.709', lut: '4K Master ✓' }
         ];
+
+        let motionPlaying = true;
+        let motionProgress = 0;
+        let motionActiveCut = -1;
+        let motionLastTs = 0;
+        const MOTION_LOOP_MS = 12000;
+        const motionClipBtns = Array.from(document.querySelectorAll('.motion-clip-btn'));
+        const motionKfDots = Array.from(document.querySelectorAll('.motion-kf-dot'));
+        const motionPlayToggle = document.getElementById('motion-play-toggle');
+
+        function applyMotionCut(cIdx, forceWipe) {
+          cIdx = ((cIdx % motionScenes.length) + motionScenes.length) % motionScenes.length;
+          if (!forceWipe && cIdx === motionActiveCut) return;
+          const prevCut = motionActiveCut >= 0 ? motionActiveCut : 0;
+          motionActiveCut = cIdx;
+          const ms = motionScenes[cIdx];
+          const prevImg = document.getElementById('motion-prev-img');
+          const mbg = document.getElementById('motion-bg-img');
+          const mc = document.getElementById('motion-reel-caption');
+          const msub = document.getElementById('motion-reel-sub');
+          const mbadge = document.getElementById('motion-scene-badge');
+          const mlut = document.getElementById('motion-lut-tag');
+
+          if (prevImg && motionScenes[prevCut]) prevImg.src = motionScenes[prevCut].img;
+          if (mbg) {
+            mbg.src = ms.img;
+            mbg.classList.remove('rs-clip-cut-in');
+            void mbg.offsetWidth;
+            mbg.classList.add('rs-clip-cut-in');
+          }
+          if (mc) mc.textContent = ms.cap;
+          if (msub) msub.textContent = ms.sub;
+          if (mbadge) mbadge.textContent = ms.badge;
+          if (mlut) mlut.textContent = ms.lut;
+
+          motionClipBtns.forEach((btn, bi) => {
+            btn.style.borderColor = bi === cIdx ? '#EAB308' : 'rgba(255,255,255,0.2)';
+            btn.style.borderWidth = bi === cIdx ? '2px' : '1px';
+          });
+          motionKfDots.forEach((dot, di) => {
+            dot.style.backgroundColor = di === cIdx ? '#EAB308' : '#64748B';
+            dot.style.transform = di === cIdx ? 'rotate(45deg) scale(1.3)' : 'rotate(45deg) scale(1)';
+          });
+        }
+
+        motionClipBtns.forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            motionProgress = (i / motionScenes.length) + 0.01;
+            applyMotionCut(i, true);
+          });
+        });
+        if (motionPlayToggle) {
+          motionPlayToggle.addEventListener('click', () => {
+            motionPlaying = !motionPlaying;
+            motionPlayToggle.textContent = motionPlaying ? '⏸ Pause' : '▶ Play';
+          });
+        }
+
+        function tickMotionEditor(ts) {
+          if (activeServiceIndex === 4 && motionPlaying) {
+            if (motionLastTs) {
+              motionProgress = (motionProgress + (ts - motionLastTs) / MOTION_LOOP_MS) % 1;
+            }
+            const playheadEl = document.getElementById('motion-playhead');
+            const mt = document.getElementById('motion-timecode');
+            if (playheadEl) {
+              playheadEl.style.left = (motionProgress * 98).toFixed(2) + '%';
+            }
+            if (mt) {
+              const totalSec = motionProgress * 24;
+              const sec = Math.floor(totalSec);
+              const frm = Math.floor((totalSec - sec) * 60);
+              mt.textContent = '00:' + String(sec).padStart(2, '0') + ':' + String(frm).padStart(2, '0');
+            }
+            const cutIdx = Math.min(3, Math.floor(motionProgress * 4));
+            if (cutIdx !== motionActiveCut) {
+              applyMotionCut(cutIdx, true);
+            }
+          }
+          motionLastTs = ts;
+          requestAnimationFrame(tickMotionEditor);
+        }
+        applyMotionCut(0, false);
+        requestAnimationFrame(tickMotionEditor);
 
         const apiTransactions = [
           { src: 0, step: 0, code: 'bK', bg: 'bg-pink-50 text-[#E2136E]', title: 'bKash Execute API · +৳48,500 BDT', sub: 'Merchant Token Verified → Order Auto-Confirmed', badge: 'Paid ✓', log: 'POST /api/webhooks/bkash/execute · 200 OK · Bank Synced' },
@@ -3155,27 +3368,6 @@
             if (tagEl) tagEl.textContent = nf.tag;
             if (outText) outText.innerHTML = nf.out;
             replayDir(chatCard, nf.dir);
-          }
-
-          if (activeServiceIndex === 4) {
-            const mIdx = simTick % motionScenes.length;
-            const ms = motionScenes[mIdx];
-            const mc = document.getElementById('motion-reel-caption');
-            const msub = document.getElementById('motion-reel-sub');
-            const mbadge = document.getElementById('motion-scene-badge');
-            const mbg = document.getElementById('motion-bg-img');
-            const mSlide = document.getElementById('motion-slide-content');
-            const mt = document.getElementById('motion-timecode');
-            if (mc) mc.textContent = ms.cap;
-            if (msub) msub.textContent = ms.sub;
-            if (mbadge) mbadge.textContent = ms.badge;
-            if (mbg) mbg.src = ms.img;
-            replayDir(mSlide, ms.dir);
-            if (mt) {
-              const sec = (simTick * 6) % 30;
-              const frm = (simTick * 19) % 60;
-              mt.textContent = '00:' + String(sec).padStart(2, '0') + ':' + String(frm).padStart(2, '0');
-            }
           }
 
           if (activeServiceIndex === 5) {

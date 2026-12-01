@@ -3,166 +3,221 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Automation & Workflow Engineering | RanSovie IT Agency</title>
-  <meta name="description" content="Automate business operations with custom AI agents, LLM workflows, CRM integrations, and intelligent process automation by RanSovie IT Agency." />
+  <title>AI Automation, Custom Agents &amp; n8n Workflows | RanSovie IT Agency</title>
+  <meta name="description" content="Automate repetitive business workflows with RanSovie's AI Automation studio: bottleneck audits, n8n pipelines, custom RAG AI agents, WhatsApp/CRM sync, and fail-safe monitoring." />
+  <link rel="canonical" href="https://ransovieitagency.com/ai-automation" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ransovieitagency.com/ai-automation" />
-  <meta property="og:title" content="AI Automation & Workflow Engineering | RanSovie IT Agency" />
-  <meta property="og:description" content="Automate business operations with custom AI agents, LLM workflows, CRM integrations, and intelligent process automation by RanSovie IT Agency." />
+  <meta property="og:title" content="AI Automation, Custom Agents &amp; n8n Workflows | RanSovie IT Agency" />
+  <meta property="og:description" content="Cut manual repetitive tasks by up to 80% with custom LLM support agents, n8n pipelines, and omnichannel CRM &amp; WhatsApp automation." />
   <meta property="og:image" content="https://ransovieitagency.com/images/ransovie-logo.svg" />
 
   <!-- Favicon Suite -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/studio-theme.css?v=20261201-5" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brandNavyDark: '#0B1120',
-            brandNavyCard: '#111827',
-            brandGold: '#D4AF37',
-            brandRed: '#EF4444',
-            brandBlack: '#000000',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <style id="ransovie-core-styles">
+    :root { --rs-white:#FFFFFF; --rs-gray:#F6F6F6; --rs-ink:#0B1222; --rs-ink-muted:#475569; --rs-navy:#0B1528; --rs-navy-card:#111C32; --rs-navy-border:#1E2E4A; --rs-gold:#D4AF37; --rs-gold-bright:#EAB308; --rs-sapphire:#2563EB; }
+    body { font-family:'DM Sans',system-ui,-apple-system,sans-serif; color:var(--rs-ink); background-color:var(--rs-white); }
+    h1,h2,h3,h4,.font-display { font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; text-wrap:balance; }
+    .font-mono-tabular { font-family:'JetBrains Mono','Plus Jakarta Sans',monospace !important; font-variant-numeric:tabular-nums !important; }
+    .nav-link { position:relative; transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s ease; display:inline-block; white-space:nowrap; }
+    .nav-link:hover { transform:translateY(-1px); }
+    .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-4px; left:0; background:linear-gradient(90deg,#D4AF37,#EAB308); transition:width .22s cubic-bezier(.16,1,.3,1); }
+    .nav-link:hover::after,.nav-link.active::after { width:100%; }
+    .nav-link.active { color:#D4AF37 !important; font-weight:700; }
 
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .card-hover:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
-      border-color: #D4AF37;
+    .rs-btn-gradient { background:linear-gradient(115deg,#C89D28 0%,#E8C96B 36%,#D4AF37 68%,#E8C96B 100%); background-size:240% 100%; color:#0B1222 !important; font-weight:800; border:1px solid rgba(11,21,40,.14); box-shadow:0 10px 24px -10px rgba(180,126,18,.48); transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,filter .22s ease,background-position .45s ease; perspective:900px; }
+    .rs-btn-gradient > span,.rs-btn-gradient > i { display:inline-block; transform-origin:center center; transform-style:preserve-3d; backface-visibility:visible; will-change:transform; }
+    .rs-btn-gradient:hover { transform:translateY(-2px); background-position:100% 50%; box-shadow:0 14px 30px -10px rgba(180,126,18,.62); filter:brightness(1.03); }
+    .rs-btn-gradient:hover > span { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1); }
+    .rs-btn-gradient:hover > i { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1) .05s; }
+    .rs-btn-gradient i { color:#0B1222 !important; }
+    @keyframes rsBtnTextFlipStand { 0%{transform:rotateX(0deg) translateY(0);} 50%{transform:rotateX(180deg) translateY(-1px);} 100%{transform:rotateX(360deg) translateY(0);} }
+
+    .rs-photo-drift { animation:rsPhotoDrift 10s ease-in-out infinite alternate; will-change:transform; }
+    @keyframes rsPhotoDrift { 0%{transform:scale(1) translate3d(0,0,0);} 100%{transform:scale(1.06) translate3d(-.8%,-.8%,0);} }
+    .rs-foil-card { position:relative; overflow:hidden; }
+    .rs-foil-card::after { content:''; position:absolute; inset:-40% auto -40% -65%; width:52%; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.18) 48%,rgba(6,182,212,.34) 52%,transparent 80%); transform:skewX(-18deg); animation:rsFoilSheen 3.5s ease-in-out infinite; pointer-events:none; }
+    @keyframes rsFoilSheen { 0%{left:-65%;} 48%{left:135%;} 100%{left:135%;} }
+    .rs-flow-wire { stroke-dasharray:6 5; animation:rsWireFlow 1.4s linear infinite; }
+    @keyframes rsWireFlow { from{stroke-dashoffset:22;} to{stroke-dashoffset:0;} }
+    .rs-packet-dot { animation:rsPacketGlide 2s linear infinite; }
+    @keyframes rsPacketGlide { 0%{left:8%;opacity:0;} 15%{opacity:1;} 85%{opacity:1;} 100%{left:88%;opacity:0;} }
+    .rs-mini-float { animation:rsMiniFloat 4.4s ease-in-out infinite; }
+    @keyframes rsMiniFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+    .rs-export-ticker { display:flex; gap:.85rem; width:max-content; animation:rsExportTicker 11s linear infinite; }
+    @keyframes rsExportTicker { 0%{transform:translateX(0%);} 100%{transform:translateX(-50%);} }
+
+    .rs-sticker-slot { will-change:transform; opacity:1; }
+    .rs-sticker-card {
+      position:relative; display:flex; flex-direction:column; height:100%; background:#FFFFFF;
+      border:1px solid #E2E8F0; border-radius:10px; overflow:hidden; min-height:492px;
+      box-shadow:0 12px 26px -18px rgba(11,21,40,0.14);
+      transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .25s ease,box-shadow .28s ease;
+      cursor:pointer;
     }
-    .nav-link {
-      position: relative;
-      transition: transform 0.2s ease, color 0.2s ease;
-      display: inline-block;
+    .rs-sticker-card:hover { transform:translate3d(0,-6px,0); border-color:#0891B2; box-shadow:0 22px 42px -18px rgba(8,145,178,0.22); }
+    .rs-sticker-visual { position:relative; height:252px; overflow:hidden; background:#EEF2F7; flex-shrink:0; }
+    @media (min-width:640px) {
+      .rs-sticker-slot[data-slot-index="0"] .rs-sticker-card,
+      .rs-sticker-slot[data-slot-index="2"] .rs-sticker-card,
+      .rs-sticker-slot[data-slot-index="4"] .rs-sticker-card { flex-direction:column-reverse; }
+      .rs-sticker-slot[data-slot-index="0"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="2"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="4"] .rs-sticker-visual { border-top:1px solid #E2E8F0; }
+      .rs-sticker-slot[data-slot-index="1"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="3"] .rs-sticker-visual { border-bottom:1px solid #E2E8F0; }
     }
-    .nav-link:hover { transform: translateY(-2px); }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: -4px;
-      left: 0;
-      background-color: #D4AF37;
-      transition: width 0.25s ease;
+    @media (min-width:1024px) {
+      .rs-sticker-slot[data-slot-index="1"],
+      .rs-sticker-slot[data-slot-index="3"] { padding-top:28px; }
+      .rs-sticker-slot[data-slot-index="2"] { padding-top:14px; }
     }
-    .nav-link:hover::after,
-    .nav-link.active::after { width: 100%; }
-    .nav-link.active { color: #D4AF37 !important; font-weight: 700; }
+    .rs-modal-sheet { animation:rsModalOpen .34s cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes rsModalOpen { from{opacity:0;transform:translate3d(0,26px,0) scale(0.95);} to{opacity:1;transform:translate3d(0,0,0) scale(1);} }
+
+    @media (max-width:1023px) {
+      .rs-sticker-slot.is-down { transform:translate3d(0,44px,0) scale(0.95); opacity:.35; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
+      .rs-sticker-slot.is-up-spring { animation:rsMobileSpringStand .78s cubic-bezier(.22,1,.36,1) forwards; }
+    }
+    @keyframes rsMobileSpringStand { 0%{transform:translate3d(0,44px,0) scale(0.95);opacity:.35;} 100%{transform:translate3d(0,0,0) scale(1);opacity:1;} }
+    @media (prefers-reduced-motion:reduce) {
+      .rs-btn-gradient,.rs-photo-drift,.rs-foil-card::after,.rs-flow-wire,.rs-packet-dot,.rs-mini-float,.rs-export-ticker { animation:none !important; }
+      .rs-sticker-slot { transform:none !important; }
+    }
   </style>
 
-  <!-- Immediate Theme Initializer -->
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "AI Automation, Custom Agents & Workflow Engineering",
+    "provider": {
+      "@type": "Organization",
+      "name": "RanSovie IT Agency & Technology",
+      "url": "https://ransovieitagency.com"
+    },
+    "serviceType": "n8n Automation, Custom AI Chatbots, WhatsApp Cloud API, RAG Knowledge Agents, CRM Sync",
+    "url": "https://ransovieitagency.com/ai-automation"
+  }
+  </script>
+
   <script>
     document.documentElement.classList.remove('dark');
     localStorage.theme = 'light';
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/studio-theme.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavyDark: '#0B1528',
+            brandNavyCard: '#111C32',
+            brandGold: '#D4AF37',
+            brandGoldHover: '#EAB308',
+            brandSapphire: '#2563EB',
+            brandInk: '#0B1222',
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body class="bg-white text-gray-900 transition-colors duration-300 antialiased overflow-x-hidden">
+<body data-rs-service="ai" class="bg-white text-[#0B1222] antialiased overflow-x-clip selection:bg-cyan-500/20 selection:text-[#0B1528]">
 
-  <!-- Navigation Bar -->
-  <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 shadow-md border-b border-[#1E2E4A] transition-colors duration-300">
-    <div class="w-full px-4 sm:px-6 lg:px-8">
+  <!-- Midnight Navy Navigation Bar -->
+  <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 border-b border-[#1E2E4A] shadow-sm transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
-        <!-- Logo -->
-        <a href="/" class="flex items-center gap-3 group">
-          <div class="relative w-11 h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+        <a href="/" class="flex items-center gap-3 group shrink-0">
+          <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
             <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.45)]" />
           </div>
           <div class="flex flex-col">
-            <span class="font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
-            <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency & Technology</span>
+            <span class="font-display font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
+            <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency &amp; Technology</span>
           </div>
         </a>
 
-        <!-- Desktop Links -->
         <div class="hidden lg:flex items-center space-x-7">
-          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Home</a>
+          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Home</a>
 
-          <!-- Services Dropdown -->
           <div class="relative group" id="services-nav-group">
-            <a href="/services" class="nav-link active text-brandGold font-bold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4">
+            <a href="/services" class="nav-link active text-brandGold font-bold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4 whitespace-nowrap">
               <span>Services</span>
-              <i class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-brandGold"></i>
+              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-brandGold"></i>
             </a>
 
-            <!-- Clean Dropdown Menu -->
-            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-72 bg-[#0B1528] border border-[#1E2E4A] rounded-2xl shadow-2xl p-3 z-50">
-              <div class="space-y-1.5">
-                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-red-500/15 text-brandRed flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandRed group-hover/item:text-white transition-colors">
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-72 bg-[#0B1528] border border-[#1E2E4A] rounded-xl shadow-2xl p-3 z-50">
+              <div class="space-y-1">
+                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-[#2563EB]/15 text-blue-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-[#2563EB] group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-code"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-brandRed transition-colors">Web Development</div>
-                    <div class="text-[11px] text-slate-400">Custom Apps & Systems</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-blue-400 transition-colors">Web Development</div>
+                    <div class="text-[11px] text-slate-400">Custom Apps &amp; Systems</div>
                   </div>
                 </a>
 
-                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
+                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
                   <div class="w-9 h-9 rounded-lg bg-yellow-500/15 text-brandGold flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandGold group-hover/item:text-brandNavyDark transition-colors">
                     <i class="fa-solid fa-pen-nib"></i>
                   </div>
                   <div>
                     <div class="text-sm font-bold text-white group-hover/item:text-brandGold transition-colors">Graphic Design</div>
-                    <div class="text-[11px] text-slate-400">Brand Identity & UI/UX</div>
+                    <div class="text-[11px] text-slate-400">Brand Identity &amp; UI/UX</div>
                   </div>
                 </a>
 
-                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-green-500/15 text-green-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-green-500 group-hover/item:text-white transition-colors">
+                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-emerald-500 group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-chart-line"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-green-400 transition-colors">Digital Marketing</div>
-                    <div class="text-[11px] text-slate-400">SEO, Ads & Growth</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-emerald-400 transition-colors">Digital Marketing</div>
+                    <div class="text-[11px] text-slate-400">SEO, Ads &amp; Growth</div>
                   </div>
                 </a>
 
-                <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-cyan-500 group-hover/item:text-white transition-colors">
+                <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-cyan-500 text-white flex items-center justify-center text-sm shrink-0">
                     <i class="fa-solid fa-robot"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-cyan-400 transition-colors">AI Automation</div>
-                    <div class="text-[11px] text-slate-400">Workflows, Agents & Bots</div>
+                    <div class="text-sm font-bold text-cyan-400">AI Automation</div>
+                    <div class="text-[11px] text-slate-300">Workflows, Agents &amp; Bots</div>
                   </div>
                 </a>
 
-                <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-purple-500 group-hover/item:text-white transition-colors">
+                <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-indigo-500 group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-film"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-purple-400 transition-colors">Motion Graphics</div>
-                    <div class="text-[11px] text-slate-400">2D/3D Animation & Reels</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-indigo-400 transition-colors">Motion Graphics</div>
+                    <div class="text-[11px] text-slate-400">2D/3D Animation &amp; Reels</div>
                   </div>
                 </a>
               </div>
@@ -176,69 +231,54 @@
             </div>
           </div>
 
-          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Portfolio</a>
-          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Pricing</a>
-          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">About Us</a>
-          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Contact Us</a>
-          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Blog</a>
+          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Portfolio</a>
+          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Pricing</a>
+          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">About Us</a>
+          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Contact Us</a>
+          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Blog</a>
         </div>
 
-        <!-- Actions -->
-        <div class="hidden lg:flex items-center space-x-3">
-          <button id="search-modal-trigger" class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#1E2E4A] bg-[#111C32] hover:border-brandGold hover:text-brandGold text-xs font-semibold text-slate-200 transition shadow-sm group cursor-pointer" title="Search RanSovie & Leadership (Ctrl+K)">
-            <i class="fa-solid fa-magnifying-glass text-brandGold group-hover:scale-110 transition-transform"></i>
+        <div class="hidden lg:flex items-center space-x-3 shrink-0">
+          <button id="search-modal-trigger" type="button" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#1E2E4A] bg-[#111C32] hover:border-brandGold hover:text-brandGold text-xs font-semibold text-slate-200 transition cursor-pointer" title="Search RanSovie &amp; Leadership (Ctrl+K)">
+            <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
             <span class="search-btn-label">Search...</span>
             <kbd class="text-[10px] bg-[#0B1528] text-slate-400 px-1.5 py-0.5 rounded border border-[#1E2E4A] font-mono">⌘K</kbd>
           </button>
 
-          <button id="lang-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#1E2E4A] bg-[#111C32] text-xs font-bold transition-all shadow-sm hover:border-brandGold focus:outline-none" title="Switch Language / ভাষা পরিবর্তন (EN / BN)">
-            <i class="fa-solid fa-globe text-[11px] text-brandGold"></i>
-            <span id="lang-badge-en" class="text-brandGold font-black">EN</span>
-            <span class="text-slate-500 text-[10px]">/</span>
-            <span id="lang-badge-bn" class="text-slate-400 font-medium">BN</span>
-          </button>
-
-          <a href="/contact.html?type=quote" class="bg-brandGold hover:bg-yellow-400 text-brandNavyDark font-extrabold px-5 py-2.5 rounded-lg text-sm transition shadow-lg shadow-brandGold/20 flex items-center gap-2">
-            Request a Quote
+          <a href="/contact.html?type=quote&amp;service=AI+Automation" class="rs-btn-gradient px-5 py-2.5 rounded-lg text-sm whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>Request a Quote</span>
           </a>
         </div>
 
-        <!-- Mobile Menu Toggle -->
         <div class="lg:hidden flex items-center gap-2">
-          <button id="search-modal-trigger-mobile" class="w-9 h-9 rounded-full border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
+          <button id="search-modal-trigger-mobile" type="button" class="w-9 h-9 rounded-lg border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
             <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
           </button>
-          <button id="lang-toggle-mobile-header" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[#1E2E4A] bg-[#111C32] text-xs font-bold hover:text-brandGold transition-colors text-slate-200" title="Switch Language (EN / BN)">
-            <span id="lang-badge-en-mobile" class="text-brandGold font-black">EN</span>
-            <span class="text-slate-500 text-[10px]">/</span>
-            <span id="lang-badge-bn-mobile" class="text-slate-400 font-medium">BN</span>
-          </button>
-          <button id="mobile-menu-btn" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors">
+          <button id="mobile-menu-btn" type="button" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors" aria-label="Toggle Menu">
             <i class="fa-solid fa-bars"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Menu Dropdown -->
     <div id="mobile-menu" class="hidden lg:hidden bg-[#0B1528] border-b border-[#1E2E4A] shadow-2xl px-4 py-6 space-y-3 transition-all">
       <div class="px-2 pb-2">
-        <button id="search-modal-trigger-drawer" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#111C32] hover:bg-[#162544] border border-[#1E2E4A] rounded-xl text-xs font-semibold text-slate-200 transition">
+        <button id="search-modal-trigger-drawer" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#111C32] hover:bg-[#162544] border border-[#1E2E4A] rounded-lg text-xs font-semibold text-slate-200 transition">
           <span class="flex items-center gap-2">
             <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
-            <span>Search Agency & Leadership...</span>
+            <span>Search Agency &amp; Leadership...</span>
           </span>
           <span class="text-[10px] bg-[#0B1528] px-2 py-0.5 rounded border border-[#1E2E4A] font-mono text-slate-400">⌘K</span>
         </button>
       </div>
-      <a href="/" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold rounded-lg hover:bg-white/5">Home</a>
+      <a href="/" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Home</a>
       <div class="px-4 py-2">
         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Services</span>
-        <div class="mt-2 space-y-1 pl-2 border-l-2 border-brandGold/40">
+        <div class="mt-2 space-y-1 pl-3 border-l border-[#1E2E4A]">
           <a href="/web-development" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Web Development</a>
           <a href="/graphic-design" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Graphic Design</a>
           <a href="/digital-marketing" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Digital Marketing</a>
-          <a href="/ai-automation" class="block py-1 text-sm text-brandGold font-semibold">AI Automation</a>
+          <a href="/ai-automation" class="block py-1 text-sm text-cyan-400 font-bold">AI Automation</a>
           <a href="/motion-graphics" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Motion Graphics</a>
           <a href="/services" class="block py-1 text-xs text-brandGold font-semibold">View All Services →</a>
         </div>
@@ -248,197 +288,367 @@
       <a href="/about" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">About Us</a>
       <a href="/contact" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Contact Us</a>
       <a href="/blog" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Blog</a>
-      <div class="pt-3 border-t border-[#1E2E4A] flex items-center justify-between px-4">
-        <button id="lang-toggle-mobile" class="flex items-center gap-2 text-sm font-semibold text-slate-200 hover:text-brandGold">
-          <i class="fa-solid fa-globe text-brandGold"></i>
-          <span>Language:</span>
-          <span id="lang-badge-drawer" class="font-bold text-brandGold">EN / BN</span>
-        </button>
-        <a href="/contact.html?type=quote" class="bg-brandGold text-brandNavyDark font-bold px-4 py-2 rounded text-xs shadow">Request Quote</a>
+      <div class="pt-3 border-t border-[#1E2E4A] px-4">
+        <a href="/contact.html?type=quote&amp;service=AI+Automation" class="rs-btn-gradient w-full justify-center inline-flex items-center px-4 py-2.5 rounded-lg text-xs">Request Quote</a>
       </div>
     </div>
   </nav>
 
-  <!-- Main Content: AI Automation Dedicated Page -->
-  <section class="py-24 px-4 sm:px-6 lg:px-8 relative z-10 bg-white min-h-screen pt-32">
-    <div class="max-w-7xl mx-auto">
+  <main>
+    <!-- Section 1: Clean AI Automation Hero -->
+    <section class="border-b border-slate-200 bg-[#F5FBFD] pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Breadcrumb -->
-      <div class="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-8">
-        <a href="/" class="hover:text-brandGold"><span class="lang-text" data-en="Home" data-bn="হোম">Home</span></a>
-        <span>/</span>
-        <a href="/services" class="hover:text-brandGold"><span class="lang-text" data-en="Services" data-bn="সার্ভিসসমূহ">Services</span></a>
-        <span>/</span>
-        <span class="text-cyan-700 font-bold"><span class="lang-text" data-en="AI Automation" data-bn="এআই অটোমেশন">AI Automation</span></span>
-      </div>
-
-      <!-- Hero Section -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 text-cyan-700 text-xs font-bold uppercase tracking-wider mb-6 border border-cyan-500/20">
-            <i class="fa-solid fa-robot"></i>
-            <span class="lang-text" data-en="Intelligent Automation Practice" data-bn="ইন্টেলিজেন্ট অটোমেশন প্র্যাকটিস">Intelligent Automation Practice</span>
-          </div>
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight text-[#0B1528]">
-            <span class="lang-text" data-en="AI Automation &" data-bn="এআই অটোমেশন এবং">AI Automation &amp;</span> <br/>
-            <span class="text-cyan-600"><span class="lang-text" data-en="Autonomous Workflows" data-bn="স্মার্ট ওয়ার্কফ্লো">Autonomous Workflows</span></span>
-          </h1>
-          <p class="text-base sm:text-lg text-gray-600 leading-relaxed font-medium mb-8">
-            <span class="lang-text" data-en="Eliminate repetitive manual tasks and scale customer response speed with custom AI agents, automated CRM pipelines, and end-to-end API workflow orchestration." data-bn="কাস্টম এআই এজেন্ট, অটোমেটেড সিআরএম পাইপলাইন এবং এপিআই ওয়ার্কফ্লো অটোমেশনের মাধ্যমে সময় বাঁচান ও ব্যবসার গতি বহুগুণ বাড়ান।">Eliminate repetitive manual tasks and scale customer response speed with custom AI agents, automated CRM pipelines, and end-to-end API workflow orchestration.</span>
-          </p>
-          <div class="flex flex-wrap gap-4 items-center">
-            <a href="/contact.html?type=quote&service=AI+Automation" class="px-8 py-4 bg-[#0B1528] hover:bg-[#162544] text-white rounded-xl font-bold text-sm sm:text-base transition-all shadow-xl">
-              <span class="lang-text" data-en="Automate Your Workflow" data-bn="অটোমেশন শুরু করুন">Automate Your Workflow</span>
-            </a>
-            <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20discuss%20AI%20Automation%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-[#16A34A] hover:bg-[#15803D] text-white rounded-xl font-bold text-sm sm:text-base transition-all shadow-md inline-flex items-center gap-2">
-              <i class="fa-brands fa-whatsapp text-lg"></i>
-              <span class="lang-text" data-en="WhatsApp" data-bn="হোয়াটসঅ্যাপ">WhatsApp</span>
-            </a>
-          </div>
+        <!-- Top-Left Back Button + Breadcrumb -->
+        <div class="flex flex-wrap items-center gap-3.5 mb-8">
+          <button type="button" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white hover:border-[#0891B2] hover:text-[#0891B2] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
+            <i class="fa-solid fa-arrow-left text-[11px]"></i>
+            <span data-srv-i18n="backBtn">Back</span>
+          </button>
+          <span class="text-slate-300" aria-hidden="true">|</span>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <a href="/" class="hover:text-[#0891B2] transition-colors" data-srv-i18n="navHome">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/services" class="hover:text-[#0891B2] transition-colors" data-srv-i18n="navServices">Services</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#0B1222] font-semibold" data-srv-i18n="breadcrumb">AI Automation</span>
+          </nav>
         </div>
 
-        <div class="lg:col-span-5">
-          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 shadow-xl">
-            <h3 class="text-lg font-bold text-[#0B1528] mb-4 flex items-center gap-2">
-              <i class="fa-solid fa-microchip text-cyan-600"></i>
-              <span class="lang-text" data-en="Automation Benchmarks" data-bn="অটোমেশন ফলাফল">Automation Benchmarks</span>
-            </h3>
-            <div class="space-y-3 text-sm">
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
-                <span class="font-medium text-slate-700"><span class="lang-text" data-en="Manual Work Reduction" data-bn="ম্যানুয়াল কাজ হ্রাস">Manual Work Reduction</span></span>
-                <span class="font-bold text-cyan-700 tabular-nums">Up to 80%</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
-                <span class="font-medium text-slate-700"><span class="lang-text" data-en="AI Agent Response" data-bn="এআই এজেন্ট রেসপন্স">AI Agent Response</span></span>
-                <span class="font-bold text-emerald-700 tabular-nums">&lt; 2 Seconds</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
-                <span class="font-medium text-slate-700"><span class="lang-text" data-en="Availability" data-bn="সচল থাকার সময়">Availability</span></span>
-                <span class="font-bold text-brandGold tabular-nums">24/7 Autonomous</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
-                <span class="font-medium text-slate-700"><span class="lang-text" data-en="Data Privacy" data-bn="ডেটা নিরাপত্তা">Data Privacy</span></span>
-                <span class="font-bold text-[#0B1528]">Isolated API Keys</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <p class="text-xs font-semibold tracking-wide text-[#0E7490] mb-3" data-srv-i18n="heroKicker">
+              Autonomous Workflows &amp; Intelligent Agents
+            </p>
+            <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-srv-i18n="heroTitle">
+              AI Automation &amp; <br class="hidden sm:inline" />Autonomous Workflows
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8" data-srv-i18n="heroDesc">
+              Eliminate repetitive data entry, missed WhatsApp inquiries, and slow invoicing with self-hosted n8n pipelines, RAG-trained AI agents, and seamless CRM orchestration running 24/7.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="/contact.html?type=quote&amp;service=AI+Automation" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span data-srv-i18n="heroCtaPrimary">Book Automation Audit</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+              <a href="#service-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white hover:border-[#0891B2] text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span data-srv-i18n="heroCtaSecondary">Explore AI Architecture</span>
+                <i class="fa-solid fa-arrow-down text-xs text-[#0891B2]"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="h-full min-h-[290px] sm:min-h-[340px] rounded-[10px] overflow-hidden border border-slate-200 bg-[#0B1528] rs-foil-card relative flex items-end">
+              <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="RanSovie AI workflow orchestration node map and smart agent routing" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover rs-photo-drift" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B1528]/90 via-[#0B1528]/25 to-transparent pointer-events-none"></div>
+              <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-xs font-medium text-cyan-300 mb-1" data-srv-i18n="heroMediaMeta">24/7 Operations · n8n &amp; LLMs</p>
+                  <p class="font-display text-lg font-bold text-white leading-snug" data-srv-i18n="heroMediaTitle">Custom AI Agents &amp; CRM Sync</p>
+                </div>
+                <span class="font-mono-tabular text-xs font-semibold text-white/95 whitespace-nowrap shrink-0">&lt; 2s Reply</span>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Capabilities Grid -->
-      <div class="mb-20">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B1528] mb-8 text-center sm:text-left">
-          <span class="lang-text" data-en="AI Automation Capabilities" data-bn="এআই অটোমেশন সেবাসমূহ">AI Automation Capabilities</span>
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Section 2: Bidirectional Smooth Scroll-Choreographed Alternating Vertical Cards -->
+    <section id="service-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 lg:min-h-[162vh]">
+      <div id="service-stickers-sticky" class="lg:sticky lg:top-20 lg:overflow-visible pt-10 pb-12 sm:pt-12 sm:pb-14">
+        <div class="max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
 
-          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 card-hover transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-700 flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-comments"></i>
-            </div>
-            <h3 class="text-lg font-bold text-[#0B1528] mb-2"><span class="lang-text" data-en="Custom AI Support Agents" data-bn="কাস্টম এআই সাপোর্ট এজেন্ট">Custom AI Support Agents</span></h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              <span class="lang-text" data-en="Trained on your business knowledge base to qualify leads, answer FAQs, and book appointments across web and WhatsApp." data-bn="আপনার ব্যবসার তথ্য দিয়ে তৈরি স্মার্ট চ্যাটবট যা ওয়েব ও হোয়াটসঅ্যাপে লিড সংগ্রহ ও কাস্টমার সাপোর্ট দেয়।">Trained on your business knowledge base to qualify leads, answer FAQs, and book appointments across web and WhatsApp.</span>
+          <div class="mb-7 max-w-2xl">
+            <p class="text-xs font-semibold text-[#0E7490] mb-1.5" data-srv-i18n="stickersKicker">
+              Intelligent Automation Pipeline
             </p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight" data-srv-i18n="stickersHeading">
+              How We Engineer Autonomous Business Workflows
+            </h2>
           </div>
 
-          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 card-hover transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-700 flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-diagram-project"></i>
-            </div>
-            <h3 class="text-lg font-bold text-[#0B1528] mb-2"><span class="lang-text" data-en="Workflow Orchestration" data-bn="ওয়ার্কফ্লো অর্কেস্ট্রেশন">Workflow Orchestration</span></h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              <span class="lang-text" data-en="Multi-step pipelines connecting forms, Google Sheets, Slack, email, and payment webhooks without manual entry." data-bn="ফর্ম, গুগল শিট, ইমেইল এবং পেমেন্ট সিস্টেমকে স্বয়ংক্রিয়ভাবে সংযুক্ত করার সম্পূর্ণ পাইপলাইন।">Multi-step pipelines connecting forms, Google Sheets, Slack, email, and payment webhooks without manual entry.</span>
-            </p>
-          </div>
+          <div id="stickers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
 
-          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 card-hover transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-700 flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-database"></i>
-            </div>
-            <h3 class="text-lg font-bold text-[#0B1528] mb-2"><span class="lang-text" data-en="CRM & Lead Pipelines" data-bn="সিআরএম ও লিড অটোমেশন">CRM &amp; Lead Pipelines</span></h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              <span class="lang-text" data-en="Automated lead scoring, follow-up sequences, invoice triggers, and client onboarding notifications." data-bn="অটোমেটিক লিড স্কোরিং, ফলো-আপ মেসেজ, ইনভয়েস জেনারেটর এবং ক্লায়েন্ট অনবোর্ডিং।">Automated lead scoring, follow-up sequences, invoice triggers, and client onboarding notifications.</span>
-            </p>
-          </div>
+            <!-- Sticker 1: Process Audit & Bottleneck Map -->
+            <div class="rs-sticker-slot" data-slot-index="0">
+              <article class="rs-sticker-card" data-sticker-open="0" tabindex="0" role="button" aria-label="Open Process Audit details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="Process bottleneck discovery and API workflow map" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-80" />
+                </div>
 
-          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 card-hover transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-700 flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-file-lines"></i>
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 01</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s1Title">
+                      Process Audit &amp; Map
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s1Desc">
+                      We shadow your daily lead follow-ups, PDF invoicing, order confirmations, and team handoffs to pinpoint repetitive bottlenecks and calculate exact automation ROI upfront.
+                    </p>
+                  </div>
+                </div>
+              </article>
             </div>
-            <h3 class="text-lg font-bold text-[#0B1528] mb-2"><span class="lang-text" data-en="Document & Data Parsing" data-bn="ডকুমেন্ট ও ডেটা প্রসেসিং">Document &amp; Data Parsing</span></h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              <span class="lang-text" data-en="Extract structured data from PDFs, invoices, and orders directly into your ERP or accounting database." data-bn="পিডিএফ, ইনভয়েস ও অর্ডার থেকে স্বয়ংক্রিয়ভাবে তথ্য সংগ্রহ করে ডাটাবেজে সংরক্ষণ।">Extract structured data from PDFs, invoices, and orders directly into your ERP or accounting database.</span>
-            </p>
-          </div>
 
+            <!-- Sticker 2: n8n Workflow Orchestration -->
+            <div class="rs-sticker-slot" data-slot-index="1">
+              <article class="rs-sticker-card" data-sticker-open="1" tabindex="0" role="button" aria-label="Open n8n Workflow Design details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="Self-hosted n8n pipeline nodes" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 02</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s2Title">
+                      n8n Workflow Design
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s2Desc">
+                      Connects your website forms, Stripe/bKash webhooks, Google Sheets, Slack alerts, and accounting tools on dedicated self-hosted n8n servers without expensive per-task fees.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticker 3: Custom AI Knowledge Agents -->
+            <div class="rs-sticker-slot" data-slot-index="2">
+              <article class="rs-sticker-card" data-sticker-open="2" tabindex="0" role="button" aria-label="Open Custom AI Agents details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/agency_ai_bot_1788767714190.jpg" alt="Custom trained AI assistant and RAG retrieval system" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-65" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 03</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s3Title">
+                      Custom AI Agents
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s3Desc">
+                      Trains Gemini and OpenAI agents specifically on your catalog, PDFs, pricing rules, and policies using RAG retrieval—qualifying prospects and answering bilingual questions instantly.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticker 4: Omnichannel WhatsApp & CRM Sync -->
+            <div class="rs-sticker-slot" data-slot-index="3">
+              <article class="rs-sticker-card" data-sticker-open="3" tabindex="0" role="button" aria-label="Open WhatsApp and CRM Sync details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="WhatsApp Cloud API and CRM automated follow-up" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55 rs-photo-drift" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 04</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s4Title">
+                      CRM &amp; WhatsApp Sync
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s4Desc">
+                      Bridges official WhatsApp Business Cloud API, web chat, Instagram DMs, and your CRM database—automatically tagging hot leads, sending quotes, and triggering PDF invoices.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticker 5: Guardrails & Monitoring -->
+            <div class="rs-sticker-slot" data-slot-index="4">
+              <article class="rs-sticker-card" data-sticker-open="4" tabindex="0" role="button" aria-label="Open Guardrails and Monitoring details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/hero_agency_tech_1788153476741.jpg" alt="AI automation guardrails and retry monitoring" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55 rs-photo-drift" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 05</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s5Title">
+                      Guardrails &amp; Monitoring
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s5Desc">
+                      Protects every workflow with rate limits, fallback human-agent escalation, isolated API key encryption, automatic error retries, and instant health alerts so nothing drops silently.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Tooling -->
-      <div class="mb-20 p-8 sm:p-10 rounded-3xl bg-slate-50 border border-slate-200">
-        <h3 class="text-xl font-bold text-[#0B1528] mb-6"><span class="lang-text" data-en="Automation Stack & Platforms" data-bn="অটোমেশন টেকনোলজি ও টুলস">Automation Stack &amp; Platforms</span></h3>
-        <div class="flex flex-wrap gap-3">
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">Gemini / OpenAI APIs</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">n8n Self-Hosted</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">Make &amp; Zapier</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">Python &amp; Node.js</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">WhatsApp Cloud API</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">Vector Search / RAG</span>
+    <!-- Section 3: AI Automation Specifications Table -->
+    <section class="py-16 sm:py-20 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold text-[#0E7490] mb-2" data-srv-i18n="specsKicker">Automation Specifications</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-4" data-srv-i18n="specsHeading">
+              Private Infrastructure &amp; Predictable Reliability
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6" data-srv-i18n="specsDesc">
+              Your business documents and customer messages stay under your control—hosted cleanly on private n8n workflows and isolated model API keys.
+            </p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-700">
+              <span>Gemini &amp; OpenAI</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>n8n Self-Hosted</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>WhatsApp Cloud API</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Python &amp; Node.js</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>RAG Vector Search</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-[10px] border border-slate-200 overflow-hidden">
+            <div class="divide-y divide-slate-100">
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Repetitive Labor Reduction</div>
+                  <div class="text-xs text-slate-500">Automated lead intake, CRM updates, and invoice dispatch workflows</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0E7490] whitespace-nowrap">Up to 80% Faster</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">AI Customer Agent Latency</div>
+                  <div class="text-xs text-slate-500">Instant bilingual English &amp; Bengali replies grounded in your docs</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-emerald-700 whitespace-nowrap">&lt; 2 Seconds Avg.</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Data Privacy &amp; Key Isolation</div>
+                  <div class="text-xs text-slate-500">Dedicated enterprise API credentials with zero public training reuse</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">Isolated Client Keys</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Document &amp; Invoice Parsing</div>
+                  <div class="text-xs text-slate-500">Structured extraction from PDF receipts &amp; forms into ERP/Sheets</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">OCR + JSON Schema</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Full Workflow Ownership</div>
+                  <div class="text-xs text-slate-500">Exportable n8n blueprints, custom scripts &amp; admin documentation</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#2563EB] whitespace-nowrap">100% Client Owned</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
+  </main>
 
-      <!-- CTA -->
-      <div class="rounded-3xl bg-[#0B1528] text-white border border-[#1E2E4A] p-10 text-center shadow-xl">
-        <h3 class="text-2xl sm:text-3xl font-extrabold mb-4"><span class="lang-text" data-en="Ready to Automate Your Business Operations?" data-bn="আপনার ব্যবসার কাজগুলো অটোমেট করতে প্রস্তুত?">Ready to Automate Your Business Operations?</span></h3>
-        <p class="text-slate-300 max-w-xl mx-auto mb-8 text-sm sm:text-base">
-          <span class="lang-text" data-en="Tell us which repetitive processes slow your team down—we will architect an automation blueprint for you." data-bn="কোন কাজগুলোতে আপনার টিমের বেশি সময় ব্যয় হচ্ছে তা জানান—আমরা সমাধান তৈরি করে দেবো।">Tell us which repetitive processes slow your team down—we will architect an automation blueprint for you.</span>
-        </p>
-        <a href="/contact.html?type=quote&service=AI+Automation" class="px-8 py-4 bg-brandGold hover:bg-yellow-400 text-[#0B1528] font-bold rounded-xl shadow-lg transition-all inline-block">
-          <span class="lang-text" data-en="Book Automation Audit" data-bn="অটোমেশন কনসালটেশন নিন">Book Automation Audit</span>
-        </a>
+  <!-- Expanded Sticker Modal -->
+  <div id="sticker-detail-modal" class="hidden fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="modal-step-title">
+    <div id="sticker-modal-backdrop" class="fixed inset-0 bg-[#0B1528]/75 backdrop-blur-sm"></div>
+    <div class="fixed inset-0 overflow-y-auto p-4 sm:p-6 lg:p-10 flex items-center justify-center pointer-events-none">
+      <div id="sticker-modal-sheet" class="rs-modal-sheet pointer-events-auto relative w-full max-w-6xl bg-white border border-slate-200 rounded-[10px] shadow-2xl overflow-hidden my-auto">
+
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#F8FAFC]">
+          <span id="modal-step-kicker" class="text-xs font-semibold text-[#0E7490]">AI Automation Discipline</span>
+          <button id="sticker-modal-close" type="button" class="w-9 h-9 rounded-[8px] border border-slate-200 bg-white hover:border-[#0891B2] text-slate-700 hover:text-[#0891B2] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close detail view">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[420px] lg:min-h-[490px] bg-[#E9EEF5] border-r border-slate-200 overflow-hidden">
+            <img id="modal-step-image" src="/images/ai_workflow_studio_1796128122804.jpg" alt="AI automation discipline visual" referrerpolicy="no-referrer" class="sr-only" />
+            <div id="modal-reel-mount" class="absolute inset-0 z-10"></div>
+          </div>
+
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <h3 id="modal-step-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-3"></h3>
+              <p id="modal-step-summary" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5"></p>
+
+              <div class="mb-5 rounded-[8px] border border-cyan-200 bg-cyan-50/60 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span id="modal-step-spec-label" class="text-xs font-bold text-[#0E7490]">Automation Spec</span>
+                <span id="modal-step-spec-value" class="font-mono-tabular text-xs font-bold text-[#0B1222]"></span>
+              </div>
+
+              <div class="border-t border-slate-200 pt-5 space-y-4">
+                <div>
+                  <h4 id="modal-deliverables-heading" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">What Gets Automated Here</h4>
+                  <ul id="modal-step-bullets" class="space-y-2.5 text-sm text-[#0B1222]"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <button id="modal-prev-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#0891B2] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                  <span id="modal-prev-label">Previous</span>
+                </button>
+                <button id="modal-next-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#0891B2] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                  <span id="modal-next-label">Next</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+
+              <a href="/contact.html?type=quote&amp;service=AI+Automation" class="rs-btn-gradient px-6 py-2.5 rounded-[8px] text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap">
+                <span id="modal-cta-label">Book Automation Audit</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
-
     </div>
-  </section>
+  </div>
 
   <!-- Back to Top Button -->
-  <button id="btt-btn" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-gray-200 hover:border-brandGold text-gray-800 hover:text-brandGold rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
+  <button id="btt-btn" type="button" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-gray-200 hover:border-brandGold text-gray-800 hover:text-brandGold rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <!-- Comprehensive Footer -->
-  <footer class="bg-[#0B1528] text-white pt-24 border-t border-[#1E2E4A] overflow-hidden relative">
+  <!-- Unified Midnight Navy Footer -->
+  <footer class="bg-[#0B1528] text-white pt-20 border-t border-[#1E2E4A] overflow-hidden relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="bg-[#111C32] border border-[#1E2E4A] rounded-2xl p-8 md:p-14 mb-20 flex flex-col lg:flex-row items-center justify-between gap-10 relative overflow-hidden shadow-2xl">
-        <div class="absolute inset-0 bg-gradient-to-r from-brandGold/5 to-transparent pointer-events-none"></div>
+      <div class="bg-[#111C32] border border-[#1E2E4A] rounded-2xl p-8 md:p-12 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden shadow-xl">
         <div class="relative z-10 lg:w-1/2 text-center lg:text-left">
-          <h3 class="text-3xl md:text-4xl font-bold mb-4 text-white">Stay ahead of the curve.</h3>
-          <p class="text-slate-300 font-medium text-lg">Subscribe to our newsletter for the latest insights in strategy, tech, and design.</p>
+          <h3 class="font-display text-2xl md:text-3xl font-bold mb-3 text-white">Stay ahead of the curve.</h3>
+          <p class="text-slate-300 font-medium text-base">Subscribe to our newsletter for insights in brand architecture, engineering, and growth.</p>
         </div>
         <div class="relative z-10 lg:w-1/2 w-full">
-          <form onsubmit="event.preventDefault(); if(window.showSuccessToast){window.showSuccessToast({title:'Subscribed Successfully',message:'Thank you! Dispatches will be sent to '+(this.email?this.email.value:'your email')+'.',type:'general'});} this.reset();" class="flex flex-col sm:flex-row gap-3">
-            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-4 text-white outline-none transition-colors font-medium placeholder-slate-400">
-            <button type="submit" class="bg-brandRed hover:bg-red-600 text-white px-8 py-4 rounded-lg font-bold transition-colors shadow-lg shadow-brandRed/20 whitespace-nowrap">Subscribe Now</button>
+          <form id="footer-newsletter-form" class="flex flex-col sm:flex-row gap-3">
+            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-3.5 text-white outline-none transition-colors font-medium placeholder-slate-400" />
+            <button type="submit" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm whitespace-nowrap cursor-pointer">
+              <span>Subscribe Now</span>
+            </button>
           </form>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-14">
         <div class="lg:col-span-4">
-          <a href="/" class="flex items-center gap-3 mb-6 group">
-            <div class="relative w-12 h-12 flex items-center justify-center">
+          <a href="/" class="flex items-center gap-3 mb-5 group">
+            <div class="relative w-11 h-11 flex items-center justify-center">
               <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(212,175,55,0.4)]" />
             </div>
             <div class="flex flex-col">
-              <span class="font-bold text-2xl tracking-tight text-white leading-tight">RanSovie</span>
-              <span class="text-xs text-brandGold font-semibold uppercase tracking-widest">IT Agency & Technology</span>
+              <span class="font-display font-bold text-xl tracking-tight text-white leading-tight">RanSovie</span>
+              <span class="text-[10px] text-brandGold font-semibold uppercase tracking-widest">IT Agency &amp; Technology</span>
             </div>
           </a>
-          <p class="text-slate-300 mb-8 leading-relaxed font-medium pr-4">
-            Strategic Design, Advanced Tech & Targeted Growth. We partner with ambitious leaders to build exceptional digital experiences.
+          <p class="text-slate-300 mb-6 text-sm leading-relaxed font-medium pr-4">
+            Strategic Design, Advanced Tech &amp; Targeted Growth. We partner with ambitious leaders to build exceptional brand and software experiences.
           </p>
-          <div class="flex space-x-4">
+          <div class="flex space-x-3">
             <a href="mailto:ransovieiatechnologybd@gmail.com" aria-label="Email RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-envelope text-base"></i></a>
             <a href="https://wa.me/8809638661612" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-whatsapp text-lg"></i></a>
             <a href="/portfolio" aria-label="RanSovie Portfolio" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-briefcase text-base"></i></a>
@@ -447,56 +657,58 @@
         </div>
 
         <div class="lg:col-span-2 lg:col-start-6">
-          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Explore</h4>
-          <ul class="space-y-4 text-slate-300 font-medium">
-            <li><a href="/" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Home</a></li>
-            <li><a href="/services" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Services</a></li>
-            <li><a href="/about" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">About</a></li>
-            <li><a href="/portfolio" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Portfolio</a></li>
-            <li><a href="/blog" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Blog</a></li>
-            <li><a href="/contact" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Contact</a></li>
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Explore</h4>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li><a href="/" class="hover:text-brandGold transition-colors">Home</a></li>
+            <li><a href="/services" class="hover:text-brandGold transition-colors">Services</a></li>
+            <li><a href="/about" class="hover:text-brandGold transition-colors">About</a></li>
+            <li><a href="/portfolio" class="hover:text-brandGold transition-colors">Portfolio</a></li>
+            <li><a href="/pricing" class="hover:text-brandGold transition-colors">Pricing</a></li>
+            <li><a href="/blog" class="hover:text-brandGold transition-colors">Blog</a></li>
+            <li><a href="/contact" class="hover:text-brandGold transition-colors">Contact</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-2">
-          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Legal</h4>
-          <ul class="space-y-4 text-slate-300 font-medium">
-            <li><a href="/privacy" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Privacy Policy</a></li>
-            <li><a href="/terms" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Terms of Service</a></li>
-            <li><a href="/refund" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Refund Policy</a></li>
-            <li><a href="/cookie" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Cookie Policy</a></li>
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Legal</h4>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li><a href="/privacy" class="hover:text-brandGold transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms" class="hover:text-brandGold transition-colors">Terms of Service</a></li>
+            <li><a href="/refund" class="hover:text-brandGold transition-colors">Refund Policy</a></li>
+            <li><a href="/cookie" class="hover:text-brandGold transition-colors">Cookie Policy</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-3" id="contact">
-          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Get in Touch</h4>
-          <ul class="space-y-5 text-slate-300 mb-8 font-medium">
-            <li class="flex items-start gap-4">
-              <i class="fa-solid fa-location-dot mt-1 text-brandGold text-lg"></i>
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Get in Touch</h4>
+          <ul class="space-y-4 text-sm text-slate-300 mb-6 font-medium">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot mt-1 text-brandGold"></i>
               <span class="leading-relaxed">IMUM Madani Chattar, BGB Battalion-35, Pathalia, Jamalpur-2000.</span>
             </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-envelope text-brandGold text-lg"></i>
-              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-brandGold transition-colors">ransovieiatechnologybd@gmail.com</a>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-brandGold"></i>
+              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-brandGold transition-colors break-all">ransovieiatechnologybd@gmail.com</a>
             </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-phone text-brandGold text-lg"></i>
-              <a href="tel:+8809638661612" class="hover:text-brandGold transition-colors">+8809638661612</a>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-brandGold"></i>
+              <a href="tel:+8809638661612" class="hover:text-brandGold transition-colors font-mono-tabular">+8809638661612</a>
             </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-clock text-brandGold text-lg"></i>
-              <span>9am - 10pm</span>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-clock text-brandGold"></i>
+              <span>9am – 10pm (GMT+6 / US &amp; UK Sync)</span>
             </li>
           </ul>
-          <a href="/contact.html?type=quote" class="inline-block border-2 border-brandGold text-brandGold hover:bg-brandGold hover:text-brandNavyDark px-8 py-3 rounded-lg font-bold transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
-            Book a 15-Min Call
+          <a href="/contact.html?type=quote&amp;service=AI+Automation" class="rs-btn-gradient inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs">
+            <span>Book a 15-Min Discovery Call</span>
+            <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </div>
 
-      <div class="border-t border-[#1E2E4A] py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-sm font-medium">
-        <p>&copy; 2026 RanSovie It Agency & Technology. All rights reserved.</p>
-        <p class="tracking-wide flex items-center gap-2 text-brandGold">
+      <div class="border-t border-[#1E2E4A] py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-xs font-medium">
+        <p>&copy; 2026 RanSovie IT Agency &amp; Technology. All rights reserved.</p>
+        <p class="tracking-wide flex items-center gap-2 text-brandGold font-semibold">
           <i class="fa-solid fa-gem text-brandGold"></i>
           A Ar Raiyan International Group of Company
         </p>
@@ -505,27 +717,414 @@
   </footer>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-          const isHidden = mobileMenu.classList.contains('hidden');
-          if (isHidden) {
-            mobileMenu.classList.remove('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-          } else {
-            mobileMenu.classList.add('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-          }
-        });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-          });
+    (function () {
+      'use strict';
+
+      const runway = document.getElementById('service-stickers-runway');
+      const stickyEl = document.getElementById('service-stickers-sticky');
+      const slots = Array.from(document.querySelectorAll('.rs-sticker-slot'));
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function springRiseY(u, startOffset) {
+        if (u <= 0) return startOffset;
+        if (u >= 1) return 0;
+        const ease = 1 - Math.pow(1 - u, 3.1);
+        return startOffset * (1 - ease);
+      }
+
+      let targetProgress = 0;
+      let smoothedProgress = 0;
+      let animFrameId = null;
+
+      function computeTargetProgress() {
+        if (!runway) return 0;
+        const rect = runway.getBoundingClientRect();
+        const stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight * 0.82);
+        const totalTravel = Math.max(1, runway.offsetHeight - stickyH);
+        const scrolledInto = -rect.top + (window.innerHeight * 0.45);
+        return Math.max(0, Math.min(1, scrolledInto / (totalTravel + window.innerHeight * 0.08)));
+      }
+
+      function applyProgressToSlots(p) {
+        if (window.innerWidth < 1024 || prefersReducedMotion) {
+          slots.forEach((s) => { s.style.transform = ''; });
+          return;
+        }
+        const total = Math.max(1, slots.length - 1);
+        slots.forEach((slot, i) => {
+          const start = i * (0.34 / total);
+          const span = 0.34;
+          const u = Math.max(0, Math.min(1, (p - start) / span));
+          const deepOffset = 220 + i * 32;
+          const yPx = springRiseY(u, deepOffset);
+          slot.style.transform = 'translate3d(0, ' + yPx.toFixed(2) + 'px, 0)';
         });
       }
+
+      function tickSmoothScroll() {
+        animFrameId = null;
+        if (prefersReducedMotion || window.innerWidth < 1024) {
+          applyProgressToSlots(1);
+          return;
+        }
+        const diff = targetProgress - smoothedProgress;
+        if (Math.abs(diff) < 0.0008) {
+          smoothedProgress = targetProgress;
+          applyProgressToSlots(smoothedProgress);
+          return;
+        }
+        smoothedProgress += diff * 0.115;
+        applyProgressToSlots(smoothedProgress);
+        animFrameId = requestAnimationFrame(tickSmoothScroll);
+      }
+
+      function scheduleRunwayUpdate() {
+        targetProgress = computeTargetProgress();
+        if (!animFrameId) animFrameId = requestAnimationFrame(tickSmoothScroll);
+      }
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const mobObserver = new IntersectionObserver((entries) => {
+          if (window.innerWidth >= 1024) return;
+          entries.forEach((entry) => {
+            const slot = entry.target;
+            const idx = parseInt(slot.getAttribute('data-slot-index') || '0', 10);
+            if (entry.isIntersecting) {
+              slot.classList.remove('is-down');
+              slot.style.animationDelay = ((idx % 2) * 90) + 'ms';
+              slot.classList.add('is-up-spring');
+            } else if (entry.boundingClientRect.top > 0) {
+              slot.classList.remove('is-up-spring');
+              slot.classList.add('is-down');
+            }
+          });
+        }, { threshold: 0.16 });
+        slots.forEach((slot) => mobObserver.observe(slot));
+      }
+
+      window.addEventListener('scroll', scheduleRunwayUpdate, { passive: true });
+      window.addEventListener('resize', scheduleRunwayUpdate, { passive: true });
+      targetProgress = computeTargetProgress();
+      smoothedProgress = targetProgress;
+      applyProgressToSlots(smoothedProgress);
+
+      const modalEl = document.getElementById('sticker-detail-modal');
+      const modalBackdrop = document.getElementById('sticker-modal-backdrop');
+      const modalSheet = document.getElementById('sticker-modal-sheet');
+      const modalCloseBtn = document.getElementById('sticker-modal-close');
+      const modalPrevBtn = document.getElementById('modal-prev-btn');
+      const modalNextBtn = document.getElementById('modal-next-btn');
+      const modalKicker = document.getElementById('modal-step-kicker');
+      const modalTitle = document.getElementById('modal-step-title');
+      const modalSummary = document.getElementById('modal-step-summary');
+      const modalBullets = document.getElementById('modal-step-bullets');
+      const modalImage = document.getElementById('modal-step-image');
+      const modalSpecLabel = document.getElementById('modal-step-spec-label');
+      const modalSpecValue = document.getElementById('modal-step-spec-value');
+      const modalDeliverablesHeading = document.getElementById('modal-deliverables-heading');
+      const modalPrevLabel = document.getElementById('modal-prev-label');
+      const modalNextLabel = document.getElementById('modal-next-label');
+      const modalCtaLabel = document.getElementById('modal-cta-label');
+      const stickerTriggers = Array.from(document.querySelectorAll('[data-sticker-open]'));
+      let currentModalIdx = 0;
+
+      const modalDetails = {
+        EN: [
+          {
+            kicker: 'AI Automation · Stage 1',
+            title: 'Process Audit & Bottleneck Map',
+            image: '/images/ai_workflow_studio_1796128122804.jpg',
+            specLabel: 'Efficiency Blueprint',
+            specValue: 'Task Time Audit · API Compatibility · ROI Matrix',
+            summary: 'Automating a broken manual flow only scales chaos. We audit how leads, invoices, PDFs, and team handoffs move today so every node saves real hours from week one.',
+            bullets: [
+              'Full operational bottleneck map across sales, support & ops',
+              'API & webhook readiness check on existing CRM / ERP tools',
+              'Hours-saved & payback ROI estimation per automated workflow',
+              'Clear architectural diagram signed off before build begins'
+            ]
+          },
+          {
+            kicker: 'AI Automation · Stage 2',
+            title: 'n8n Workflow Orchestration',
+            image: '/images/ai_workflow_studio_1796128122804.jpg',
+            specLabel: 'Self-Hosted Engine',
+            specValue: 'n8n Nodes · Webhooks · Zero Per-Task Markup',
+            summary: 'Instead of locked SaaS zap subscriptions that bill per step, we build modular workflows on dedicated n8n infrastructure connecting every spreadsheet, form, and webhook seamlessly.',
+            bullets: [
+              'Real-time webhooks connecting forms, Stripe, SSLCommerz & Slack',
+              'PDF invoice parsing and automatic Google Sheets / SQL updates',
+              'Conditional routing branching hot leads vs support tickets',
+              'Zero vendor lock-in with full exportable JSON workflows'
+            ]
+          },
+          {
+            kicker: 'AI Automation · Stage 3',
+            title: 'Custom AI Knowledge Agents',
+            image: '/images/agency_ai_bot_1788767714190.jpg',
+            specLabel: 'RAG Intelligence',
+            specValue: 'Gemini &amp; OpenAI · Vector Search · < 2s Reply',
+            summary: 'Generic chatbots hallucinate answers. Our Retrieval-Augmented Generation (RAG) agents read directly from your verified catalog, pricing rules, and FAQs in English and Bengali.',
+            bullets: [
+              'Private vector indexing of company catalogs, policies & PDFs',
+              'Natural bilingual English & Bengali response generation',
+              'Automated lead qualification & calendar appointment booking',
+              'Strict grounding rules preventing made-up prices or claims'
+            ]
+          },
+          {
+            kicker: 'AI Automation · Stage 4',
+            title: 'CRM & Omnichannel WhatsApp Sync',
+            image: '/images/ai_workflow_studio_1796128122804.jpg',
+            specLabel: 'Channel Integration',
+            specValue: 'WhatsApp Cloud API · Web Chat · HubSpot / Notion',
+            summary: 'Every customer inquiry from WhatsApp, Messenger, or your website flows cleanly into one synchronized CRM record with instant automated follow-up sequences.',
+            bullets: [
+              'Official Meta WhatsApp Business Cloud API webhook setup',
+              'Automatic lead capture & status tagging in HubSpot / Notion / SQL',
+              'Triggered onboarding emails, order updates & payment reminders',
+              'Instant executive notification when high-value prospects reply'
+            ]
+          },
+          {
+            kicker: 'AI Automation · Stage 5',
+            title: 'Guardrails, Security & Monitoring',
+            image: '/images/hero_agency_tech_1788153476741.jpg',
+            specLabel: 'Production Safety',
+            specValue: 'Isolated Keys · Retry Queues · Human Escalation',
+            summary: 'Enterprise automation never drops customer messages silently. Every pipeline uses isolated API credentials, exponential backoff retries, and seamless live-staff takeover.',
+            bullets: [
+              'Instant human support handoff on complex or sensitive queries',
+              'Isolated API credentials with zero public LLM data training',
+              'Automated dead-letter error handling & instant alert logs',
+              'Complete operations playbook & staff handover training'
+            ]
+          }
+        ],
+        BN: [
+          {
+            kicker: 'এআই অটোমেশন · ধাপ ১',
+            title: 'প্রসেস অডিট ও ওয়ার্কফ্লো ম্যাপ',
+            image: '/images/ai_workflow_studio_1796128122804.jpg',
+            specLabel: 'দক্ষতা পরিকল্পনা',
+            specValue: 'সময় সাশ্রয় অডিট · API যাচাই · ROI ব্লুপ্রিন্ট',
+            summary: 'অটোমেশন শুরুর আগেই আপনার দলের দৈনন্দিন লিড ফলোআপ, ইনভয়েসিং ও ডেটা এন্ট্রির পুনরাবৃত্তিমূলক কাজগুলো চিহ্নিত করে সবচেয়ে লাভজনক সমাধান সাজানো হয়।',
+            bullets: [
+              'সেলস, সাপোর্ট ও অপারেশন টিমের সময় নষ্টকারী ধাপগুলো চিহ্নিত করা',
+              'বর্তমান সিআরএম, গুগল শিট ও পেমেন্ট এপিআইয়ের সংযোগ যাচাই',
+              'প্রতি মাসে কত ঘণ্টা ও খরচ সাশ্রয় হবে তার স্পষ্ট হিসাব',
+              'সম্পূর্ণ ওয়ার্কফ্লো ডায়াগ্রাম অনুমোদনের পর কাজ শুরু'
+            ]
+          },
+          {
+            kicker: 'এআই অটোমেশন · ধাপ ২',
+            title: 'n8n ওয়ার্কফ্লো অর্কেস্ট্রেশন',
+            image: '/images/ai_workflow_studio_1796128122804.jpg',
+            specLabel: 'সেলফ-হোস্টেড ইঞ্জিন',
+            specValue: 'n8n পাইপলাইন · ওয়েবহুক · কম সার্ভার খরচ',
+            summary: 'ওয়েবসাইট ফর্ম, পেমেন্ট গেটওয়ে, গুগল শিট এবং ইমেইলকে একটি স্বয়ংক্রিয় n8n পাইপলাইনে যুক্ত করা হয় যাতে ম্যানুয়াল ডেটা এন্ট্রি পুরোপুরি বন্ধ হয়।',
+            bullets: [
+              'ফর্ম সাবমিশন ও পেমেন্টের সাথে সাথে রিয়েল-টাইম ওয়েবহুক ট্রিগার',
+              'PDF ইনভয়েস রিডিং এবং অটোমেটিক শিট/ডাটাবেজ আপডেট',
+              'গ্রাহকের ধরন অনুযায়ী স্মার্ট রাউটিং ও নোটিফিকেশন',
+              'সম্পূর্ণ এডিটযোগ্য n8n ব্লুপ্রিন্টের মালিকানা'
+            ]
+          },
+          {
+            kicker: 'এআই অটোমেশন · ধাপ ৩',
+            title: 'কাস্টম এআই নলেজ এজেন্ট',
+            image: '/images/agency_ai_bot_1788767714190.jpg',
+            specLabel: 'RAG ইন্টেলিজেন্স',
+            specValue: 'Gemini ও OpenAI · ভেক্টর সার্চ · < ২ সেকেন্ড উত্তর',
+            summary: 'সাধারণ চ্যাটবটের মতো ভুল উত্তর নয়—RAG প্রযুক্তির মাধ্যমে আপনার নিজস্ব প্রোডাক্ট ক্যাটালগ ও পলিসি থেকে তথ্য নিয়ে বাংলা ও ইংরেজিতে নির্ভুল উত্তর দেয়।',
+            bullets: [
+              'আপনার ব্যবসার ডকুমেন্ট, প্রাইসিং ও FAQ দিয়ে কাস্টম ট্রেইনিং',
+              'বাংলা ও ইংরেজি—দুই ভাষাতেই স্বাভাবিক ও ভদ্র কথোপকথন',
+              'স্বয়ংক্রিয় লিড কোয়ালিফিকেশন ও মিটিং শিডিউলিং',
+              'ভুল তথ্য বা বানানো উত্তর প্রতিরোধী কঠোর গার্ডরেল'
+            ]
+          },
+          {
+            kicker: 'এআই অটোমেশন · ধাপ ৪',
+            title: 'হোয়াটসঅ্যাপ ও সিআরএম সিঙ্ক',
+            image: '/images/ai_workflow_studio_1796128122804.jpg',
+            specLabel: 'অমনিচ্যানেল সংযোগ',
+            specValue: 'WhatsApp Cloud API · ওয়েব চ্যাট · CRM সিঙ্ক',
+            summary: 'ওয়েবসাইট বা হোয়াটসঅ্যাপে যেকোনো সময় মেসেজ আসলেই এআই এজেন্ট কথা বলে তথ্য সংগ্রহ করে সরাসরি আপনার সিআরএম ও টিমে পাঠিয়ে দেয়।',
+            bullets: [
+              'অফিসিয়াল WhatsApp Business Cloud API ইন্টিগ্রেশন',
+              'অটোমেটিক কাস্টমার প্রোফাইল তৈরি ও লিড স্ট্যাটাস ট্যাগিং',
+              'অর্ডার কনফার্মেশন, ইনভয়েস ও রিমাইন্ডার মেসেজ পাঠানো',
+              'গুরুত্বপূর্ণ ক্লায়েন্টের ক্ষেত্রে তাৎক্ষণিক টিম অ্যালার্ট'
+            ]
+          },
+          {
+            kicker: 'এআই অটোমেশন · ধাপ ৫',
+            title: 'সিকিউরিটি গার্ডরেল ও মনিটরিং',
+            image: '/images/hero_agency_tech_1788153476741.jpg',
+            specLabel: 'নিরাপদ অপারেশন',
+            specValue: 'প্রাইভেট API · অটো-রিট্রাই · হিউম্যান হ্যান্ডঅফ',
+            summary: 'আপনার কোম্পানির তথ্যের গোপনীয়তা রক্ষায় আলাদা সুরক্ষিত এপিআই কী, এরর-রিট্রাই সিস্টেম এবং প্রয়োজন হলে মানব এজেন্টের কাছে হস্তান্তরের ব্যবস্থা থাকে।',
+            bullets: [
+              'জটিল প্রশ্নে তাৎক্ষণিক লাইভ সাপোর্ট টিমের কাছে ট্রান্সফার',
+              'আইসোলেটেড এপিআই কী—আপনার ডেটা কখনো পাবলিক মডেলের জন্য ব্যবহৃত হয় না',
+              'নেটওয়ার্ক ত্রুটিতে স্বয়ংক্রিয় রিট্রাই ও হেলথ লগ অ্যালার্ট',
+              'টিম পরিচালনার জন্য পূর্ণাঙ্গ ডকুমেন্টেশন ও ট্রেইনিং'
+            ]
+          }
+        ]
+      };
+
+      function getCurrentLang() { return 'EN'; }
+
+      function renderModalContent(idx) {
+        const lang = getCurrentLang();
+        const list = modalDetails[lang];
+        currentModalIdx = (idx + list.length) % list.length;
+        const item = list[currentModalIdx];
+
+        if (modalKicker) modalKicker.textContent = item.kicker;
+        if (modalTitle) modalTitle.textContent = item.title;
+        if (modalSummary) modalSummary.textContent = item.summary;
+        if (modalImage) {
+          const domCard = stickerTriggers[currentModalIdx];
+          const domImg = domCard ? domCard.querySelector('img') : null;
+          modalImage.src = (domImg && (domImg.currentSrc || domImg.src)) ? (domImg.currentSrc || domImg.src) : item.image;
+          modalImage.alt = item.title;
+        }
+        if (modalSpecLabel) modalSpecLabel.textContent = item.specLabel;
+        if (modalSpecValue) modalSpecValue.innerHTML = item.specValue;
+        if (window.RanSovieLuxuryReels) {
+          window.RanSovieLuxuryReels.mountModalReel(document.getElementById('modal-reel-mount'), currentModalIdx);
+        }
+        if (modalDeliverablesHeading) modalDeliverablesHeading.textContent = lang === 'BN' ? 'এই ধাপে যা যা তৈরি করা হয়' : 'What Gets Automated Here';
+        if (modalPrevLabel) modalPrevLabel.textContent = lang === 'BN' ? 'পূর্ববর্তী' : 'Previous';
+        if (modalNextLabel) modalNextLabel.textContent = lang === 'BN' ? 'পরবর্তী' : 'Next';
+        if (modalCtaLabel) modalCtaLabel.textContent = lang === 'BN' ? 'অটোমেশন অডিট নিন' : 'Book Automation Audit';
+
+        if (modalBullets) {
+          modalBullets.innerHTML = '';
+          item.bullets.forEach((txt) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            li.innerHTML = '<i class="fa-solid fa-check text-xs text-[#0891B2] mt-1 shrink-0"></i><span></span>';
+            li.querySelector('span').textContent = txt;
+            modalBullets.appendChild(li);
+          });
+        }
+      }
+
+      function openStickerModal(idx) {
+        if (!modalEl) return;
+        renderModalContent(idx);
+        modalEl.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (modalSheet) {
+          modalSheet.classList.remove('rs-modal-sheet');
+          void modalSheet.offsetWidth;
+          modalSheet.classList.add('rs-modal-sheet');
+        }
+      }
+
+      function closeStickerModal() {
+        if (!modalEl) return;
+        modalEl.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (window.RanSovieLuxuryReels) window.RanSovieLuxuryReels.destroyModalReel();
+      }
+
+      stickerTriggers.forEach((card) => {
+        const idx = parseInt(card.getAttribute('data-sticker-open') || '0', 10);
+        card.addEventListener('click', () => openStickerModal(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openStickerModal(idx);
+          }
+        });
+      });
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeStickerModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeStickerModal);
+      if (modalPrevBtn) modalPrevBtn.addEventListener('click', () => renderModalContent(currentModalIdx - 1));
+      if (modalNextBtn) modalNextBtn.addEventListener('click', () => renderModalContent(currentModalIdx + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (!modalEl || modalEl.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeStickerModal();
+        if (e.key === 'ArrowLeft') renderModalContent(currentModalIdx - 1);
+        if (e.key === 'ArrowRight') renderModalContent(currentModalIdx + 1);
+      });
+
+      const i18nStatic = {
+        EN: {
+          backBtn: 'Back',
+          navHome: 'Home',
+          navServices: 'Services',
+          breadcrumb: 'AI Automation',
+          heroKicker: 'Autonomous Workflows &amp; Intelligent Agents',
+          heroTitle: 'AI Automation &amp; <br class="hidden sm:inline" />Autonomous Workflows',
+          heroDesc: 'Eliminate repetitive data entry, missed WhatsApp inquiries, and slow invoicing with self-hosted n8n pipelines, RAG-trained AI agents, and seamless CRM orchestration running 24/7.',
+          heroCtaPrimary: 'Book Automation Audit',
+          heroCtaSecondary: 'Explore AI Architecture',
+          heroMediaMeta: '24/7 Operations · n8n &amp; LLMs',
+          heroMediaTitle: 'Custom AI Agents &amp; CRM Sync',
+          stickersKicker: 'Intelligent Automation Pipeline',
+          stickersHeading: 'How We Engineer Autonomous Business Workflows',
+          s1Title: 'Process Audit &amp; Map',
+          s1Desc: 'We shadow your daily lead follow-ups, PDF invoicing, order confirmations, and team handoffs to pinpoint repetitive bottlenecks and calculate exact automation ROI upfront.',
+          s2Title: 'n8n Workflow Design',
+          s2Desc: 'Connects your website forms, Stripe/bKash webhooks, Google Sheets, Slack alerts, and accounting tools on dedicated self-hosted n8n servers without expensive per-task fees.',
+          s3Title: 'Custom AI Agents',
+          s3Desc: 'Trains Gemini and OpenAI agents specifically on your catalog, PDFs, pricing rules, and policies using RAG retrieval—qualifying prospects and answering bilingual questions instantly.',
+          s4Title: 'CRM &amp; WhatsApp Sync',
+          s4Desc: 'Bridges official WhatsApp Business Cloud API, web chat, Instagram DMs, and your CRM database—automatically tagging hot leads, sending quotes, and triggering PDF invoices.',
+          s5Title: 'Guardrails &amp; Monitoring',
+          s5Desc: 'Protects every workflow with rate limits, fallback human-agent escalation, isolated API key encryption, automatic error retries, and instant health alerts so nothing drops silently.',
+          specsKicker: 'Automation Specifications',
+          specsHeading: 'Private Infrastructure &amp; Predictable Reliability',
+          specsDesc: 'Your business documents and customer messages stay under your control—hosted cleanly on private n8n workflows and isolated model API keys.'
+        },
+        BN: {
+          backBtn: 'ফিরে যান',
+          navHome: 'হোম',
+          navServices: 'সার্ভিসসমূহ',
+          breadcrumb: 'এআই অটোমেশন',
+          heroKicker: 'স্বয়ংক্রিয় ওয়ার্কফ্লো ও স্মার্ট এজেন্ট',
+          heroTitle: 'এআই অটোমেশন এবং <br class="hidden sm:inline" />অটোনোমাস ওয়ার্কফ্লো',
+          heroDesc: 'সেলফ-হোস্টেড n8n পাইপলাইন, RAG-ট্রেইনড এআই চ্যাটবট এবং হোয়াটসঅ্যাপ/সিআরএম অটোমেশনের মাধ্যমে ম্যানুয়াল কাজের চাপ ৮০% পর্যন্ত কমিয়ে ২৪/৭ ব্যবসায়িক গতি নিশ্চিত করুন।',
+          heroCtaPrimary: 'অটোমেশন অডিট বুক করুন',
+          heroCtaSecondary: 'ওয়ার্কফ্লো আর্কিটেকচার দেখুন',
+          heroMediaMeta: '২৪/৭ অপারেশন · n8n ও LLM',
+          heroMediaTitle: 'কাস্টম এআই এজেন্ট ও সিআরএম সিঙ্ক',
+          stickersKicker: 'ইন্টেলিজেন্ট অটোমেশন পাইপলাইন',
+          stickersHeading: 'যেভাবে প্রতিটি স্বয়ংক্রিয় এআই সিস্টেম তৈরি করা হয়',
+          s1Title: 'প্রসেস অডিট ও ম্যাপ',
+          s1Desc: 'আপনার দৈনন্দিন লিড ফলোআপ, ইনভয়েস ও ডেটা এন্ট্রি যাচাই করে পুনরাবৃত্তিমূলক ধাপগুলো খুঁজে বের করা হয় যাতে শুরু থেকেই সময় বাঁচে।',
+          s2Title: 'n8n ওয়ার্কফ্লো ডিজাইন',
+          s2Desc: 'ওয়েবসাইট ফর্ম, পেমেন্ট ওয়েবহুক, গুগল শিট ও স্ল্যাক অ্যালার্টকে প্রাইভেট n8n সার্ভারে সংযুক্ত করা হয় অতিরিক্ত সাবস্ক্রিপশন খরচ ছাড়াই।',
+          s3Title: 'কাস্টম এআই এজেন্ট',
+          s3Desc: 'আপনার ব্যবসার ক্যাটালগ, প্রাইসিং ও পলিসি দিয়ে RAG ভিত্তিক এআই এজেন্ট তৈরি করা হয় যা বাংলা ও ইংরেজিতে মুহূর্তেই উত্তর দেয়।',
+          s4Title: 'হোয়াটসঅ্যাপ ও সিআরএম সিঙ্ক',
+          s4Desc: 'WhatsApp Cloud API, ওয়েব চ্যাট ও সিআরএম ডাটাবেজ যুক্ত করে লিড ট্যাগিং, কোটেশন পাঠানো ও PDF ইনভয়েস স্বয়ংক্রিয় করা হয়।',
+          s5Title: 'গার্ডরেল ও মনিটরিং',
+          s5Desc: 'নিরাপদ এপিআই কী, অটোমেটিক রিট্রাই ও লাইভ হিউম্যান হ্যান্ডঅফ সুবিধাসহ সার্বক্ষণিক মনিটরিং নিশ্চিত করা হয়।',
+          specsKicker: 'অটোমেশন স্পেসিফিকেশন',
+          specsHeading: 'প্রাইভেট অবকাঠামো ও নির্ভরযোগ্য স্কেল',
+          specsDesc: 'আপনার কোম্পানির সকল ডেটা ও কাস্টমার তথ্য সম্পূর্ণ সুরক্ষিত প্রাইভেট সার্ভারে সংরক্ষিত থাকে।'
+        }
+      };
+
+      function applyPageLang(lang) {
+        const dict = i18nStatic[(lang === 'BN') ? 'BN' : 'EN'];
+        document.querySelectorAll('[data-srv-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-srv-i18n');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+      }
+
+      window.addEventListener('ransovieLangChanged', () => applyPageLang('EN'));
+      applyPageLang('EN');
 
       const bttBtn = document.getElementById('btt-btn');
       if (bttBtn) {
@@ -537,14 +1136,34 @@
             bttBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
             bttBtn.classList.remove('opacity-100', 'translate-y-0');
           }
-        });
+        }, { passive: true });
         bttBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
       }
-    });
+
+      const newsletterForm = document.getElementById('footer-newsletter-form');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = newsletterForm.querySelector('input[name="email"]');
+          const emailVal = emailInput ? emailInput.value.trim() : '';
+          if (!emailVal) return;
+          if (typeof window.showSuccessToast === 'function') {
+            window.showSuccessToast({
+              title: 'Subscribed Successfully',
+              message: 'Thank you! We will send automation dispatches to ' + emailVal + '.',
+              type: 'general'
+            });
+          }
+          newsletterForm.reset();
+        });
+      }
+    })();
   </script>
+
+  <script src="/luxury-reels.js?v=20261201-5" defer></script>
   <script src="/toast.js" defer></script>
   <script src="/theme-lang.js" defer></script>
-  <script src="/chatbot.js" defer></script>
   <script src="/search.js" defer></script>
+  <script src="/chatbot.js" defer></script>
 </body>
 </html>

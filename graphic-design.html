@@ -3,200 +3,331 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Graphic Design & Brand Identity | RanSovie IT Agency</title>
-  <meta name="description" content="Elevate your brand with professional graphic design, branding, and UI/UX services from RanSovie IT Agency." />
-  
-  
-  
+  <title>Brand Design &amp; Visual Identity Systems | RanSovie IT Agency</title>
+  <meta name="description" content="Explore RanSovie's Brand Design studio: strategy &amp; creative brief, hand-drawn vector geometry, color &amp; typography systems, foil print packaging, and brand guidelines." />
+  <link rel="canonical" href="https://ransovieitagency.com/graphic-design" />
+
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ransovieitagency.com/graphic-design" />
-  <meta property="og:title" content="Graphic Design & Brand Identity | RanSovie IT Agency" />
-  <meta property="og:description" content="Elevate your brand with professional graphic design, branding, and UI/UX services from RanSovie IT Agency." />
+  <meta property="og:title" content="Brand Design &amp; Visual Identity Systems | RanSovie IT Agency" />
+  <meta property="og:description" content="Strategic brand identity systems engineered from initial discovery and vector geometry to foil print stationery and master brand guidelines." />
   <meta property="og:image" content="https://ransovieitagency.com/images/ransovie-logo.svg" />
 
-
-  
   <!-- Favicon Suite -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brandNavyDark: '#090D16',
-            brandNavyCard: '#111827',
-            brandGold: '#D4AF37',
-            brandRed: '#EF4444',
-            brandBlack: '#000000',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          }
-        }
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/studio-theme.css?v=20261201-5" />
+
+  <style id="ransovie-core-styles">
+    :root { --rs-white:#FFFFFF; --rs-gray:#F6F6F6; --rs-ink:#0B1222; --rs-ink-muted:#475569; --rs-navy:#0B1528; --rs-navy-card:#111C32; --rs-navy-border:#1E2E4A; --rs-gold:#D4AF37; --rs-gold-bright:#EAB308; --rs-sapphire:#2563EB; }
+    body { font-family:'DM Sans',system-ui,-apple-system,sans-serif; color:var(--rs-ink); background-color:var(--rs-white); }
+    h1,h2,h3,h4,.font-display { font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; text-wrap:balance; }
+    .font-editorial-serif { font-family:'Playfair Display',Georgia,serif; }
+    .font-mono-tabular { font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif !important; font-variant-numeric:tabular-nums !important; font-feature-settings:"zero" 0 !important; }
+    .nav-link { position:relative; transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s ease; display:inline-block; white-space:nowrap; }
+    .nav-link:hover { transform:translateY(-1px); }
+    .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-4px; left:0; background:linear-gradient(90deg,#D4AF37,#EAB308); transition:width .22s cubic-bezier(.16,1,.3,1); }
+    .nav-link:hover::after,.nav-link.active::after { width:100%; }
+    .nav-link.active { color:#D4AF37 !important; font-weight:700; }
+
+    /* Signature Atelier Champagne Gold CTA */
+    .rs-btn-gradient { background:linear-gradient(115deg,#C89D28 0%,#E8C96B 36%,#D4AF37 68%,#E8C96B 100%); background-size:240% 100%; color:#0B1222 !important; font-weight:800; border:1px solid rgba(11,21,40,.14); box-shadow:0 10px 24px -10px rgba(180,126,18,.48); transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,filter .22s ease,background-position .45s ease; perspective:900px; }
+    .rs-btn-gradient > span,.rs-btn-gradient > i { display:inline-block; transform-origin:center center; transform-style:preserve-3d; backface-visibility:visible; will-change:transform; }
+    .rs-btn-gradient:hover { transform:translateY(-2px); background-position:100% 50%; box-shadow:0 14px 30px -10px rgba(180,126,18,.62); filter:brightness(1.03); }
+    .rs-btn-gradient:hover > span { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1); }
+    .rs-btn-gradient:hover > i { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1) .05s; }
+    .rs-btn-gradient i { color:#0B1222 !important; }
+    @keyframes rsBtnTextFlipStand { 0%{transform:rotateX(0deg) translateY(0);} 50%{transform:rotateX(180deg) translateY(-1px);} 100%{transform:rotateX(360deg) translateY(0);} }
+
+    /* Shared Studio Visual Motion */
+    .rs-photo-drift { animation:rsPhotoDrift 10s ease-in-out infinite alternate; will-change:transform; }
+    @keyframes rsPhotoDrift { 0%{transform:scale(1) translate3d(0,0,0);} 100%{transform:scale(1.06) translate3d(-.8%,-.8%,0);} }
+    .rs-foil-card { position:relative; overflow:hidden; }
+    .rs-foil-card::after { content:''; position:absolute; inset:-40% auto -40% -65%; width:52%; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.26) 48%,rgba(212,175,55,.38) 52%,transparent 80%); transform:skewX(-18deg); animation:rsFoilSheen 3.2s ease-in-out infinite; pointer-events:none; }
+    @keyframes rsFoilSheen { 0%{left:-65%;} 48%{left:135%;} 100%{left:135%;} }
+    .rs-brush-draw { stroke-dasharray:260; animation:rsBrushDraw 3.4s ease-in-out infinite; }
+    @keyframes rsBrushDraw { 0%{stroke-dashoffset:260;opacity:.45;} 45%{stroke-dashoffset:0;opacity:1;} 85%{stroke-dashoffset:0;opacity:1;} 100%{stroke-dashoffset:-260;opacity:.45;} }
+    .rs-pen-glide { animation:rsPenGlide 3.4s ease-in-out infinite; }
+    @keyframes rsPenGlide { 0%,100%{transform:translate(0,0) rotate(-10deg);} 33%{transform:translate(20px,-12px) rotate(6deg);} 66%{transform:translate(-12px,-6px) rotate(-14deg);} }
+
+    /* Alternating Up-Down & Middle Bright Architectural Cards (border-radius: 10px) */
+    .rs-sticker-slot {
+      will-change: transform;
+      opacity: 1;
+    }
+    .rs-sticker-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 492px;
+      box-shadow: 0 12px 26px -18px rgba(11, 21, 40, 0.14);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+    .rs-sticker-card:hover {
+      transform: translate3d(0, -6px, 0);
+      border-color: #B45309;
+      box-shadow: 0 22px 42px -18px rgba(11, 21, 40, 0.22);
+    }
+    .rs-modal-sheet {
+      animation: rsModalOpen 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rsModalOpen {
+      from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.95); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    .rs-sticker-visual {
+      position: relative;
+      height: 252px;
+      overflow: hidden;
+      background: #EEF2F7;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .rs-sticker-slot[data-slot-index="0"] .rs-sticker-card,
+      .rs-sticker-slot[data-slot-index="2"] .rs-sticker-card,
+      .rs-sticker-slot[data-slot-index="4"] .rs-sticker-card {
+        flex-direction: column-reverse;
+      }
+      .rs-sticker-slot[data-slot-index="0"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="2"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="4"] .rs-sticker-visual {
+        border-top: 1px solid #E2E8F0;
+      }
+      .rs-sticker-slot[data-slot-index="1"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="3"] .rs-sticker-visual {
+        border-bottom: 1px solid #E2E8F0;
       }
     }
-  </script>
-  
-  <!-- Custom CSS Styles -->
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    
-    .glassmorphism {
-      background: rgba(9, 13, 22, 0.75);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    @media (min-width: 1024px) {
+      .rs-sticker-slot[data-slot-index="1"],
+      .rs-sticker-slot[data-slot-index="3"] {
+        padding-top: 28px;
+      }
+      .rs-sticker-slot[data-slot-index="2"] {
+        padding-top: 14px;
+      }
     }
-    
-    .glassmorphism-light {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    .rs-sticker-orbit {
+      animation: rsStickerOrbit 14s linear infinite;
+      transform-origin: center;
     }
-    
-    .bg-tech-gradient {
-      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 50%),
-                  radial-gradient(circle at bottom left, rgba(239, 68, 68, 0.08), transparent 50%);
+    @keyframes rsStickerOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    
-    .card-hover:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-      border-color: #D4AF37;
+    .rs-swatch-bar {
+      animation: rsSwatchWave 3.6s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    @keyframes rsSwatchWave {
+      0%, 100% { transform: scaleY(0.88) translateY(2px); }
+      50% { transform: scaleY(1) translateY(-4px); }
+    }
+    .rs-type-specimen-cycle {
+      animation: rsTypePulse 4.2s ease-in-out infinite;
+    }
+    @keyframes rsTypePulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.04); }
+    }
+    .rs-caliper-scan {
+      animation: rsCaliperScan 3.4s ease-in-out infinite;
+    }
+    @keyframes rsCaliperScan {
+      0%, 100% { transform: translateY(-5px); }
+      50% { transform: translateY(5px); }
+    }
+    .rs-export-ticker {
+      display: flex;
+      gap: 0.85rem;
+      width: max-content;
+      animation: rsExportTicker 10s linear infinite;
+    }
+    @keyframes rsExportTicker {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .rs-mini-float {
+      animation: rsMiniFloat 4.4s ease-in-out infinite;
+    }
+    @keyframes rsMiniFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Mobile Smooth Depth-Emergence When Scrolled Into View */
+    @media (max-width: 1023px) {
+      .rs-sticker-slot.is-down {
+        transform: translate3d(0, 44px, 0) scale(0.95);
+        opacity: 0.35;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      }
+      .rs-sticker-slot.is-up-spring {
+        animation: rsMobileSpringStand 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+    }
+    @keyframes rsMobileSpringStand {
+      0% { transform: translate3d(0, 44px, 0) scale(0.95); opacity: 0.35; }
+      100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rs-btn-gradient, .rs-btn-gradient:hover > span, .rs-btn-gradient:hover > i,
+      .rs-photo-drift, .rs-foil-card::after, .rs-brush-draw, .rs-pen-glide,
+      .rs-sticker-orbit, .rs-swatch-bar, .rs-type-specimen-cycle, .rs-caliper-scan, .rs-export-ticker, .rs-mini-float {
+        animation: none !important;
+      }
+      .rs-sticker-slot {
+        transform: none !important;
+      }
     }
   </style>
 
+  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "RanSovie",
-    "description": "RanSovie is a professional IT agency specializing in software development, web solutions, and digital transformation.",
-    "url": "https://ransovieitagency.com",
-    "image": "https://ransovieitagency.com/images/ransovie-logo.svg",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "BD"
-    }
+    "@type": "Service",
+    "name": "Brand Design & Visual Identity Systems",
+    "provider": {
+      "@type": "Organization",
+      "name": "RanSovie IT Agency & Technology",
+      "url": "https://ransovieitagency.com"
+    },
+    "serviceType": "Brand Identity, Logo Engineering, Color & Typography Systems, Print Packaging & Brand Guidelines",
+    "url": "https://ransovieitagency.com/graphic-design"
   }
   </script>
 
-  <!-- Immediate Theme Initializer -->
+  <!-- Immediate Light Mode Initializer -->
   <script>
     document.documentElement.classList.remove('dark');
     localStorage.theme = 'light';
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/studio-theme.css" />
-</head>
-<body class="bg-white text-gray-900 transition-colors duration-300 antialiased overflow-x-hidden">
 
-        <!-- Navigation Bar -->
-  <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 shadow-md border-b border-[#1E2E4A] transition-colors duration-300">
-    <div class="w-full px-4 sm:px-6 lg:px-8">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavyDark: '#0B1528',
+            brandNavyCard: '#111C32',
+            brandGold: '#D4AF37',
+            brandGoldHover: '#EAB308',
+            brandSapphire: '#2563EB',
+            brandInk: '#0B1222',
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            manifesto: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Plus Jakarta Sans', 'DM Sans', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body data-rs-service="brand" class="bg-white text-[#0B1222] antialiased overflow-x-clip selection:bg-[#D4AF37]/25 selection:text-[#0B1528]">
+
+  <!-- Midnight Navy Navigation Bar (Unified with Homepage) -->
+  <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 border-b border-[#1E2E4A] shadow-sm transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
-        <!-- Logo -->
-        <a href="/" class="flex items-center gap-3 group">
-          <div class="relative w-11 h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+        <!-- Brand Logo -->
+        <a href="/" class="flex items-center gap-3 group shrink-0">
+          <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
             <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.45)]" />
           </div>
           <div class="flex flex-col">
-            <span class="font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
-            <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency & Technology</span>
+            <span class="font-display font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
+            <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency &amp; Technology</span>
           </div>
         </a>
-        
-        <!-- Desktop Links -->
+
+        <!-- Desktop Navigation Links -->
         <div class="hidden lg:flex items-center space-x-7">
-          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Home</a>
-          
+          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Home</a>
+
           <!-- Services Dropdown -->
           <div class="relative group" id="services-nav-group">
-            <a href="/services" class="nav-link active text-brandGold font-bold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4">
+            <a href="/services" class="nav-link active text-brandGold font-bold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4 whitespace-nowrap">
               <span>Services</span>
-              <i class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-brandGold"></i>
+              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-brandGold"></i>
             </a>
-            
-            <!-- Clean Dropdown Menu -->
-            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-72 bg-[#0B1528] border border-[#1E2E4A] rounded-2xl shadow-2xl p-3 z-50">
-              <div class="space-y-1.5">
-                
-                <!-- 1. Web Development -->
-                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-red-500/15 text-brandRed flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandRed group-hover/item:text-white transition-colors">
+
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-72 bg-[#0B1528] border border-[#1E2E4A] rounded-xl shadow-2xl p-3 z-50">
+              <div class="space-y-1">
+                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-[#2563EB]/15 text-blue-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-[#2563EB] group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-code"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-brandRed transition-colors">Web Development</div>
-                    <div class="text-[11px] text-slate-400">Custom Apps & Systems</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-blue-400 transition-colors">Web Development</div>
+                    <div class="text-[11px] text-slate-400">Custom Apps &amp; Systems</div>
                   </div>
                 </a>
 
-                <!-- 2. Graphic Design -->
-                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-yellow-500/15 text-brandGold flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandGold group-hover/item:text-brandNavyDark transition-colors">
+                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-brandGold text-brandNavyDark flex items-center justify-center text-sm shrink-0">
                     <i class="fa-solid fa-pen-nib"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-brandGold transition-colors">Graphic Design</div>
-                    <div class="text-[11px] text-slate-400">Brand Identity & UI/UX</div>
+                    <div class="text-sm font-bold text-brandGold">Graphic Design</div>
+                    <div class="text-[11px] text-slate-300">Brand Identity &amp; UI/UX</div>
                   </div>
                 </a>
 
-                <!-- 3. Digital Marketing -->
-                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-green-500/15 text-green-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-green-500 group-hover/item:text-white transition-colors">
+                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-emerald-500 group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-chart-line"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-green-400 transition-colors">Digital Marketing</div>
-                    <div class="text-[11px] text-slate-400">SEO, Ads & Growth</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-emerald-400 transition-colors">Digital Marketing</div>
+                    <div class="text-[11px] text-slate-400">SEO, Ads &amp; Growth</div>
                   </div>
                 </a>
 
-                <!-- 4. AI Automation -->
-                <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
+                <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
                   <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-cyan-500 group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-robot"></i>
                   </div>
                   <div>
                     <div class="text-sm font-bold text-white group-hover/item:text-cyan-400 transition-colors">AI Automation</div>
-                    <div class="text-[11px] text-slate-400">Workflows, Agents & Bots</div>
+                    <div class="text-[11px] text-slate-400">Workflows, Agents &amp; Bots</div>
                   </div>
                 </a>
 
-                <!-- 5. Motion Graphics -->
-                <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-purple-500 group-hover/item:text-white transition-colors">
+                <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-indigo-500 group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-film"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-purple-400 transition-colors">Motion Graphics</div>
-                    <div class="text-[11px] text-slate-400">2D/3D Animation & Reels</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-indigo-400 transition-colors">Motion Graphics</div>
+                    <div class="text-[11px] text-slate-400">2D/3D Animation &amp; Reels</div>
                   </div>
                 </a>
-
               </div>
 
-              <!-- Dropdown Footer -->
               <div class="mt-2 pt-2 border-t border-[#1E2E4A]">
                 <a href="/services" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold text-brandGold hover:bg-white/5 transition-colors">
                   <span>View Services Hub</span>
@@ -206,70 +337,55 @@
             </div>
           </div>
 
-          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Portfolio</a>
-          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Pricing</a>
-          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">About Us</a>
-          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Contact Us</a>
-          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Blog</a>
+          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Portfolio</a>
+          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Pricing</a>
+          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">About Us</a>
+          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Contact Us</a>
+          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Blog</a>
         </div>
-        
-        <!-- Actions (Search + Language + CTA) -->
-        <div class="hidden lg:flex items-center space-x-3">
-          <!-- Search Modal Trigger Button -->
-          <button id="search-modal-trigger" class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#1E2E4A] bg-[#111C32] hover:border-brandGold hover:text-brandGold text-xs font-semibold text-slate-200 transition shadow-sm group cursor-pointer" title="Search RanSovie & Leadership (Ctrl+K)">
-            <i class="fa-solid fa-magnifying-glass text-brandGold group-hover:scale-110 transition-transform"></i>
+
+        <!-- Desktop Utility Actions -->
+        <div class="hidden lg:flex items-center space-x-3 shrink-0">
+          <button id="search-modal-trigger" type="button" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#1E2E4A] bg-[#111C32] hover:border-brandGold hover:text-brandGold text-xs font-semibold text-slate-200 transition cursor-pointer" title="Search RanSovie &amp; Leadership (Ctrl+K)">
+            <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
             <span class="search-btn-label">Search...</span>
             <kbd class="text-[10px] bg-[#0B1528] text-slate-400 px-1.5 py-0.5 rounded border border-[#1E2E4A] font-mono">⌘K</kbd>
           </button>
 
-          <!-- Language Toggle (EN / BN) -->
-          <button id="lang-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#1E2E4A] bg-[#111C32] text-xs font-bold transition-all shadow-sm hover:border-brandGold focus:outline-none" title="Switch Language / ভাষা পরিবর্তন (EN / BN)">
-            <i class="fa-solid fa-globe text-[11px] text-brandGold"></i>
-            <span id="lang-badge-en" class="text-brandGold font-black">EN</span>
-            <span class="text-slate-500 text-[10px]">/</span>
-            <span id="lang-badge-bn" class="text-slate-400 font-medium">BN</span>
-          </button>
-
-          <a href="/contact.html?type=quote" class="bg-brandGold hover:bg-yellow-400 text-brandNavyDark font-extrabold px-5 py-2.5 rounded-lg text-sm transition shadow-lg shadow-brandGold/20 flex items-center gap-2">
-            Request a Quote
+          <a href="/contact.html?type=quote" class="rs-btn-gradient px-5 py-2.5 rounded-lg text-sm whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>Request a Quote</span>
           </a>
         </div>
-        
-        <!-- Mobile Menu Toggle & Search -->
+
+        <!-- Mobile Controls -->
         <div class="lg:hidden flex items-center gap-2">
-          <button id="search-modal-trigger-mobile" class="w-9 h-9 rounded-full border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
+          <button id="search-modal-trigger-mobile" type="button" class="w-9 h-9 rounded-lg border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
             <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
           </button>
-          <button id="lang-toggle-mobile-header" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[#1E2E4A] bg-[#111C32] text-xs font-bold hover:text-brandGold transition-colors text-slate-200" title="Switch Language (EN / BN)">
-            <span id="lang-badge-en-mobile" class="text-brandGold font-black">EN</span>
-            <span class="text-slate-500 text-[10px]">/</span>
-            <span id="lang-badge-bn-mobile" class="text-slate-400 font-medium">BN</span>
-          </button>
-          <button id="mobile-menu-btn" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors">
+          <button id="mobile-menu-btn" type="button" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors" aria-label="Toggle Menu">
             <i class="fa-solid fa-bars"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Menu Dropdown -->
+    <!-- Mobile Navigation Drawer -->
     <div id="mobile-menu" class="hidden lg:hidden bg-[#0B1528] border-b border-[#1E2E4A] shadow-2xl px-4 py-6 space-y-3 transition-all">
-      <!-- Mobile Search Button -->
       <div class="px-2 pb-2">
-        <button id="search-modal-trigger-drawer" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#111C32] hover:bg-[#162544] border border-[#1E2E4A] rounded-xl text-xs font-semibold text-slate-200 transition">
+        <button id="search-modal-trigger-drawer" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#111C32] hover:bg-[#162544] border border-[#1E2E4A] rounded-lg text-xs font-semibold text-slate-200 transition">
           <span class="flex items-center gap-2">
             <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
-            <span>Search Agency & Leadership...</span>
+            <span>Search Agency &amp; Leadership...</span>
           </span>
           <span class="text-[10px] bg-[#0B1528] px-2 py-0.5 rounded border border-[#1E2E4A] font-mono text-slate-400">⌘K</span>
         </button>
       </div>
-      <a href="/" class="block px-4 py-2 text-brandGold font-bold rounded-lg hover:bg-white/5">Home</a>
+      <a href="/" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Home</a>
       <div class="px-4 py-2">
         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Services</span>
-        <div class="mt-2 space-y-1 pl-2 border-l-2 border-brandGold/40">
+        <div class="mt-2 space-y-1 pl-3 border-l border-[#1E2E4A]">
           <a href="/web-development" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Web Development</a>
-          <a href="/graphic-design" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Graphic Design</a>
+          <a href="/graphic-design" class="block py-1 text-sm text-brandGold font-bold">Graphic Design</a>
           <a href="/digital-marketing" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Digital Marketing</a>
           <a href="/ai-automation" class="block py-1 text-sm text-slate-200 hover:text-brandGold">AI Automation</a>
           <a href="/motion-graphics" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Motion Graphics</a>
@@ -281,259 +397,435 @@
       <a href="/about" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">About Us</a>
       <a href="/contact" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Contact Us</a>
       <a href="/blog" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Blog</a>
-      <div class="pt-3 border-t border-[#1E2E4A] flex items-center justify-between px-4">
-        <button id="lang-toggle-mobile" class="flex items-center gap-2 text-sm font-semibold text-slate-200 hover:text-brandGold">
-          <i class="fa-solid fa-globe text-brandGold"></i>
-          <span>Language:</span>
-          <span id="lang-badge-drawer" class="font-bold text-brandGold">EN / BN</span>
-        </button>
-        <a href="/contact.html?type=quote" class="bg-brandGold text-brandNavyDark font-bold px-4 py-2 rounded text-xs shadow">Request Quote</a>
+      <div class="pt-3 border-t border-[#1E2E4A] px-4">
+        <a href="/contact.html?type=quote" class="rs-btn-gradient w-full justify-center inline-flex items-center px-4 py-2.5 rounded-lg text-xs">Request Quote</a>
       </div>
     </div>
   </nav>
 
-  <!-- Main Content: Graphic Design Dedicated Page -->
-  <section class="py-24 px-4 sm:px-6 lg:px-8 relative z-10 bg-white min-h-screen pt-36">
-    <div class="max-w-7xl mx-auto">
-      
-      <!-- Breadcrumb -->
-      <div class="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-8">
-        <a href="/" class="hover:text-brandGold">Home</a>
-        <span>/</span>
-        <a href="/services" class="hover:text-brandGold">Services</a>
-        <span>/</span>
-        <span class="text-brandGold">Graphic Design</span>
-      </div>
+  <main>
+    <!-- Section 1: Clean Brand Design Hero -->
+    <section class="border-b border-slate-200 bg-[#FDFBF7] pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Hero Section -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-500/10 text-brandGold text-xs font-mono font-bold uppercase tracking-wider mb-6">
-            <i class="fa-solid fa-pen-nib"></i> Creative Studio Practice
-          </div>
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
-            Graphic Design & <br/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandGold to-yellow-500">UI/UX Brand Identity</span>
-          </h1>
-          <p class="text-base sm:text-lg text-gray-600 leading-relaxed font-medium mb-8">
-            We craft iconic brand identities, elegant user interfaces, and high-impact marketing visuals that establish trust and command market attention.
-          </p>
-          <div class="flex flex-wrap gap-4 items-center">
-            <a href="/contact" class="px-8 py-4 bg-brandGold hover:bg-yellow-500 text-brandBlack rounded-xl font-bold text-base transition-all shadow-xl shadow-brandGold/30">
-              Start Design Project
-            </a>
-            <a href="/portfolio" class="px-8 py-4 bg-white border-2 border-gray-300 hover:border-brandGold hover:text-brandGold text-gray-900 rounded-xl font-bold text-base transition-all shadow-sm">
-              View Design Portfolio
-            </a>
-          </div>
+        <!-- Top-Left Back Button + Breadcrumb -->
+        <div class="flex flex-wrap items-center gap-3.5 mb-8">
+          <button type="button" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white hover:border-[#B45309] hover:text-[#B45309] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
+            <i class="fa-solid fa-arrow-left text-[11px]"></i>
+            <span data-bd-i18n="backBtn">Back</span>
+          </button>
+          <span class="text-slate-300" aria-hidden="true">|</span>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <a href="/" class="hover:text-[#B45309] transition-colors" data-bd-i18n="navHome">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/services" class="hover:text-[#B45309] transition-colors" data-bd-i18n="navServices">Services</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#0B1222] font-semibold" data-bd-i18n="breadcrumb">Brand Design</span>
+          </nav>
         </div>
-        <div class="lg:col-span-5">
-          <div class="p-8 rounded-3xl bg-gray-50 border border-gray-200 shadow-xl">
-            <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
-              <i class="fa-solid fa-wand-magic-sparkles text-brandGold"></i> Creative Deliverables
-            </h3>
-            <div class="space-y-3 text-sm">
-              <div class="p-3.5 rounded-xl bg-white border border-gray-200 flex justify-between items-center">
-                <span>Vector Master Files</span>
-                <span class="font-bold text-brandGold">AI, SVG, EPS, PDF</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-gray-200 flex justify-between items-center">
-                <span>UI/UX Standards</span>
-                <span class="font-bold text-green-500">Figma Tokens & Auto-Layout</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-gray-200 flex justify-between items-center">
-                <span>Print Ready Specs</span>
-                <span class="font-bold text-brandRed">300 DPI CMYK Bleeds</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-gray-200 flex justify-between items-center">
-                <span>Revisions</span>
-                <span class="font-bold text-gray-400">Iterative Client Reviews</span>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <p class="text-xs font-semibold tracking-wide text-[#B45309] mb-3" data-bd-i18n="heroKicker">
+              Visual Identity &amp; Brand Architecture
+            </p>
+            <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-bd-i18n="heroTitle">
+              Brand Design &amp; <br class="hidden sm:inline" />Visual Identity Systems
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8" data-bd-i18n="heroDesc">
+              Great brands are crafted with precision—combining strategic positioning, clean vector geometry, disciplined color and type systems, luxury foil print, and complete brand guidelines.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="/contact.html?type=quote" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span data-bd-i18n="heroCtaPrimary">Start Brand Design Project</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+              <a href="#brand-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white hover:border-[#B45309] text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span data-bd-i18n="heroCtaSecondary">Explore Brand Disciplines</span>
+                <i class="fa-solid fa-arrow-down text-xs text-[#B45309]"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="h-full min-h-[290px] sm:min-h-[340px] rounded-[10px] overflow-hidden border border-slate-200 bg-[#0B1528] rs-foil-card relative flex items-end">
+              <img src="/images/brand_foil_stationery_1796062647122.jpg" alt="RanSovie 400gsm matte black gold-foil corporate stationery and embossed brand kit" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover rs-photo-drift" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"></div>
+              <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-xs font-medium text-amber-300 mb-1" data-bd-i18n="heroMediaMeta">Studio Standard · Print &amp; Digital</p>
+                  <p class="font-display text-lg font-bold text-white leading-snug" data-bd-i18n="heroMediaTitle">Corporate Identity Kit &amp; Foil Suite</p>
+                </div>
+                <span class="font-mono-tabular text-xs font-semibold text-white/90 whitespace-nowrap shrink-0">300 DPI · CMYK</span>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Specific Graphic Design Capabilities Grid -->
-      <div class="mb-20">
-        <h2 class="text-2xl sm:text-3xl font-extrabold mb-8 text-center sm:text-left">Design Services</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          
-          <div class="p-7 rounded-2xl bg-gray-50 border border-gray-200">
-            <div class="w-12 h-12 rounded-xl bg-yellow-500/10 text-brandGold flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-shapes"></i>
-            </div>
-            <h3 class="text-lg font-bold mb-2">Logo & Identity</h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Memorable logos, brand books, typography pairings, color palettes, and stationery guidelines.
+    <!-- Section 2: Bidirectional Scroll-Choreographed Alternating Vertical Cards -->
+    <section id="brand-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 lg:min-h-[162vh]">
+      <div id="brand-stickers-sticky" class="lg:sticky lg:top-20 lg:overflow-visible pt-10 pb-12 sm:pt-12 sm:pb-14">
+        <div class="max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
+
+          <!-- Clean Header -->
+          <div class="mb-7 max-w-2xl">
+            <p class="text-xs font-semibold text-[#B45309] mb-1.5" data-bd-i18n="stickersKicker">
+              Brand Identity Workflow
             </p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight" data-bd-i18n="stickersHeading">
+              How We Craft Every Brand Identity
+            </h2>
           </div>
 
-          <div class="p-7 rounded-2xl bg-gray-50 border border-gray-200">
-            <div class="w-12 h-12 rounded-xl bg-yellow-500/10 text-brandGold flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-            </div>
-            <h3 class="text-lg font-bold mb-2">UI/UX App Design</h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              User journey mapping, wireframes, high-fidelity Figma components, and interactive prototypes.
-            </p>
-          </div>
+          <!-- 5 Slightly Curved Vertical Stickers Grid -->
+          <div id="stickers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
 
-          <div class="p-7 rounded-2xl bg-gray-50 border border-gray-200">
-            <div class="w-12 h-12 rounded-xl bg-yellow-500/10 text-brandGold flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-bullhorn"></i>
-            </div>
-            <h3 class="text-lg font-bold mb-2">Social & Ad Creatives</h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Scroll-stopping Instagram carousels, Facebook ad banners, story templates, and YouTube artwork.
-            </p>
-          </div>
+            <!-- Sticker 1: Strategy & Creative Brief (Multi-design composition) -->
+            <div class="rs-sticker-slot" data-slot-index="0">
+              <article class="rs-sticker-card" data-sticker-open="0" tabindex="0" role="button" aria-label="Open Strategy and Brief details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/hero_design_uiux_1788153499618.jpg" alt="Brand strategy research and creative moodboard workspace" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-85" />
+                </div>
 
-          <div class="p-7 rounded-2xl bg-gray-50 border border-gray-200">
-            <div class="w-12 h-12 rounded-xl bg-yellow-500/10 text-brandGold flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-file-invoice"></i>
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 01</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s1Title">
+                      Strategy &amp; Brief
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s1Desc">
+                      Before drawing begins, we study your ideal customers, audit competing brands in your sector, define your brand voice and emotional positioning, and curate a focused visual moodboard so every creative choice matches business goals.
+                    </p>
+                  </div>
+                </div>
+              </article>
             </div>
-            <h3 class="text-lg font-bold mb-2">Print & Marketing Decks</h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              Investor pitch decks, annual reports, brochures, packaging, and high-resolution print collateral.
-            </p>
-          </div>
 
+            <!-- Sticker 2: Sketch & Vector Geometry -->
+            <div class="rs-sticker-slot" data-slot-index="1">
+              <article class="rs-sticker-card" data-sticker-open="1" tabindex="0" role="button" aria-label="Open Sketch and Vector details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/brand_sketch_grid_1796062646738.jpg" alt="Hand-drawn pencil logo sketch with brass compass and scale ruler" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-85" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 02</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s2Title">
+                      Sketch &amp; Vector
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s2Desc">
+                      Original pencil concepts are explored on paper and converted into mathematically balanced Golden Ratio (1:1.618) Bezier curves—producing clean icon, monogram, and wordmark variations that scale sharply from 16px favicons to outdoor signage.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticker 3: Color & Typography -->
+            <div class="rs-sticker-slot" data-slot-index="2">
+              <article class="rs-sticker-card" data-sticker-open="2" tabindex="0" role="button" aria-label="Open Color and Typography details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/brand_foil_stationery_1796062647122.jpg" alt="Brand color palette and gold foil print typography specimen" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-30" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 03</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s3Title">
+                      Color &amp; Typography
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s3Desc">
+                      Establishes a disciplined 60-30-10 color balance calibrated across RGB screens and CMYK/Pantone print presses—paired with custom display and body font hierarchies tested for crisp WCAG contrast on every background.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticker 4: Print & Packaging -->
+            <div class="rs-sticker-slot" data-slot-index="3">
+              <article class="rs-sticker-card" data-sticker-open="3" tabindex="0" role="button" aria-label="Open Print and Packaging details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/brand_packaging_box_1796062647315.jpg" alt="Custom rigid gift box packaging, foil bag, and embossed corporate stationery" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-90" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 04</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s4Title">
+                      Print &amp; Packaging
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s4Desc">
+                      Builds production-ready physical touchpoints including 400gsm matte gold-foil business cards, corporate staff ID lanyards, letterheads, envelopes, and 300 DPI retail box die-lines with exact 3mm press bleed margins.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticker 5: Brand Guidelines -->
+            <div class="rs-sticker-slot" data-slot-index="4">
+              <article class="rs-sticker-card" data-sticker-open="4" tabindex="0" role="button" aria-label="Open Brand Guidelines details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/brand_guidelines_book_1796062648376.jpg" alt="Open hardcover Brand Identity Guidelines manual with Pantone swatch fan" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-85" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 05</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s5Title">
+                      Brand Guidelines
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s5Desc">
+                      Documents clearspace minimum rules, misuse do-and-don't examples, social media templates, and delivers your complete Brand Bible manual along with 100% client-owned AI, SVG, EPS, PDF, and web master source files.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Tools & Systems -->
-      <div class="mb-20 p-8 sm:p-10 rounded-3xl bg-gray-50 border border-gray-200">
-        <h3 class="text-xl font-bold mb-6">Design Software & Tooling</h3>
-        <div class="flex flex-wrap gap-3">
-          <span class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold">Figma</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold">Adobe Illustrator</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold">Adobe Photoshop</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold">Adobe XD</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold">After Effects</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs sm:text-sm font-semibold">InDesign</span>
+    <!-- Section 3: Technical Deliverables & Print Standards Table -->
+    <section class="py-16 sm:py-20 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold text-[#B45309] mb-2" data-bd-i18n="specsKicker">Production Specifications</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-4" data-bd-i18n="specsHeading">
+              Print-Ready Precision &amp; Digital Token Standards
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6" data-bd-i18n="specsDesc">
+              Every brand identity leaves our studio verified for both offset metallic printing and crisp digital UI rendering—with zero blurry bitmaps or locked vendor formats.
+            </p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-700">
+              <span>Adobe Illustrator</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Figma Design Tokens</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Pantone Coated/Uncoated</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>CorelDRAW</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-[10px] border border-slate-200 overflow-hidden">
+            <div class="divide-y divide-slate-100">
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Master Vector Formats</div>
+                  <div class="text-xs text-slate-500">Infinite resolution scaling from favicons to outdoor signage</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#B45309] whitespace-nowrap">AI · SVG · EPS · PDF</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Print &amp; Foil Calibration</div>
+                  <div class="text-xs text-slate-500">Offset press margin safety and metallic spot-foil masks</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">300 DPI · CMYK · 3mm Bleed</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Contrast &amp; Digital Accessibility</div>
+                  <div class="text-xs text-slate-500">Verified brand colors across light and dark UI surfaces</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-emerald-700 whitespace-nowrap">&ge; 4.5:1 WCAG AA / AAA</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Clearspace &amp; Brand Bible</div>
+                  <div class="text-xs text-slate-500">Logo grid, safe zones, typography rules &amp; misuse lockups</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">2x Cap-Height Safe Margin</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Full IP Ownership</div>
+                  <div class="text-xs text-slate-500">Editable source files, font licensing &amp; commercial rights</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#2563EB] whitespace-nowrap">100% Client Transfer</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
+  </main>
 
-      <!-- CTA -->
-      <div class="rounded-3xl bg-brandGold/10 border border-brandGold/30 p-10 text-center">
-        <h3 class="text-2xl sm:text-3xl font-extrabold mb-4">Elevate Your Brand's Visual Identity</h3>
-        <p class="text-gray-600 max-w-xl mx-auto mb-8 text-sm sm:text-base">
-          Let our creative team design a unique look and feel for your product or brand.
-        </p>
-        <a href="/contact" class="px-8 py-4 bg-brandGold hover:bg-yellow-500 text-brandBlack font-bold rounded-xl shadow-lg transition-all inline-block">
-          Hire Design Team
-        </a>
+  <!-- Expanded Sticker Studio Page Modal (Opens Smoothly When Clicking Any Sticker) -->
+  <div id="sticker-detail-modal" class="hidden fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="modal-step-title">
+    <div id="sticker-modal-backdrop" class="fixed inset-0 bg-[#0B1528]/75 backdrop-blur-sm"></div>
+    <div class="fixed inset-0 overflow-y-auto p-4 sm:p-6 lg:p-10 flex items-center justify-center pointer-events-none">
+      <div id="sticker-modal-sheet" class="rs-modal-sheet pointer-events-auto relative w-full max-w-6xl bg-white border border-slate-200 rounded-[10px] shadow-2xl overflow-hidden my-auto">
+
+        <!-- Top Close Bar -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#F8FAFC]">
+          <span id="modal-step-kicker" class="text-xs font-semibold text-[#B45309]">Brand Identity Discipline</span>
+          <button id="sticker-modal-close" type="button" class="w-9 h-9 rounded-[8px] border border-slate-200 bg-white hover:border-[#B45309] text-slate-700 hover:text-[#B45309] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close detail view">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+
+        <!-- Expanded Two-Column Studio Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Enlarged Live 5-Design Luxury Showcase Stage -->
+          <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[420px] lg:min-h-[490px] bg-[#E9EEF5] border-r border-slate-200 overflow-hidden">
+            <img id="modal-step-image" src="/images/hero_design_uiux_1788153499618.jpg" alt="Brand design discipline visual" referrerpolicy="no-referrer" class="sr-only" />
+            <div id="modal-reel-mount" class="absolute inset-0 z-10"></div>
+          </div>
+
+          <!-- Right Detailed Walkthrough -->
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <h3 id="modal-step-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-3"></h3>
+              <p id="modal-step-summary" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5"></p>
+
+              <div class="mb-5 rounded-[8px] border border-amber-200 bg-[#FDFBF7] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span id="modal-step-spec-label" class="text-xs font-bold text-[#B45309]">Studio Standard</span>
+                <span id="modal-step-spec-value" class="font-mono-tabular text-xs font-bold text-[#0B1222]"></span>
+              </div>
+
+              <div class="border-t border-slate-200 pt-5 space-y-4">
+                <div>
+                  <h4 id="modal-deliverables-heading" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">What Goes Into This Stage</h4>
+                  <ul id="modal-step-bullets" class="space-y-2.5 text-sm text-[#0B1222]"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <button id="modal-prev-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#B45309] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                  <span id="modal-prev-label">Previous</span>
+                </button>
+                <button id="modal-next-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#B45309] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                  <span id="modal-next-label">Next</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+
+              <a href="/contact.html?type=quote" class="rs-btn-gradient px-6 py-2.5 rounded-[8px] text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap">
+                <span id="modal-cta-label">Start This Brand Project</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
-
     </div>
-  </section>
+  </div>
 
-  <!-- Interactive Floating Elements -->
   <!-- Back to Top Button -->
-  <button id="btt-btn" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-gray-200 hover:border-brandGold text-gray-800 hover:text-brandGold rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
+  <button id="btt-btn" type="button" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-gray-200 hover:border-brandGold text-gray-800 hover:text-brandGold rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-    <!-- Comprehensive Footer -->
-  <footer class="bg-[#0B1528] text-white pt-24 border-t border-[#1E2E4A] overflow-hidden relative">
+  <!-- Comprehensive Midnight Navy Footer (Unified with Homepage) -->
+  <footer class="bg-[#0B1528] text-white pt-20 border-t border-[#1E2E4A] overflow-hidden relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      
+
       <!-- Newsletter Subscription -->
-      <div class="bg-[#111C32] border border-[#1E2E4A] rounded-2xl p-8 md:p-14 mb-20 flex flex-col lg:flex-row items-center justify-between gap-10 relative overflow-hidden shadow-2xl">
-        <div class="absolute inset-0 bg-gradient-to-r from-brandGold/5 to-transparent pointer-events-none"></div>
+      <div class="bg-[#111C32] border border-[#1E2E4A] rounded-2xl p-8 md:p-12 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden shadow-xl">
         <div class="relative z-10 lg:w-1/2 text-center lg:text-left">
-          <h3 class="text-3xl md:text-4xl font-bold mb-4 text-white">Stay ahead of the curve.</h3>
-          <p class="text-slate-300 font-medium text-lg">Subscribe to our newsletter for the latest insights in strategy, tech, and design.</p>
+          <h3 class="font-display text-2xl md:text-3xl font-bold mb-3 text-white">Stay ahead of the curve.</h3>
+          <p class="text-slate-300 font-medium text-base">Subscribe to our newsletter for insights in brand architecture, engineering, and growth.</p>
         </div>
         <div class="relative z-10 lg:w-1/2 w-full">
-          <form onsubmit="event.preventDefault(); if(window.showSuccessToast){window.showSuccessToast({title:'Subscribed Successfully',message:'Thank you! Dispatches will be sent to '+(this.email?this.email.value:'your email')+'.',type:'general'});} this.reset();" class="flex flex-col sm:flex-row gap-3">
-            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-4 text-white outline-none transition-colors font-medium placeholder-slate-400">
-            <button type="submit" class="bg-brandRed hover:bg-red-600 text-white px-8 py-4 rounded-lg font-bold transition-colors shadow-lg shadow-brandRed/20 whitespace-nowrap">Subscribe Now</button>
+          <form id="footer-newsletter-form" class="flex flex-col sm:flex-row gap-3">
+            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-3.5 text-white outline-none transition-colors font-medium placeholder-slate-400" />
+            <button type="submit" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm whitespace-nowrap cursor-pointer">
+              <span>Subscribe Now</span>
+            </button>
           </form>
         </div>
       </div>
-      
+
       <!-- Footer Columns -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
-        
-        <!-- Column 1: Brand -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-14">
         <div class="lg:col-span-4">
-          <a href="/" class="flex items-center gap-3 mb-6 group">
-            <div class="relative w-12 h-12 flex items-center justify-center">
+          <a href="/" class="flex items-center gap-3 mb-5 group">
+            <div class="relative w-11 h-11 flex items-center justify-center">
               <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(212,175,55,0.4)]" />
             </div>
             <div class="flex flex-col">
-              <span class="font-bold text-2xl tracking-tight text-white leading-tight">RanSovie</span>
-              <span class="text-xs text-brandGold font-semibold uppercase tracking-widest">IT Agency & Technology</span>
+              <span class="font-display font-bold text-xl tracking-tight text-white leading-tight">RanSovie</span>
+              <span class="text-[10px] text-brandGold font-semibold uppercase tracking-widest">IT Agency &amp; Technology</span>
             </div>
           </a>
-          <p class="text-slate-300 mb-8 leading-relaxed font-medium pr-4">
-            Strategic Design, Advanced Tech & Targeted Growth. We partner with ambitious leaders to build exceptional digital experiences.
+          <p class="text-slate-300 mb-6 text-sm leading-relaxed font-medium pr-4">
+            Strategic Design, Advanced Tech &amp; Targeted Growth. We partner with ambitious leaders to build exceptional brand and software experiences.
           </p>
-          <div class="flex space-x-4">
+          <div class="flex space-x-3">
             <a href="mailto:ransovieiatechnologybd@gmail.com" aria-label="Email RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-envelope text-base"></i></a>
             <a href="https://wa.me/8809638661612" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-whatsapp text-lg"></i></a>
             <a href="/portfolio" aria-label="RanSovie Portfolio" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-briefcase text-base"></i></a>
             <a href="/contact" aria-label="Contact RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-globe text-base"></i></a>
           </div>
         </div>
-        
-        <!-- Column 2: Quick Links -->
+
         <div class="lg:col-span-2 lg:col-start-6">
-          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Explore</h4>
-          <ul class="space-y-4 text-slate-300 font-medium">
-            <li><a href="/" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Home</a></li>
-            <li><a href="/services" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Services</a></li>
-            <li><a href="/about" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">About</a></li>
-            <li><a href="/portfolio" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Portfolio</a></li>
-            <li><a href="/blog" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Blog</a></li>
-            <li><a href="/contact" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Contact</a></li>
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Explore</h4>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li><a href="/" class="hover:text-brandGold transition-colors">Home</a></li>
+            <li><a href="/services" class="hover:text-brandGold transition-colors">Services</a></li>
+            <li><a href="/about" class="hover:text-brandGold transition-colors">About</a></li>
+            <li><a href="/portfolio" class="hover:text-brandGold transition-colors">Portfolio</a></li>
+            <li><a href="/pricing" class="hover:text-brandGold transition-colors">Pricing</a></li>
+            <li><a href="/blog" class="hover:text-brandGold transition-colors">Blog</a></li>
+            <li><a href="/contact" class="hover:text-brandGold transition-colors">Contact</a></li>
           </ul>
         </div>
-        
-        <!-- Column 3: Legal -->
+
         <div class="lg:col-span-2">
-          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Legal</h4>
-          <ul class="space-y-4 text-slate-300 font-medium">
-            <li><a href="/privacy" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Privacy Policy</a></li>
-            <li><a href="/terms" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Terms of Service</a></li>
-            <li><a href="/refund" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Refund Policy</a></li>
-            <li><a href="/cookie" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Cookie Policy</a></li>
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Legal</h4>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li><a href="/privacy" class="hover:text-brandGold transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms" class="hover:text-brandGold transition-colors">Terms of Service</a></li>
+            <li><a href="/refund" class="hover:text-brandGold transition-colors">Refund Policy</a></li>
+            <li><a href="/cookie" class="hover:text-brandGold transition-colors">Cookie Policy</a></li>
           </ul>
         </div>
-        
-        <!-- Column 4: Contact -->
+
         <div class="lg:col-span-3" id="contact">
-          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Get in Touch</h4>
-          <ul class="space-y-5 text-slate-300 mb-8 font-medium">
-            <li class="flex items-start gap-4">
-              <i class="fa-solid fa-location-dot mt-1 text-brandGold text-lg"></i>
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Get in Touch</h4>
+          <ul class="space-y-4 text-sm text-slate-300 mb-6 font-medium">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot mt-1 text-brandGold"></i>
               <span class="leading-relaxed">IMUM Madani Chattar, BGB Battalion-35, Pathalia, Jamalpur-2000.</span>
             </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-envelope text-brandGold text-lg"></i>
-              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-brandGold transition-colors">ransovieiatechnologybd@gmail.com</a>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-brandGold"></i>
+              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-brandGold transition-colors break-all">ransovieiatechnologybd@gmail.com</a>
             </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-phone text-brandGold text-lg"></i>
-              <a href="tel:+8809638661612" class="hover:text-brandGold transition-colors">+8809638661612</a>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-brandGold"></i>
+              <a href="tel:+8809638661612" class="hover:text-brandGold transition-colors font-mono-tabular">+8809638661612</a>
             </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-clock text-brandGold text-lg"></i>
-              <span>9am - 10pm</span>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-clock text-brandGold"></i>
+              <span>9am – 10pm (GMT+6 / US &amp; UK Sync)</span>
             </li>
           </ul>
-          <a href="/contact.html?type=quote" class="inline-block border-2 border-brandGold text-brandGold hover:bg-brandGold hover:text-brandNavyDark px-8 py-3 rounded-lg font-bold transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
-            Book a 15-Min Call
+          <a href="/contact.html?type=quote" class="rs-btn-gradient inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs">
+            <span>Book a 15-Min Discovery Call</span>
+            <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </div>
-      
-      <!-- Bottom Bar -->
-      <div class="border-t border-[#1E2E4A] py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-sm font-medium">
-        <p>&copy; 2026 RanSovie It Agency & Technology. All rights reserved.</p>
-        <p class="tracking-wide flex items-center gap-2 text-brandGold">
+
+      <div class="border-t border-[#1E2E4A] py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-xs font-medium">
+        <p>&copy; 2026 RanSovie IT Agency &amp; Technology. All rights reserved.</p>
+        <p class="tracking-wide flex items-center gap-2 text-brandGold font-semibold">
           <i class="fa-solid fa-gem text-brandGold"></i>
           A Ar Raiyan International Group of Company
         </p>
@@ -541,130 +833,431 @@
     </div>
   </footer>
 
-  <!-- Vanilla JavaScript Logic -->
+  <!-- Bidirectional Reversible Scroll-Scrub + Spring Overshoot Bounce Controller -->
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      
-      // 1. Dark/Light Mode Toggle (LocalStorage & System Preference)
-      const htmlEl = document.documentElement;
-      const themeBtns = [document.getElementById('theme-toggle'), document.getElementById('theme-toggle-mobile')];
-      const themeIcons = [document.getElementById('theme-icon'), document.getElementById('theme-icon-mobile')];
-      
-      // Theme and Language handling is managed centrally by /theme-lang.js
+    (function () {
+      'use strict';
 
-      // 3. Mobile Menu Toggle
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-          const isHidden = mobileMenu.classList.contains('hidden');
-          if (isHidden) {
-            mobileMenu.classList.remove('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-          } else {
-            mobileMenu.classList.add('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-          }
+      const runway = document.getElementById('brand-stickers-runway');
+      const stickyEl = document.getElementById('brand-stickers-sticky');
+      const slots = Array.from(document.querySelectorAll('.rs-sticker-slot'));
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Monotonic smooth slow rise directly to 0px baseline (prevents any card hanging above sibling row)
+      function springRiseY(u, startOffset) {
+        if (u <= 0) return startOffset;
+        if (u >= 1) return 0;
+        const ease = 1 - Math.pow(1 - u, 3.1);
+        return startOffset * (1 - ease);
+      }
+
+      let targetProgress = 0;
+      let smoothedProgress = 0;
+      let animFrameId = null;
+
+      function computeTargetProgress() {
+        if (!runway) return 0;
+        const rect = runway.getBoundingClientRect();
+        const stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight * 0.82);
+        const totalTravel = Math.max(1, runway.offsetHeight - stickyH);
+        const scrolledInto = -rect.top + (window.innerHeight * 0.45);
+        return Math.max(0, Math.min(1, scrolledInto / (totalTravel + window.innerHeight * 0.08)));
+      }
+
+      function applyProgressToSlots(p) {
+        if (window.innerWidth < 1024 || prefersReducedMotion) {
+          slots.forEach((s) => { s.style.transform = ''; });
+          return;
+        }
+        const total = Math.max(1, slots.length - 1);
+        slots.forEach((slot, i) => {
+          const start = i * (0.34 / total);
+          const span = 0.34;
+          const u = Math.max(0, Math.min(1, (p - start) / span));
+          const deepOffset = 220 + i * 32;
+          const yPx = springRiseY(u, deepOffset);
+          slot.style.transform = 'translate3d(0, ' + yPx.toFixed(2) + 'px, 0)';
         });
-        
-        // Close menu on link click
-        mobileMenu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      }
+
+      function tickSmoothScroll() {
+        animFrameId = null;
+        if (prefersReducedMotion || window.innerWidth < 1024) {
+          applyProgressToSlots(1);
+          return;
+        }
+        const diff = targetProgress - smoothedProgress;
+        if (Math.abs(diff) < 0.0008) {
+          smoothedProgress = targetProgress;
+          applyProgressToSlots(smoothedProgress);
+          return;
+        }
+        smoothedProgress += diff * 0.115;
+        applyProgressToSlots(smoothedProgress);
+        animFrameId = requestAnimationFrame(tickSmoothScroll);
+      }
+
+      function scheduleRunwayUpdate() {
+        targetProgress = computeTargetProgress();
+        if (!animFrameId) {
+          animFrameId = requestAnimationFrame(tickSmoothScroll);
+        }
+      }
+
+      // Mobile / Tablet Reversible Intersection Observer
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const mobObserver = new IntersectionObserver((entries) => {
+          if (window.innerWidth >= 1024) return;
+          entries.forEach((entry) => {
+            const slot = entry.target;
+            const idx = parseInt(slot.getAttribute('data-slot-index') || '0', 10);
+            if (entry.isIntersecting) {
+              slot.classList.remove('is-down');
+              slot.style.animationDelay = ((idx % 2) * 90) + 'ms';
+              slot.classList.add('is-up-spring');
+            } else if (entry.boundingClientRect.top > 0) {
+              slot.classList.remove('is-up-spring');
+              slot.classList.add('is-down');
+            }
           });
-        });
+        }, { threshold: 0.16 });
+
+        slots.forEach((slot) => mobObserver.observe(slot));
       }
 
-            // 3.1 Mobile Services Accordion Toggle
-      const mobileServicesToggle = document.getElementById('mobile-services-toggle');
-      const mobileServicesMenu = document.getElementById('mobile-services-menu');
-      const mobileServicesIcon = document.getElementById('mobile-services-icon');
-      if (mobileServicesToggle && mobileServicesMenu) {
-        mobileServicesToggle.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isMenuHidden = mobileServicesMenu.classList.contains('hidden');
-          if (isMenuHidden) {
-            mobileServicesMenu.classList.remove('hidden');
-            if (mobileServicesIcon) mobileServicesIcon.classList.add('rotate-180');
-          } else {
-            mobileServicesMenu.classList.add('hidden');
-            if (mobileServicesIcon) mobileServicesIcon.classList.remove('rotate-180');
-          }
-        });
-      }
+      window.addEventListener('scroll', scheduleRunwayUpdate, { passive: true });
+      window.addEventListener('resize', scheduleRunwayUpdate, { passive: true });
+      targetProgress = computeTargetProgress();
+      smoothedProgress = targetProgress;
+      applyProgressToSlots(smoothedProgress);
 
-      // 4. Language Switcher (Cross-Page Persistent)
-      const langBtns = [
-        document.getElementById('lang-toggle'),
-        document.getElementById('lang-toggle-mobile'),
-        document.getElementById('lang-toggle-mobile-header')
-      ].filter(Boolean);
+      // Expanded Sticker Modal Sheet Controller (Click any sticker -> opens dedicated studio view)
+      const modalEl = document.getElementById('sticker-detail-modal');
+      const modalBackdrop = document.getElementById('sticker-modal-backdrop');
+      const modalSheet = document.getElementById('sticker-modal-sheet');
+      const modalCloseBtn = document.getElementById('sticker-modal-close');
+      const modalPrevBtn = document.getElementById('modal-prev-btn');
+      const modalNextBtn = document.getElementById('modal-next-btn');
+      const modalKicker = document.getElementById('modal-step-kicker');
+      const modalTitle = document.getElementById('modal-step-title');
+      const modalSummary = document.getElementById('modal-step-summary');
+      const modalBullets = document.getElementById('modal-step-bullets');
+      const modalImage = document.getElementById('modal-step-image');
+      const modalSpecLabel = document.getElementById('modal-step-spec-label');
+      const modalSpecValue = document.getElementById('modal-step-spec-value');
+      const modalDeliverablesHeading = document.getElementById('modal-deliverables-heading');
+      const modalPrevLabel = document.getElementById('modal-prev-label');
+      const modalNextLabel = document.getElementById('modal-next-label');
+      const modalCtaLabel = document.getElementById('modal-cta-label');
+      const stickerTriggers = Array.from(document.querySelectorAll('[data-sticker-open]'));
+      let currentModalIdx = 0;
 
-      const syncLang = (lang) => {
-        langBtns.forEach(btn => {
-          if (btn.id === 'lang-toggle-mobile') {
-            btn.innerText = `Language: ${lang}`;
-          } else {
-            btn.innerText = lang;
+      const modalDetails = {
+        EN: [
+          {
+            kicker: 'Brand Identity · Discovery Phase',
+            title: 'Strategy & Creative Brief',
+            image: '/images/hero_design_uiux_1788153499618.jpg',
+            specLabel: 'Research Blueprint',
+            specValue: 'Competitor Audit · Persona Mapping · Visual Moodboard',
+            summary: 'Every lasting brand begins with clarity—not guesswork. Before opening Illustrator, we research your target buyers, map where competitors look identical, and define the personality your visual system needs to command trust.',
+            bullets: [
+              'Ideal customer profiling and buying-psychology positioning',
+              'Competitor visual landscape audit to spot differentiation gaps',
+              'Brand tone-of-voice keywords and creative moodboard curation',
+              'Clear design brief sign-off aligning aesthetics with business revenue'
+            ]
+          },
+          {
+            kicker: 'Brand Identity · Construction Phase',
+            title: 'Sketch & Vector Geometry',
+            image: '/images/brand_sketch_grid_1796062646738.jpg',
+            specLabel: 'Vector Architecture',
+            specValue: 'Hand Sketch Exploration · Golden Ratio (1:1.618) Curves',
+            summary: 'Great logos never rely on clip-art or random shapes. We sketch raw concepts on paper first, test silhouette recognition at tiny sizes, and rebuild the winning mark using clean geometric grids and minimal Bezier anchor nodes.',
+            bullets: [
+              'Original hand-drawn pencil thumbnails exploring distinct metaphors',
+              'Mathematical Golden Ratio (1:1.618) grid alignment for visual balance',
+              'Complete mark suite: Primary Icon, Monogram badge, Horizontal & Stacked lockups',
+              'Tested at both 16px digital favicons and large-format storefront signage'
+            ]
+          },
+          {
+            kicker: 'Brand Identity · Visual Language',
+            title: 'Color & Typography System',
+            image: '/images/brand_foil_stationery_1796062647122.jpg',
+            specLabel: 'Color & Type Discipline',
+            specValue: '60-30-10 Allocation · Pantone / CMYK / RGB · WCAG Contrast',
+            summary: 'Color psychology and typographic voice make your brand recognizable even when the logo is hidden. We calibrate exact inks across physical print and illuminated OLED displays while verifying high-contrast legibility.',
+            bullets: [
+              'Disciplined 60% neutral canvas, 30% structural tone, 10% brand accent split',
+              'Exact color values documented for HEX, RGB, CMYK, and Pantone Swatches',
+              'Paired Display & Body typefaces with modular heading-to-caption scale',
+              'Verified WCAG AA/AAA text readability across light and dark backgrounds'
+            ]
+          },
+          {
+            kicker: 'Brand Identity · Physical Print Lab',
+            title: 'Print & Packaging Touchpoints',
+            image: '/images/brand_packaging_box_1796062647315.jpg',
+            specLabel: 'Press-Ready Output',
+            specValue: '400gsm Matte Stock · Metallic Foil Mask · 300 DPI + 3mm Bleed',
+            summary: 'Your physical stationery and retail packaging often make the first real-world handshake with clients. We engineer production-ready files tailored to commercial offset presses, embossing plates, and rigid box die-lines.',
+            bullets: [
+              'Luxury 400gsm matte & gold-foil corporate business cards',
+              'Employee ID badges, branded lanyards, letterheads, and envelopes',
+              'Custom retail packaging boxes and shopping bags with 3mm trim bleed',
+              '300 DPI CMYK press separation files ready for any print house worldwide'
+            ]
+          },
+          {
+            kicker: 'Brand Identity · Final Handover',
+            title: 'Brand Guidelines & Master Kit',
+            image: '/images/brand_guidelines_book_1796062648376.jpg',
+            specLabel: 'Full Client Ownership',
+            specValue: '2x Clearspace Rules · AI · SVG · EPS · PDF · Social Kit',
+            summary: 'A strong identity stays consistent years after launch only when rules are clear. We package a comprehensive Brand Bible manual alongside every editable vector master file so your team or future partners never lose quality.',
+            bullets: [
+              'Minimum clearspace safe-zone (2x) and smallest printable size specifications',
+              'Clear Do / Don\'t misuse rules protecting color, proportion, and background contrast',
+              'Social media profile kits, cover banners, and watermark overlays',
+              '100% ownership transfer with editable AI, SVG, EPS, PDF, and PNG exports'
+            ]
           }
-          btn.setAttribute('title', `Current language: ${lang}. Click to switch to ${lang === 'EN' ? 'BN' : 'EN'}`);
-        });
+        ],
+        BN: [
+          {
+            kicker: 'ব্র্যান্ড আইডেন্টিটি · রিসার্চ ও স্ট্র্যাটেজি',
+            title: 'স্ট্র্যাটেজি ও ব্রিফ',
+            image: '/images/hero_design_uiux_1788153499618.jpg',
+            specLabel: 'রিসার্চ ব্লুপ্রিন্ট',
+            specValue: 'কম্পিটিটর অডিট · ক্রেতা প্রোফাইল · ভিজ্যুয়াল মুডবোর্ড',
+            summary: 'যেকোনো শক্তিশালী ব্র্যান্ডের শুরু হয় নিখুঁত পরিকল্পনা দিয়ে, অনুমানে নয়। ডিজাইন সফটওয়্যার খোলার আগেই আমরা আপনার ক্রেতা ও বাজার বিশ্লেষণ করি যাতে ব্র্যান্ডটি বাজারে সবার চেয়ে আলাদা ও বিশ্বাসযোগ্য হয়ে ওঠে।',
+            bullets: [
+              'টার্গেট ক্রেতার মনস্তত্ত্ব ও ব্র্যান্ড পজিশনিং নির্ধারণ',
+              'বাজারের প্রতিযোগী ব্র্যান্ড অডিট করে ইউনিক আইডিয়া খুঁজে বের করা',
+              'ব্র্যান্ডের ভয়েস, ব্যক্তিত্ব এবং ভিজ্যুয়াল মুডবোর্ড তৈরি',
+              'ব্যবসায়িক লক্ষ্যের সাথে সামঞ্জস্য রেখে চূড়ান্ত ক্রিয়েটিভ ব্রিফ অনুমোদন'
+            ]
+          },
+          {
+            kicker: 'ব্র্যান্ড আইডেন্টিটি · লোগো কনস্ট্রাকশন',
+            title: 'স্কেচ ও ভেক্টর',
+            image: '/images/brand_sketch_grid_1796062646738.jpg',
+            specLabel: 'ভেক্টর আর্কিটেকচার',
+            specValue: 'হাতে আঁকা স্কেচ · গোল্ডেন রেশিও (১:১.৬১৮) কার্ভ',
+            summary: 'প্রকৃত ব্র্যান্ডিং কখনোই কপি বা রেডিমেড শেপ দিয়ে হয় না। আমরা প্রথমে কাগজে-কলমে ইউনিক ধারণা স্কেচ করি এবং পরে তা গাণিতিক গোল্ডেন রেশিও গ্রিডে নিখুঁত Bezier ভেক্টরে রূপ দিই।',
+            bullets: [
+              'কাগজে হাতে আঁকা মৌলিক কনসেপ্ট ও সিলুয়েট যাচাই',
+              '১:১.৬১৮ গোল্ডেন রেশিও গ্রিডের মাধ্যমে নিখুঁত ভারসাম্য রক্ষা',
+              'প্রাইমারি আইকন, মনোগ্রাম ও হরাইজন্টাল—সব ভার্সন তৈরি',
+              '১৬px ফ্যাভিকন থেকে বড় বিলবোর্ড সবখানেই ১০০% শার্প ভেক্টর আউটপুট'
+            ]
+          },
+          {
+            kicker: 'ব্র্যান্ড আইডেন্টিটি · কালার ও টাইপোগ্রাফি',
+            title: 'কালার ও টাইপোগ্রাফি সিস্টেম',
+            image: '/images/brand_foil_stationery_1796062647122.jpg',
+            specLabel: 'কালার ও ফন্ট নিয়ম',
+            specValue: '৬০-৩০-১০ অনুপাত · Pantone / CMYK / RGB · স্পষ্ট কন্ট্রাস্ট',
+            summary: 'সঠিক কালার ও টাইপোগ্রাফি আপনার ব্র্যান্ডকে লোগো ছাড়াই চেনাতে সাহায্য করে। ডিজিটাল স্ক্রিন এবং অফসেট প্রেস—দুই জায়গাতেই হুবহু একই রঙ ধরে রাখতে আমরা নিখুঁত কালার ও ফন্ট সিস্টেম সাজাই।',
+            bullets: [
+              '৬০% প্রাইমারি, ৩০% স্ট্রাকচারাল এবং ১০% অ্যাকসেন্ট কালার অনুপাত',
+              'ওয়েব ও প্রিন্টের জন্য নিখুঁত HEX, RGB, CMYK ও Pantone কোড',
+              'হেডিং ও বডি টেক্সটের জন্য সামঞ্জস্যপূর্ণ প্রিমিয়াম ফন্ট পেয়ারিং',
+              'হালকা ও গাঢ় সব ব্যাকগ্রাউন্ডে WCAG স্পষ্ট পাঠযোগ্যতা নিশ্চিত করা'
+            ]
+          },
+          {
+            kicker: 'ব্র্যান্ড আইডেন্টিটি · প্রিন্ট ও প্যাকেজিং ল্যাব',
+            title: 'প্রিন্ট ও প্যাকেজিং',
+            image: '/images/brand_packaging_box_1796062647315.jpg',
+            specLabel: 'প্রেস-রেডি আউটপুট',
+            specValue: '৪০০gsm ম্যাট পেপার · গোল্ড ফয়েল মাস্ক · ৩০০ DPI + ৩মিমি ব্লিড',
+            summary: 'গ্রাহকের হাতে আপনার বিজনেস কার্ড বা প্রোডাক্ট বক্স পৌঁছালেই ব্র্যান্ডের মান বোঝা যায়। আমরা ছাপাখানার উপযোগী ৩০০ DPI CMYK এবং ফয়েল প্রিন্ট ডাই-লাইন ফাইল তৈরি করে দিই।',
+            bullets: [
+              '৪০০gsm ম্যাট ও মেটালিক গোল্ড-ফয়েল কর্পোরেট বিজনেস কার্ড',
+              'স্টাফ আইডি কার্ড, ফিতা, অফিসিয়াল লেটারহেড ও খামের ডিজাইন',
+              '৩ মিমি ব্লিড মার্জিনসহ কাস্টম রিটেল বক্স ও ক্যারি ব্যাগ ডাই-লাইন',
+              'যেকোনো কমার্শিয়াল প্রিন্টিং প্রেসের জন্য সরাসরি ছাপানোর উপযোগী ফাইল'
+            ]
+          },
+          {
+            kicker: 'ব্র্যান্ড আইডেন্টিটি · চূড়ান্ত হ্যান্ডওভার',
+            title: 'ব্র্যান্ড গাইডলাইন ও সোর্স ফাইল',
+            image: '/images/brand_guidelines_book_1796062648376.jpg',
+            specLabel: 'শতভাগ মালিকানা',
+            specValue: '২× ক্লিয়ারস্পেস নিয়ম · AI · SVG · EPS · PDF · সোশ্যাল কিট',
+            summary: 'বছরের পর বছর ব্র্যান্ডের মান এক রকম রাখতে প্রয়োজন সুস্পষ্ট নিয়মাবলি। আমরা একটি পূর্ণাঙ্গ Brand Bible বইয়ের সাথে সব এডিটযোগ্য মাস্টার ভেক্টর ফাইল আপনাকে সম্পূর্ণ মালিকানাসহ বুঝিয়ে দিই।',
+            bullets: [
+              'লোগোর চারপাশের ২× সেফ-জোন ক্লিয়ারস্পেস এবং ন্যূনতম সাইজ নিয়ম',
+              'লোগো ও কালার ব্যবহারের সঠিক (Do) এবং ভুল (Don\'t) উদাহরণ গাইড',
+              'সোশ্যাল মিডিয়া প্রোফাইল, কভার ব্যানার ও ওয়াটারমার্ক প্যাকেজ',
+              'এডিটযোগ্য মাস্টার AI, SVG, EPS, PDF ও হাই-রেজোলিউশন PNG হস্তান্তর'
+            ]
+          }
+        ]
       };
 
-      const savedLang = localStorage.lang || 'EN';
-      syncLang(savedLang);
+      function getCurrentLang() {
+        return 'EN';
+      }
 
-      langBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          const currentLang = localStorage.lang || 'EN';
-          const newLang = currentLang === 'EN' ? 'BN' : 'EN';
-          localStorage.lang = newLang;
-          syncLang(newLang);
-          if (typeof window.showSuccessToast === 'function') {
-            window.showSuccessToast({
-              title: newLang === 'BN' ? 'ভাষা পরিবর্তিত হয়েছে' : 'Language Switched',
-              message: newLang === 'BN' ? 'বাংলা সংস্করণ সক্রিয় করা হয়েছে (BN)' : 'English language version activated (EN)',
-              type: 'general'
-            });
+      function renderModalContent(idx) {
+        const lang = getCurrentLang();
+        const list = modalDetails[lang];
+        currentModalIdx = (idx + list.length) % list.length;
+        const item = list[currentModalIdx];
+
+        if (modalKicker) modalKicker.textContent = item.kicker;
+        if (modalTitle) modalTitle.textContent = item.title;
+        if (modalSummary) modalSummary.textContent = item.summary;
+        if (modalImage) {
+          const domCard = stickerTriggers[currentModalIdx];
+          const domImg = domCard ? domCard.querySelector('img') : null;
+          modalImage.src = (domImg && (domImg.currentSrc || domImg.src)) ? (domImg.currentSrc || domImg.src) : item.image;
+          modalImage.alt = item.title;
+        }
+        if (modalSpecLabel) modalSpecLabel.textContent = item.specLabel;
+        if (modalSpecValue) modalSpecValue.textContent = item.specValue;
+        if (window.RanSovieLuxuryReels) {
+          window.RanSovieLuxuryReels.mountModalReel(document.getElementById('modal-reel-mount'), currentModalIdx);
+        }
+        if (modalDeliverablesHeading) {
+          modalDeliverablesHeading.textContent = lang === 'BN' ? 'এই ধাপে যা যা তৈরি করা হয়' : 'What Goes Into This Stage';
+        }
+        if (modalPrevLabel) modalPrevLabel.textContent = lang === 'BN' ? 'পূর্ববর্তী' : 'Previous';
+        if (modalNextLabel) modalNextLabel.textContent = lang === 'BN' ? 'পরবর্তী' : 'Next';
+        if (modalCtaLabel) modalCtaLabel.textContent = lang === 'BN' ? 'এই ব্র্যান্ড প্রজেক্ট শুরু করুন' : 'Start Brand Project';
+
+        if (modalBullets) {
+          modalBullets.innerHTML = '';
+          item.bullets.forEach((txt) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            li.innerHTML = '<i class="fa-solid fa-check text-xs text-[#B45309] mt-1 shrink-0"></i><span></span>';
+            li.querySelector('span').textContent = txt;
+            modalBullets.appendChild(li);
+          });
+        }
+      }
+
+      function openStickerModal(idx) {
+        if (!modalEl) return;
+        renderModalContent(idx);
+        modalEl.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (modalSheet) {
+          modalSheet.classList.remove('rs-modal-sheet');
+          void modalSheet.offsetWidth;
+          modalSheet.classList.add('rs-modal-sheet');
+        }
+      }
+
+      function closeStickerModal() {
+        if (!modalEl) return;
+        modalEl.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (window.RanSovieLuxuryReels) window.RanSovieLuxuryReels.destroyModalReel();
+      }
+
+      stickerTriggers.forEach((card) => {
+        const idx = parseInt(card.getAttribute('data-sticker-open') || '0', 10);
+        card.addEventListener('click', () => openStickerModal(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openStickerModal(idx);
           }
         });
       });
 
-      // 5. Live Statistics Counter (Intersection Observer)
-      const counters = document.querySelectorAll('.counter-value');
-      const duration = 2000; // 2 seconds
-      const interval = 20; // ms
-      const steps = duration / interval;
-      
-      const startCounters = (entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const counter = entry.target;
-            const target = +counter.getAttribute('data-target');
-            const inc = target / steps;
-            let count = 0;
-            
-            const updateCount = setInterval(() => {
-              count += inc;
-              if (count >= target) {
-                counter.innerText = target;
-                clearInterval(updateCount);
-              } else {
-                counter.innerText = Math.ceil(count);
-              }
-            }, interval);
-            
-            observer.unobserve(counter); // only run once
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeStickerModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeStickerModal);
+      if (modalPrevBtn) modalPrevBtn.addEventListener('click', () => renderModalContent(currentModalIdx - 1));
+      if (modalNextBtn) modalNextBtn.addEventListener('click', () => renderModalContent(currentModalIdx + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (!modalEl || modalEl.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeStickerModal();
+        if (e.key === 'ArrowLeft') renderModalContent(currentModalIdx - 1);
+        if (e.key === 'ArrowRight') renderModalContent(currentModalIdx + 1);
+      });
+
+      // Bilingual Copy (EN / BN synced with global toggle)
+      const i18nStatic = {
+        EN: {
+          backBtn: 'Back',
+          navHome: 'Home',
+          navServices: 'Services',
+          breadcrumb: 'Brand Design',
+          heroKicker: 'Visual Identity &amp; Brand Architecture',
+          heroTitle: 'Brand Design &amp; <br class="hidden sm:inline" />Visual Identity Systems',
+          heroDesc: 'Great brands are crafted with precision—combining strategic positioning, clean vector geometry, disciplined color and type systems, luxury foil print, and complete brand guidelines.',
+          heroCtaPrimary: 'Start Brand Design Project',
+          heroCtaSecondary: 'Explore Brand Disciplines',
+          heroMediaMeta: 'Studio Standard · Print &amp; Digital',
+          heroMediaTitle: 'Corporate Identity Kit &amp; Foil Suite',
+          stickersKicker: 'Brand Identity Workflow',
+          stickersHeading: 'How We Craft Every Brand Identity',
+          s1Title: 'Strategy &amp; Brief',
+          s1Desc: 'Before drawing begins, we study your ideal customers, audit competing brands in your sector, define your brand voice and emotional positioning, and curate a focused visual moodboard so every creative choice matches business goals.',
+          s2Title: 'Sketch &amp; Vector',
+          s2Desc: 'Original pencil concepts are explored on paper and converted into mathematically balanced Golden Ratio (1:1.618) Bezier curves—producing clean icon, monogram, and wordmark variations that scale sharply from 16px favicons to outdoor signage.',
+          s3Title: 'Color &amp; Typography',
+          s3Desc: 'Establishes a disciplined 60-30-10 color balance calibrated across RGB screens and CMYK/Pantone print presses—paired with custom display and body font hierarchies tested for crisp WCAG contrast on every background.',
+          s4Title: 'Print &amp; Packaging',
+          s4Desc: 'Builds production-ready physical touchpoints including 400gsm matte gold-foil business cards, corporate staff ID lanyards, letterheads, envelopes, and 300 DPI retail box die-lines with exact 3mm press bleed margins.',
+          s5Title: 'Brand Guidelines',
+          s5Desc: 'Documents clearspace minimum rules, misuse do-and-don\'t examples, social media templates, and delivers your complete Brand Bible manual along with 100% client-owned AI, SVG, EPS, PDF, and web master source files.',
+          specsKicker: 'Production Specifications',
+          specsHeading: 'Print-Ready Precision &amp; Digital Token Standards',
+          specsDesc: 'Every brand identity leaves our studio verified for both offset metallic printing and crisp digital UI rendering—with zero blurry bitmaps or locked vendor formats.'
+        },
+        BN: {
+          backBtn: 'ফিরে যান',
+          navHome: 'হোম',
+          navServices: 'সার্ভিসসমূহ',
+          breadcrumb: 'ব্র্যান্ড ডিজাইন',
+          heroKicker: 'ভিজ্যুয়াল আইডেন্টিটি ও ব্র্যান্ড আর্কিটেকচার',
+          heroTitle: 'ব্র্যান্ড ডিজাইন ও <br class="hidden sm:inline" />ভিজ্যুয়াল আইডেন্টিটি সিস্টেম',
+          heroDesc: 'প্রতিটি শক্তিশালী ব্র্যান্ড সুনির্দিষ্ট পরিকল্পনায় গড়ে ওঠে—স্ট্র্যাটেজিক গবেষণা, নিখুঁত ভেক্টর জ্যামিতি, কালার ও ফন্ট সিস্টেম, ফয়েল প্রিন্টিং এবং পূর্ণাঙ্গ ব্র্যান্ড গাইডলাইনের সমন্বয়ে।',
+          heroCtaPrimary: 'ব্র্যান্ড প্রজেক্ট শুরু করুন',
+          heroCtaSecondary: 'ব্র্যান্ড ডিজাইন ধাপসমূহ দেখুন',
+          heroMediaMeta: 'স্টুডিও স্ট্যান্ডার্ড · প্রিন্ট ও ডিজিটাল',
+          heroMediaTitle: 'কর্পোরেট আইডেন্টিটি কিট ও ফয়েল স্যুট',
+          stickersKicker: 'ব্র্যান্ড আইডেন্টিটি ওয়ার্কফ্লো',
+          stickersHeading: 'আমরা যেভাবে একটি পূর্ণাঙ্গ ব্র্যান্ড তৈরি করি',
+          s1Title: 'স্ট্র্যাটেজি ও ব্রিফ',
+          s1Desc: 'ডিজাইন শুরু করার আগেই আমরা আপনার কাঙ্ক্ষিত ক্রেতার মনস্তত্ত্ব বিশ্লেষণ করি, প্রতিযোগীদের অডিট করি, ব্র্যান্ডের ভাষা ও ভিশন নির্ধারণ করি এবং পূর্ণাঙ্গ ভিজ্যুয়াল মুডবোর্ড তৈরি করে ডিজাইনের ভিত্তি সাজাই।',
+          s2Title: 'স্কেচ ও ভেক্টর',
+          s2Desc: 'প্রথমে কাগজে হাতে আঁকা একাধিক কনসেপ্ট তৈরি করে সেগুলোকে গাণিতিক গোল্ডেন রেশিও (১:১.৬১৮) Bezier ভেক্টরে রূপ দেওয়া হয়—যাতে আইকন, মনোগ্রাম ও ওয়ার্ডমার্ক ১৬px থেকে বিশাল বিলবোর্ড পর্যন্ত সমান নিখুঁত থাকে।',
+          s3Title: 'কালার ও টাইপোগ্রাফি',
+          s3Desc: 'স্ক্রিনের RGB/HEX এবং ছাপাখানার CMYK/Pantone কালার একদম ম্যাচ করে ৬০-৩০-১০ ব্যালান্স তৈরি করা হয়—পাশাপাশি WCAG কন্ট্রাস্ট পরীক্ষিত প্রিমিয়াম হেডিং ও বডি ফন্ট স্কেল নির্ধারণ করা হয়।',
+          s4Title: 'প্রিন্ট ও প্যাকেজিং',
+          s4Desc: '৪০০gsm ম্যাট গোল্ড-ফয়েল বিজনেস কার্ড, কর্পোরেট স্টাফ আইডি কার্ড, লেটারহেড, খাম এবং ৩ মিমি ব্লিড মার্জিনসহ ৩০০ DPI প্রিন্ট-রেডি রিটেল বক্স ডাই-লাইন প্রস্তুত করা হয়।',
+          s5Title: 'ব্র্যান্ড গাইডলাইন',
+          s5Desc: 'লোগোর সেফ-জোন ক্লিয়ারস্পেস নিয়ম, ব্যবহারের সঠিক ও ভুল উদাহরণ এবং পূর্ণাঙ্গ Brand Bible বইসহ এডিটযোগ্য সব মাস্টার সোর্স ফাইল (AI, SVG, EPS, PDF) শতভাগ মালিকানাসহ বুঝিয়ে দেওয়া হয়।',
+          specsKicker: 'প্রোডাকশন স্পেসিফিকেশন',
+          specsHeading: 'অফসেট প্রিন্ট নিখুঁততা ও ডিজিটাল সিস্টেম স্ট্যান্ডার্ড',
+          specsDesc: 'প্রতিটি ব্র্যান্ড আইডেন্টিটি মেটালিক অফসেট প্রিন্ট এবং রেটিনা ডিজিটাল স্ক্রিন—উভয় মাধ্যমের জন্য শতভাগ যাচাইকৃত অবস্থায় ডেলিভারি দেওয়া হয়।'
+        }
+      };
+
+      function applyPageLang(lang) {
+        const dict = i18nStatic[(lang === 'BN') ? 'BN' : 'EN'];
+        document.querySelectorAll('[data-bd-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-bd-i18n');
+          if (dict[key]) {
+            el.innerHTML = dict[key];
           }
         });
-      };
-      
-      const counterObserver = new IntersectionObserver(startCounters, { threshold: 0.5 });
-      counters.forEach(counter => counterObserver.observe(counter));
+      }
 
-      // 6. Back to Top Button
+      window.addEventListener('ransovieLangChanged', () => applyPageLang('EN'));
+      applyPageLang('EN');
+
+      // Back to Top Button
       const bttBtn = document.getElementById('btt-btn');
       if (bttBtn) {
         window.addEventListener('scroll', () => {
@@ -675,18 +1268,39 @@
             bttBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
             bttBtn.classList.remove('opacity-100', 'translate-y-0');
           }
-        });
-        
+        }, { passive: true });
+
         bttBtn.addEventListener('click', () => {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       }
-      
-    });
+
+      // Footer Newsletter
+      const newsletterForm = document.getElementById('footer-newsletter-form');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = newsletterForm.querySelector('input[name="email"]');
+          const emailVal = emailInput ? emailInput.value.trim() : '';
+          if (!emailVal) return;
+          if (typeof window.showSuccessToast === 'function') {
+            window.showSuccessToast({
+              title: 'Subscribed Successfully',
+              message: 'Thank you! We will send brand & engineering dispatches to ' + emailVal + '.',
+              type: 'general'
+            });
+          }
+          newsletterForm.reset();
+        });
+      }
+    })();
   </script>
-  <!-- RanSovie IT Agency & Technology AI Assistant (RanSovie AI) -->
-  <script src="/chatbot.js" defer></script>
-  <!-- RanSovie Live Search & Leadership Knowledge Panel -->
+
+  <!-- Core Interactive Modules (Unified Site Scripts) -->
+  <script src="/luxury-reels.js?v=20261201-5" defer></script>
+  <script src="/toast.js" defer></script>
+  <script src="/theme-lang.js" defer></script>
   <script src="/search.js" defer></script>
+  <script src="/chatbot.js" defer></script>
 </body>
 </html>

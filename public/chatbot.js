@@ -787,7 +787,7 @@
     root.innerHTML = `
       <!-- রোবট চ্যাটবট -->
       <div id="robot-container" class="robot-peeking" title="RanSovie AI Assistant - Hover to Show">
-        <div class="speech-bubble" id="speechBubble">আমি কি সাহায্য করব? 👋</div>
+        <div class="speech-bubble" id="speechBubble">How can we help?</div>
         <div class="robot-wrapper" id="robotWrapper">
           <!-- আপনার থ্রিডি রোবটের ছবি এখানে বসাবেন -->
           <img src="${BOT_AVATAR_IMG}" onerror="this.src='${FALLBACK_AVATAR_IMG}'" alt="3D Robot" class="robot-img" />

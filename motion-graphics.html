@@ -3,166 +3,223 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Motion Graphics & Video Production | RanSovie IT Agency</title>
-  <meta name="description" content="Engage audiences with 2D/3D motion graphics, product launch animations, logo stingers, and high-converting social video reels by RanSovie IT Agency." />
+  <title>Motion Graphics, 2D/3D Reels &amp; Video Production | RanSovie IT Agency</title>
+  <meta name="description" content="Explore RanSovie's Motion Graphics studio: storyboarding, vector &amp; 3D scene prep, keyframe animation, cinema audio &amp; color grading, and 4K / Lottie Web exports." />
+  <link rel="canonical" href="https://ransovieitagency.com/motion-graphics" />
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ransovieitagency.com/motion-graphics" />
-  <meta property="og:title" content="Motion Graphics & Video Production | RanSovie IT Agency" />
-  <meta property="og:description" content="Engage audiences with 2D/3D motion graphics, product launch animations, logo stingers, and high-converting social video reels by RanSovie IT Agency." />
+  <meta property="og:title" content="Motion Graphics, 2D/3D Reels &amp; Video Production | RanSovie IT Agency" />
+  <meta property="og:description" content="Broadcast-grade 2D/3D explainers, logo stingers, kinetic social reels, and interactive Lottie UI animations built for retention." />
   <meta property="og:image" content="https://ransovieitagency.com/images/ransovie-logo.svg" />
 
   <!-- Favicon Suite -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/studio-theme.css?v=20261201-5" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brandNavyDark: '#0B1120',
-            brandNavyCard: '#111827',
-            brandGold: '#D4AF37',
-            brandRed: '#EF4444',
-            brandBlack: '#000000',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <style id="ransovie-core-styles">
+    :root { --rs-white:#FFFFFF; --rs-gray:#F6F6F6; --rs-ink:#0B1222; --rs-ink-muted:#475569; --rs-navy:#0B1528; --rs-navy-card:#111C32; --rs-navy-border:#1E2E4A; --rs-gold:#D4AF37; --rs-gold-bright:#EAB308; --rs-sapphire:#2563EB; }
+    body { font-family:'DM Sans',system-ui,-apple-system,sans-serif; color:var(--rs-ink); background-color:var(--rs-white); }
+    h1,h2,h3,h4,.font-display { font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; text-wrap:balance; }
+    .font-mono-tabular { font-family:'JetBrains Mono','Plus Jakarta Sans',monospace !important; font-variant-numeric:tabular-nums !important; }
+    .nav-link { position:relative; transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s ease; display:inline-block; white-space:nowrap; }
+    .nav-link:hover { transform:translateY(-1px); }
+    .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-4px; left:0; background:linear-gradient(90deg,#D4AF37,#EAB308); transition:width .22s cubic-bezier(.16,1,.3,1); }
+    .nav-link:hover::after,.nav-link.active::after { width:100%; }
+    .nav-link.active { color:#D4AF37 !important; font-weight:700; }
 
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .card-hover:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
-      border-color: #D4AF37;
+    .rs-btn-gradient { background:linear-gradient(115deg,#C89D28 0%,#E8C96B 36%,#D4AF37 68%,#E8C96B 100%); background-size:240% 100%; color:#0B1222 !important; font-weight:800; border:1px solid rgba(11,21,40,.14); box-shadow:0 10px 24px -10px rgba(180,126,18,.48); transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,filter .22s ease,background-position .45s ease; perspective:900px; }
+    .rs-btn-gradient > span,.rs-btn-gradient > i { display:inline-block; transform-origin:center center; transform-style:preserve-3d; backface-visibility:visible; will-change:transform; }
+    .rs-btn-gradient:hover { transform:translateY(-2px); background-position:100% 50%; box-shadow:0 14px 30px -10px rgba(180,126,18,.62); filter:brightness(1.03); }
+    .rs-btn-gradient:hover > span { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1); }
+    .rs-btn-gradient:hover > i { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1) .05s; }
+    .rs-btn-gradient i { color:#0B1222 !important; }
+    @keyframes rsBtnTextFlipStand { 0%{transform:rotateX(0deg) translateY(0);} 50%{transform:rotateX(180deg) translateY(-1px);} 100%{transform:rotateX(360deg) translateY(0);} }
+
+    .rs-photo-drift { animation:rsPhotoDrift 10s ease-in-out infinite alternate; will-change:transform; }
+    @keyframes rsPhotoDrift { 0%{transform:scale(1) translate3d(0,0,0);} 100%{transform:scale(1.06) translate3d(-.8%,-.8%,0);} }
+    .rs-foil-card { position:relative; overflow:hidden; }
+    .rs-foil-card::after { content:''; position:absolute; inset:-40% auto -40% -65%; width:52%; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.2) 48%,rgba(129,140,248,.34) 52%,transparent 80%); transform:skewX(-18deg); animation:rsFoilSheen 3.5s ease-in-out infinite; pointer-events:none; }
+    @keyframes rsFoilSheen { 0%{left:-65%;} 48%{left:135%;} 100%{left:135%;} }
+    .rs-playhead { animation:rsPlayheadScrub 5.2s linear infinite; }
+    @keyframes rsPlayheadScrub { 0%{left:8%;} 100%{left:90%;} }
+    .rs-eq-bar { animation:rsEqBounce 1.05s ease-in-out infinite alternate; transform-origin:bottom; }
+    @keyframes rsEqBounce { 0%{transform:scaleY(.3);} 50%{transform:scaleY(.95);} 100%{transform:scaleY(.52);} }
+    .rs-curve-draw { stroke-dasharray:220; animation:rsCurveDraw 3.4s ease-in-out infinite; }
+    @keyframes rsCurveDraw { 0%{stroke-dashoffset:220;} 48%{stroke-dashoffset:0;} 85%{stroke-dashoffset:0;} 100%{stroke-dashoffset:-220;} }
+    .rs-mini-float { animation:rsMiniFloat 4.4s ease-in-out infinite; }
+    @keyframes rsMiniFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+    .rs-export-ticker { display:flex; gap:.85rem; width:max-content; animation:rsExportTicker 11s linear infinite; }
+    @keyframes rsExportTicker { 0%{transform:translateX(0%);} 100%{transform:translateX(-50%);} }
+
+    .rs-sticker-slot { will-change:transform; opacity:1; }
+    .rs-sticker-card {
+      position:relative; display:flex; flex-direction:column; height:100%; background:#FFFFFF;
+      border:1px solid #E2E8F0; border-radius:10px; overflow:hidden; min-height:492px;
+      box-shadow:0 12px 26px -18px rgba(11,21,40,0.14);
+      transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .25s ease,box-shadow .28s ease;
+      cursor:pointer;
     }
-    .nav-link {
-      position: relative;
-      transition: transform 0.2s ease, color 0.2s ease;
-      display: inline-block;
+    .rs-sticker-card:hover { transform:translate3d(0,-6px,0); border-color:#4F46E5; box-shadow:0 22px 42px -18px rgba(79,70,229,0.22); }
+    .rs-sticker-visual { position:relative; height:252px; overflow:hidden; background:#EEF2F7; flex-shrink:0; }
+    @media (min-width:640px) {
+      .rs-sticker-slot[data-slot-index="0"] .rs-sticker-card,
+      .rs-sticker-slot[data-slot-index="2"] .rs-sticker-card,
+      .rs-sticker-slot[data-slot-index="4"] .rs-sticker-card { flex-direction:column-reverse; }
+      .rs-sticker-slot[data-slot-index="0"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="2"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="4"] .rs-sticker-visual { border-top:1px solid #E2E8F0; }
+      .rs-sticker-slot[data-slot-index="1"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="3"] .rs-sticker-visual { border-bottom:1px solid #E2E8F0; }
     }
-    .nav-link:hover { transform: translateY(-2px); }
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      width: 0;
-      height: 2px;
-      bottom: -4px;
-      left: 0;
-      background-color: #D4AF37;
-      transition: width 0.25s ease;
+    @media (min-width:1024px) {
+      .rs-sticker-slot[data-slot-index="1"],
+      .rs-sticker-slot[data-slot-index="3"] { padding-top:28px; }
+      .rs-sticker-slot[data-slot-index="2"] { padding-top:14px; }
     }
-    .nav-link:hover::after,
-    .nav-link.active::after { width: 100%; }
-    .nav-link.active { color: #D4AF37 !important; font-weight: 700; }
+    .rs-modal-sheet { animation:rsModalOpen .34s cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes rsModalOpen { from{opacity:0;transform:translate3d(0,26px,0) scale(0.95);} to{opacity:1;transform:translate3d(0,0,0) scale(1);} }
+
+    @media (max-width:1023px) {
+      .rs-sticker-slot.is-down { transform:translate3d(0,44px,0) scale(0.95); opacity:.35; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
+      .rs-sticker-slot.is-up-spring { animation:rsMobileSpringStand .78s cubic-bezier(.22,1,.36,1) forwards; }
+    }
+    @keyframes rsMobileSpringStand { 0%{transform:translate3d(0,44px,0) scale(0.95);opacity:.35;} 100%{transform:translate3d(0,0,0) scale(1);opacity:1;} }
+    @media (prefers-reduced-motion:reduce) {
+      .rs-btn-gradient,.rs-photo-drift,.rs-foil-card::after,.rs-playhead,.rs-eq-bar,.rs-curve-draw,.rs-mini-float,.rs-export-ticker { animation:none !important; }
+      .rs-sticker-slot { transform:none !important; }
+    }
   </style>
 
-  <!-- Immediate Theme Initializer -->
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Motion Graphics, 2D/3D Animation & Video Production",
+    "provider": {
+      "@type": "Organization",
+      "name": "RanSovie IT Agency & Technology",
+      "url": "https://ransovieitagency.com"
+    },
+    "serviceType": "2D/3D Product Animation, SaaS Explainer Videos, Logo Reveals, Lottie UI, Social Video Reels",
+    "url": "https://ransovieitagency.com/motion-graphics"
+  }
+  </script>
+
   <script>
     document.documentElement.classList.remove('dark');
     localStorage.theme = 'light';
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/studio-theme.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavyDark: '#0B1528',
+            brandNavyCard: '#111C32',
+            brandGold: '#D4AF37',
+            brandGoldHover: '#EAB308',
+            brandSapphire: '#2563EB',
+            brandInk: '#0B1222',
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
 </head>
-<body class="bg-white text-gray-900 transition-colors duration-300 antialiased overflow-x-hidden">
+<body data-rs-service="motion" class="bg-white text-[#0B1222] antialiased overflow-x-clip selection:bg-indigo-500/20 selection:text-[#0B1528]">
 
-  <!-- Navigation Bar -->
-  <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 shadow-md border-b border-[#1E2E4A] transition-colors duration-300">
-    <div class="w-full px-4 sm:px-6 lg:px-8">
+  <!-- Midnight Navy Navigation Bar -->
+  <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 border-b border-[#1E2E4A] shadow-sm transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
-        <!-- Logo -->
-        <a href="/" class="flex items-center gap-3 group">
-          <div class="relative w-11 h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+        <a href="/" class="flex items-center gap-3 group shrink-0">
+          <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
             <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.45)]" />
           </div>
           <div class="flex flex-col">
-            <span class="font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
-            <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency & Technology</span>
+            <span class="font-display font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
+            <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency &amp; Technology</span>
           </div>
         </a>
 
-        <!-- Desktop Links -->
         <div class="hidden lg:flex items-center space-x-7">
-          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Home</a>
+          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Home</a>
 
-          <!-- Services Dropdown -->
           <div class="relative group" id="services-nav-group">
-            <a href="/services" class="nav-link active text-brandGold font-bold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4">
+            <a href="/services" class="nav-link active text-brandGold font-bold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4 whitespace-nowrap">
               <span>Services</span>
-              <i class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-brandGold"></i>
+              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-brandGold"></i>
             </a>
 
-            <!-- Clean Dropdown Menu -->
-            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-72 bg-[#0B1528] border border-[#1E2E4A] rounded-2xl shadow-2xl p-3 z-50">
-              <div class="space-y-1.5">
-                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-red-500/15 text-brandRed flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandRed group-hover/item:text-white transition-colors">
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-72 bg-[#0B1528] border border-[#1E2E4A] rounded-xl shadow-2xl p-3 z-50">
+              <div class="space-y-1">
+                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-[#2563EB]/15 text-blue-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-[#2563EB] group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-code"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-brandRed transition-colors">Web Development</div>
-                    <div class="text-[11px] text-slate-400">Custom Apps & Systems</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-blue-400 transition-colors">Web Development</div>
+                    <div class="text-[11px] text-slate-400">Custom Apps &amp; Systems</div>
                   </div>
                 </a>
 
-                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
+                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
                   <div class="w-9 h-9 rounded-lg bg-yellow-500/15 text-brandGold flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandGold group-hover/item:text-brandNavyDark transition-colors">
                     <i class="fa-solid fa-pen-nib"></i>
                   </div>
                   <div>
                     <div class="text-sm font-bold text-white group-hover/item:text-brandGold transition-colors">Graphic Design</div>
-                    <div class="text-[11px] text-slate-400">Brand Identity & UI/UX</div>
+                    <div class="text-[11px] text-slate-400">Brand Identity &amp; UI/UX</div>
                   </div>
                 </a>
 
-                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-green-500/15 text-green-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-green-500 group-hover/item:text-white transition-colors">
+                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-emerald-500 group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-chart-line"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-green-400 transition-colors">Digital Marketing</div>
-                    <div class="text-[11px] text-slate-400">SEO, Ads & Growth</div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-emerald-400 transition-colors">Digital Marketing</div>
+                    <div class="text-[11px] text-slate-400">SEO, Ads &amp; Growth</div>
                   </div>
                 </a>
 
-                <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
+                <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
                   <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-cyan-500 group-hover/item:text-white transition-colors">
                     <i class="fa-solid fa-robot"></i>
                   </div>
                   <div>
                     <div class="text-sm font-bold text-white group-hover/item:text-cyan-400 transition-colors">AI Automation</div>
-                    <div class="text-[11px] text-slate-400">Workflows, Agents & Bots</div>
+                    <div class="text-[11px] text-slate-400">Workflows, Agents &amp; Bots</div>
                   </div>
                 </a>
 
-                <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-purple-500 group-hover/item:text-white transition-colors">
+                <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-indigo-500 text-white flex items-center justify-center text-sm shrink-0">
                     <i class="fa-solid fa-film"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-purple-400 transition-colors">Motion Graphics</div>
-                    <div class="text-[11px] text-slate-400">2D/3D Animation & Reels</div>
+                    <div class="text-sm font-bold text-indigo-400">Motion Graphics</div>
+                    <div class="text-[11px] text-slate-300">2D/3D Animation &amp; Reels</div>
                   </div>
                 </a>
               </div>
@@ -176,70 +233,55 @@
             </div>
           </div>
 
-          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Portfolio</a>
-          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Pricing</a>
-          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">About Us</a>
-          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Contact Us</a>
-          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition">Blog</a>
+          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Portfolio</a>
+          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Pricing</a>
+          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">About Us</a>
+          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Contact Us</a>
+          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Blog</a>
         </div>
 
-        <!-- Actions -->
-        <div class="hidden lg:flex items-center space-x-3">
-          <button id="search-modal-trigger" class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#1E2E4A] bg-[#111C32] hover:border-brandGold hover:text-brandGold text-xs font-semibold text-slate-200 transition shadow-sm group cursor-pointer" title="Search RanSovie & Leadership (Ctrl+K)">
-            <i class="fa-solid fa-magnifying-glass text-brandGold group-hover:scale-110 transition-transform"></i>
+        <div class="hidden lg:flex items-center space-x-3 shrink-0">
+          <button id="search-modal-trigger" type="button" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#1E2E4A] bg-[#111C32] hover:border-brandGold hover:text-brandGold text-xs font-semibold text-slate-200 transition cursor-pointer" title="Search RanSovie &amp; Leadership (Ctrl+K)">
+            <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
             <span class="search-btn-label">Search...</span>
             <kbd class="text-[10px] bg-[#0B1528] text-slate-400 px-1.5 py-0.5 rounded border border-[#1E2E4A] font-mono">⌘K</kbd>
           </button>
 
-          <button id="lang-toggle" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#1E2E4A] bg-[#111C32] text-xs font-bold transition-all shadow-sm hover:border-brandGold focus:outline-none" title="Switch Language / ভাষা পরিবর্তন (EN / BN)">
-            <i class="fa-solid fa-globe text-[11px] text-brandGold"></i>
-            <span id="lang-badge-en" class="text-brandGold font-black">EN</span>
-            <span class="text-slate-500 text-[10px]">/</span>
-            <span id="lang-badge-bn" class="text-slate-400 font-medium">BN</span>
-          </button>
-
-          <a href="/contact.html?type=quote" class="bg-brandGold hover:bg-yellow-400 text-brandNavyDark font-extrabold px-5 py-2.5 rounded-lg text-sm transition shadow-lg shadow-brandGold/20 flex items-center gap-2">
-            Request a Quote
+          <a href="/contact.html?type=quote&amp;service=Motion+Graphics" class="rs-btn-gradient px-5 py-2.5 rounded-lg text-sm whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>Request a Quote</span>
           </a>
         </div>
 
-        <!-- Mobile Menu Toggle -->
         <div class="lg:hidden flex items-center gap-2">
-          <button id="search-modal-trigger-mobile" class="w-9 h-9 rounded-full border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
+          <button id="search-modal-trigger-mobile" type="button" class="w-9 h-9 rounded-lg border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
             <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
           </button>
-          <button id="lang-toggle-mobile-header" class="flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-[#1E2E4A] bg-[#111C32] text-xs font-bold hover:text-brandGold transition-colors text-slate-200" title="Switch Language (EN / BN)">
-            <span id="lang-badge-en-mobile" class="text-brandGold font-black">EN</span>
-            <span class="text-slate-500 text-[10px]">/</span>
-            <span id="lang-badge-bn-mobile" class="text-slate-400 font-medium">BN</span>
-          </button>
-          <button id="mobile-menu-btn" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors">
+          <button id="mobile-menu-btn" type="button" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors" aria-label="Toggle Menu">
             <i class="fa-solid fa-bars"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Menu Dropdown -->
     <div id="mobile-menu" class="hidden lg:hidden bg-[#0B1528] border-b border-[#1E2E4A] shadow-2xl px-4 py-6 space-y-3 transition-all">
       <div class="px-2 pb-2">
-        <button id="search-modal-trigger-drawer" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#111C32] hover:bg-[#162544] border border-[#1E2E4A] rounded-xl text-xs font-semibold text-slate-200 transition">
+        <button id="search-modal-trigger-drawer" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#111C32] hover:bg-[#162544] border border-[#1E2E4A] rounded-lg text-xs font-semibold text-slate-200 transition">
           <span class="flex items-center gap-2">
             <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
-            <span>Search Agency & Leadership...</span>
+            <span>Search Agency &amp; Leadership...</span>
           </span>
           <span class="text-[10px] bg-[#0B1528] px-2 py-0.5 rounded border border-[#1E2E4A] font-mono text-slate-400">⌘K</span>
         </button>
       </div>
-      <a href="/" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold rounded-lg hover:bg-white/5">Home</a>
+      <a href="/" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Home</a>
       <div class="px-4 py-2">
         <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Services</span>
-        <div class="mt-2 space-y-1 pl-2 border-l-2 border-brandGold/40">
+        <div class="mt-2 space-y-1 pl-3 border-l border-[#1E2E4A]">
           <a href="/web-development" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Web Development</a>
           <a href="/graphic-design" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Graphic Design</a>
           <a href="/digital-marketing" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Digital Marketing</a>
           <a href="/ai-automation" class="block py-1 text-sm text-slate-200 hover:text-brandGold">AI Automation</a>
-          <a href="/motion-graphics" class="block py-1 text-sm text-brandGold font-semibold">Motion Graphics</a>
+          <a href="/motion-graphics" class="block py-1 text-sm text-indigo-400 font-bold">Motion Graphics</a>
           <a href="/services" class="block py-1 text-xs text-brandGold font-semibold">View All Services →</a>
         </div>
       </div>
@@ -248,197 +290,367 @@
       <a href="/about" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">About Us</a>
       <a href="/contact" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Contact Us</a>
       <a href="/blog" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Blog</a>
-      <div class="pt-3 border-t border-[#1E2E4A] flex items-center justify-between px-4">
-        <button id="lang-toggle-mobile" class="flex items-center gap-2 text-sm font-semibold text-slate-200 hover:text-brandGold">
-          <i class="fa-solid fa-globe text-brandGold"></i>
-          <span>Language:</span>
-          <span id="lang-badge-drawer" class="font-bold text-brandGold">EN / BN</span>
-        </button>
-        <a href="/contact.html?type=quote" class="bg-brandGold text-brandNavyDark font-bold px-4 py-2 rounded text-xs shadow">Request Quote</a>
+      <div class="pt-3 border-t border-[#1E2E4A] px-4">
+        <a href="/contact.html?type=quote&amp;service=Motion+Graphics" class="rs-btn-gradient w-full justify-center inline-flex items-center px-4 py-2.5 rounded-lg text-xs">Request Quote</a>
       </div>
     </div>
   </nav>
 
-  <!-- Main Content: Motion Graphics Dedicated Page -->
-  <section class="py-24 px-4 sm:px-6 lg:px-8 relative z-10 bg-white min-h-screen pt-32">
-    <div class="max-w-7xl mx-auto">
+  <main>
+    <!-- Section 1: Clean Motion Studio Hero -->
+    <section class="border-b border-slate-200 bg-[#F8F8FD] pt-12 pb-16 sm:pt-16 sm:pb-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Breadcrumb -->
-      <div class="flex items-center gap-2 text-xs font-semibold text-gray-500 mb-8">
-        <a href="/" class="hover:text-brandGold"><span class="lang-text" data-en="Home" data-bn="হোম">Home</span></a>
-        <span>/</span>
-        <a href="/services" class="hover:text-brandGold"><span class="lang-text" data-en="Services" data-bn="সার্ভিসসমূহ">Services</span></a>
-        <span>/</span>
-        <span class="text-purple-700 font-bold"><span class="lang-text" data-en="Motion Graphics" data-bn="মোশন গ্রাফিক্স">Motion Graphics</span></span>
-      </div>
-
-      <!-- Hero Section -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
-        <div class="lg:col-span-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 text-purple-700 text-xs font-bold uppercase tracking-wider mb-6 border border-purple-500/20">
-            <i class="fa-solid fa-film"></i>
-            <span class="lang-text" data-en="Motion & Visual Storytelling" data-bn="মোশন ও ভিজ্যুয়াল স্টোরিটেলিং">Motion &amp; Visual Storytelling</span>
-          </div>
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight text-[#0B1528]">
-            <span class="lang-text" data-en="Motion Graphics &" data-bn="মোশন গ্রাফিক্স এবং">Motion Graphics &amp;</span> <br/>
-            <span class="text-purple-700"><span class="lang-text" data-en="2D/3D Brand Animation" data-bn="২ডি/৩ডি ব্র্যান্ড অ্যানিমেশন">2D/3D Brand Animation</span></span>
-          </h1>
-          <p class="text-base sm:text-lg text-gray-600 leading-relaxed font-medium mb-8">
-            <span class="lang-text" data-en="Bring products and campaigns to life with broadcast-grade 2D/3D explainer videos, kinetic typography, logo reveals, and scroll-stopping social video ads." data-bn="প্রিমিয়াম ২ডি/৩ডি অ্যানিমেশন, এক্সপ্লেইনার ভিডিও, লোগো রিভিল এবং আকর্ষণীয় সোশ্যাল মিডিয়া রিলস দিয়ে আপনার ব্র্যান্ডকে জীবন্ত করে তুলুন।">Bring products and campaigns to life with broadcast-grade 2D/3D explainer videos, kinetic typography, logo reveals, and scroll-stopping social video ads.</span>
-          </p>
-          <div class="flex flex-wrap gap-4 items-center">
-            <a href="/contact.html?type=quote&service=Motion+Graphics" class="px-8 py-4 bg-purple-700 hover:bg-purple-800 text-white rounded-xl font-bold text-sm sm:text-base transition-all shadow-xl">
-              <span class="lang-text" data-en="Start Motion Project" data-bn="মোশন প্রজেক্ট শুরু করুন">Start Motion Project</span>
-            </a>
-            <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20discuss%20Motion%20Graphics%20services." target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-[#16A34A] hover:bg-[#15803D] text-white rounded-xl font-bold text-sm sm:text-base transition-all shadow-md inline-flex items-center gap-2">
-              <i class="fa-brands fa-whatsapp text-lg"></i>
-              <span class="lang-text" data-en="WhatsApp" data-bn="হোয়াটসঅ্যাপ">WhatsApp</span>
-            </a>
-          </div>
+        <!-- Top-Left Back Button + Breadcrumb -->
+        <div class="flex flex-wrap items-center gap-3.5 mb-8">
+          <button type="button" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
+            <i class="fa-solid fa-arrow-left text-[11px]"></i>
+            <span data-srv-i18n="backBtn">Back</span>
+          </button>
+          <span class="text-slate-300" aria-hidden="true">|</span>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <a href="/" class="hover:text-[#4F46E5] transition-colors" data-srv-i18n="navHome">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/services" class="hover:text-[#4F46E5] transition-colors" data-srv-i18n="navServices">Services</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#0B1222] font-semibold" data-srv-i18n="breadcrumb">Motion Graphics</span>
+          </nav>
         </div>
 
-        <div class="lg:col-span-5">
-          <div class="p-8 rounded-3xl bg-slate-50 border border-slate-200 shadow-xl">
-            <h3 class="text-lg font-bold text-[#0B1528] mb-4 flex items-center gap-2">
-              <i class="fa-solid fa-clapperboard text-purple-700"></i>
-              <span class="lang-text" data-en="Production Deliverables" data-bn="প্রোডাকশন ডেলিভারেবলস">Production Deliverables</span>
-            </h3>
-            <div class="space-y-3 text-sm">
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
-                <span class="font-medium text-slate-700"><span class="lang-text" data-en="Output Resolution" data-bn="ভিডিও রেজোলিউশন">Output Resolution</span></span>
-                <span class="font-bold text-purple-700 tabular-nums">4K 60fps MP4 / ProRes</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
-                <span class="font-medium text-slate-700"><span class="lang-text" data-en="Web & App Animations" data-bn="ওয়েব ও অ্যাপ অ্যানিমেশন">Web &amp; App Animations</span></span>
-                <span class="font-bold text-emerald-700">Lottie JSON &amp; Rive</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
-                <span class="font-medium text-slate-700"><span class="lang-text" data-en="Aspect Ratios" data-bn="রেশিও ফরম্যাট">Aspect Ratios</span></span>
-                <span class="font-bold text-brandGold tabular-nums">16:9, 9:16, 1:1</span>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center">
-                <span class="font-medium text-slate-700"><span class="lang-text" data-en="Audio & Sound Design" data-bn="সাউন্ড ডিজাইন">Audio &amp; Sound Design</span></span>
-                <span class="font-bold text-[#0B1528]">Licensed SFX &amp; Mix</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <p class="text-xs font-semibold tracking-wide text-[#4338CA] mb-3" data-srv-i18n="heroKicker">
+              Cinema Animation &amp; Visual Storytelling
+            </p>
+            <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-srv-i18n="heroTitle">
+              Motion Graphics &amp; <br class="hidden sm:inline" />2D/3D Video Production
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8" data-srv-i18n="heroDesc">
+              Turn complex software features and brand stories into unforgettable motion—from 4K 60fps 3D product reveals and kinetic typography reels to ultra-light Lottie animations for apps.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="/contact.html?type=quote&amp;service=Motion+Graphics" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span data-srv-i18n="heroCtaPrimary">Start Motion Project</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+              <a href="#service-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white hover:border-[#4F46E5] text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span data-srv-i18n="heroCtaSecondary">Explore Motion Workflow</span>
+                <i class="fa-solid fa-arrow-down text-xs text-[#4F46E5]"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="h-full min-h-[290px] sm:min-h-[340px] rounded-[10px] overflow-hidden border border-slate-200 bg-[#0B1528] rs-foil-card relative flex items-end">
+              <img src="/images/motion_cinema_studio_1796128122528.jpg" alt="RanSovie motion graphics and 3D cinema animation desk with dual monitors" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover rs-photo-drift" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B1528]/90 via-[#0B1528]/25 to-transparent pointer-events-none"></div>
+              <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-xs font-medium text-indigo-300 mb-1" data-srv-i18n="heroMediaMeta">Studio Render · After Effects &amp; Blender</p>
+                  <p class="font-display text-lg font-bold text-white leading-snug" data-srv-i18n="heroMediaTitle">Keyframe Precision &amp; 4K Reels</p>
+                </div>
+                <span class="font-mono-tabular text-xs font-semibold text-white/95 whitespace-nowrap shrink-0">4K · 60fps</span>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Capabilities Grid -->
-      <div class="mb-20">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B1528] mb-8 text-center sm:text-left">
-          <span class="lang-text" data-en="Motion Graphics Services" data-bn="মোশন গ্রাফিক্স সেবাসমূহ">Motion Graphics Services</span>
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <!-- Section 2: Bidirectional Smooth Scroll-Choreographed Alternating Vertical Cards -->
+    <section id="service-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 lg:min-h-[162vh]">
+      <div id="service-stickers-sticky" class="lg:sticky lg:top-20 lg:overflow-visible pt-10 pb-12 sm:pt-12 sm:pb-14">
+        <div class="max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
 
-          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 card-hover transition-all">
-            <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-700 flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-play"></i>
-            </div>
-            <h3 class="text-lg font-bold text-[#0B1528] mb-2"><span class="lang-text" data-en="SaaS & Product Explainers" data-bn="স্যাস ও প্রোডাক্ট এক্সপ্লেইনার">SaaS &amp; Product Explainers</span></h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              <span class="lang-text" data-en="Smooth UI walkthroughs, feature launch promos, and isometric 2D/3D product storyboards." data-bn="সফটওয়্যার ও প্রোডাক্ট লঞ্চের জন্য আকর্ষণীয় ইউআই ওয়াকথ্রু এবং ২ডি/৩ডি এক্সপ্লেইনার ভিডিও।">Smooth UI walkthroughs, feature launch promos, and isometric 2D/3D product storyboards.</span>
+          <div class="mb-7 max-w-2xl">
+            <p class="text-xs font-semibold text-[#4338CA] mb-1.5" data-srv-i18n="stickersKicker">
+              Motion Production Pipeline
             </p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight" data-srv-i18n="stickersHeading">
+              How We Craft High-Retention Motion &amp; Video
+            </h2>
           </div>
 
-          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 card-hover transition-all">
-            <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-700 flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-            </div>
-            <h3 class="text-lg font-bold text-[#0B1528] mb-2"><span class="lang-text" data-en="Logo Stingers & Intros" data-bn="লোগো অ্যানিমেশন ও ইন্ট্রো">Logo Stingers &amp; Intros</span></h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              <span class="lang-text" data-en="Signature animated logo reveals, broadcast lower-thirds, and dynamic brand transition packs." data-bn="সিগনেচার অ্যানিমেটেড লোগো রিভিল, ভিডিও ইন্ট্রো-আউট্রো এবং ডায়নামিক ব্র্যান্ড ট্রানজিশন।">Signature animated logo reveals, broadcast lower-thirds, and dynamic brand transition packs.</span>
-            </p>
-          </div>
+          <div id="stickers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
 
-          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 card-hover transition-all">
-            <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-700 flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-            </div>
-            <h3 class="text-lg font-bold text-[#0B1528] mb-2"><span class="lang-text" data-en="Social Reels & Ad Creatives" data-bn="সোশ্যাল রিলস ও ভিডিও অ্যাডস">Social Reels &amp; Ad Creatives</span></h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              <span class="lang-text" data-en="High-retention vertical Meta Reels, TikTok promos, and kinetic caption ads engineered for CTR." data-bn="ফেসবুক রিলস, টিকটক ও ইউটিউব শর্টসের জন্য উচ্চ কনভার্সন সম্পন্ন মোশন অ্যাডস।">High-retention vertical Meta Reels, TikTok promos, and kinetic caption ads engineered for CTR.</span>
-            </p>
-          </div>
+            <!-- Sticker 1: Script & Storyboard -->
+            <div class="rs-sticker-slot" data-slot-index="0">
+              <article class="rs-sticker-card" data-sticker-open="0" tabindex="0" role="button" aria-label="Open Script and Storyboard details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/motion_cinema_studio_1796128122528.jpg" alt="Motion video script and visual storyboard studio" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-80" />
+                </div>
 
-          <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200 card-hover transition-all">
-            <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-700 flex items-center justify-center text-xl mb-5">
-              <i class="fa-solid fa-cubes"></i>
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 01</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s1Title">
+                      Script &amp; Storyboard
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s1Desc">
+                      Writes scroll-stopping 3-second hooks, punchy voiceover scripts, and scene-by-scene frame boards so narrative pacing is locked before complex animation begins.
+                    </p>
+                  </div>
+                </div>
+              </article>
             </div>
-            <h3 class="text-lg font-bold text-[#0B1528] mb-2"><span class="lang-text" data-en="3D Renders & Lottie UI" data-bn="৩ডি রেন্ডার ও লটি অ্যানিমেশন">3D Renders &amp; Lottie UI</span></h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
-              <span class="lang-text" data-en="Lightweight interactive Lottie animations for websites/mobile apps alongside photorealistic 3D scenes." data-bn="ওয়েবসাইট ও মোবাইল অ্যাপের জন্য হালকা লটি অ্যানিমেশন এবং ৩ডি ভিজ্যুয়ালাইজেশন।">Lightweight interactive Lottie animations for websites/mobile apps alongside photorealistic 3D scenes.</span>
-            </p>
-          </div>
 
+            <!-- Sticker 2: Custom Asset & 3D Prep -->
+            <div class="rs-sticker-slot" data-slot-index="1">
+              <article class="rs-sticker-card" data-sticker-open="1" tabindex="0" role="button" aria-label="Open Asset and 3D Prep details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/motion_reel_showcase_1796128122471.jpg" alt="Custom 3D sculpted materials and metallic shaders" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-85" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 02</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s2Title">
+                      Asset &amp; 3D Prep
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s2Desc">
+                      Prepares crisp Illustrator vector layers, custom product 3D geometry in Blender/Cinema 4D, and UI mockups rigged cleanly for zero-pixelation camera zooms.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticker 3: 2D/3D Keyframe & Camera Animation -->
+            <div class="rs-sticker-slot" data-slot-index="2">
+              <article class="rs-sticker-card" data-sticker-open="2" tabindex="0" role="button" aria-label="Open Keyframe Animation details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/motion_cinema_studio_1796128122528.jpg" alt="Keyframe curve animation workstation" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 03</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s3Title">
+                      Keyframe Animation
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s3Desc">
+                      Animates bespoke speed-graph easing curves, kinetic captions, dynamic 3D camera sweeps, and signature logo stingers in After Effects so every frame feels weighty and cinematic.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticker 4: Sound Design & Color Grading -->
+            <div class="rs-sticker-slot" data-slot-index="3">
+              <article class="rs-sticker-card" data-sticker-open="3" tabindex="0" role="button" aria-label="Open Sound Design and Color Grading details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/motion_cinema_studio_1796128122528.jpg" alt="Audio mixing equalizer and DaVinci color grading panel" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55 rs-photo-drift" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 04</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s4Title">
+                      Sound &amp; Color Grading
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s4Desc">
+                      Synchronizes crisp foley whooshes, impact hits, voiceover mastering, and licensed music beds alongside DaVinci Resolve filmic color grading so visuals command attention.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sticker 5: 4K Multi-Aspect Export & Lottie Web -->
+            <div class="rs-sticker-slot" data-slot-index="4">
+              <article class="rs-sticker-card" data-sticker-open="4" tabindex="0" role="button" aria-label="Open 4K and Lottie Export details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/motion_reel_showcase_1796128122471.jpg" alt="Multi aspect ratio 4K and Lottie JSON master delivery" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55 rs-photo-drift" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 05</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s5Title">
+                      4K Export &amp; Lottie JSON
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s5Desc">
+                      Renders crisp 4K 60fps masters pre-cropped across 16:9 widescreen, 9:16 Reels/TikTok, and 1:1 feeds alongside featherweight Lottie JSON &amp; Rive animations for websites.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Tooling -->
-      <div class="mb-20 p-8 sm:p-10 rounded-3xl bg-slate-50 border border-slate-200">
-        <h3 class="text-xl font-bold text-[#0B1528] mb-6"><span class="lang-text" data-en="Animation & Production Suite" data-bn="অ্যানিমেশন ও প্রোডাকশন সফটওয়্যার">Animation &amp; Production Suite</span></h3>
-        <div class="flex flex-wrap gap-3">
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">Adobe After Effects</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">Premiere Pro</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">Blender 3D</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">Cinema 4D</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">LottieFiles &amp; Rive</span>
-          <span class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800">DaVinci Resolve</span>
+    <!-- Section 3: Motion Production Specifications Table -->
+    <section class="py-16 sm:py-20 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold text-[#4338CA] mb-2" data-srv-i18n="specsKicker">Production Deliverables</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-4" data-srv-i18n="specsHeading">
+              Broadcast Cinema Clarity &amp; Featherweight Web Motion
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6" data-srv-i18n="specsDesc">
+              Whether shipping a 4K product trailer or ultra-fast interactive Lottie icons inside your SaaS dashboard, every frame arrives calibrated and ready to publish.
+            </p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-700">
+              <span>After Effects</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Premiere Pro</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Blender 3D</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>DaVinci Resolve</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Lottie &amp; Rive</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-[10px] border border-slate-200 overflow-hidden">
+            <div class="divide-y divide-slate-100">
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Master Video Resolution &amp; Frame Rate</div>
+                  <div class="text-xs text-slate-500">Crisp high-bitrate H.264/H.265 and Apple ProRes transparency masters</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#4338CA] whitespace-nowrap">4K 60fps MP4 / ProRes</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Web &amp; Mobile App UI Motion</div>
+                  <div class="text-xs text-slate-500">Scalable vector micro-animations without heavy GIF bloat</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-emerald-700 whitespace-nowrap">Lottie JSON · Rive</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Multi-Platform Aspect Framing</div>
+                  <div class="text-xs text-slate-500">Purpose-composed crops for YouTube, Meta Reels, TikTok &amp; LinkedIn</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">16:9 · 9:16 · 1:1</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Audio Mixing &amp; Commercial SFX</div>
+                  <div class="text-xs text-slate-500">Broadcast-normalized voiceover, sound effects, and cleared music stems</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">Licensed SFX + Mix</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Project Source Transfer</div>
+                  <div class="text-xs text-slate-500">Clean After Effects &amp; Blender project files available for internal teams</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#2563EB] whitespace-nowrap">100% Commercial Rights</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
+  </main>
 
-      <!-- CTA -->
-      <div class="rounded-3xl bg-[#0B1528] text-white border border-[#1E2E4A] p-10 text-center shadow-xl">
-        <h3 class="text-2xl sm:text-3xl font-extrabold mb-4"><span class="lang-text" data-en="Bring Your Brand Story Into Motion" data-bn="আপনার ব্র্যান্ডের গল্পকে গতিশীল করে তুলুন">Bring Your Brand Story Into Motion</span></h3>
-        <p class="text-slate-300 max-w-xl mx-auto mb-8 text-sm sm:text-base">
-          <span class="lang-text" data-en="From crisp logo animations to full product launch trailers, our motion directors are ready." data-bn="লোগো অ্যানিমেশন থেকে শুরু করে সম্পূর্ণ প্রোডাক্ট লঞ্চ ভিডিও—সবকিছুর জন্য আমাদের টিম প্রস্তুত।">From crisp logo animations to full product launch trailers, our motion directors are ready.</span>
-        </p>
-        <a href="/contact.html?type=quote&service=Motion+Graphics" class="px-8 py-4 bg-brandGold hover:bg-yellow-400 text-[#0B1528] font-bold rounded-xl shadow-lg transition-all inline-block">
-          <span class="lang-text" data-en="Hire Motion Team" data-bn="মোশন টিম হায়ার করুন">Hire Motion Team</span>
-        </a>
+  <!-- Expanded Sticker Modal -->
+  <div id="sticker-detail-modal" class="hidden fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="modal-step-title">
+    <div id="sticker-modal-backdrop" class="fixed inset-0 bg-[#0B1528]/75 backdrop-blur-sm"></div>
+    <div class="fixed inset-0 overflow-y-auto p-4 sm:p-6 lg:p-10 flex items-center justify-center pointer-events-none">
+      <div id="sticker-modal-sheet" class="rs-modal-sheet pointer-events-auto relative w-full max-w-6xl bg-white border border-slate-200 rounded-[10px] shadow-2xl overflow-hidden my-auto">
+
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#F8FAFC]">
+          <span id="modal-step-kicker" class="text-xs font-semibold text-[#4338CA]">Motion Production Discipline</span>
+          <button id="sticker-modal-close" type="button" class="w-9 h-9 rounded-[8px] border border-slate-200 bg-white hover:border-[#4F46E5] text-slate-700 hover:text-[#4F46E5] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close detail view">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[420px] lg:min-h-[490px] bg-[#E9EEF5] border-r border-slate-200 overflow-hidden">
+            <img id="modal-step-image" src="/images/motion_cinema_studio_1796128122528.jpg" alt="Motion graphics discipline visual" referrerpolicy="no-referrer" class="sr-only" />
+            <div id="modal-reel-mount" class="absolute inset-0 z-10"></div>
+          </div>
+
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <h3 id="modal-step-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-3"></h3>
+              <p id="modal-step-summary" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5"></p>
+
+              <div class="mb-5 rounded-[8px] border border-indigo-200 bg-indigo-50/60 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span id="modal-step-spec-label" class="text-xs font-bold text-[#4338CA]">Studio Render Spec</span>
+                <span id="modal-step-spec-value" class="font-mono-tabular text-xs font-bold text-[#0B1222]"></span>
+              </div>
+
+              <div class="border-t border-slate-200 pt-5 space-y-4">
+                <div>
+                  <h4 id="modal-deliverables-heading" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">What Gets Crafted Here</h4>
+                  <ul id="modal-step-bullets" class="space-y-2.5 text-sm text-[#0B1222]"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <button id="modal-prev-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#4F46E5] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                  <span id="modal-prev-label">Previous</span>
+                </button>
+                <button id="modal-next-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#4F46E5] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                  <span id="modal-next-label">Next</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+
+              <a href="/contact.html?type=quote&amp;service=Motion+Graphics" class="rs-btn-gradient px-6 py-2.5 rounded-[8px] text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap">
+                <span id="modal-cta-label">Start Motion Project</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
-
     </div>
-  </section>
+  </div>
 
   <!-- Back to Top Button -->
-  <button id="btt-btn" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-gray-200 hover:border-brandGold text-gray-800 hover:text-brandGold rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
+  <button id="btt-btn" type="button" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-gray-200 hover:border-brandGold text-gray-800 hover:text-brandGold rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <!-- Comprehensive Footer -->
-  <footer class="bg-[#0B1528] text-white pt-24 border-t border-[#1E2E4A] overflow-hidden relative">
+  <!-- Unified Midnight Navy Footer -->
+  <footer class="bg-[#0B1528] text-white pt-20 border-t border-[#1E2E4A] overflow-hidden relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="bg-[#111C32] border border-[#1E2E4A] rounded-2xl p-8 md:p-14 mb-20 flex flex-col lg:flex-row items-center justify-between gap-10 relative overflow-hidden shadow-2xl">
-        <div class="absolute inset-0 bg-gradient-to-r from-brandGold/5 to-transparent pointer-events-none"></div>
+      <div class="bg-[#111C32] border border-[#1E2E4A] rounded-2xl p-8 md:p-12 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden shadow-xl">
         <div class="relative z-10 lg:w-1/2 text-center lg:text-left">
-          <h3 class="text-3xl md:text-4xl font-bold mb-4 text-white">Stay ahead of the curve.</h3>
-          <p class="text-slate-300 font-medium text-lg">Subscribe to our newsletter for the latest insights in strategy, tech, and design.</p>
+          <h3 class="font-display text-2xl md:text-3xl font-bold mb-3 text-white">Stay ahead of the curve.</h3>
+          <p class="text-slate-300 font-medium text-base">Subscribe to our newsletter for insights in brand architecture, engineering, and growth.</p>
         </div>
         <div class="relative z-10 lg:w-1/2 w-full">
-          <form onsubmit="event.preventDefault(); if(window.showSuccessToast){window.showSuccessToast({title:'Subscribed Successfully',message:'Thank you! Dispatches will be sent to '+(this.email?this.email.value:'your email')+'.',type:'general'});} this.reset();" class="flex flex-col sm:flex-row gap-3">
-            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-4 text-white outline-none transition-colors font-medium placeholder-slate-400">
-            <button type="submit" class="bg-brandRed hover:bg-red-600 text-white px-8 py-4 rounded-lg font-bold transition-colors shadow-lg shadow-brandRed/20 whitespace-nowrap">Subscribe Now</button>
+          <form id="footer-newsletter-form" class="flex flex-col sm:flex-row gap-3">
+            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-3.5 text-white outline-none transition-colors font-medium placeholder-slate-400" />
+            <button type="submit" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm whitespace-nowrap cursor-pointer">
+              <span>Subscribe Now</span>
+            </button>
           </form>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-14">
         <div class="lg:col-span-4">
-          <a href="/" class="flex items-center gap-3 mb-6 group">
-            <div class="relative w-12 h-12 flex items-center justify-center">
+          <a href="/" class="flex items-center gap-3 mb-5 group">
+            <div class="relative w-11 h-11 flex items-center justify-center">
               <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(212,175,55,0.4)]" />
             </div>
             <div class="flex flex-col">
-              <span class="font-bold text-2xl tracking-tight text-white leading-tight">RanSovie</span>
-              <span class="text-xs text-brandGold font-semibold uppercase tracking-widest">IT Agency & Technology</span>
+              <span class="font-display font-bold text-xl tracking-tight text-white leading-tight">RanSovie</span>
+              <span class="text-[10px] text-brandGold font-semibold uppercase tracking-widest">IT Agency &amp; Technology</span>
             </div>
           </a>
-          <p class="text-slate-300 mb-8 leading-relaxed font-medium pr-4">
-            Strategic Design, Advanced Tech & Targeted Growth. We partner with ambitious leaders to build exceptional digital experiences.
+          <p class="text-slate-300 mb-6 text-sm leading-relaxed font-medium pr-4">
+            Strategic Design, Advanced Tech &amp; Targeted Growth. We partner with ambitious leaders to build exceptional brand and software experiences.
           </p>
-          <div class="flex space-x-4">
+          <div class="flex space-x-3">
             <a href="mailto:ransovieiatechnologybd@gmail.com" aria-label="Email RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-envelope text-base"></i></a>
             <a href="https://wa.me/8809638661612" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-whatsapp text-lg"></i></a>
             <a href="/portfolio" aria-label="RanSovie Portfolio" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-briefcase text-base"></i></a>
@@ -447,56 +659,58 @@
         </div>
 
         <div class="lg:col-span-2 lg:col-start-6">
-          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Explore</h4>
-          <ul class="space-y-4 text-slate-300 font-medium">
-            <li><a href="/" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Home</a></li>
-            <li><a href="/services" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Services</a></li>
-            <li><a href="/about" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">About</a></li>
-            <li><a href="/portfolio" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Portfolio</a></li>
-            <li><a href="/blog" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Blog</a></li>
-            <li><a href="/contact" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Contact</a></li>
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Explore</h4>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li><a href="/" class="hover:text-brandGold transition-colors">Home</a></li>
+            <li><a href="/services" class="hover:text-brandGold transition-colors">Services</a></li>
+            <li><a href="/about" class="hover:text-brandGold transition-colors">About</a></li>
+            <li><a href="/portfolio" class="hover:text-brandGold transition-colors">Portfolio</a></li>
+            <li><a href="/pricing" class="hover:text-brandGold transition-colors">Pricing</a></li>
+            <li><a href="/blog" class="hover:text-brandGold transition-colors">Blog</a></li>
+            <li><a href="/contact" class="hover:text-brandGold transition-colors">Contact</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-2">
-          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Legal</h4>
-          <ul class="space-y-4 text-slate-300 font-medium">
-            <li><a href="/privacy" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Privacy Policy</a></li>
-            <li><a href="/terms" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Terms of Service</a></li>
-            <li><a href="/refund" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Refund Policy</a></li>
-            <li><a href="/cookie" class="hover:text-brandGold transition-colors inline-block hover:translate-x-1 transform duration-200">Cookie Policy</a></li>
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Legal</h4>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li><a href="/privacy" class="hover:text-brandGold transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms" class="hover:text-brandGold transition-colors">Terms of Service</a></li>
+            <li><a href="/refund" class="hover:text-brandGold transition-colors">Refund Policy</a></li>
+            <li><a href="/cookie" class="hover:text-brandGold transition-colors">Cookie Policy</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-3" id="contact">
-          <h4 class="text-lg font-bold mb-6 text-white uppercase tracking-wider">Get in Touch</h4>
-          <ul class="space-y-5 text-slate-300 mb-8 font-medium">
-            <li class="flex items-start gap-4">
-              <i class="fa-solid fa-location-dot mt-1 text-brandGold text-lg"></i>
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Get in Touch</h4>
+          <ul class="space-y-4 text-sm text-slate-300 mb-6 font-medium">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot mt-1 text-brandGold"></i>
               <span class="leading-relaxed">IMUM Madani Chattar, BGB Battalion-35, Pathalia, Jamalpur-2000.</span>
             </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-envelope text-brandGold text-lg"></i>
-              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-brandGold transition-colors">ransovieiatechnologybd@gmail.com</a>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-brandGold"></i>
+              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-brandGold transition-colors break-all">ransovieiatechnologybd@gmail.com</a>
             </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-phone text-brandGold text-lg"></i>
-              <a href="tel:+8809638661612" class="hover:text-brandGold transition-colors">+8809638661612</a>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-brandGold"></i>
+              <a href="tel:+8809638661612" class="hover:text-brandGold transition-colors font-mono-tabular">+8809638661612</a>
             </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-clock text-brandGold text-lg"></i>
-              <span>9am - 10pm</span>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-clock text-brandGold"></i>
+              <span>9am – 10pm (GMT+6 / US &amp; UK Sync)</span>
             </li>
           </ul>
-          <a href="/contact.html?type=quote" class="inline-block border-2 border-brandGold text-brandGold hover:bg-brandGold hover:text-brandNavyDark px-8 py-3 rounded-lg font-bold transition-all shadow-[0_0_15px_rgba(212,175,55,0.2)] hover:shadow-[0_0_25px_rgba(212,175,55,0.4)]">
-            Book a 15-Min Call
+          <a href="/contact.html?type=quote&amp;service=Motion+Graphics" class="rs-btn-gradient inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs">
+            <span>Book a 15-Min Discovery Call</span>
+            <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </div>
 
-      <div class="border-t border-[#1E2E4A] py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-sm font-medium">
-        <p>&copy; 2026 RanSovie It Agency & Technology. All rights reserved.</p>
-        <p class="tracking-wide flex items-center gap-2 text-brandGold">
+      <div class="border-t border-[#1E2E4A] py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-xs font-medium">
+        <p>&copy; 2026 RanSovie IT Agency &amp; Technology. All rights reserved.</p>
+        <p class="tracking-wide flex items-center gap-2 text-brandGold font-semibold">
           <i class="fa-solid fa-gem text-brandGold"></i>
           A Ar Raiyan International Group of Company
         </p>
@@ -505,27 +719,414 @@
   </footer>
 
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-          const isHidden = mobileMenu.classList.contains('hidden');
-          if (isHidden) {
-            mobileMenu.classList.remove('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-          } else {
-            mobileMenu.classList.add('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-          }
-        });
-        mobileMenu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-          });
+    (function () {
+      'use strict';
+
+      const runway = document.getElementById('service-stickers-runway');
+      const stickyEl = document.getElementById('service-stickers-sticky');
+      const slots = Array.from(document.querySelectorAll('.rs-sticker-slot'));
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function springRiseY(u, startOffset) {
+        if (u <= 0) return startOffset;
+        if (u >= 1) return 0;
+        const ease = 1 - Math.pow(1 - u, 3.1);
+        return startOffset * (1 - ease);
+      }
+
+      let targetProgress = 0;
+      let smoothedProgress = 0;
+      let animFrameId = null;
+
+      function computeTargetProgress() {
+        if (!runway) return 0;
+        const rect = runway.getBoundingClientRect();
+        const stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight * 0.82);
+        const totalTravel = Math.max(1, runway.offsetHeight - stickyH);
+        const scrolledInto = -rect.top + (window.innerHeight * 0.45);
+        return Math.max(0, Math.min(1, scrolledInto / (totalTravel + window.innerHeight * 0.08)));
+      }
+
+      function applyProgressToSlots(p) {
+        if (window.innerWidth < 1024 || prefersReducedMotion) {
+          slots.forEach((s) => { s.style.transform = ''; });
+          return;
+        }
+        const total = Math.max(1, slots.length - 1);
+        slots.forEach((slot, i) => {
+          const start = i * (0.34 / total);
+          const span = 0.34;
+          const u = Math.max(0, Math.min(1, (p - start) / span));
+          const deepOffset = 220 + i * 32;
+          const yPx = springRiseY(u, deepOffset);
+          slot.style.transform = 'translate3d(0, ' + yPx.toFixed(2) + 'px, 0)';
         });
       }
+
+      function tickSmoothScroll() {
+        animFrameId = null;
+        if (prefersReducedMotion || window.innerWidth < 1024) {
+          applyProgressToSlots(1);
+          return;
+        }
+        const diff = targetProgress - smoothedProgress;
+        if (Math.abs(diff) < 0.0008) {
+          smoothedProgress = targetProgress;
+          applyProgressToSlots(smoothedProgress);
+          return;
+        }
+        smoothedProgress += diff * 0.115;
+        applyProgressToSlots(smoothedProgress);
+        animFrameId = requestAnimationFrame(tickSmoothScroll);
+      }
+
+      function scheduleRunwayUpdate() {
+        targetProgress = computeTargetProgress();
+        if (!animFrameId) animFrameId = requestAnimationFrame(tickSmoothScroll);
+      }
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const mobObserver = new IntersectionObserver((entries) => {
+          if (window.innerWidth >= 1024) return;
+          entries.forEach((entry) => {
+            const slot = entry.target;
+            const idx = parseInt(slot.getAttribute('data-slot-index') || '0', 10);
+            if (entry.isIntersecting) {
+              slot.classList.remove('is-down');
+              slot.style.animationDelay = ((idx % 2) * 90) + 'ms';
+              slot.classList.add('is-up-spring');
+            } else if (entry.boundingClientRect.top > 0) {
+              slot.classList.remove('is-up-spring');
+              slot.classList.add('is-down');
+            }
+          });
+        }, { threshold: 0.16 });
+        slots.forEach((slot) => mobObserver.observe(slot));
+      }
+
+      window.addEventListener('scroll', scheduleRunwayUpdate, { passive: true });
+      window.addEventListener('resize', scheduleRunwayUpdate, { passive: true });
+      targetProgress = computeTargetProgress();
+      smoothedProgress = targetProgress;
+      applyProgressToSlots(smoothedProgress);
+
+      const modalEl = document.getElementById('sticker-detail-modal');
+      const modalBackdrop = document.getElementById('sticker-modal-backdrop');
+      const modalSheet = document.getElementById('sticker-modal-sheet');
+      const modalCloseBtn = document.getElementById('sticker-modal-close');
+      const modalPrevBtn = document.getElementById('modal-prev-btn');
+      const modalNextBtn = document.getElementById('modal-next-btn');
+      const modalKicker = document.getElementById('modal-step-kicker');
+      const modalTitle = document.getElementById('modal-step-title');
+      const modalSummary = document.getElementById('modal-step-summary');
+      const modalBullets = document.getElementById('modal-step-bullets');
+      const modalImage = document.getElementById('modal-step-image');
+      const modalSpecLabel = document.getElementById('modal-step-spec-label');
+      const modalSpecValue = document.getElementById('modal-step-spec-value');
+      const modalDeliverablesHeading = document.getElementById('modal-deliverables-heading');
+      const modalPrevLabel = document.getElementById('modal-prev-label');
+      const modalNextLabel = document.getElementById('modal-next-label');
+      const modalCtaLabel = document.getElementById('modal-cta-label');
+      const stickerTriggers = Array.from(document.querySelectorAll('[data-sticker-open]'));
+      let currentModalIdx = 0;
+
+      const modalDetails = {
+        EN: [
+          {
+            kicker: 'Motion Production · Stage 1',
+            title: 'Concept Script & Storyboard',
+            image: '/images/motion_cinema_studio_1796128122528.jpg',
+            specLabel: 'Pre-Production',
+            specValue: '0–3s Visual Hook · Voiceover Script · Styleframes',
+            summary: 'High-retention videos win or lose in the first three seconds. Before animating a single layer, we craft your narrative arc, key captions, voiceover script, and visual scene board.',
+            bullets: [
+              'Attention-grabbing 3-second opening hook engineering',
+              'Concise conversion-focused script & kinetic text beats',
+              'Scene-by-scene storyboard frames approved before motion',
+              'Color & visual mood alignment with your master brand identity'
+            ]
+          },
+          {
+            kicker: 'Motion Production · Stage 2',
+            title: 'Custom Illustration & 3D Scene Prep',
+            image: '/images/motion_reel_showcase_1796128122471.jpg',
+            specLabel: 'Asset Engineering',
+            specValue: 'Layered AI Vectors · Blender 3D Models · PBR Lighting',
+            summary: 'Clean animation requires purpose-built artwork. We separate Illustrator layers cleanly for rigging, sculpt custom 3D hero products in Blender, and light materials with studio realism.',
+            bullets: [
+              'Vector artboards split into crisp animatable sub-layers',
+              'Photorealistic 3D product modeling, brushed metals & lighting',
+              'Clean UI mockup screens recreated at crisp 4K sharpness',
+              'Seamless consistency with brand color & font tokens'
+            ]
+          },
+          {
+            kicker: 'Motion Production · Stage 3',
+            title: '2D/3D Keyframe & Camera Animation',
+            image: '/images/motion_cinema_studio_1796128122528.jpg',
+            specLabel: 'Motion Choreography',
+            specValue: '60fps Bezier Speed Curves · Logo Reveals · UI Motion',
+            summary: 'Linear motion looks robotic. Our motion directors tune custom Bezier velocity graphs, snappy overshoot physics, and 3D camera pans in After Effects so every transition breathes naturally.',
+            bullets: [
+              'Hand-tuned After Effects speed-graph velocity curves',
+              'Smooth UI feature walkthroughs & isometric SaaS product promos',
+              'Custom brand logo stingers & broadcast lower-thirds packs',
+              'Scroll-stopping kinetic typography synced to beat markers'
+            ]
+          },
+          {
+            kicker: 'Motion Production · Stage 4',
+            title: 'Sound Design & Cinema Color Grading',
+            image: '/images/motion_cinema_studio_1796128122528.jpg',
+            specLabel: 'Audio & Grade Lab',
+            specValue: 'Foley SFX · Voiceover Mix · DaVinci Filmic LUTs',
+            summary: 'Motion is half visual, half acoustic texture. Custom whooshes, tactile clicks, rhythmic stems, and cinema color grading transform good graphics into magnetic productions.',
+            bullets: [
+              'Frame-accurate whooshes, clicks & spatial sound effects (SFX)',
+              'Clean studio voiceover noise reduction & EQ loudness balance',
+              'Licensed royalty-free soundtrack safe for global YouTube/Meta ads',
+              'DaVinci Resolve tone curves & contrast consistency'
+            ]
+          },
+          {
+            kicker: 'Motion Production · Stage 5',
+            title: '4K Multi-Aspect Export & Lottie JSON',
+            image: '/images/motion_reel_showcase_1796128122471.jpg',
+            specLabel: 'Master Delivery',
+            specValue: '16:9 · 9:16 · 1:1 · ProRes Alpha · Lottie / Rive',
+            summary: 'One master animation formatted everywhere you publish—4K widescreen for web heroes, 9:16 Reels/TikTok vertical cuts, plus crisp sub-80KB Lottie JSON files for interactive apps.',
+            bullets: [
+              '4K 60fps MP4 renders tailored per platform bitrate rules',
+              'Purpose-recomposed 16:9 (Web/YouTube), 9:16 (Reels/Shorts), 1:1 (Feed)',
+              'Transparent ProRes 4444 overlays for broadcast & editing',
+              'Interactive Lottie JSON / Rive packs for ultra-fast web UI'
+            ]
+          }
+        ],
+        BN: [
+          {
+            kicker: 'মোশন প্রোডাকশন · ধাপ ১',
+            title: 'স্ক্রিপ্ট ও স্টোরিবোর্ড',
+            image: '/images/motion_cinema_studio_1796128122528.jpg',
+            specLabel: 'প্রি-প্রোডাকশন',
+            specValue: '০–৩ সেকেন্ড হুক · ভয়েসওভার স্ক্রিপ্ট · স্টাইলফ্রেম',
+            summary: 'যেকোনো ভিডিও সফল হয় প্রথম তিন সেকেন্ডের আকর্ষণে। অ্যানিমেশন শুরুর আগেই আমরা আপনার ব্র্যান্ডের গল্প, ভয়েসওভার স্ক্রিপ্ট এবং প্রতিটি দৃশ্যের স্টোরিবোর্ড চূড়ান্ত করি।',
+            bullets: [
+              'প্রথম ৩ সেকেন্ডেই দর্শক আটকে রাখার শক্তিশালী ভিজ্যুয়াল হুক',
+              'সংক্ষিপ্ত ও কার্যকরী কপি ও ভয়েসওভার স্ক্রিপ্ট',
+              'প্রতিটি সিনের সিকোয়েন্স ও স্টাইলফ্রেম প্রিভিউ অনুমোদন',
+              'আপনার ব্র্যান্ড কালার ও ফন্টের সাথে শতভাগ সামঞ্জস্য'
+            ]
+          },
+          {
+            kicker: 'মোশন প্রোডাকশন · ধাপ ২',
+            title: 'কাস্টম অ্যাসেট ও ৩ডি প্রস্তুতি',
+            image: '/images/motion_reel_showcase_1796128122471.jpg',
+            specLabel: 'অ্যাসেট তৈরি',
+            specValue: 'ভেক্টর লেয়ার · Blender 3D মডেল · স্টুডিও লাইটিং',
+            summary: 'স্মুথ অ্যানিমেশনের জন্য প্রতিটি গ্রাফিক ও ৩ডি প্রোডাক্ট আলাদাভাবে সাজাতে হয়। আমরা ইলাস্ট্রেটর ভেক্টর ও ব্লেন্ডার ৩ডি মডেল নিখুঁতভাবে প্রস্তুত করি।',
+            bullets: [
+              'অ্যানিমেশনের জন্য আলাদা লেয়ারযুক্ত শার্প ভেক্টর আর্টওয়ার্ক',
+              'বাস্তবসম্মত ৩ডি প্রোডাক্ট মডেলিং ও মেটালিক লাইটিং',
+              'সফটওয়্যার ডেমোর জন্য ক্রিস্টাল-ক্লিয়ার UI স্ক্রিন প্রস্তুতি',
+              'বড় জুম করলেও কোনো পিক্সেলেশন না থাকার নিশ্চয়তা'
+            ]
+          },
+          {
+            kicker: 'মোশন প্রোডাকশন · ধাপ ৩',
+            title: '২ডি/৩ডি কীফ্রেম অ্যানিমেশন',
+            image: '/images/motion_cinema_studio_1796128122528.jpg',
+            specLabel: 'মোশন কোরিওগ্রাফি',
+            specValue: '৬০fps Bezier কার্ভ · লোগো রিভিল · UI মোশন',
+            summary: 'After Effects-এ কাস্টম Bezier স্পিড-গ্রাফ, ডায়নামিক ক্যামেরা মুভমেন্ট এবং কাইনেটিক টাইপোগ্রাফি দিয়ে প্রতিটি দৃশ্য প্রাণবন্ত করে তোলা হয়।',
+            bullets: [
+              'ন্যাচারাল ও স্মুথ ফিজিক্সযুক্ত কাস্টম Bezier কীফ্রেম গতি',
+              'সফটওয়্যার ওয়াকথ্রু এবং ২ডি/৩ডি প্রোডাক্ট এক্সপ্লেইনার',
+              'সিগনেচার ব্র্যান্ড লোগো ইন্ট্রো ও লোয়ার-থার্ড প্যাক',
+              'মিউজিক বিটের সাথে সামঞ্জস্যপূর্ণ অ্যানিমেটেড ক্যাপশন'
+            ]
+          },
+          {
+            kicker: 'মোশন প্রোডাকশন · ধাপ ৪',
+            title: 'সাউন্ড ডিজাইন ও কালার গ্রেডিং',
+            image: '/images/motion_cinema_studio_1796128122528.jpg',
+            specLabel: 'অডিও ও কালার ল্যাব',
+            specValue: 'ফলি SFX · ভয়েস মিক্স · DaVinci সিনেমা গ্রেড',
+            summary: 'শব্দ ও রঙের নিখুঁত সমন্বয় ভিডিওকে অসাধারণ করে। প্রফেশনাল সাউন্ড এফেক্টস, ব্যাকগ্রাউন্ড মিউজিক এবং DaVinci Resolve কালার গ্রেডিংয়ে কাজ শেষ করা হয়।',
+            bullets: [
+              'প্রতিটি মুভমেন্টের সাথে নিখুঁত ফলি ও হুইশ সাউন্ড এফেক্ট',
+              'ক্লিয়ার ভয়েসওভার মিক্সিং ও কপিরাইট-মুক্ত মিউজিক',
+              'YouTube ও Meta বিজ্ঞাপনের জন্য কমার্শিয়াল লাইসেন্সড অডিও',
+              'সিনেম্যাটিক কালার গ্রেডিং ও কন্ট্রাস্ট ব্যালেন্সিং'
+            ]
+          },
+          {
+            kicker: 'মোশন প্রোডাকশন · ধাপ ৫',
+            title: '৪কে এক্সপোর্ট ও Lottie ওয়েব ফাইল',
+            image: '/images/motion_reel_showcase_1796128122471.jpg',
+            specLabel: 'চূড়ান্ত ডেলিভারি',
+            specValue: '১৬:৯ · ৯:১৬ · ১:১ · ProRes · Lottie JSON',
+            summary: 'একই ভিডিও ওয়েবসাইট, ইউটিউব, ফেসবুক রিলস ও টিকটকের উপযোগী ভিন্ন ভিন্ন সাইজে (4K 60fps) এবং ওয়েব অ্যাপের জন্য হালকা Lottie JSON ফরম্যাটে দেওয়া হয়।',
+            bullets: [
+              '৪কে ৬০fps MP4 ফরম্যাট সব সোশ্যাল প্ল্যাটফর্মের জন্য',
+              'ওয়েব/ইউটিউব (১৬:৯), রিলস/শর্টস (৯:১৬) ও ফিড (১:১) রেশিও',
+              'স্বচ্ছ ব্যাকগ্রাউন্ডযুক্ত ProRes Alpha ওভারলে ভিডিও',
+              'ওয়েবসাইট ও মোবাইল অ্যাপের জন্য হালকা Lottie/Rive অ্যানিমেশন'
+            ]
+          }
+        ]
+      };
+
+      function getCurrentLang() { return 'EN'; }
+
+      function renderModalContent(idx) {
+        const lang = getCurrentLang();
+        const list = modalDetails[lang];
+        currentModalIdx = (idx + list.length) % list.length;
+        const item = list[currentModalIdx];
+
+        if (modalKicker) modalKicker.textContent = item.kicker;
+        if (modalTitle) modalTitle.textContent = item.title;
+        if (modalSummary) modalSummary.textContent = item.summary;
+        if (modalImage) {
+          const domCard = stickerTriggers[currentModalIdx];
+          const domImg = domCard ? domCard.querySelector('img') : null;
+          modalImage.src = (domImg && (domImg.currentSrc || domImg.src)) ? (domImg.currentSrc || domImg.src) : item.image;
+          modalImage.alt = item.title;
+        }
+        if (modalSpecLabel) modalSpecLabel.textContent = item.specLabel;
+        if (modalSpecValue) modalSpecValue.textContent = item.specValue;
+        if (window.RanSovieLuxuryReels) {
+          window.RanSovieLuxuryReels.mountModalReel(document.getElementById('modal-reel-mount'), currentModalIdx);
+        }
+        if (modalDeliverablesHeading) modalDeliverablesHeading.textContent = lang === 'BN' ? 'এই ধাপে যা যা তৈরি করা হয়' : 'What Gets Crafted Here';
+        if (modalPrevLabel) modalPrevLabel.textContent = lang === 'BN' ? 'পূর্ববর্তী' : 'Previous';
+        if (modalNextLabel) modalNextLabel.textContent = lang === 'BN' ? 'পরবর্তী' : 'Next';
+        if (modalCtaLabel) modalCtaLabel.textContent = lang === 'BN' ? 'মোশন প্রজেক্ট শুরু করুন' : 'Start Motion Project';
+
+        if (modalBullets) {
+          modalBullets.innerHTML = '';
+          item.bullets.forEach((txt) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            li.innerHTML = '<i class="fa-solid fa-check text-xs text-[#4F46E5] mt-1 shrink-0"></i><span></span>';
+            li.querySelector('span').textContent = txt;
+            modalBullets.appendChild(li);
+          });
+        }
+      }
+
+      function openStickerModal(idx) {
+        if (!modalEl) return;
+        renderModalContent(idx);
+        modalEl.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (modalSheet) {
+          modalSheet.classList.remove('rs-modal-sheet');
+          void modalSheet.offsetWidth;
+          modalSheet.classList.add('rs-modal-sheet');
+        }
+      }
+
+      function closeStickerModal() {
+        if (!modalEl) return;
+        modalEl.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (window.RanSovieLuxuryReels) window.RanSovieLuxuryReels.destroyModalReel();
+      }
+
+      stickerTriggers.forEach((card) => {
+        const idx = parseInt(card.getAttribute('data-sticker-open') || '0', 10);
+        card.addEventListener('click', () => openStickerModal(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openStickerModal(idx);
+          }
+        });
+      });
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeStickerModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeStickerModal);
+      if (modalPrevBtn) modalPrevBtn.addEventListener('click', () => renderModalContent(currentModalIdx - 1));
+      if (modalNextBtn) modalNextBtn.addEventListener('click', () => renderModalContent(currentModalIdx + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (!modalEl || modalEl.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeStickerModal();
+        if (e.key === 'ArrowLeft') renderModalContent(currentModalIdx - 1);
+        if (e.key === 'ArrowRight') renderModalContent(currentModalIdx + 1);
+      });
+
+      const i18nStatic = {
+        EN: {
+          backBtn: 'Back',
+          navHome: 'Home',
+          navServices: 'Services',
+          breadcrumb: 'Motion Graphics',
+          heroKicker: 'Cinema Animation &amp; Visual Storytelling',
+          heroTitle: 'Motion Graphics &amp; <br class="hidden sm:inline" />2D/3D Video Production',
+          heroDesc: 'Turn complex software features and brand stories into unforgettable motion—from 4K 60fps 3D product reveals and kinetic typography reels to ultra-light Lottie animations for apps.',
+          heroCtaPrimary: 'Start Motion Project',
+          heroCtaSecondary: 'Explore Motion Workflow',
+          heroMediaMeta: 'Studio Render · After Effects &amp; Blender',
+          heroMediaTitle: 'Keyframe Precision &amp; 4K Reels',
+          stickersKicker: 'Motion Production Pipeline',
+          stickersHeading: 'How We Craft High-Retention Motion &amp; Video',
+          s1Title: 'Script &amp; Storyboard',
+          s1Desc: 'Writes scroll-stopping 3-second hooks, punchy voiceover scripts, and scene-by-scene frame boards so narrative pacing is locked before complex animation begins.',
+          s2Title: 'Asset &amp; 3D Prep',
+          s2Desc: 'Prepares crisp Illustrator vector layers, custom product 3D geometry in Blender/Cinema 4D, and UI mockups rigged cleanly for zero-pixelation camera zooms.',
+          s3Title: 'Keyframe Animation',
+          s3Desc: 'Animates bespoke speed-graph easing curves, kinetic captions, dynamic 3D camera sweeps, and signature logo stingers in After Effects so every frame feels weighty and cinematic.',
+          s4Title: 'Sound &amp; Color Grading',
+          s4Desc: 'Synchronizes crisp foley whooshes, impact hits, voiceover mastering, and licensed music beds alongside DaVinci Resolve filmic color grading so visuals command attention.',
+          s5Title: '4K Export &amp; Lottie JSON',
+          s5Desc: 'Renders crisp 4K 60fps masters pre-cropped across 16:9 widescreen, 9:16 Reels/TikTok, and 1:1 feeds alongside featherweight Lottie JSON &amp; Rive animations for websites.',
+          specsKicker: 'Production Deliverables',
+          specsHeading: 'Broadcast Cinema Clarity &amp; Featherweight Web Motion',
+          specsDesc: 'Whether shipping a 4K product trailer or ultra-fast interactive Lottie icons inside your SaaS dashboard, every frame arrives calibrated and ready to publish.'
+        },
+        BN: {
+          backBtn: 'ফিরে যান',
+          navHome: 'হোম',
+          navServices: 'সার্ভিসসমূহ',
+          breadcrumb: 'মোশন গ্রাফিক্স',
+          heroKicker: 'সিনেমা অ্যানিমেশন ও ভিজ্যুয়াল স্টোরিটেলিং',
+          heroTitle: 'মোশন গ্রাফিক্স এবং <br class="hidden sm:inline" />২ডি/৩ডি ভিডিও প্রোডাকশন',
+          heroDesc: '৪কে ৬০fps ৩ডি প্রোডাক্ট রিভিল, আকর্ষণীয় সোশ্যাল রিলস ও কাইনেটিক টাইপোগ্রাফি থেকে শুরু করে ওয়েব অ্যাপের জন্য হালকা Lottie অ্যানিমেশন—সবই তৈরি হয় স্টুডিও নিখুঁততায়।',
+          heroCtaPrimary: 'মোশন প্রজেক্ট শুরু করুন',
+          heroCtaSecondary: 'প্রোডাকশন ধাপ দেখুন',
+          heroMediaMeta: 'স্টুডিও রেন্ডার · After Effects ও Blender',
+          heroMediaTitle: 'কীফ্রেম নিখুঁততা ও ৪কে রিলস',
+          stickersKicker: 'মোশন প্রোডাকশন পাইপলাইন',
+          stickersHeading: 'যেভাবে প্রতিটি আকর্ষণীয় মোশন ও ভিডিও তৈরি হয়',
+          s1Title: 'স্ক্রিপ্ট ও স্টোরিবোর্ড',
+          s1Desc: 'প্রথম ৩ সেকেন্ডে দর্শক আটকে দেওয়ার ভিজ্যুয়াল হুক, ভয়েসওভার স্ক্রিপ্ট ও প্রতিটি দৃশ্যের স্টোরিবোর্ড আগে চূড়ান্ত করা হয়।',
+          s2Title: 'অ্যাসেট ও ৩ডি প্রস্তুতি',
+          s2Desc: 'ভেক্টর লেয়ার, ব্লেন্ডার ৩ডি প্রোডাক্ট মডেল ও UI স্ক্রিন এমনভাবে সাজানো হয় যাতে বড় জুম করলেও মান নষ্ট না হয়।',
+          s3Title: 'কীফ্রেম অ্যানিমেশন',
+          s3Desc: 'After Effects-এ স্মুথ স্পিড-গ্রাফ কার্ভ, ৩ডি ক্যামেরা সুইপ, ক্যাপশন ও লোগো অ্যানিমেশন তৈরি করা হয়।',
+          s4Title: 'সাউন্ড ও কালার গ্রেডিং',
+          s4Desc: 'ফলি সাউন্ড এফেক্ট, কপিরাইট-মুক্ত ব্যাকগ্রাউন্ড মিউজিক ও DaVinci Resolve কালার গ্রেডিংয়ে প্রোডাকশন সম্পন্ন হয়।',
+          s5Title: '৪কে ও Lottie এক্সপোর্ট',
+          s5Desc: '১৬:৯, ৯:১৬ রিলস ও ১:১ ফরম্যাটে ৪কে ভিডিও এবং ওয়েবসাইটের জন্য হালকা Lottie JSON ফাইল বুঝিয়ে দেওয়া হয়।',
+          specsKicker: 'প্রোডাকশন ডেলিভারেবলস',
+          specsHeading: 'সিনেমাটিক মান ও হালকা ওয়েব অ্যানিমেশন',
+          specsDesc: 'ইউটিউব প্রমো থেকে শুরু করে সফটওয়্যার UI আইকন—প্রতিটি মোশন ফাইল সরাসরি প্রকাশের উপযোগী করে দেওয়া হয়।'
+        }
+      };
+
+      function applyPageLang(lang) {
+        const dict = i18nStatic[(lang === 'BN') ? 'BN' : 'EN'];
+        document.querySelectorAll('[data-srv-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-srv-i18n');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+      }
+
+      window.addEventListener('ransovieLangChanged', () => applyPageLang('EN'));
+      applyPageLang('EN');
 
       const bttBtn = document.getElementById('btt-btn');
       if (bttBtn) {
@@ -537,14 +1138,34 @@
             bttBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
             bttBtn.classList.remove('opacity-100', 'translate-y-0');
           }
-        });
+        }, { passive: true });
         bttBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
       }
-    });
+
+      const newsletterForm = document.getElementById('footer-newsletter-form');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = newsletterForm.querySelector('input[name="email"]');
+          const emailVal = emailInput ? emailInput.value.trim() : '';
+          if (!emailVal) return;
+          if (typeof window.showSuccessToast === 'function') {
+            window.showSuccessToast({
+              title: 'Subscribed Successfully',
+              message: 'Thank you! We will send motion & creative dispatches to ' + emailVal + '.',
+              type: 'general'
+            });
+          }
+          newsletterForm.reset();
+        });
+      }
+    })();
   </script>
+
+  <script src="/luxury-reels.js?v=20261201-5" defer></script>
   <script src="/toast.js" defer></script>
   <script src="/theme-lang.js" defer></script>
-  <script src="/chatbot.js" defer></script>
   <script src="/search.js" defer></script>
+  <script src="/chatbot.js" defer></script>
 </body>
 </html>

@@ -91,12 +91,7 @@
         <a href="mailto:<%= settings.email %>" class="hover:text-yellow-400 transition flex items-center gap-1.5"><i class="fa-solid fa-envelope text-yellow-500"></i> <%= settings.email %></a>
       </div>
       <div class="flex items-center gap-4">
-        <span><i class="fa-solid fa-clock text-yellow-500"></i> <%= lang === 'bn' ? settings.working_hours_bn || settings.working_hours : settings.working_hours %></span>
-        <div class="flex items-center gap-2 bg-slate-800 px-2 py-0.5 rounded text-xs font-semibold">
-          <a href="?lang=en" class="<%= lang === 'en' ? 'text-yellow-400 font-bold' : 'text-gray-400 hover:text-white' %>">EN</a>
-          <span class="text-gray-600">|</span>
-          <a href="?lang=bn" class="<%= lang === 'bn' ? 'text-yellow-400 font-bold' : 'text-gray-400 hover:text-white' %>">বাং</a>
-        </div>
+        <span><i class="fa-solid fa-clock text-yellow-500"></i> <%= settings.working_hours %></span>
       </div>
     </div>
   </div>

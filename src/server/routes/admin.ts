@@ -243,9 +243,9 @@ router.get('/inbox', async (req, res) => {
 
 router.get('/inbox/export', async (req, res) => {
   const messages = await allAsync(`SELECT * FROM inbox_messages ORDER BY id DESC`);
-  let csv = 'ID,Type,Name,Email,Phone,Service,Message,Date\n';
+  let csv = 'ID,Type,Name,Country,Email,Phone,Service,Attachment,Message,Date\n';
   messages.forEach(m => {
-    csv += `"${m.id}","${m.type}","${m.name}","${m.email}","${m.phone}","${m.service}","${(m.message || '').replace(/"/g, '""')}","${m.created_at}"\n`;
+    csv += `"${m.id}","${m.type || ''}","${(m.name || '').replace(/"/g, '""')}","${(m.country || '').replace(/"/g, '""')}","${m.email || ''}","${m.phone || ''}","${m.service || ''}","${m.attachment_path || ''}","${(m.message || '').replace(/"/g, '""')}","${m.created_at}"\n`;
   });
   res.header('Content-Type', 'text/csv');
   res.attachment('ransovie-inbox.csv');

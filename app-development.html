@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile App Development (iOS &amp; Android) | RanSovie IT Agency</title>
+  <meta name="description" content="Explore RanSovie's Mobile App Development practice: dual-platform React Native &amp; Flutter builds, biometric authentication, offline-first sync, push telemetry, and App Store release." />
+  <link rel="canonical" href="https://ransovieitagency.com/app-development" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ransovieitagency.com/app-development" />
+  <meta property="og:title" content="Mobile App Development (iOS &amp; Android) | RanSovie IT Agency" />
+  <meta property="og:description" content="Dual-platform iOS &amp; Android engineering with biometric auth, offline-first sync, and 60fps native polish." />
+  <meta property="og:image" content="https://ransovieitagency.com/images/ransovie-logo.svg" />
+
+  <!-- Favicon Suite -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Typography & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="/studio-theme.css?v=20261201-5" />
+
+  <style id="ransovie-core-styles">
+    :root { --rs-white:#FFFFFF; --rs-gray:#F6F6F6; --rs-ink:#0B1222; --rs-ink-muted:#475569; --rs-navy:#0B1528; --rs-navy-card:#111C32; --rs-navy-border:#1E2E4A; --rs-gold:#D4AF37; --rs-gold-bright:#EAB308; --rs-rose:#E11D48; }
+    body { font-family:'DM Sans',system-ui,-apple-system,sans-serif; color:var(--rs-ink); background-color:var(--rs-white); }
+    h1,h2,h3,h4,.font-display { font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; text-wrap:balance; }
+    .font-mono-tabular { font-family:'JetBrains Mono','Plus Jakarta Sans',monospace !important; font-variant-numeric:tabular-nums !important; }
+    .nav-link { position:relative; transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s ease; display:inline-block; white-space:nowrap; }
+    .nav-link:hover { transform:translateY(-1px); }
+    .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-4px; left:0; background:linear-gradient(90deg,#D4AF37,#EAB308); transition:width .22s cubic-bezier(.16,1,.3,1); }
+    .nav-link:hover::after,.nav-link.active::after { width:100%; }
+    .nav-link.active { color:#D4AF37 !important; font-weight:700; }
+
+    .rs-btn-gradient { background:linear-gradient(115deg,#C89D28 0%,#E8C96B 36%,#D4AF37 68%,#E8C96B 100%); background-size:240% 100%; color:#0B1222 !important; font-weight:800; border:1px solid rgba(11,21,40,.14); box-shadow:0 10px 24px -10px rgba(180,126,18,.48); transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,filter .22s ease,background-position .45s ease; perspective:900px; }
+    .rs-btn-gradient > span,.rs-btn-gradient > i { display:inline-block; transform-origin:center center; transform-style:preserve-3d; backface-visibility:visible; will-change:transform; }
+    .rs-btn-gradient:hover { transform:translateY(-2px); background-position:100% 50%; box-shadow:0 14px 30px -10px rgba(180,126,18,.62); filter:brightness(1.03); }
+    .rs-btn-gradient:hover > span { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1); }
+    .rs-btn-gradient:hover > i { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1) .05s; }
+    .rs-btn-gradient i { color:#0B1222 !important; }
+    @keyframes rsBtnTextFlipStand { 0%{transform:rotateX(0deg) translateY(0);} 50%{transform:rotateX(180deg) translateY(-1px);} 100%{transform:rotateX(360deg) translateY(0);} }
+
+    .rs-photo-drift { animation:rsPhotoDrift 10s ease-in-out infinite alternate; will-change:transform; }
+    @keyframes rsPhotoDrift { 0%{transform:scale(1) translate3d(0,0,0);} 100%{transform:scale(1.06) translate3d(-.8%,-.8%,0);} }
+    .rs-foil-card { position:relative; overflow:hidden; }
+    .rs-foil-card::after { content:''; position:absolute; inset:-40% auto -40% -65%; width:52%; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.2) 48%,rgba(225,29,72,.28) 52%,transparent 80%); transform:skewX(-18deg); animation:rsFoilSheen 3.5s ease-in-out infinite; pointer-events:none; }
+    @keyframes rsFoilSheen { 0%{left:-65%;} 48%{left:135%;} 100%{left:135%;} }
+
+    .rs-sticker-slot { will-change:transform; opacity:1; }
+    .rs-sticker-card {
+      position:relative; display:flex; flex-direction:column; height:100%; background:#FFFFFF;
+      border:1px solid #E2E8F0; border-radius:10px; overflow:hidden; min-height:492px;
+      box-shadow:0 12px 26px -18px rgba(11,21,40,0.14);
+      transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .25s ease,box-shadow .28s ease;
+      cursor:pointer;
+    }
+    .rs-sticker-card:hover { transform:translate3d(0,-6px,0); border-color:#E11D48; box-shadow:0 22px 42px -18px rgba(225,29,72,0.22); }
+    .rs-sticker-visual { position:relative; height:252px; overflow:hidden; background:#EEF2F7; flex-shrink:0; }
+    @media (min-width:640px) {
+      .rs-sticker-slot[data-slot-index="0"] .rs-sticker-card,
+      .rs-sticker-slot[data-slot-index="2"] .rs-sticker-card,
+      .rs-sticker-slot[data-slot-index="4"] .rs-sticker-card { flex-direction:column-reverse; }
+      .rs-sticker-slot[data-slot-index="0"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="2"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="4"] .rs-sticker-visual { border-top:1px solid #E2E8F0; }
+      .rs-sticker-slot[data-slot-index="1"] .rs-sticker-visual,
+      .rs-sticker-slot[data-slot-index="3"] .rs-sticker-visual { border-bottom:1px solid #E2E8F0; }
+    }
+    @media (min-width:1024px) {
+      .rs-sticker-slot[data-slot-index="1"],
+      .rs-sticker-slot[data-slot-index="3"] { padding-top:28px; }
+      .rs-sticker-slot[data-slot-index="2"] { padding-top:14px; }
+    }
+    .rs-modal-sheet { animation:rsModalOpen .34s cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes rsModalOpen { from{opacity:0;transform:translate3d(0,26px,0) scale(0.95);} to{opacity:1;transform:translate3d(0,0,0) scale(1);} }
+
+    @media (max-width:1023px) {
+      .rs-sticker-slot.is-down { transform:translate3d(0,44px,0) scale(0.95); opacity:.35; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
+      .rs-sticker-slot.is-up-spring { animation:rsMobileSpringStand .78s cubic-bezier(.22,1,.36,1) forwards; }
+    }
+    @keyframes rsMobileSpringStand { 0%{transform:translate3d(0,44px,0) scale(0.95);opacity:.35;} 100%{transform:translate3d(0,0,0) scale(1);opacity:1;} }
+    @media (prefers-reduced-motion:reduce) {
+      .rs-btn-gradient,.rs-photo-drift,.rs-foil-card::after { animation:none !important; }
+      .rs-sticker-slot { transform:none !important; }
+    }
+  </style>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Mobile App Development (iOS & Android)",
+    "provider": {
+      "@type": "Organization",
+      "name": "RanSovie IT Agency & Technology",
+      "url": "https://ransovieitagency.com"
+    },
+    "serviceType": "React Native, Flutter, iOS Swift, Android Kotlin, Biometric Auth, App Store Release",
+    "url": "https://ransovieitagency.com/app-development"
+  }
+  </script>
+
+  <script>
+    document.documentElement.classList.remove('dark');
+    localStorage.theme = 'light';
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandNavyDark: '#0B1528',
+            brandNavyCard: '#111C32',
+            brandGold: '#D4AF37',
+            brandGoldHover: '#EAB308',
+            brandRose: '#E11D48',
+            brandInk: '#0B1222',
+          },
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body data-rs-service="app" class="bg-white text-[#0B1222] antialiased overflow-x-clip selection:bg-rose-500/20 selection:text-[#0B1528]">
+
+  <!-- Midnight Navy Navigation Bar -->
+  <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 border-b border-[#1E2E4A] shadow-sm transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        <a href="/" class="flex items-center gap-3 group shrink-0">
+          <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.45)]" />
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
+            <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency &amp; Technology</span>
+          </div>
+        </a>
+
+        <div class="hidden lg:flex items-center space-x-7">
+          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Home</a>
+
+          <div class="relative group" id="services-nav-group">
+            <a href="/services" class="nav-link active text-brandGold font-bold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4 whitespace-nowrap">
+              <span>Services</span>
+              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-brandGold"></i>
+            </a>
+
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-[520px] bg-[#0B1528] border border-[#1E2E4A] rounded-xl shadow-2xl p-3.5 z-50">
+              <div class="grid grid-cols-2 gap-1.5">
+                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-[#2563EB]/15 text-blue-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-[#2563EB] group-hover/item:text-white transition-colors">
+                    <i class="fa-solid fa-code"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-blue-400 transition-colors">Web Development</div>
+                    <div class="text-[11px] text-slate-400">Custom Apps &amp; Systems</div>
+                  </div>
+                </a>
+
+                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-yellow-500/15 text-brandGold flex items-center justify-center text-sm shrink-0 group-hover/item:bg-brandGold group-hover/item:text-brandNavyDark transition-colors">
+                    <i class="fa-solid fa-pen-nib"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-brandGold transition-colors">Brand Design</div>
+                    <div class="text-[11px] text-slate-400">Logo, Identity &amp; Print</div>
+                  </div>
+                </a>
+
+                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-emerald-500 group-hover/item:text-white transition-colors">
+                    <i class="fa-solid fa-chart-line"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-emerald-400 transition-colors">Digital Marketing</div>
+                    <div class="text-[11px] text-slate-400">SEO, Ads &amp; Growth</div>
+                  </div>
+                </a>
+
+                <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-cyan-500 group-hover/item:text-white transition-colors">
+                    <i class="fa-solid fa-robot"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-cyan-400 transition-colors">AI Automation</div>
+                    <div class="text-[11px] text-slate-400">Workflows, Agents &amp; Bots</div>
+                  </div>
+                </a>
+
+                <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-indigo-500 group-hover/item:text-white transition-colors">
+                    <i class="fa-solid fa-film"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-indigo-400 transition-colors">Motion Graphics</div>
+                    <div class="text-[11px] text-slate-400">2D/3D Animation &amp; Reels</div>
+                  </div>
+                </a>
+
+                <a href="/app-development" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-rose-500 text-white flex items-center justify-center text-sm shrink-0">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-rose-400">App Development</div>
+                    <div class="text-[11px] text-slate-300">iOS, Android &amp; Biometric</div>
+                  </div>
+                </a>
+
+                <a href="/ui-ux-design" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-violet-500/15 text-violet-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-violet-600 group-hover/item:text-white transition-colors">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-violet-400 transition-colors">UI/UX · Figma</div>
+                    <div class="text-[11px] text-slate-400">Prototypes &amp; Design Systems</div>
+                  </div>
+                </a>
+
+                <a href="/api-integration" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center text-sm shrink-0 group-hover/item:bg-sky-600 group-hover/item:text-white transition-colors">
+                    <i class="fa-solid fa-network-wired"></i>
+                  </div>
+                  <div>
+                    <div class="text-sm font-bold text-white group-hover/item:text-sky-400 transition-colors">API Integration</div>
+                    <div class="text-[11px] text-slate-400">Payments, ERP &amp; Webhooks</div>
+                  </div>
+                </a>
+              </div>
+
+              <div class="mt-2.5 pt-2.5 border-t border-[#1E2E4A]">
+                <a href="/services" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold text-brandGold hover:bg-white/5 transition-colors">
+                  <span>View Services Hub</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Portfolio</a>
+          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Pricing</a>
+          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">About Us</a>
+          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Contact Us</a>
+          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Blog</a>
+        </div>
+
+        <div class="hidden lg:flex items-center space-x-3 shrink-0">
+          <button id="search-modal-trigger" type="button" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#1E2E4A] bg-[#111C32] hover:border-brandGold hover:text-brandGold text-xs font-semibold text-slate-200 transition cursor-pointer" title="Search RanSovie &amp; Leadership (Ctrl+K)">
+            <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
+            <span class="search-btn-label">Search...</span>
+            <kbd class="text-[10px] bg-[#0B1528] text-slate-400 px-1.5 py-0.5 rounded border border-[#1E2E4A] font-mono">⌘K</kbd>
+          </button>
+
+          <a href="/contact.html?type=quote&amp;service=App+Development" class="rs-btn-gradient px-5 py-2.5 rounded-lg text-sm whitespace-nowrap inline-flex items-center gap-1.5">
+            <span>Request a Quote</span>
+          </a>
+        </div>
+
+        <div class="lg:hidden flex items-center gap-2">
+          <button id="search-modal-trigger-mobile" type="button" class="w-9 h-9 rounded-lg border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
+            <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
+          </button>
+          <button id="mobile-menu-btn" type="button" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0B1528] border-b border-[#1E2E4A] shadow-2xl px-4 py-6 space-y-3 transition-all">
+      <div class="px-2 pb-2">
+        <button id="search-modal-trigger-drawer" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#111C32] hover:bg-[#162544] border border-[#1E2E4A] rounded-lg text-xs font-semibold text-slate-200 transition">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
+            <span>Search Agency &amp; Leadership...</span>
+          </span>
+          <span class="text-[10px] bg-[#0B1528] px-2 py-0.5 rounded border border-[#1E2E4A] font-mono text-slate-400">⌘K</span>
+        </button>
+      </div>
+      <a href="/" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Home</a>
+      <div class="px-4 py-2">
+        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Services</span>
+        <div class="mt-2 space-y-1 pl-3 border-l border-[#1E2E4A]">
+          <a href="/web-development" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Web Development</a>
+          <a href="/graphic-design" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Brand Design</a>
+          <a href="/digital-marketing" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Digital Marketing</a>
+          <a href="/ai-automation" class="block py-1 text-sm text-slate-200 hover:text-brandGold">AI Automation</a>
+          <a href="/motion-graphics" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Motion Graphics</a>
+          <a href="/app-development" class="block py-1 text-sm text-rose-400 font-bold">App Development</a>
+          <a href="/ui-ux-design" class="block py-1 text-sm text-slate-200 hover:text-brandGold">UI/UX · Figma</a>
+          <a href="/api-integration" class="block py-1 text-sm text-slate-200 hover:text-brandGold">API Integration</a>
+          <a href="/services" class="block py-1 text-xs text-brandGold font-semibold">View All Services →</a>
+        </div>
+      </div>
+      <a href="/portfolio" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Portfolio</a>
+      <a href="/pricing" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Pricing</a>
+      <a href="/about" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">About Us</a>
+      <a href="/contact" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Contact Us</a>
+      <a href="/blog" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Blog</a>
+      <div class="pt-3 border-t border-[#1E2E4A] px-4">
+        <a href="/contact.html?type=quote&amp;service=App+Development" class="rs-btn-gradient w-full justify-center inline-flex items-center px-4 py-2.5 rounded-lg text-xs">Request Quote</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Section 1: Clean Mobile App Engineering Hero -->
+    <section class="rs-hero-studio border-b border-amber-200/70 bg-[#FCF2D4] text-[#0B1222] py-6 lg:py-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Top-Left Back Button + Breadcrumb -->
+        <div class="flex flex-wrap items-center gap-3.5 mb-8">
+          <button type="button" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white hover:border-[#E11D48] hover:text-[#E11D48] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
+            <i class="fa-solid fa-arrow-left text-[11px]"></i>
+            <span data-srv-i18n="backBtn">Back</span>
+          </button>
+          <span class="text-slate-300" aria-hidden="true">|</span>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500">
+            <a href="/" class="hover:text-[#E11D48] transition-colors" data-srv-i18n="navHome">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/services" class="hover:text-[#E11D48] transition-colors" data-srv-i18n="navServices">Services</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-[#0B1222] font-semibold" data-srv-i18n="breadcrumb">App Development</span>
+          </nav>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          <div class="lg:col-span-7 flex flex-col justify-center">
+            <p class="text-xs font-semibold tracking-wide text-[#BE123C] mb-3" data-srv-i18n="heroKicker">
+              Native iOS, Android &amp; Cross-Platform Mobile Engineering
+            </p>
+            <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-srv-i18n="heroTitle">
+              Dual-Platform Mobile <br class="hidden sm:inline" />App Engineering
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8" data-srv-i18n="heroDesc">
+              We engineer high-frame-rate iOS and Android applications uniting native gesture ergonomics, biometric authentication, offline-first local database sync, real-time push telemetry, and zero-rejection App Store compliance.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="/contact.html?type=quote&amp;service=App+Development" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span data-srv-i18n="heroCtaPrimary">Scope Your Mobile App</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+              <a href="#service-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white hover:border-[#E11D48] text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+                <span data-srv-i18n="heroCtaSecondary">Explore App Pipeline</span>
+                <i class="fa-solid fa-arrow-down text-xs text-[#E11D48]"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="h-full min-h-[360px] sm:min-h-[395px] rounded-[10px] overflow-hidden border border-slate-200 bg-[#0B1528] rs-foil-card relative flex items-end">
+              <img src="/images/luxury_fintech_mobile_ui_1796135576971.jpg" alt="RanSovie dual-platform fintech mobile application interface with clean card architecture" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover rs-photo-drift" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0B1528]/90 via-[#0B1528]/25 to-transparent pointer-events-none"></div>
+              <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
+                <div>
+                  <p class="text-xs font-medium text-rose-300 mb-1" data-srv-i18n="heroMediaMeta">60fps Native Experience · iOS &amp; Android</p>
+                  <p class="font-display text-lg font-bold text-white leading-snug" data-srv-i18n="heroMediaTitle">Flutter, React Native &amp; Swift Studio</p>
+                </div>
+                <span class="font-mono-tabular text-xs font-semibold text-white/95 whitespace-nowrap shrink-0">99.94% Crash-Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Bidirectional Smooth Scroll-Choreographed Alternating Vertical Cards -->
+    <section id="service-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 lg:min-h-[162vh]">
+      <div id="service-stickers-sticky" class="lg:sticky lg:top-20 lg:overflow-visible pt-10 pb-12 sm:pt-12 sm:pb-14">
+        <div class="max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
+
+          <div class="mb-7 max-w-2xl">
+            <p class="text-xs font-semibold text-[#BE123C] mb-1.5" data-srv-i18n="stickersKicker">
+              Mobile Build Pipeline
+            </p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight" data-srv-i18n="stickersHeading">
+              How We Engineer &amp; Ship Every Mobile App
+            </h2>
+          </div>
+
+          <div id="stickers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
+
+            <!-- Step 1: Mobile UX & Device Ergonomics -->
+            <div class="rs-sticker-slot" data-slot-index="0">
+              <article class="rs-sticker-card" data-sticker-open="0" tabindex="0" role="button" aria-label="Open Mobile UX and Flow details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/luxury_fintech_mobile_ui_1796135576971.jpg" alt="Mobile screen ergonomics and thumb-zone interaction design" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-80" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 01</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s1Title">
+                      Mobile UX &amp; Thumb Flow
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s1Desc">
+                      Designs one-handed navigation flows, native iOS &amp; Material gesture patterns, micro-interaction curves, and clean light/dark component matrices before development begins.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Step 2: Cross-Platform Native Core -->
+            <div class="rs-sticker-slot" data-slot-index="1">
+              <article class="rs-sticker-card" data-sticker-open="1" tabindex="0" role="button" aria-label="Open Cross-Platform Core details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/hero_web_dev_1788153516769.jpg" alt="React Native and Flutter dual-platform codebase architecture" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-60" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 02</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s2Title">
+                      Dual-Platform Native Code
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s2Desc">
+                      Engineers unified TypeScript React Native or Dart Flutter architectures compiling cleanly to native ARM binaries for smooth 60–120fps scrolling on iOS and Android.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Step 3: Biometric Auth & Offline Sync -->
+            <div class="rs-sticker-slot" data-slot-index="2">
+              <article class="rs-sticker-card" data-sticker-open="2" tabindex="0" role="button" aria-label="Open Biometric Auth and Offline Sync details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/luxury_fintech_mobile_ui_1796135576971.jpg" alt="Biometric FaceID login and encrypted offline local storage sync" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-50 rs-photo-drift" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 03</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s3Title">
+                      Biometric Auth &amp; Offline Sync
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s3Desc">
+                      Secures user sessions with Face ID / fingerprint biometrics, hardware Keychain encryption, SQLite offline queueing, and seamless background reconciliation when network returns.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Step 4: Push Telemetry & Live Sockets -->
+            <div class="rs-sticker-slot" data-slot-index="3">
+              <article class="rs-sticker-card" data-sticker-open="3" tabindex="0" role="button" aria-label="Open Push Telemetry and Live Sockets details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/hero_agency_tech_1788153476741.jpg" alt="Real-time push notification delivery and WebSocket telemetry" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-50 rs-photo-drift" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 04</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s4Title">
+                      Push Telemetry &amp; Live Sync
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s4Desc">
+                      Wires Firebase Cloud Messaging / APNs rich push alerts, real-time order &amp; GPS sockets, deep-link routing, and Sentry crash-free release monitoring out of the box.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Step 5: Store Release & OTA Updates -->
+            <div class="rs-sticker-slot" data-slot-index="4">
+              <article class="rs-sticker-card" data-sticker-open="4" tabindex="0" role="button" aria-label="Open Store Release and OTA Updates details">
+                <div class="rs-sticker-visual bg-[#EEF2F7]">
+                  <img src="/images/luxury_fintech_mobile_ui_1796135576971.jpg" alt="Apple App Store and Google Play Store compliance release pipeline" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55 rs-photo-drift" />
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between bg-white">
+                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 05</div>
+                  <div>
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-srv-i18n="s5Title">
+                      Store Release &amp; OTA Pipeline
+                    </h3>
+                    <p class="text-[13px] text-slate-600 leading-relaxed" data-srv-i18n="s5Desc">
+                      Manages TestFlight &amp; Play Console closed beta tracks, Fastlane automated signing, store screenshot kits, Apple/Google review approval, and rapid OTA hotfix delivery.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Project Brief & Document Intake Mount -->
+    <section id="rs-service-intake-mount"></section>
+
+    <!-- Section 3: Mobile Engineering Standards Table -->
+    <section class="py-16 sm:py-20 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-xs font-semibold text-[#BE123C] mb-2" data-srv-i18n="specsKicker">Mobile Specifications</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-4" data-srv-i18n="specsHeading">
+              Store-Ready Architecture &amp; Reliability Standards
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6" data-srv-i18n="specsDesc">
+              Every mobile release is stress-tested on physical iOS and Android devices across low-bandwidth networks—delivered with signed store binaries and full Git repository ownership.
+            </p>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-700">
+              <span>React Native</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Flutter &amp; Dart</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Swift &amp; Kotlin</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>SQLite Offline Sync</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span>Fastlane CI/CD</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-[10px] border border-slate-200 overflow-hidden">
+            <div class="divide-y divide-slate-100">
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Target UI Frame Rate &amp; Launch Speed</div>
+                  <div class="text-xs text-slate-500">Hardware-accelerated transitions and sub-second cold startup</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#BE123C] whitespace-nowrap">60 – 120 FPS Native</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Platform Parity &amp; Native Bridges</div>
+                  <div class="text-xs text-slate-500">Single core shipping simultaneously to Apple iOS 16+ &amp; Android 10+</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">iOS + Android Parity</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Session Security &amp; Local Vault</div>
+                  <div class="text-xs text-slate-500">Face ID / Touch ID biometrics, Keychain / Keystore encrypted tokens</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">Zero-Trust Storage</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Crash Telemetry &amp; Beta Builds</div>
+                  <div class="text-xs text-slate-500">Weekly TestFlight / Play Internal Track builds wired with Sentry alerts</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">99.9%+ Crash-Free</span>
+              </div>
+              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <div class="text-sm font-bold text-[#0B1222]">Source Code &amp; Store Account Rights</div>
+                  <div class="text-xs text-slate-500">Published under your official Apple Developer &amp; Google Play accounts</div>
+                </div>
+                <span class="font-mono-tabular text-xs font-bold text-[#2563EB] whitespace-nowrap">100% Client Owned</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Expanded Sticker Modal -->
+  <div id="sticker-detail-modal" class="hidden fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="modal-step-title">
+    <div id="sticker-modal-backdrop" class="fixed inset-0 bg-[#0B1528]/75 backdrop-blur-sm"></div>
+    <div class="fixed inset-0 overflow-y-auto p-4 sm:p-6 lg:p-10 flex items-center justify-center pointer-events-none">
+      <div id="sticker-modal-sheet" class="rs-modal-sheet pointer-events-auto relative w-full max-w-6xl bg-white border border-slate-200 rounded-[10px] shadow-2xl overflow-hidden my-auto">
+
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#F8FAFC]">
+          <span id="modal-step-kicker" class="text-xs font-semibold text-[#BE123C]">Mobile Engineering Discipline</span>
+          <button id="sticker-modal-close" type="button" class="w-9 h-9 rounded-[8px] border border-slate-200 bg-white hover:border-[#E11D48] text-slate-700 hover:text-[#E11D48] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close detail view">
+            <i class="fa-solid fa-xmark text-base"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[420px] lg:min-h-[490px] bg-[#E9EEF5] border-r border-slate-200 overflow-hidden">
+            <img id="modal-step-image" src="/images/luxury_fintech_mobile_ui_1796135576971.jpg" alt="Mobile app development discipline visual" referrerpolicy="no-referrer" class="sr-only" />
+            <div id="modal-reel-mount" class="absolute inset-0 z-10"></div>
+          </div>
+
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <h3 id="modal-step-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-3"></h3>
+              <p id="modal-step-summary" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5"></p>
+
+              <div class="mb-5 rounded-[8px] border border-rose-200 bg-rose-50/60 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span id="modal-step-spec-label" class="text-xs font-bold text-[#BE123C]">Mobile Benchmark</span>
+                <span id="modal-step-spec-value" class="font-mono-tabular text-xs font-bold text-[#0B1222]"></span>
+              </div>
+
+              <div class="border-t border-slate-200 pt-5 space-y-4">
+                <div>
+                  <h4 id="modal-deliverables-heading" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">What Ships In This Stage</h4>
+                  <ul id="modal-step-bullets" class="space-y-2.5 text-sm text-[#0B1222]"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2">
+                <button id="modal-prev-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#E11D48] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                  <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                  <span id="modal-prev-label">Previous</span>
+                </button>
+                <button id="modal-next-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#E11D48] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                  <span id="modal-next-label">Next</span>
+                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+
+              <a href="/contact.html?type=quote&amp;service=App+Development" class="rs-btn-gradient px-6 py-2.5 rounded-[8px] text-xs sm:text-sm inline-flex items-center gap-2 whitespace-nowrap">
+                <span id="modal-cta-label">Scope Mobile App</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="btt-btn" type="button" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-gray-200 hover:border-brandGold text-gray-800 hover:text-brandGold rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Unified Midnight Navy Footer -->
+  <footer class="bg-[#0B1528] text-white pt-20 border-t border-[#1E2E4A] overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="bg-[#111C32] border border-[#1E2E4A] rounded-2xl p-8 md:p-12 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden shadow-xl">
+        <div class="relative z-10 lg:w-1/2 text-center lg:text-left">
+          <h3 class="font-display text-2xl md:text-3xl font-bold mb-3 text-white">Stay ahead of the curve.</h3>
+          <p class="text-slate-300 font-medium text-base">Subscribe to our newsletter for insights in brand architecture, mobile engineering, and growth.</p>
+        </div>
+        <div class="relative z-10 lg:w-1/2 w-full">
+          <form id="footer-newsletter-form" class="flex flex-col sm:flex-row gap-3">
+            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-3.5 text-white outline-none transition-colors font-medium placeholder-slate-400" />
+            <button type="submit" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm whitespace-nowrap cursor-pointer">
+              <span>Subscribe Now</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-14">
+        <div class="lg:col-span-4">
+          <a href="/" class="flex items-center gap-3 mb-5 group">
+            <div class="relative w-11 h-11 flex items-center justify-center">
+              <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(212,175,55,0.4)]" />
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display font-bold text-xl tracking-tight text-white leading-tight">RanSovie</span>
+              <span class="text-[10px] text-brandGold font-semibold uppercase tracking-widest">IT Agency &amp; Technology</span>
+            </div>
+          </a>
+          <p class="text-slate-300 mb-6 text-sm leading-relaxed font-medium pr-4">
+            Strategic Design, Advanced Tech &amp; Targeted Growth. We partner with ambitious leaders to build exceptional brand and software experiences.
+          </p>
+          <div class="flex space-x-3">
+            <a href="mailto:ransovieiatechnologybd@gmail.com" aria-label="Email RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-envelope text-base"></i></a>
+            <a href="https://wa.me/8809638661612" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+            <a href="/portfolio" aria-label="RanSovie Portfolio" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-briefcase text-base"></i></a>
+            <a href="/contact" aria-label="Contact RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-globe text-base"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 lg:col-start-6">
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Explore</h4>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li><a href="/" class="hover:text-brandGold transition-colors">Home</a></li>
+            <li><a href="/services" class="hover:text-brandGold transition-colors">Services</a></li>
+            <li><a href="/about" class="hover:text-brandGold transition-colors">About</a></li>
+            <li><a href="/portfolio" class="hover:text-brandGold transition-colors">Portfolio</a></li>
+            <li><a href="/pricing" class="hover:text-brandGold transition-colors">Pricing</a></li>
+            <li><a href="/blog" class="hover:text-brandGold transition-colors">Blog</a></li>
+            <li><a href="/contact" class="hover:text-brandGold transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Legal</h4>
+          <ul class="space-y-3 text-sm text-slate-300 font-medium">
+            <li><a href="/privacy" class="hover:text-brandGold transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms" class="hover:text-brandGold transition-colors">Terms of Service</a></li>
+            <li><a href="/refund" class="hover:text-brandGold transition-colors">Refund Policy</a></li>
+            <li><a href="/cookie" class="hover:text-brandGold transition-colors">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3" id="contact">
+          <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Get in Touch</h4>
+          <ul class="space-y-4 text-sm text-slate-300 mb-6 font-medium">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot mt-1 text-brandGold"></i>
+              <span class="leading-relaxed">IMUM Madani Chattar, BGB Battalion-35, Pathalia, Jamalpur-2000.</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-brandGold"></i>
+              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-brandGold transition-colors break-all">ransovieiatechnologybd@gmail.com</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-brandGold"></i>
+              <a href="tel:+8809638661612" class="hover:text-brandGold transition-colors font-mono-tabular">+8809638661612</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-clock text-brandGold"></i>
+              <span>9am – 10pm (GMT+6 / US &amp; UK Sync)</span>
+            </li>
+          </ul>
+          <a href="/contact.html?type=quote&amp;service=App+Development" class="rs-btn-gradient inline-flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs">
+            <span>Book a 15-Min Discovery Call</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="border-t border-[#1E2E4A] py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-xs font-medium">
+        <p>&copy; 2026 RanSovie IT Agency &amp; Technology. All rights reserved.</p>
+        <p class="tracking-wide flex items-center gap-2 text-brandGold font-semibold">
+          <i class="fa-solid fa-gem text-brandGold"></i>
+          A Ar Raiyan International Group of Company
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const runway = document.getElementById('service-stickers-runway');
+      const stickyEl = document.getElementById('service-stickers-sticky');
+      const slots = Array.from(document.querySelectorAll('.rs-sticker-slot'));
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function springRiseY(u, startOffset) {
+        if (u <= 0) return startOffset;
+        if (u >= 1) return 0;
+        const ease = 1 - Math.pow(1 - u, 3.1);
+        return startOffset * (1 - ease);
+      }
+
+      let targetProgress = 0;
+      let smoothedProgress = 0;
+      let animFrameId = null;
+
+      function computeTargetProgress() {
+        if (!runway) return 0;
+        const rect = runway.getBoundingClientRect();
+        const stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight * 0.82);
+        const totalTravel = Math.max(1, runway.offsetHeight - stickyH);
+        const scrolledInto = -rect.top + (window.innerHeight * 0.45);
+        return Math.max(0, Math.min(1, scrolledInto / (totalTravel + window.innerHeight * 0.08)));
+      }
+
+      function applyProgressToSlots(p) {
+        if (window.innerWidth < 1024 || prefersReducedMotion) {
+          slots.forEach((s) => { s.style.transform = ''; });
+          return;
+        }
+        const total = Math.max(1, slots.length - 1);
+        slots.forEach((slot, i) => {
+          const start = i * (0.34 / total);
+          const span = 0.34;
+          const u = Math.max(0, Math.min(1, (p - start) / span));
+          const deepOffset = 220 + i * 32;
+          const yPx = springRiseY(u, deepOffset);
+          slot.style.transform = 'translate3d(0, ' + yPx.toFixed(2) + 'px, 0)';
+        });
+      }
+
+      function tickSmoothScroll() {
+        animFrameId = null;
+        if (prefersReducedMotion || window.innerWidth < 1024) {
+          applyProgressToSlots(1);
+          return;
+        }
+        const diff = targetProgress - smoothedProgress;
+        if (Math.abs(diff) < 0.0008) {
+          smoothedProgress = targetProgress;
+          applyProgressToSlots(smoothedProgress);
+          return;
+        }
+        smoothedProgress += diff * 0.115;
+        applyProgressToSlots(smoothedProgress);
+        animFrameId = requestAnimationFrame(tickSmoothScroll);
+      }
+
+      function scheduleRunwayUpdate() {
+        targetProgress = computeTargetProgress();
+        if (!animFrameId) animFrameId = requestAnimationFrame(tickSmoothScroll);
+      }
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const mobObserver = new IntersectionObserver((entries) => {
+          if (window.innerWidth >= 1024) return;
+          entries.forEach((entry) => {
+            const slot = entry.target;
+            const idx = parseInt(slot.getAttribute('data-slot-index') || '0', 10);
+            if (entry.isIntersecting) {
+              slot.classList.remove('is-down');
+              slot.style.animationDelay = ((idx % 2) * 90) + 'ms';
+              slot.classList.add('is-up-spring');
+            } else if (entry.boundingClientRect.top > 0) {
+              slot.classList.remove('is-up-spring');
+              slot.classList.add('is-down');
+            }
+          });
+        }, { threshold: 0.16 });
+        slots.forEach((slot) => mobObserver.observe(slot));
+      }
+
+      window.addEventListener('scroll', scheduleRunwayUpdate, { passive: true });
+      window.addEventListener('resize', scheduleRunwayUpdate, { passive: true });
+      targetProgress = computeTargetProgress();
+      smoothedProgress = targetProgress;
+      applyProgressToSlots(smoothedProgress);
+
+      const modalEl = document.getElementById('sticker-detail-modal');
+      const modalBackdrop = document.getElementById('sticker-modal-backdrop');
+      const modalSheet = document.getElementById('sticker-modal-sheet');
+      const modalCloseBtn = document.getElementById('sticker-modal-close');
+      const modalPrevBtn = document.getElementById('modal-prev-btn');
+      const modalNextBtn = document.getElementById('modal-next-btn');
+      const modalKicker = document.getElementById('modal-step-kicker');
+      const modalTitle = document.getElementById('modal-step-title');
+      const modalSummary = document.getElementById('modal-step-summary');
+      const modalBullets = document.getElementById('modal-step-bullets');
+      const modalImage = document.getElementById('modal-step-image');
+      const modalSpecLabel = document.getElementById('modal-step-spec-label');
+      const modalSpecValue = document.getElementById('modal-step-spec-value');
+      const modalDeliverablesHeading = document.getElementById('modal-deliverables-heading');
+      const modalPrevLabel = document.getElementById('modal-prev-label');
+      const modalNextLabel = document.getElementById('modal-next-label');
+      const modalCtaLabel = document.getElementById('modal-cta-label');
+      const stickerTriggers = Array.from(document.querySelectorAll('[data-sticker-open]'));
+      let currentModalIdx = 0;
+
+      const modalDetails = {
+        EN: [
+          {
+            kicker: 'App Development · Stage 1',
+            title: 'Mobile UX & Thumb-Zone Flow',
+            image: '/images/luxury_fintech_mobile_ui_1796135576971.jpg',
+            specLabel: 'Mobile Ergonomics',
+            specValue: 'Apple HIG · Material 3 · 60fps Gesture Flow',
+            summary: 'Mobile screens demand instant clarity within a thumb reach radius. Before writing native modules, we map screen states, bottom-sheet navigation, and tactile micro-interactions.',
+            bullets: [
+              'Bottom-sheet & tab-bar hierarchy tuned for single-hand ergonomics',
+              'Safe-area inset parity across iPhone Dynamic Island & Android punch-holes',
+              'Adaptive light and dark surface design token kits',
+              'Clickable device prototype approved prior to sprint coding'
+            ]
+          },
+          {
+            kicker: 'App Development · Stage 2',
+            title: 'Dual-Platform Native Code',
+            image: '/images/hero_web_dev_1788153516769.jpg',
+            specLabel: 'Application Core',
+            specValue: 'React Native New Arch · Flutter Impeller · TypeScript',
+            summary: 'One modular engineering core compiled cleanly into native iOS and Android binaries—eliminating duplicate teams while maintaining responsive native animations and hardware access.',
+            bullets: [
+              'Clean state management, native navigation stacks & camera/QR bridges',
+              'Hardware-accelerated list virtualization for smooth catalog feeds',
+              'Strict TypeScript / Dart typing preventing runtime UI regressions',
+              'Unified payment SDK integrations (Stripe, Apple Pay, Google Pay, bKash)'
+            ]
+          },
+          {
+            kicker: 'App Development · Stage 3',
+            title: 'Biometric Auth & Offline Sync',
+            image: '/images/luxury_fintech_mobile_ui_1796135576971.jpg',
+            specLabel: 'Resilience & Security',
+            specValue: 'Face ID / Touch ID · Keychain Vault · SQLite Sync',
+            summary: 'Users expect instant app access even inside elevators or weak rural networks. We pair biometric login with encrypted local caching and silent background delta synchronization.',
+            bullets: [
+              'Native Face ID, Touch ID & Android BiometricPrompt unlock',
+              'Encrypted Keychain & Keystore credential vaulting with JWT rotation',
+              'Offline-first SQLite queue syncing drafts automatically on reconnect',
+              'Certificate pinning protecting financial & healthcare endpoints'
+            ]
+          },
+          {
+            kicker: 'App Development · Stage 4',
+            title: 'Push Telemetry & Live Sync',
+            image: '/images/hero_agency_tech_1788153476741.jpg',
+            specLabel: 'Real-Time Reliability',
+            specValue: 'APNs + FCM · WebSockets · Sentry Telemetry',
+            summary: 'Engaging mobile apps keep customers informed in real time. We configure silent & rich push notifications alongside live WebSocket order/chat channels and crash diagnostics.',
+            bullets: [
+              'Actionable iOS APNs & Android FCM rich push notification channels',
+              'Universal / App Links routing notifications straight to target screens',
+              'Real-time WebSocket updates for live rider tracking & inbox chat',
+              'Automated Sentry breadcrumbs monitoring 99.9%+ crash-free health'
+            ]
+          },
+          {
+            kicker: 'App Development · Stage 5',
+            title: 'Store Release & OTA Pipeline',
+            image: '/images/luxury_fintech_mobile_ui_1796135576971.jpg',
+            specLabel: 'Store Launch Engineering',
+            specValue: 'TestFlight · Google Play Console · Fastlane OTA',
+            summary: 'App store rejections cost weeks if mishandled. Our release engineers handle Apple App Store Review Guidelines, Play Data Safety declarations, store screenshot packs, and CI/CD.',
+            bullets: [
+              'Weekly TestFlight & Google Play internal track QA builds',
+              'Automated Fastlane certificate signing, privacy manifests & ASO previews',
+              'Full Apple & Google store submission management until public approval',
+              '30-day post-launch hotfix warranty & clean repository ownership handover'
+            ]
+          }
+        ],
+        BN: [
+          {
+            kicker: 'মোবাইল অ্যাপ ডেভেলপমেন্ট · ধাপ ১',
+            title: 'মোবাইল UX ও ইউজার ফ্লো',
+            image: '/images/luxury_fintech_mobile_ui_1796135576971.jpg',
+            specLabel: 'মোবাইল ডিজাইন',
+            specValue: 'Apple HIG · Material 3 · থাম্ব-জোন নেভিগেশন',
+            summary: 'মোবাইল স্ক্রিনে এক হাতে সহজে ব্যবহারযোগ্য নেভিগেশন, আধুনিক জেসচার এবং নিখুঁত ডার্ক/লাইট ইউআই ফ্লো কোডিং শুরুর আগেই প্রস্তুত করা হয়।',
+            bullets: [
+              'এক হাতে ব্যবহারের উপযোগী বটম-শিট ও ট্যাব নেভিগেশন আর্কিটেকচার',
+              'আইফোন ও অ্যান্ড্রয়েডের সকল স্ক্রিন সাইজে নিখুঁত সেফ-এরিয়া প্যারিটি',
+              'লাইভ ইন্টারেক্টিভ মোবাইল প্রোটোটাইপ যাচাই ও অনুমোদন',
+              'মসৃণ অ্যানিমেশন ও কার্ড লেআউট স্পেসিফিকেশন'
+            ]
+          },
+          {
+            kicker: 'মোবাইল অ্যাপ ডেভেলপমেন্ট · ধাপ ২',
+            title: 'iOS ও Android নেটিভ কোড',
+            image: '/images/hero_web_dev_1788153516769.jpg',
+            specLabel: 'অ্যাপ ইঞ্জিনিয়ারিং',
+            specValue: 'React Native · Flutter · 60fps নেটিভ পারফরম্যান্স',
+            summary: 'একই নির্ভরযোগ্য কোডবেস থেকে আইফোন (iOS) এবং অ্যান্ড্রয়েড—উভয় প্ল্যাটফর্মের জন্য সুপার-ফাস্ট ৬০fps মোবাইল অ্যাপ তৈরি করা হয়।',
+            bullets: [
+              'নেটিভ নেভিগেশন, ক্যামেরা, কিউআর ও জিপিএস হার্ডওয়্যার ইন্টিগ্রেশন',
+              'বড় ক্যাটালগ বা ফিডে জিরো-ল্যাগ স্ক্রলিং অপটিমাইজেশন',
+              'স্ট্রাইপ, অ্যাপল পে, বিকাশ ও এসএসএলকমার্জ পেমেন্ট গেটওয়ে সংযোগ',
+              'মডুলার ক্লিন আর্কিটেকচার যা ভবিষ্যতে সহজেই স্কেল করা যায়'
+            ]
+          },
+          {
+            kicker: 'মোবাইল অ্যাপ ডেভেলপমেন্ট · ধাপ ৩',
+            title: 'বায়োমেট্রিক লগইন ও অফলাইন সিঙ্ক',
+            image: '/images/luxury_fintech_mobile_ui_1796135576971.jpg',
+            specLabel: 'নিরাপত্তা ও ডেটা সিঙ্ক',
+            specValue: 'Face ID · ফিঙ্গারপ্রিন্ট · SQLite অফলাইন ক্যাশ',
+            summary: 'দুর্বল ইন্টারনেট বা অফলাইনেও যেন অ্যাপ আটকে না যায়, সেজন্য ফেস-আইডি লগইন, এনক্রিপ্টেড ভল্ট ও অফলাইন ডেটা সিঙ্ক সিস্টেম তৈরি করা হয়।',
+            bullets: [
+              'Face ID ও ফিঙ্গারপ্রিন্ট বায়োমেট্রিক আনলক সাপোর্ট',
+              'সুরক্ষিত কীচেইন/কীস্টোর টোকেন স্টোরেজ ও রিফ্রেশ সিস্টেম',
+              'অফলাইনে কাজের পর ইন্টারনেট ফিরলেই স্বয়ংক্রিয় ব্যাকগ্রাউন্ড সিঙ্ক',
+              'ফিনটেক ও হেলথকেয়ার অ্যাপের জন্য সার্টিফিকেট পিনিং সুরক্ষা'
+            ]
+          },
+          {
+            kicker: 'মোবাইল অ্যাপ ডেভেলপমেন্ট · ধাপ ৪',
+            title: 'পুশ নোটিফিকেশন ও লাইভ আপডেট',
+            image: '/images/hero_agency_tech_1788153476741.jpg',
+            specLabel: 'রিয়েল-টাইম টেলিমেট্রি',
+            specValue: 'APNs + FCM পুশ · WebSocket · Sentry মনিটরিং',
+            summary: 'তাৎক্ষণিক অর্ডার ট্র্যাকিং, ডেলিভারি অ্যালার্ট ও চ্যাট সুবিধার জন্য রিয়েল-টাইম ওয়েবসকেট ও রিচ পুশ নোটিফিকেশন সেটআপ করা হয়।',
+            bullets: [
+              'iOS (APNs) এবং Android (FCM) সমৃদ্ধ পুশ নোটিফিকেশন চ্যানেল',
+              'ডিপ-লিঙ্কিং যার মাধ্যমে নোটিফিকেশন ট্যাপ করেই নির্দিষ্ট স্ক্রিনে যাওয়া যায়',
+              'রিয়েল-টাইম চ্যাট ও রাইডার লোকেশন আপডেট সকেট',
+              'ক্র্যাশ-মুক্ত পারফরম্যান্স নিশ্চিতে Sentry অটোমেটেড অ্যালার্ট'
+            ]
+          },
+          {
+            kicker: 'মোবাইল অ্যাপ ডেভেলপমেন্ট · ধাপ ৫',
+            title: 'অ্যাপ স্টোর ও প্লে স্টোর রিলিজ',
+            image: '/images/luxury_fintech_mobile_ui_1796135576971.jpg',
+            specLabel: 'স্টোর পাবলিশিং',
+            specValue: 'App Store · Google Play · Fastlane CI/CD',
+            summary: 'টেস্টফ্লাইট বেটা টেস্টিং থেকে শুরু করে অ্যাপল অ্যাপ স্টোর ও গুগল প্লে স্টোরের সকল গাইডলাইন পূরণ করে লাইভ পাবলিশ করা হয়।',
+            bullets: [
+              'TestFlight ও Play Console-এ সাপ্তাহিক বেটা বিল্ড ডেলিভারি',
+              'প্রাইভেসি পলিসি, ডেটা সেফটি ও স্টোর প্রিভিউ স্ক্রিনশট প্রস্তুতি',
+              'অ্যাপল ও গুগল রিভিউ টিমের অনুমোদন পর্যন্ত সম্পূর্ণ সাপোর্ট',
+              '৩০ দিনের লঞ্চ ওয়ারেন্টি ও সম্পূর্ণ গিট সোর্স কোড হস্তান্তর'
+            ]
+          }
+        ]
+      };
+
+      function getCurrentLang() { return 'EN'; }
+
+      function renderModalContent(idx) {
+        const lang = getCurrentLang();
+        const list = modalDetails[lang];
+        currentModalIdx = (idx + list.length) % list.length;
+        const item = list[currentModalIdx];
+
+        if (modalKicker) modalKicker.textContent = item.kicker;
+        if (modalTitle) modalTitle.textContent = item.title;
+        if (modalSummary) modalSummary.textContent = item.summary;
+        if (modalImage) {
+          const domCard = stickerTriggers[currentModalIdx];
+          const domImg = domCard ? domCard.querySelector('img') : null;
+          modalImage.src = (domImg && (domImg.currentSrc || domImg.src)) ? (domImg.currentSrc || domImg.src) : item.image;
+          modalImage.alt = item.title;
+        }
+        if (modalSpecLabel) modalSpecLabel.textContent = item.specLabel;
+        if (modalSpecValue) modalSpecValue.textContent = item.specValue;
+        if (window.RanSovieLuxuryReels) {
+          window.RanSovieLuxuryReels.mountModalReel(document.getElementById('modal-reel-mount'), currentModalIdx);
+        }
+        if (modalDeliverablesHeading) modalDeliverablesHeading.textContent = lang === 'BN' ? 'এই ধাপে যা ডেলিভারি করা হয়' : 'What Ships In This Stage';
+        if (modalPrevLabel) modalPrevLabel.textContent = lang === 'BN' ? 'পূর্ববর্তী' : 'Previous';
+        if (modalNextLabel) modalNextLabel.textContent = lang === 'BN' ? 'পরবর্তী' : 'Next';
+        if (modalCtaLabel) modalCtaLabel.textContent = lang === 'BN' ? 'অ্যাপ প্রজেক্ট শুরু করুন' : 'Scope Mobile App';
+
+        if (modalBullets) {
+          modalBullets.innerHTML = '';
+          item.bullets.forEach((txt) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2.5';
+            li.innerHTML = '<i class="fa-solid fa-check text-xs text-[#E11D48] mt-1 shrink-0"></i><span></span>';
+            li.querySelector('span').textContent = txt;
+            modalBullets.appendChild(li);
+          });
+        }
+      }
+
+      function openStickerModal(idx) {
+        if (!modalEl) return;
+        renderModalContent(idx);
+        modalEl.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (modalSheet) {
+          modalSheet.classList.remove('rs-modal-sheet');
+          void modalSheet.offsetWidth;
+          modalSheet.classList.add('rs-modal-sheet');
+        }
+      }
+
+      function closeStickerModal() {
+        if (!modalEl) return;
+        modalEl.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (window.RanSovieLuxuryReels) window.RanSovieLuxuryReels.destroyModalReel();
+      }
+
+      stickerTriggers.forEach((card) => {
+        const idx = parseInt(card.getAttribute('data-sticker-open') || '0', 10);
+        card.addEventListener('click', () => openStickerModal(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openStickerModal(idx);
+          }
+        });
+      });
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeStickerModal);
+      if (modalBackdrop) modalBackdrop.addEventListener('click', closeStickerModal);
+      if (modalPrevBtn) modalPrevBtn.addEventListener('click', () => renderModalContent(currentModalIdx - 1));
+      if (modalNextBtn) modalNextBtn.addEventListener('click', () => renderModalContent(currentModalIdx + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (!modalEl || modalEl.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeStickerModal();
+        if (e.key === 'ArrowLeft') renderModalContent(currentModalIdx - 1);
+        if (e.key === 'ArrowRight') renderModalContent(currentModalIdx + 1);
+      });
+
+      const i18nStatic = {
+        EN: {
+          backBtn: 'Back',
+          navHome: 'Home',
+          navServices: 'Services',
+          breadcrumb: 'App Development',
+          heroKicker: 'Native iOS, Android &amp; Cross-Platform Mobile Engineering',
+          heroTitle: 'Dual-Platform Mobile <br class="hidden sm:inline" />App Engineering',
+          heroDesc: 'We engineer high-frame-rate iOS and Android applications uniting native gesture ergonomics, biometric authentication, offline-first local database sync, real-time push telemetry, and zero-rejection App Store compliance.',
+          heroCtaPrimary: 'Scope Your Mobile App',
+          heroCtaSecondary: 'Explore App Pipeline',
+          heroMediaMeta: '60fps Native Experience · iOS &amp; Android',
+          heroMediaTitle: 'Flutter, React Native &amp; Swift Studio',
+          stickersKicker: 'Mobile Build Pipeline',
+          stickersHeading: 'How We Engineer &amp; Ship Every Mobile App',
+          s1Title: 'Mobile UX &amp; Thumb Flow',
+          s1Desc: 'Designs one-handed navigation flows, native iOS &amp; Material gesture patterns, micro-interaction curves, and clean light/dark component matrices before development begins.',
+          s2Title: 'Dual-Platform Native Code',
+          s2Desc: 'Engineers unified TypeScript React Native or Dart Flutter architectures compiling cleanly to native ARM binaries for smooth 60–120fps scrolling on iOS and Android.',
+          s3Title: 'Biometric Auth &amp; Offline Sync',
+          s3Desc: 'Secures user sessions with Face ID / fingerprint biometrics, hardware Keychain encryption, SQLite offline queueing, and seamless background reconciliation when network returns.',
+          s4Title: 'Push Telemetry &amp; Live Sync',
+          s4Desc: 'Wires Firebase Cloud Messaging / APNs rich push alerts, real-time order &amp; GPS sockets, deep-link routing, and Sentry crash-free release monitoring out of the box.',
+          s5Title: 'Store Release &amp; OTA Pipeline',
+          s5Desc: 'Manages TestFlight &amp; Play Console closed beta tracks, Fastlane automated signing, store screenshot kits, Apple/Google review approval, and rapid OTA hotfix delivery.',
+          specsKicker: 'Mobile Specifications',
+          specsHeading: 'Store-Ready Architecture &amp; Reliability Standards',
+          specsDesc: 'Every mobile release is stress-tested on physical iOS and Android devices across low-bandwidth networks—delivered with signed store binaries and full Git repository ownership.'
+        },
+        BN: {
+          backBtn: 'ফিরে যান',
+          navHome: 'হোম',
+          navServices: 'সার্ভিসসমূহ',
+          breadcrumb: 'অ্যাপ ডেভেলপমেন্ট',
+          heroKicker: 'নেটিভ iOS, Android এবং ক্রস-প্ল্যাটফর্ম মোবাইল ইঞ্জিনিয়ারিং',
+          heroTitle: 'ডুয়াল-প্ল্যাটফর্ম মোবাইল <br class="hidden sm:inline" />অ্যাপ ডেভেলপমেন্ট',
+          heroDesc: 'আমরা তৈরি করি ৬০fps দ্রুতগতির iOS ও Android অ্যাপ—বায়োমেট্রিক লগইন, অফলাইন ডেটা সিঙ্ক, রিয়েল-টাইম পুশ অ্যালার্ট এবং সম্পূর্ণ অ্যাপ স্টোর ও প্লে স্টোর অনুমোদনের নিশ্চয়তাসহ।',
+          heroCtaPrimary: 'অ্যাপ প্রজেক্ট শুরু করুন',
+          heroCtaSecondary: 'অ্যাপ পাইপলাইন দেখুন',
+          heroMediaMeta: '৬০fps নেটিভ পারফরম্যান্স · iOS ও Android',
+          heroMediaTitle: 'ফ্লাটার, রিঅ্যাক্ট নেটিভ ও সুইফট স্টুডিও',
+          stickersKicker: 'মোবাইল ইঞ্জিনিয়ারিং পাইপলাইন',
+          stickersHeading: 'যেভাবে প্রতিটি মোবাইল অ্যাপ তৈরি ও রিলিজ করা হয়',
+          s1Title: 'মোবাইল UX ও ইউজার ফ্লো',
+          s1Desc: 'এক হাতে সহজ নেভিগেশন, আধুনিক জেসচার প্যাটার্ন এবং প্রোটোটাইপ তৈরি করে কোডিংয়ের আগেই চূড়ান্ত অভিজ্ঞতা নিশ্চিত করা হয়।',
+          s2Title: 'iOS ও Android নেটিভ কোড',
+          s2Desc: 'একই নির্ভরযোগ্য আর্কিটেকচার থেকে আইফোন ও অ্যান্ড্রয়েড উভয় ডিভাইসে মসৃণ ও ল্যাগ-মুক্ত অ্যাপ বিল্ড করা হয়।',
+          s3Title: 'বায়োমেট্রিক ও অফলাইন সিঙ্ক',
+          s3Desc: 'Face ID / ফিঙ্গারপ্রিন্ট নিরাপত্তা, এনক্রিপ্টেড ভল্ট এবং অফলাইনে ডেটা সেভ রেখে পরবর্তীতে স্বয়ংক্রিয় সিঙ্কিং ব্যবস্থা।',
+          s4Title: 'পুশ অ্যালার্ট ও লাইভ সকেট',
+          s4Desc: 'তাৎক্ষণিক পুশ নোটিফিকেশন, লাইভ চ্যাট ও অর্ডার ট্র্যাকিং সকেট এবং Sentry ক্র্যাশ মনিটরিং যুক্ত করা হয়।',
+          s5Title: 'অ্যাপ স্টোর রিলিজ ও OTA',
+          s5Desc: 'TestFlight বেটা টেস্টিং থেকে অ্যাপল অ্যাপ স্টোর ও গুগল প্লে স্টোর পাবলিশ এবং দ্রুত ওভার-দ্য-এয়ার আপডেট।',
+          specsKicker: 'মোবাইল স্পেসিফিকেশন',
+          specsHeading: 'স্টোর-রেডি আর্কিটেকচার ও নির্ভরযোগ্যতার মানদণ্ড',
+          specsDesc: 'প্রতিটি অ্যাপ বাস্তব আইফোন ও অ্যান্ড্রয়েড ডিভাইসে পরীক্ষা করে সম্পূর্ণ গিট সোর্স কোডের মালিকানাসহ হস্তান্তর করা হয়।'
+        }
+      };
+
+      function applyPageLang(lang) {
+        const dict = i18nStatic[(lang === 'BN') ? 'BN' : 'EN'];
+        document.querySelectorAll('[data-srv-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-srv-i18n');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+      }
+
+      window.addEventListener('ransovieLangChanged', () => applyPageLang('EN'));
+      applyPageLang('EN');
+
+      const bttBtn = document.getElementById('btt-btn');
+      if (bttBtn) {
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 400) {
+            bttBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+            bttBtn.classList.add('opacity-100', 'translate-y-0');
+          } else {
+            bttBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+            bttBtn.classList.remove('opacity-100', 'translate-y-0');
+          }
+        }, { passive: true });
+        bttBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      const newsletterForm = document.getElementById('footer-newsletter-form');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = newsletterForm.querySelector('input[name="email"]');
+          const emailVal = emailInput ? emailInput.value.trim() : '';
+          if (!emailVal) return;
+          if (typeof window.showSuccessToast === 'function') {
+            window.showSuccessToast({
+              title: 'Subscribed Successfully',
+              message: 'Thank you! We will send mobile engineering notes to ' + emailVal + '.',
+              type: 'general'
+            });
+          }
+          newsletterForm.reset();
+        });
+      }
+    })();
+  </script>
+
+  <script src="/luxury-reels.js?v=20261202-13" defer></script>
+  <script src="/hero-workbench.js?v=20261202-4" defer></script>
+  <script src="/service-inquiry.js?v=20261202-1" defer></script>
+  <script src="/toast.js" defer></script>
+  <script src="/theme-lang.js" defer></script>
+  <script src="/search.js" defer></script>
+  <script src="/chatbot.js" defer></script>
+</body>
+</html>

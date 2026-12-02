@@ -248,14 +248,25 @@ export async function initDatabase() {
       name TEXT,
       email TEXT,
       phone TEXT,
+      country TEXT,
       service TEXT,
       budget TEXT,
       message TEXT,
+      attachment_path TEXT,
+      attachment_name TEXT,
       plan_selected TEXT,
       status TEXT DEFAULT 'new',
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `);
+
+  for (const colDef of ['country TEXT', 'attachment_path TEXT', 'attachment_name TEXT']) {
+    try {
+      await runAsync(`ALTER TABLE inbox_messages ADD COLUMN ${colDef}`);
+    } catch {
+      // Column already exists
+    }
+  }
 
   await runAsync(`
     CREATE TABLE IF NOT EXISTS subscribers (

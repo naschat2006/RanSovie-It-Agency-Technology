@@ -31,6 +31,18 @@ router.get('/motion-graphics', (req, res) => {
   res.sendFile(path.join(process.cwd(), 'motion-graphics.html'));
 });
 
+router.get('/app-development', (req, res) => {
+  res.sendFile(path.join(process.cwd(), 'app-development.html'));
+});
+
+router.get('/ui-ux-design', (req, res) => {
+  res.sendFile(path.join(process.cwd(), 'ui-ux-design.html'));
+});
+
+router.get('/api-integration', (req, res) => {
+  res.sendFile(path.join(process.cwd(), 'api-integration.html'));
+});
+
 router.get('/portfolio', (req, res) => {
   res.sendFile(path.join(process.cwd(), 'portfolio.html'));
 });
@@ -117,6 +129,9 @@ router.get('/cookie', (req, res) => {
 });
 
 import nodemailer from 'nodemailer';
+import multer from 'multer';
+import fs from 'fs';
+import { runAsync } from '../db';
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
@@ -128,33 +143,110 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+const inquiryUploadDir = path.join(process.cwd(), 'public', 'uploads', 'inquiries');
+if (!fs.existsSync(inquiryUploadDir)) {
+  fs.mkdirSync(inquiryUploadDir, { recursive: true });
+}
+
+const allowedInquiryExts = new Set(['.pdf', '.doc', '.docx', '.txt', '.png', '.jpg', '.jpeg', '.webp', '.zip', '.ai', '.svg']);
+const inquiryUpload = multer({
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => cb(null, inquiryUploadDir),
+    filename: (_req, file, cb) => {
+      const ext = path.extname(file.originalname || '').toLowerCase();
+      const safeExt = allowedInquiryExts.has(ext) ? ext : '.bin';
+      const uniq = Date.now() + '-' + Math.round(Math.random() * 1e9);
+      cb(null, `brief-${uniq}${safeExt}`);
+    }
+  }),
+  limits: { fileSize: 10 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    if (!allowedInquiryExts.has(ext)) {
+      return cb(new Error('Unsupported file format. Allowed: PDF, DOC, DOCX, PNG, JPG, WEBP, ZIP, AI, SVG, TXT.'));
+    }
+    cb(null, true);
+  }
+});
+
+router.post('/api/service-inquiry', (req, res) => {
+  inquiryUpload.single('document')(req, res, async (uploadErr: any) => {
+    if (uploadErr) {
+      return res.status(400).json({ ok: false, error: uploadErr.message || 'File upload failed.' });
+    }
+
+    const name = String(req.body?.name || '').trim().slice(0, 120);
+    const country = String(req.body?.country || '').trim().slice(0, 80);
+    const dialCode = String(req.body?.dialCode || '').trim().slice(0, 16);
+    const rawPhone = String(req.body?.phone || '').trim().slice(0, 40);
+    const email = String(req.body?.email || '').trim().slice(0, 160);
+    const description = String(req.body?.description || '').trim().slice(0, 4000);
+    const service = String(req.body?.service || 'General Service').trim().slice(0, 120);
+
+    if (!name || !country || !rawPhone || !email || !description) {
+      return res.status(400).json({ ok: false, error: 'Please complete your name, country, phone number, email, and project description.' });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ ok: false, error: 'Please enter a valid Gmail or email address.' });
+    }
+
+    const formattedPhone = dialCode && !rawPhone.startsWith('+') ? `${dialCode} ${rawPhone}` : rawPhone;
+    const fileObj = (req as any).file;
+    const attachmentPath = fileObj ? `/uploads/inquiries/${fileObj.filename}` : '';
+    const attachmentName = fileObj ? String(fileObj.originalname || fileObj.filename).slice(0, 180) : '';
+
+    try {
+      const result = await runAsync(
+        `INSERT INTO inbox_messages (type, name, email, phone, country, service, budget, message, attachment_path, attachment_name, status)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')`,
+        ['service_brief', name, email, formattedPhone, country, service, '', description, attachmentPath, attachmentName]
+      );
+      const id = result?.id || Date.now();
+      const refCode = `RS-${String(id).padStart(4, '0')}`;
+
+      if (process.env.SMTP_HOST && process.env.SMTP_USER) {
+        transporter.sendMail({
+          from: '"RanSovie IT Agency" <no-reply@ransovie.com>',
+          to: 'ransovieiatechnologybd@gmail.com',
+          subject: `[${refCode}] New ${service} Brief — ${name}`,
+          text: `Ref: ${refCode}\nService: ${service}\nName: ${name}\nCountry: ${country}\nPhone: ${formattedPhone}\nEmail: ${email}\nDocument: ${attachmentName || 'None'}\n\nDescription:\n${description}`
+        }).catch((err) => console.warn('Non-blocking SMTP dispatch skipped:', err?.message || err));
+      }
+
+      return res.json({
+        ok: true,
+        id,
+        refCode,
+        attachmentUrl: attachmentPath || null,
+        attachmentName: attachmentName || null
+      });
+    } catch (err) {
+      console.error('Database save error in /api/service-inquiry:', err);
+      return res.status(500).json({ ok: false, error: 'Could not save inquiry to server database.' });
+    }
+  });
+});
+
 router.post('/contact', async (req, res) => {
   const { name, email, phone, message, inquiry_type } = req.body;
   
   try {
-    await transporter.sendMail({
-      from: '"RanSovie IT Agency" <no-reply@ransovie.com>',
-      to: 'ransovieiatechnologybd@gmail.com',
-      subject: `New Inquiry: ${inquiry_type}`,
-      text: `New Contact Submission Details:\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nType: ${inquiry_type}\n\nMessage:\n${message}`,
-      html: `
-        <div style="font-family: sans-serif; line-height: 1.6; color: #333;">
-          <h2 style="color: #D4AF37;">New Contact Submission</h2>
-          <p>You have received a new message from the website contact form:</p>
-          <hr>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone}</p>
-          <p><strong>Inquiry Type:</strong> ${inquiry_type}</p>
-          <hr>
-          <p><strong>Message:</strong></p>
-          <p style="background: #f4f4f4; padding: 15px; border-radius: 8px;">${message}</p>
-        </div>`,
-    });
+    await runAsync(
+      `INSERT INTO inbox_messages (type, name, email, phone, service, message, status) VALUES (?, ?, ?, ?, ?, ?, 'new')`,
+      ['contact_form', name || '', email || '', phone || '', inquiry_type || 'General', message || '']
+    );
+    if (process.env.SMTP_HOST && process.env.SMTP_USER) {
+      await transporter.sendMail({
+        from: '"RanSovie IT Agency" <no-reply@ransovie.com>',
+        to: 'ransovieiatechnologybd@gmail.com',
+        subject: `New Inquiry: ${inquiry_type}`,
+        text: `New Contact Submission Details:\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nType: ${inquiry_type}\n\nMessage:\n${message}`,
+      }).catch((err) => console.warn('SMTP error:', err?.message));
+    }
     res.redirect('/contact?success=1');
   } catch (error) {
-    console.error('Email error:', error);
-    res.status(500).send('Failed to send email.');
+    console.error('Contact form error:', error);
+    res.status(500).send('Failed to submit contact form.');
   }
 });
 

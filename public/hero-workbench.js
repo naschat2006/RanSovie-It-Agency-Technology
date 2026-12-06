@@ -54,8 +54,9 @@
   var SERVICE_KINETIC_COPY = {
     home: {
       part1: 'RanSovie',
-      part2: 'Technology',
-      ariaFull: 'RanSovie Technology'
+      part2: 'IT AGENCY & TECHNOLOGY',
+      stacked: true,
+      ariaFull: 'RanSovie IT Agency & Technology'
     },
     web: {
       part1: 'Web',
@@ -219,12 +220,33 @@
 
     function fitKineticHeading() {
       var headingEl = section.querySelector('[data-rs-kb-heading]');
-      var rowEl = section.querySelector('.rs-kb-row');
-      if (!headingEl || !rowEl) return;
+      if (!headingEl) return;
 
-      section.style.setProperty('--rs-kb-fit', '1');
       var availW = Math.max(200, (headingEl.clientWidth || section.clientWidth || (window.innerWidth || 1280)) - 48);
       var isMobile = (window.innerWidth || 1280) < 640;
+      var topRow = section.querySelector('[data-rs-kb-row-top]');
+      var subRow = section.querySelector('[data-rs-kb-row-sub]');
+
+      if (topRow && subRow) {
+        section.style.setProperty('--rs-kb-fit-top', '1');
+        section.style.setProperty('--rs-kb-fit-sub', '1');
+        var topW = isMobile ? Math.max(topRow.scrollWidth || 0, headingEl.scrollWidth || 0) : (topRow.scrollWidth || 0);
+        if (topW > 0) {
+          var rTop = availW / topW;
+          section.style.setProperty('--rs-kb-fit-top', (isMobile ? Math.min(1.06, rTop) : Math.max(0.65, Math.min(1.18, rTop))).toFixed(4));
+        }
+        var subW = isMobile ? Math.max(subRow.scrollWidth || 0, headingEl.scrollWidth || 0) : (subRow.scrollWidth || 0);
+        if (subW > 0) {
+          var rSub = availW / subW;
+          section.style.setProperty('--rs-kb-fit-sub', (isMobile ? Math.min(1, rSub) : Math.max(0.62, Math.min(1.16, rSub))).toFixed(4));
+        }
+        return;
+      }
+
+      var rowEl = section.querySelector('.rs-kb-row');
+      if (!rowEl) return;
+
+      section.style.setProperty('--rs-kb-fit', '1');
       var measuredW = isMobile ? Math.max(rowEl.scrollWidth || 0, headingEl.scrollWidth || 0) : (rowEl.scrollWidth || 0);
 
       if (measuredW > 0) {
@@ -299,25 +321,43 @@
 
     var part1 = String(opts.part1 || copy.part1).trim();
     var part2 = String(opts.dynamicTool || copy.part2).trim();
+    var isStacked = Boolean(opts.stacked || copy.stacked);
     var fullText = part1 + ' ' + part2;
     var maxWordLen = Math.max(
       1,
       part1.split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 0),
       part2.split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 0)
     );
+    var subWordMax = Math.max(
+      4,
+      part2.split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 0)
+    );
 
     section.style.setProperty('--rs-kb-len', String(Math.max(10, fullText.length)));
     section.style.setProperty('--rs-kb-wmax', String(Math.max(6, maxWordLen)));
+    section.style.setProperty('--rs-kb-top-len', String(Math.max(6, part1.length)));
+    section.style.setProperty('--rs-kb-sub-len', String(Math.max(10, part2.length)));
+    section.style.setProperty('--rs-kb-sub-wmax', String(subWordMax));
 
     var headingEl = section.querySelector('[data-rs-kb-heading]');
     if (headingEl) {
       var renderedKey = headingEl.getAttribute('data-rs-kb-key') || '';
-      if (renderedKey !== fullText) {
+      var nextKey = (isStacked ? 'STACK:' : 'LINE:') + fullText;
+      headingEl.classList.toggle('rs-kb-is-stacked', isStacked);
+      if (renderedKey !== nextKey) {
         var r1 = buildKineticPartHtml(part1, 'rs-kb-word-primary', 0);
         var r2 = buildKineticPartHtml(part2, 'rs-kb-word-accent', r1.nextIndex);
-        headingEl.innerHTML = '<span class="rs-kb-row" aria-hidden="true">' + r1.html + r2.html + '</span>';
-        headingEl.setAttribute('aria-label', fullText);
-        headingEl.setAttribute('data-rs-kb-key', fullText);
+        if (isStacked) {
+          headingEl.innerHTML =
+            '<span class="rs-kb-stack" aria-hidden="true">' +
+              '<span class="rs-kb-row rs-kb-row-stack-top" data-rs-kb-row-top>' + r1.html + '</span>' +
+              '<span class="rs-kb-row rs-kb-row-stack-sub" data-rs-kb-row-sub>' + r2.html + '</span>' +
+            '</span>';
+        } else {
+          headingEl.innerHTML = '<span class="rs-kb-row" aria-hidden="true">' + r1.html + r2.html + '</span>';
+        }
+        headingEl.setAttribute('aria-label', copy.ariaFull || fullText);
+        headingEl.setAttribute('data-rs-kb-key', nextKey);
         if (typeof section._rsKbFitHeading === 'function') {
           section._rsKbFitHeading();
           if (typeof window.requestAnimationFrame === 'function') {
@@ -340,9 +380,9 @@
 
     var bgA = section.querySelector('[data-rs-kb-bg-a]');
     var bgB = section.querySelector('[data-rs-kb-bg-b]');
-    var nextBg = isDark
+    var nextBg = opts.bgGradient || (isDark
       ? 'linear-gradient(135deg, #060A12 0%, #0F172A 60%, #1E293B 100%)'
-      : (opts.bgGradient || 'linear-gradient(118deg, #FAF8FF 0%, #F3EFFE 55%, #DDD6FE 100%)');
+      : 'linear-gradient(118deg, #FAF8FF 0%, #F3EFFE 55%, #DDD6FE 100%)');
 
     section.style.background = nextBg;
 
@@ -631,6 +671,11 @@
       '@media(min-width:640px){.rs-kb-heading{font-size:calc(clamp(3rem,calc(88vw / (var(--rs-kb-len,14) * 0.60)),14.2rem) * var(--rs-kb-fit,1));padding:26px 12px 34px;}}',
       '.rs-kb-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0.06em 0.24em;width:100%;}',
       '@media(min-width:640px){.rs-kb-row{flex-wrap:nowrap;justify-content:center;gap:0 0.24em;white-space:nowrap;width:max-content;margin:0 auto;}}',
+      '.rs-kb-stack{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.4vw,22px);width:100%;}',
+      '.rs-kb-heading.rs-kb-is-stacked{font-size:inherit;padding:24px 12px 32px;}',
+      '.rs-kb-row-stack-top{font-size:calc(clamp(3.2rem,calc(88vw / (var(--rs-kb-top-len,8) * 0.54)),19rem) * var(--rs-kb-fit-top,1));line-height:0.92;letter-spacing:-0.045em;font-weight:800;}',
+      '.rs-kb-row-stack-sub{font-size:calc(clamp(1.35rem,calc(84vw / (var(--rs-kb-sub-wmax,10) * 0.66)),3.4rem) * var(--rs-kb-fit-sub,1));line-height:1.08;letter-spacing:0.07em;font-weight:800;gap:0.12em 0.34em;}',
+      '@media(min-width:640px){.rs-kb-row-stack-top{flex-wrap:nowrap;white-space:nowrap;width:max-content;margin:0 auto;}.rs-kb-row-stack-sub{font-size:calc(clamp(1.9rem,calc(88vw / (var(--rs-kb-sub-len,22) * 0.72)),6.6rem) * var(--rs-kb-fit-sub,1));flex-wrap:nowrap;white-space:nowrap;width:max-content;margin:0 auto;gap:0 0.34em;}}',
       '.rs-kb-word{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;align-items:baseline;}',
       '.rs-kb-char-slot{display:inline-block;will-change:transform,opacity;backface-visibility:hidden;}',
       '.rs-kb-char{display:inline-block;color:var(--rs-kb-ink,#0B1222);transition:color .55s cubic-bezier(.16,1,.3,1);will-change:transform;}',
@@ -5288,11 +5333,11 @@
       injectStyles();
       syncKineticFooterBanner({
         service: 'home',
-        bgGradient: 'linear-gradient(122deg, #FFFDF7 0%, #FCF4DF 46%, #F3E4B8 100%)',
-        brandColor: '#D97706',
-        kickerColor: '#B45309',
-        accentColor: '#B45309',
-        isDark: false
+        bgGradient: 'linear-gradient(135deg, #060D1A 0%, #0B1528 52%, #13223D 100%)',
+        brandColor: '#D4AF37',
+        accentColor: '#D4AF37',
+        kickerColor: '#FDE68A',
+        isDark: true
       });
       return;
     }

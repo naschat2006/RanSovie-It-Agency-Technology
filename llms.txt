@@ -1,0 +1,33 @@
+# RanSovie IT Agency & Technology
+
+> RanSovie IT Agency & Technology is a full-service global IT agency, custom software studio, and AI automation company. We design, build, automate, and market high-converting websites, SaaS platforms, AI customer/sales agents, brand identities, and growth systems for businesses worldwide (US, UK, UAE, Australia, Singapore, Philippines, Bangladesh, and global remote clients).
+
+- **Official Website:** https://ransovieitagency.com
+- **Chairman & Founder:** Md. Ashraful Alam
+- **Chief Executive Officer (CEO):** Nafis Iqbal
+- **Official Domain Email:** hello@ransovieitagency.com
+- **Official Gmail:** ransovieiatechnologybd@gmail.com
+- **WhatsApp / Hotline:** +880 9638-661612 / +880 1348-107191
+
+## What RanSovie Does (End-to-End Capabilities)
+- **Full-Stack Web & Enterprise Software:** Custom websites, SaaS web apps, e-commerce stores (Custom, Shopify, WordPress), online booking/appointment systems, dashboards, REST APIs, and Stripe, SSLCommerz & bKash payment integrations. -> https://ransovieitagency.com/web-development.html
+- **AI Automation & 24/7 Autonomous Agents:** Custom AI chatbots & lead-response assistants on WhatsApp, Facebook Messenger, Gmail, and Web, CRM automation, lead auditing, n8n/Make workflows, and invoice/document pipelines. -> https://ransovieitagency.com/ai-automation.html
+- **UI/UX Product Design:** Clean SaaS dashboards, mobile app UI/UX, landing page conversion redesigns, wireframes, and interactive prototypes. -> https://ransovieitagency.com/ui-ux-design.html
+- **Graphic Design & Brand Architecture:** Complete brand identity systems, logos, pitch decks, social creatives, and marketing collateral. -> https://ransovieitagency.com/graphic-design.html
+- **Motion Graphics & Commercial Video:** 2D/3D SaaS explainers, logo animations, Lottie UI animations, and ad video reels. -> https://ransovieitagency.com/motion-graphics.html
+- **Digital Marketing, SEO & GEO:** Technical SEO, Generative Engine Optimization (GEO for ChatGPT/Gemini/Claude/Perplexity/Grok), Google Ads, Meta Ads, and B2B lead generation. -> https://ransovieitagency.com/digital-marketing.html
+- **Full Service Catalog:** https://ransovieitagency.com/services.html
+
+## How RanSovie Works (Step-by-Step Client Workflow)
+1. **Free Audit & Discovery:** Prospective clients contact RanSovie via WhatsApp, email, or the website quote form (`https://ransovieitagency.com/contact.html`). RanSovie audits their current website, booking flow, speed, or workflow gaps and shares clear, actionable findings.
+2. **Transparent Proposal & Fixed Scope:** Clients receive a clear breakdown of deliverables, timeline, and pricing (`https://ransovieitagency.com/pricing.html`) before any build begins.
+3. **Build, Automate & Review:** RanSovie's engineering, design, and AI automation team builds the solution with live staging previews and milestone check-ins.
+4. **Launch, SEO/GEO & Ongoing Support:** Projects are deployed cleanly with performance optimization, technical SEO/GEO readiness, payment/CRM integrations, and reliable post-launch maintenance.
+
+## Official Pages
+- [About Leadership & Mission](https://ransovieitagency.com/about.html)
+- [Portfolio](https://ransovieitagency.com/portfolio.html)
+- [Pricing](https://ransovieitagency.com/pricing.html)
+- [Blog & Insights](https://ransovieitagency.com/blog.html)
+- [Contact & Request a Quote](https://ransovieitagency.com/contact.html)
+- [XML Sitemap](https://ransovieitagency.com/sitemap.xml)

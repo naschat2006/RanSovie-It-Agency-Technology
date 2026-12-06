@@ -55,7 +55,9 @@
     .rs-scrub-word { display:inline-block; color:#CBD5E1; opacity:.36; margin-top:.04em; margin-bottom:.04em; transform:translateX(34px); transition:color .35s cubic-bezier(.16,1,.3,1),opacity .35s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1); will-change:transform,opacity,color; }
     .rs-scrub-word.is-lit { color:#0B1222; opacity:1; transform:translateX(0); }
     #hero-studio { transition:background-color .9s cubic-bezier(.16,1,.3,1); }
-    #hero-ambient-aura,#hero-mouse-aura { transition:background-color .85s cubic-bezier(.16,1,.3,1); will-change:transform,background-color; }
+    .rs-home-bg-layer { position:absolute; inset:0; z-index:0; pointer-events:none; transition:opacity 1.05s cubic-bezier(.16,1,.3,1); will-change:opacity; }
+    #hero-logo-watermark { position:absolute; right:4%; top:50%; transform:translate3d(0,-50%,0); font-size:clamp(190px,24vw,330px); line-height:1; opacity:.13; pointer-events:none; z-index:2; transition:color .85s ease; will-change:transform,color; }
+    #hero-ambient-aura,#hero-mouse-aura { z-index:1; transition:background-color .85s cubic-bezier(.16,1,.3,1); will-change:transform,background-color; }
     #hero-dynamic-desc { transition:opacity .35s ease,transform .35s cubic-bezier(.16,1,.3,1); }
     .rs-studio-grid { background-color:#F8FAFC; background-image:radial-gradient(rgba(15,23,42,.08) 1px,transparent 1px); background-size:18px 18px; }
     .rs-float-a { animation:rsFloatA 6.5s ease-in-out infinite; }
@@ -235,7 +237,7 @@
   }
   </script>
 </head>
-<body class="bg-white text-[#0B1222] antialiased overflow-x-clip selection:bg-[#D4AF37]/25 selection:text-[#0B1528]">
+<body data-rs-service="home" class="bg-white text-[#0B1222] antialiased overflow-x-clip selection:bg-[#D4AF37]/25 selection:text-[#0B1528]">
 
   <!-- Midnight Navy Navigation Bar -->
   <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 border-b border-[#1E2E4A] shadow-sm transition-colors duration-300">
@@ -418,10 +420,13 @@
     </div>
   </nav>
 
-  <!-- Section 1: Commanding Large-Type Hero (All 8 Services, Interactive Mouse Color Aura, Synced Descriptions & Hover-to-Pause) -->
-  <section id="hero-studio" class="border-b border-slate-200 relative overflow-hidden" style="background-color:#FDF8EB;">
-    <div id="hero-ambient-aura" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[320px] sm:w-[780px] sm:h-[420px] rounded-full blur-3xl opacity-45" style="background-color:#F5D67B;"></div>
-    <div id="hero-mouse-aura" class="pointer-events-none absolute top-0 left-0 w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full blur-3xl opacity-55" style="background-color:#F5D67B; transform: translate3d(50vw, 120px, 0) translate(-50%, -50%);"></div>
+  <!-- Section 1: Commanding Large-Type Hero (All 8 Services, Dynamic Logo Gradient Canvas + Giant Watermark + Synced Descriptions) -->
+  <section id="hero-studio" class="border-b border-slate-200 relative overflow-hidden" style="background:linear-gradient(118deg,#FFFDF9 0%,#FFEED6 32%,#FCD37D 74%,#D97706 100%);">
+    <div id="hero-bg-a" class="rs-home-bg-layer" style="opacity:1; background:linear-gradient(118deg,#FFFDF9 0%,#FFEED6 32%,#FCD37D 74%,#D97706 100%);"></div>
+    <div id="hero-bg-b" class="rs-home-bg-layer" style="opacity:0;"></div>
+    <div id="hero-ambient-aura" class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[320px] sm:w-[780px] sm:h-[420px] rounded-full blur-3xl opacity-20" style="background-color:#F5D67B;"></div>
+    <div id="hero-mouse-aura" class="pointer-events-none absolute top-0 left-0 w-[340px] h-[340px] sm:w-[440px] sm:h-[440px] rounded-full blur-3xl opacity-25" style="background:radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(245,214,123,0.32) 48%, transparent 74%); transform: translate3d(50vw, 120px, 0) translate(-50%, -50%);"></div>
+    <div id="hero-logo-watermark" aria-hidden="true" style="color:#B45309;"><i class="fa-solid fa-pen-nib"></i></div>
 
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 text-center relative z-10">
 
@@ -554,7 +559,7 @@
                   </span>
                   <span class="rs-rail-num w-5 h-5 rounded-full font-mono-tabular text-[10px] font-bold flex items-center justify-center shrink-0 bg-slate-100 text-slate-600">02</span>
                 </button>
-                <button type="button" data-rail-step="2" title="03. Global Marketing" class="rs-rail-btn min-w-[155px] lg:min-w-0 rounded-xl px-2.5 py-1.5 border bg-white flex items-center justify-between gap-2 text-left transition-all duration-300 cursor-pointer shrink-0">
+                <button type="button" data-rail-step="2" title="03. Digital Marketing" class="rs-rail-btn min-w-[155px] lg:min-w-0 rounded-xl px-2.5 py-1.5 border bg-white flex items-center justify-between gap-2 text-left transition-all duration-300 cursor-pointer shrink-0">
                   <span class="flex items-center gap-2 min-w-0">
                     <span class="w-7 h-7 rounded-lg bg-emerald-50 text-[#047857] flex items-center justify-center shrink-0 text-[11px]"><i class="fa-solid fa-chart-line rs-icon-chart"></i></span>
                     <span class="font-display font-bold text-xs text-[#0B1222] truncate">Marketing</span>
@@ -806,7 +811,7 @@
                     </div>
                   </div>
 
-                  <!-- SIM 2: GLOBAL MARKETING (All 6 Marketing Sectors Active & Rotating) -->
+                  <!-- SIM 2: DIGITAL MARKETING (All 6 Marketing Sectors Active & Rotating) -->
                   <div class="rs-sim-panel rs-stage-enter hidden w-full h-full" data-sim-index="2">
                     <div class="w-full h-full relative flex flex-col justify-between gap-2">
                       <div class="bg-[#0B1528] text-white rounded-xl px-3.5 py-2 flex items-center justify-between shadow-md">
@@ -1373,7 +1378,7 @@
               <div class="w-12 h-12 rounded-xl bg-emerald-50 text-[#047857] border border-emerald-200 mx-auto mb-4 flex items-center justify-center text-lg">
                 <i class="fa-solid fa-chart-line rs-icon-chart"></i>
               </div>
-              <h4 class="font-display font-extrabold text-sm tracking-wide uppercase text-[#0B1222] mb-2">Global Marketing</h4>
+              <h4 class="font-display font-extrabold text-sm tracking-wide uppercase text-[#0B1222] mb-2">Digital Marketing</h4>
               <p class="text-xs text-slate-600 leading-relaxed mb-4">Technical SEO, Google Search Ads, Meta campaigns, and conversion ROI.</p>
             </div>
             <a href="/digital-marketing" class="text-xs font-bold text-[#047857] hover:underline inline-flex items-center justify-center gap-1.5">View Page <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
@@ -1921,113 +1926,8 @@
     </div>
   </section>
 
-  <!-- Section 6: Meet Our Leadership (Positioned Near Bottom Before Final CTA & Footer) -->
-  <section id="leadership" class="bg-[#F6F6F6] py-20 lg:py-24 border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="max-w-2xl mb-14">
-        <div class="text-xs font-mono-tabular font-bold uppercase tracking-[0.18em] text-[#2563EB] mb-3">
-          <span class="lang-text" data-en="Executive Leadership" data-bn="নির্বাহী নেতৃত্ব">Executive Leadership</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-[#0B1222] tracking-tight mb-4">
-          Meet Our Leadership
-        </h2>
-        <p class="text-slate-600 text-base leading-relaxed">
-          Guided by executive vision and hands-on engineering oversight under <span class="font-semibold text-[#0B1222]">A Ar Raiyan International Group of Company</span>.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-
-        <!-- Executive 1: Md. Ashraful Alam -->
-        <article class="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-6">
-              <!-- Executive Portrait Frame -->
-              <div class="relative w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden border-2 border-[#D4AF37]/70 bg-[#0B1528] shrink-0 shadow-md flex items-center justify-center">
-                <img
-                  src="/assets/aistudio/src_pages_chairman_1eb7fec7.png"
-                  alt="Md. Ashraful Alam — Chairman &amp; Founder"
-                  class="w-full h-full object-cover object-top"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-xl text-brandGold bg-[#0B1528]">MA</span>
-              </div>
-
-              <div>
-                <span class="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB] block mb-1">Chairman &amp; Founder</span>
-                <h3 class="font-display font-extrabold text-2xl text-[#0B1222] tracking-tight">Md. Ashraful Alam</h3>
-                <p class="text-xs font-medium text-slate-500 mt-1">Strategic Vision &amp; Global Partnerships</p>
-              </div>
-            </div>
-
-            <p class="text-sm text-slate-600 leading-relaxed text-justify mb-5">
-              Establishing RanSovie’s long-term corporate governance, international enterprise alliances, and quality accountability across Asia, Europe, and North America—ensuring every client engagement reflects institutional reliability.
-            </p>
-
-            <blockquote class="border border-slate-200 bg-[#F6F6F6] rounded-xl px-5 py-4 text-sm italic text-[#0B1222] leading-relaxed mb-6">
-              “World-class technology succeeds when integrity, thoughtful design, and commercial discipline operate together without compromise.”
-            </blockquote>
-          </div>
-
-          <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <a href="https://wa.me/8801711000000?text=Hello%20Chairman%20Office%20-%20RanSovie%20IT%20Agency" target="_blank" rel="noopener noreferrer" class="rs-btn-gradient inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-xs">
-              <i class="fa-solid fa-envelope-open-text"></i>
-              <span>Executive Office Contact</span>
-            </a>
-            <a href="/about" class="text-xs font-bold text-slate-600 hover:text-[#0B1222] transition-colors inline-flex items-center gap-1.5">
-              <span>Full Leadership Profile</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-        </article>
-
-        <!-- Executive 2: Nafis Iqbal -->
-        <article class="bg-white border border-slate-200 rounded-2xl p-7 sm:p-8 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-6">
-              <!-- Executive Portrait Frame -->
-              <div class="relative w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden border-2 border-[#D4AF37]/70 bg-[#0B1528] shrink-0 shadow-md flex items-center justify-center">
-                <img
-                  src="/assets/aistudio/image_3a862a15.png"
-                  alt="Nafis Iqbal — CEO &amp; Founder"
-                  class="w-full h-full object-cover object-top"
-                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                />
-                <span class="hidden w-full h-full items-center justify-center font-display font-extrabold text-xl text-brandGold bg-[#0B1528]">NI</span>
-              </div>
-
-              <div>
-                <span class="font-mono-tabular text-[11px] font-bold uppercase tracking-[0.14em] text-[#2563EB] block mb-1">CEO &amp; Founder</span>
-                <h3 class="font-display font-extrabold text-2xl text-[#0B1222] tracking-tight">Nafis Iqbal</h3>
-                <p class="text-xs font-medium text-slate-500 mt-1">Executive Operations &amp; Software Architecture</p>
-              </div>
-            </div>
-
-            <p class="text-sm text-slate-600 leading-relaxed text-justify mb-5">
-              Directing full-stack software delivery, AI engineering pipelines, and high-conversion UX architecture—leading cross-functional squads to ship fault-tolerant web applications and global growth campaigns on schedule.
-            </p>
-
-            <blockquote class="border border-slate-200 bg-[#F6F6F6] rounded-xl px-5 py-4 text-sm italic text-[#0B1222] leading-relaxed mb-6">
-              “Every line of code and pixel of interface should carry measurable business intent—faster load speed, clearer trust, and higher ROI.”
-            </blockquote>
-          </div>
-
-          <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <a href="https://wa.me/8809638661612?text=Hello%20CEO%20Nafis%20Iqbal%20-%20Project%20Inquiry" target="_blank" rel="noopener noreferrer" class="rs-btn-gradient inline-flex items-center gap-2.5 px-5 py-2.5 rounded-lg text-xs">
-              <i class="fa-solid fa-comments"></i>
-              <span>Direct CEO Consultation</span>
-            </a>
-            <a href="/contact.html?type=quote" class="text-xs font-bold text-slate-600 hover:text-[#0B1222] transition-colors inline-flex items-center gap-1.5">
-              <span>Schedule Architecture Call</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
+  <!-- Section 6: RanSovie Technology Monumental Kinetic Typography Runway -->
+  <section id="rs-service-kinetic-banner" class="rs-kb-section" aria-label="RanSovie Technology"></section>
 
   <!-- Final Enterprise CTA Banner -->
   <section class="relative bg-[#0B1528] py-20 lg:py-24 overflow-hidden">
@@ -2070,6 +1970,7 @@
               Subscribe Now
             </button>
           </form>
+          <p data-rs-nl-status class="hidden mt-2.5 text-xs font-semibold text-emerald-300" aria-live="polite"></p>
         </div>
       </div>
 
@@ -2169,6 +2070,9 @@
 
       // 1. Hero 8-Service Animated Typewriter + Dynamic Background + Synced Description + Hover-to-Pause
       const heroStudio = document.getElementById('hero-studio');
+      const heroBgA = document.getElementById('hero-bg-a');
+      const heroBgB = document.getElementById('hero-bg-b');
+      const heroWatermark = document.getElementById('hero-logo-watermark');
       const heroAura = document.getElementById('hero-ambient-aura');
       const heroStage = document.getElementById('hero-interactive-stage');
       const heroIconBox = document.getElementById('hero-service-icon');
@@ -2178,6 +2082,7 @@
       const typeContainer = document.getElementById('hero-type-text');
 
       const figmaIconSvg = '<svg class="w-5 h-5 rs-icon-figma" viewBox="0 0 38 57" fill="none" aria-hidden="true"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE"/><path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF"/></svg>';
+      const figmaWatermarkSvg = '<svg style="width:0.74em;height:0.95em;display:block;" viewBox="0 0 38 57" fill="none" aria-hidden="true"><path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE"/><path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83"/><path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" fill="#FF7262"/><path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#0F766E"/></svg>';
 
       const heroPhrases = [
         {
@@ -2186,8 +2091,10 @@
           accent: 'Brand Systems.',
           color: '#B45309',
           bgTint: '#FDF8EB',
-          auraColor: '#F5D67B',
+          bgGradient: 'linear-gradient(118deg, #FFFDF9 0%, #FFEED6 32%, #FCD37D 74%, #D97706 100%)',
+          auraColor: '#F59E0B',
           iconHtml: '<i class="fa-solid fa-pen-nib rs-icon-sketch"></i>',
+          watermarkHtml: '<i class="fa-solid fa-pen-nib"></i>',
           desc: 'Custom vector logos, corporate stationery, business cards, ID systems, and luxury color grading built for market authority.'
         },
         {
@@ -2196,18 +2103,22 @@
           accent: 'Web Platforms.',
           color: '#2563EB',
           bgTint: '#EFF6FF',
-          auraColor: '#93C5FD',
+          bgGradient: 'linear-gradient(118deg, #F9FCFF 0%, #E0F2FE 32%, #93C5FD 74%, #2563EB 100%)',
+          auraColor: '#60A5FA',
           iconHtml: '<i class="fa-solid fa-code rs-icon-code"></i>',
+          watermarkHtml: '<i class="fa-solid fa-code"></i>',
           desc: 'Full-stack React, Next.js, and TypeScript websites, custom e-commerce storefronts, and admin dashboards engineered for 99+ speed.'
         },
         {
-          tag: '03 / 08 · Global Marketing',
+          tag: '03 / 08 · Digital Marketing',
           prefix: 'We Accelerate ',
-          accent: 'Global Growth.',
+          accent: 'Digital Growth.',
           color: '#047857',
           bgTint: '#ECFDF5',
-          auraColor: '#6EE7B7',
+          bgGradient: 'linear-gradient(118deg, #F5FFF9 0%, #D1FAE5 32%, #6EE7B7 74%, #059669 100%)',
+          auraColor: '#34D399',
           iconHtml: '<i class="fa-solid fa-chart-line rs-icon-chart"></i>',
+          watermarkHtml: '<i class="fa-solid fa-chart-line"></i>',
           desc: 'Technical SEO rankings, high-ROAS Google & Meta ad campaigns, and server-side conversion tracking turning clicks into revenue.'
         },
         {
@@ -2216,18 +2127,22 @@
           accent: 'AI Automation.',
           color: '#0E7490',
           bgTint: '#ECFEFF',
-          auraColor: '#67E8F9',
+          bgGradient: 'linear-gradient(118deg, #F4FEFF 0%, #CFFAFE 32%, #67E8F9 74%, #0891B2 100%)',
+          auraColor: '#22D3EE',
           iconHtml: '<i class="fa-solid fa-robot rs-icon-bot"></i>',
+          watermarkHtml: '<i class="fa-solid fa-robot"></i>',
           desc: 'Autonomous n8n pipelines, OpenAI GPT-4o & Gemini support agents wired directly into WhatsApp, HubSpot CRM, and Google Sheets.'
         },
         {
           tag: '05 / 08 · Motion Graphics',
           prefix: 'We Craft 4K ',
           accent: 'Motion Graphics.',
-          color: '#4F46E5',
-          bgTint: '#EEF2FF',
-          auraColor: '#A5B4FC',
+          color: '#C2410C',
+          bgTint: '#FFF7ED',
+          bgGradient: 'linear-gradient(118deg, #FFFDF7 0%, #FEF3C7 32%, #FDBA74 74%, #EA580C 100%)',
+          auraColor: '#FB923C',
           iconHtml: '<i class="fa-solid fa-film rs-icon-film"></i>',
+          watermarkHtml: '<i class="fa-solid fa-film"></i>',
           desc: 'Cinema-grade 2D/3D product launch reels, animated brand stingers, SaaS explainers, and silky Lottie web animations.'
         },
         {
@@ -2236,28 +2151,34 @@
           accent: 'Mobile Apps.',
           color: '#E11D48',
           bgTint: '#FFF1F2',
-          auraColor: '#FDA4AF',
+          bgGradient: 'linear-gradient(118deg, #FFF9FA 0%, #FFE4E6 32%, #FDA4AF 74%, #E11D48 100%)',
+          auraColor: '#FB7185',
           iconHtml: '<i class="fa-solid fa-mobile-screen-button rs-icon-mobile"></i>',
+          watermarkHtml: '<i class="fa-solid fa-mobile-screen-button"></i>',
           desc: 'Dual-platform iOS & Android applications featuring FaceID biometric security, offline sync, and real-time courier push tracking.'
         },
         {
           tag: '07 / 08 · UI/UX · Figma',
           prefix: 'We Design Precision ',
           accent: 'UI/UX Systems.',
-          color: '#7C3AED',
-          bgTint: '#F5F3FF',
-          auraColor: '#FDE68A',
+          color: '#0F766E',
+          bgTint: '#F0FDFA',
+          bgGradient: 'linear-gradient(118deg, #F5FFFD 0%, #CCFBF1 32%, #5EEAD4 74%, #0D9488 100%)',
+          auraColor: '#2DD4BF',
           iconHtml: figmaIconSvg,
+          watermarkHtml: figmaWatermarkSvg,
           desc: 'Interactive Figma prototypes, multi-token design systems, auto-layout component kits, and WCAG AAA accessibility workflows.'
         },
         {
           tag: '08 / 08 · API Integration',
           prefix: 'We Connect Enterprise ',
           accent: 'API Pipelines.',
-          color: '#0B1528',
-          bgTint: '#F1F5FA',
-          auraColor: '#DBEAFE',
+          color: '#0369A1',
+          bgTint: '#F0F9FF',
+          bgGradient: 'linear-gradient(118deg, #F8FAFC 0%, #E2E8F0 34%, #BAE6FD 72%, #0284C7 100%)',
+          auraColor: '#38BDF8',
           iconHtml: '<i class="fa-solid fa-network-wired rs-icon-api"></i>',
+          watermarkHtml: '<i class="fa-solid fa-network-wired"></i>',
           desc: 'Fault-tolerant middleware linking Stripe, PayPal, bKash, SSLCommerz, Steadfast/DHL couriers, and ERP webhooks with zero downtime.'
         }
       ];
@@ -2269,6 +2190,7 @@
         let holdTimer = null;
         let pendingAdvance = false;
         let runToken = 0;
+        let heroBgSlot = 0;
 
         if (heroDotsWrap) {
           heroDotsWrap.innerHTML = heroPhrases.map((p, idx) => (
@@ -2280,9 +2202,27 @@
         function syncHeroVisuals(idx) {
           const phrase = heroPhrases[idx];
           const heroMouseEl = document.getElementById('hero-mouse-aura');
-          if (heroStudio) heroStudio.style.backgroundColor = phrase.bgTint;
+          if (heroBgA && heroBgB) {
+            if (heroBgSlot === 0) {
+              heroBgB.style.background = phrase.bgGradient;
+              heroBgB.style.opacity = '1';
+              heroBgA.style.opacity = '0';
+              heroBgSlot = 1;
+            } else {
+              heroBgA.style.background = phrase.bgGradient;
+              heroBgA.style.opacity = '1';
+              heroBgB.style.opacity = '0';
+              heroBgSlot = 0;
+            }
+          } else if (heroStudio) {
+            heroStudio.style.background = phrase.bgGradient;
+          }
+          if (heroWatermark) {
+            heroWatermark.innerHTML = phrase.watermarkHtml;
+            heroWatermark.style.color = phrase.color;
+          }
           if (heroAura) heroAura.style.backgroundColor = phrase.auraColor;
-          if (heroMouseEl) heroMouseEl.style.backgroundColor = phrase.auraColor;
+          if (heroMouseEl) heroMouseEl.style.background = 'radial-gradient(circle, rgba(255,255,255,0.72) 0%, ' + phrase.auraColor + '2E 46%, transparent 74%)';
           if (heroIconBox) {
             heroIconBox.innerHTML = phrase.iconHtml;
             heroIconBox.style.color = phrase.color;
@@ -2395,6 +2335,11 @@
               const offsetX = ((currentX / Math.max(1, heroStudio.offsetWidth)) - 0.5) * 44;
               const offsetY = ((currentY / Math.max(1, heroStudio.offsetHeight)) - 0.5) * 26;
               heroAura.style.transform = 'translate(calc(-50% + ' + offsetX.toFixed(1) + 'px), calc(-50% + ' + offsetY.toFixed(1) + 'px))';
+            }
+            if (heroWatermark) {
+              const wmX = ((currentX / Math.max(1, heroStudio.offsetWidth)) - 0.5) * -18;
+              const wmY = ((currentY / Math.max(1, heroStudio.offsetHeight)) - 0.5) * -14;
+              heroWatermark.style.transform = 'translate3d(' + wmX.toFixed(1) + 'px, calc(-50% + ' + wmY.toFixed(1) + 'px), 0)';
             }
             requestAnimationFrame(animateHeroAura);
           }
@@ -2541,11 +2486,11 @@
         {
           num: '03',
           kicker: 'Search & Paid Growth',
-          title: 'Global Marketing',
+          title: 'Digital Marketing',
           desc: 'Structured search optimization, Google Ads, Meta retargeting funnels, and conversion analytics engineered to turn international clicks into predictable revenue.',
           color: '#047857',
           chips: ['Technical SEO', 'Google Search Ads', 'Meta Retargeting', 'Server-Side CAPI', 'CRO Analytics'],
-          ctaLabel: 'Explore Global Marketing',
+          ctaLabel: 'Explore Digital Marketing',
           href: '/digital-marketing',
           partners: [
             { icon: 'fa-brands fa-google', name: 'Google Ads' },
@@ -3584,12 +3529,10 @@
           const emailInput = newsletterForm.querySelector('input[name="email"]');
           const emailVal = emailInput ? emailInput.value.trim() : '';
           if (!emailVal) return;
-          if (typeof window.showSuccessToast === 'function') {
-            window.showSuccessToast({
-              title: 'Subscribed Successfully',
-              message: 'Thank you! We will send engineering & strategy dispatches to ' + emailVal + '.',
-              type: 'general'
-            });
+          const note = newsletterForm.parentElement && newsletterForm.parentElement.querySelector('[data-rs-nl-status]');
+          if (note) {
+            note.textContent = 'Subscribed with ' + emailVal + '.';
+            note.classList.remove('hidden');
           }
           newsletterForm.reset();
         });
@@ -3598,6 +3541,8 @@
   </script>
 
   <!-- Core Interactive Modules -->
+  <script src="/hero-workbench.js?v=20261206-5" defer></script>
+  <script src="/pixabay-media.js?v=20261203-5" defer></script>
   <script src="/toast.js" defer></script>
   <script src="/theme-lang.js" defer></script>
   <script src="/search.js" defer></script>

@@ -62,7 +62,7 @@
     .rs-export-ticker { display:flex; gap:.85rem; width:max-content; animation:rsExportTicker 11s linear infinite; }
     @keyframes rsExportTicker { 0%{transform:translateX(0%);} 100%{transform:translateX(-50%);} }
 
-    .rs-sticker-slot { will-change:transform; opacity:1; }
+    .rs-sticker-slot { will-change:transform; backface-visibility:hidden; opacity:1; }
     .rs-sticker-card {
       position:relative; display:flex; flex-direction:column; height:100%; background:#FFFFFF;
       border:1px solid #E2E8F0; border-radius:10px; overflow:hidden; min-height:492px;
@@ -71,7 +71,7 @@
       cursor:pointer;
     }
     .rs-sticker-card:hover { transform:translate3d(0,-6px,0); border-color:#0891B2; box-shadow:0 22px 42px -18px rgba(8,145,178,0.22); }
-    .rs-sticker-visual { position:relative; height:252px; overflow:hidden; background:#EEF2F7; flex-shrink:0; }
+    .rs-sticker-visual { position:relative; height:252px; overflow:hidden; background:#0B1528; flex-shrink:0; }
     @media (min-width:640px) {
       .rs-sticker-slot[data-slot-index="0"] .rs-sticker-card,
       .rs-sticker-slot[data-slot-index="2"] .rs-sticker-card,
@@ -91,10 +91,21 @@
     @keyframes rsModalOpen { from{opacity:0;transform:translate3d(0,26px,0) scale(0.95);} to{opacity:1;transform:translate3d(0,0,0) scale(1);} }
 
     @media (max-width:1023px) {
-      .rs-sticker-slot.is-down { transform:translate3d(0,44px,0) scale(0.95); opacity:.35; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
-      .rs-sticker-slot.is-up-spring { animation:rsMobileSpringStand .78s cubic-bezier(.22,1,.36,1) forwards; }
+      .rs-sticker-slot.is-down { transform:translate3d(0,18px,0); opacity:.88; transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .38s ease; }
+      .rs-sticker-slot.is-up-spring { animation:rsMobileSpringStand .56s cubic-bezier(.22,1,.36,1) forwards; }
     }
-    @keyframes rsMobileSpringStand { 0%{transform:translate3d(0,44px,0) scale(0.95);opacity:.35;} 100%{transform:translate3d(0,0,0) scale(1);opacity:1;} }
+    @keyframes rsMobileSpringStand { 0%{transform:translate3d(0,18px,0);opacity:.88;} 100%{transform:translate3d(0,0,0);opacity:1;} }
+
+    /* Critical Zero-Flash Hero Studio Layout Before JS Hydration */
+    .rs-hero-studio { position:relative; overflow:hidden; color:#0B1222; padding:24px 0 28px; display:flex; flex-direction:column; }
+    .rs-hero-studio.rs-hero-ai-dynamic { background:linear-gradient(118deg,#FFFDF9 0%,#FFEDD5 30%,#FDBA74 72%,#EA580C 100%); }
+    @media (min-width:1024px) {
+      .rs-hero-studio { min-height:max(620px,calc(100vh - 76px)); justify-content:center; padding:30px 0 34px; }
+    }
+    .rs-hero-studio-inner { position:relative; z-index:5; order:1; width:100%; max-width:1600px; margin:0 auto; padding:0 16px; }
+    @media (min-width:640px) { .rs-hero-studio-inner { padding:0 28px; } }
+    @media (min-width:1024px) { .rs-hero-studio-inner { padding:0 48px; } }
+
     @media (prefers-reduced-motion:reduce) {
       .rs-btn-gradient,.rs-photo-drift,.rs-foil-card::after,.rs-flow-wire,.rs-packet-dot,.rs-mini-float,.rs-export-ticker { animation:none !important; }
       .rs-sticker-slot { transform:none !important; }
@@ -321,35 +332,35 @@
   </nav>
 
   <main>
-    <!-- Section 1: Clean AI Automation Hero -->
-    <section class="rs-hero-studio border-b border-amber-200/70 bg-[#FCF2D4] text-[#0B1222] py-6 lg:py-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section 1: Dynamic Open AI Automation Workflow Studio -->
+    <section class="rs-hero-studio rs-hero-ai-dynamic text-[#0B1222] py-6 lg:py-8">
+      <div class="rs-hero-studio-inner">
 
         <!-- Top-Left Back Button + Breadcrumb -->
         <div class="flex flex-wrap items-center gap-3.5 mb-8">
-          <button type="button" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white hover:border-[#0891B2] hover:text-[#0891B2] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
+          <button type="button" data-rs-back-btn="1" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white/85 hover:border-[#0B1222] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
             <i class="fa-solid fa-arrow-left text-[11px]"></i>
             <span data-srv-i18n="backBtn">Back</span>
           </button>
-          <span class="text-slate-300" aria-hidden="true">|</span>
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <a href="/" class="hover:text-[#0891B2] transition-colors" data-srv-i18n="navHome">Home</a>
+          <span class="text-slate-400" aria-hidden="true">|</span>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-600">
+            <a href="/" class="hover:text-[#0B1222] transition-colors" data-srv-i18n="navHome">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="/services" class="hover:text-[#0891B2] transition-colors" data-srv-i18n="navServices">Services</a>
+            <a href="/services" class="hover:text-[#0B1222] transition-colors" data-srv-i18n="navServices">Services</a>
             <span aria-hidden="true">/</span>
-            <span class="text-[#0B1222] font-semibold" data-srv-i18n="breadcrumb">AI Automation</span>
+            <span class="text-[#0B1222] font-bold" data-srv-i18n="breadcrumb">AI Automation</span>
           </nav>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div class="lg:col-span-7 flex flex-col justify-center">
-            <p class="text-xs font-semibold tracking-wide text-[#0E7490] mb-3" data-srv-i18n="heroKicker">
+          <div class="lg:col-span-4 flex flex-col justify-center">
+            <p class="text-xs font-bold tracking-wide text-[#9A3412] mb-3" data-srv-i18n="heroKicker">
               Autonomous Workflows &amp; Intelligent Agents
             </p>
             <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-srv-i18n="heroTitle">
               AI Automation &amp; <br class="hidden sm:inline" />Autonomous Workflows
             </h1>
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8" data-srv-i18n="heroDesc">
+            <p class="text-base sm:text-lg text-slate-800 leading-relaxed max-w-2xl mb-8" data-srv-i18n="heroDesc">
               Eliminate repetitive data entry, missed WhatsApp inquiries, and slow invoicing with self-hosted n8n pipelines, RAG-trained AI agents, and seamless CRM orchestration running 24/7.
             </p>
             <div class="flex flex-wrap items-center gap-3.5">
@@ -357,33 +368,19 @@
                 <span data-srv-i18n="heroCtaPrimary">Book Automation Audit</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
               </a>
-              <a href="#service-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white hover:border-[#0891B2] text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+              <a href="#service-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white/80 hover:bg-white text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
                 <span data-srv-i18n="heroCtaSecondary">Explore AI Architecture</span>
-                <i class="fa-solid fa-arrow-down text-xs text-[#0891B2]"></i>
+                <i class="fa-solid fa-arrow-down text-xs text-[#0B1222]"></i>
               </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5">
-            <div class="h-full min-h-[360px] sm:min-h-[395px] rounded-[10px] overflow-hidden border border-slate-200 bg-[#0B1528] rs-foil-card relative flex items-end">
-              <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="RanSovie AI workflow orchestration node map and smart agent routing" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover rs-photo-drift" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0B1528]/90 via-[#0B1528]/25 to-transparent pointer-events-none"></div>
-              <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
-                <div>
-                  <p class="text-xs font-medium text-cyan-300 mb-1" data-srv-i18n="heroMediaMeta">24/7 Operations · n8n &amp; LLMs</p>
-                  <p class="font-display text-lg font-bold text-white leading-snug" data-srv-i18n="heroMediaTitle">Custom AI Agents &amp; CRM Sync</p>
-                </div>
-                <span class="font-mono-tabular text-xs font-semibold text-white/95 whitespace-nowrap shrink-0">&lt; 2s Reply</span>
-              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Bidirectional Smooth Scroll-Choreographed Alternating Vertical Cards -->
-    <section id="service-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 lg:min-h-[162vh]">
-      <div id="service-stickers-sticky" class="lg:sticky lg:top-20 lg:overflow-visible pt-10 pb-12 sm:pt-12 sm:pb-14">
+    <!-- Section 2: Smooth Scroll-Choreographed Alternating Vertical Cards -->
+    <section id="service-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 py-12 sm:py-14 lg:py-16">
+      <div id="service-stickers-sticky" class="relative overflow-visible">
         <div class="max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
 
           <div class="mb-7 max-w-2xl">
@@ -400,8 +397,8 @@
             <!-- Sticker 1: Process Audit & Bottleneck Map -->
             <div class="rs-sticker-slot" data-slot-index="0">
               <article class="rs-sticker-card" data-sticker-open="0" tabindex="0" role="button" aria-label="Open Process Audit details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="Process bottleneck discovery and API workflow map" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-80" />
+                <div class="rs-sticker-visual bg-[#0B1528]">
+                  <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="Process bottleneck discovery and API workflow map" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -421,8 +418,8 @@
             <!-- Sticker 2: n8n Workflow Orchestration -->
             <div class="rs-sticker-slot" data-slot-index="1">
               <article class="rs-sticker-card" data-sticker-open="1" tabindex="0" role="button" aria-label="Open n8n Workflow Design details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="Self-hosted n8n pipeline nodes" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55" />
+                <div class="rs-sticker-visual bg-[#0B1528]">
+                  <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="Self-hosted n8n pipeline nodes" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -442,8 +439,8 @@
             <!-- Sticker 3: Custom AI Knowledge Agents -->
             <div class="rs-sticker-slot" data-slot-index="2">
               <article class="rs-sticker-card" data-sticker-open="2" tabindex="0" role="button" aria-label="Open Custom AI Agents details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/agency_ai_bot_1788767714190.jpg" alt="Custom trained AI assistant and RAG retrieval system" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-65" />
+                <div class="rs-sticker-visual bg-[#0B1528]">
+                  <img src="/images/agency_ai_bot_1788767714190.jpg" alt="Custom trained AI assistant and RAG retrieval system" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -463,8 +460,8 @@
             <!-- Sticker 4: Omnichannel WhatsApp & CRM Sync -->
             <div class="rs-sticker-slot" data-slot-index="3">
               <article class="rs-sticker-card" data-sticker-open="3" tabindex="0" role="button" aria-label="Open WhatsApp and CRM Sync details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="WhatsApp Cloud API and CRM automated follow-up" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55 rs-photo-drift" />
+                <div class="rs-sticker-visual bg-[#0B1528]">
+                  <img src="/images/ai_workflow_studio_1796128122804.jpg" alt="WhatsApp Cloud API and CRM automated follow-up" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -484,8 +481,8 @@
             <!-- Sticker 5: Guardrails & Monitoring -->
             <div class="rs-sticker-slot" data-slot-index="4">
               <article class="rs-sticker-card" data-sticker-open="4" tabindex="0" role="button" aria-label="Open Guardrails and Monitoring details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/hero_agency_tech_1788153476741.jpg" alt="AI automation guardrails and retry monitoring" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-55 rs-photo-drift" />
+                <div class="rs-sticker-visual bg-[#0B1528]">
+                  <img src="/images/hero_agency_tech_1788153476741.jpg" alt="AI automation guardrails and retry monitoring" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -577,6 +574,8 @@
         </div>
       </div>
     </section>
+
+    <section id="rs-service-kinetic-banner" class="rs-kb-section" aria-label="AI Automation & Autonomous Workflows"></section>
   </main>
 
   <!-- Expanded Sticker Modal -->
@@ -660,6 +659,7 @@
               <span>Subscribe Now</span>
             </button>
           </form>
+          <p data-rs-nl-status class="hidden mt-2.5 text-xs font-semibold text-emerald-300" aria-live="polite"></p>
         </div>
       </div>
 
@@ -749,93 +749,7 @@
     (function () {
       'use strict';
 
-      const runway = document.getElementById('service-stickers-runway');
-      const stickyEl = document.getElementById('service-stickers-sticky');
-      const slots = Array.from(document.querySelectorAll('.rs-sticker-slot'));
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function springRiseY(u, startOffset) {
-        if (u <= 0) return startOffset;
-        if (u >= 1) return 0;
-        const ease = 1 - Math.pow(1 - u, 3.1);
-        return startOffset * (1 - ease);
-      }
-
-      let targetProgress = 0;
-      let smoothedProgress = 0;
-      let animFrameId = null;
-
-      function computeTargetProgress() {
-        if (!runway) return 0;
-        const rect = runway.getBoundingClientRect();
-        const stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight * 0.82);
-        const totalTravel = Math.max(1, runway.offsetHeight - stickyH);
-        const scrolledInto = -rect.top + (window.innerHeight * 0.45);
-        return Math.max(0, Math.min(1, scrolledInto / (totalTravel + window.innerHeight * 0.08)));
-      }
-
-      function applyProgressToSlots(p) {
-        if (window.innerWidth < 1024 || prefersReducedMotion) {
-          slots.forEach((s) => { s.style.transform = ''; });
-          return;
-        }
-        const total = Math.max(1, slots.length - 1);
-        slots.forEach((slot, i) => {
-          const start = i * (0.34 / total);
-          const span = 0.34;
-          const u = Math.max(0, Math.min(1, (p - start) / span));
-          const deepOffset = 220 + i * 32;
-          const yPx = springRiseY(u, deepOffset);
-          slot.style.transform = 'translate3d(0, ' + yPx.toFixed(2) + 'px, 0)';
-        });
-      }
-
-      function tickSmoothScroll() {
-        animFrameId = null;
-        if (prefersReducedMotion || window.innerWidth < 1024) {
-          applyProgressToSlots(1);
-          return;
-        }
-        const diff = targetProgress - smoothedProgress;
-        if (Math.abs(diff) < 0.0008) {
-          smoothedProgress = targetProgress;
-          applyProgressToSlots(smoothedProgress);
-          return;
-        }
-        smoothedProgress += diff * 0.115;
-        applyProgressToSlots(smoothedProgress);
-        animFrameId = requestAnimationFrame(tickSmoothScroll);
-      }
-
-      function scheduleRunwayUpdate() {
-        targetProgress = computeTargetProgress();
-        if (!animFrameId) animFrameId = requestAnimationFrame(tickSmoothScroll);
-      }
-
-      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        const mobObserver = new IntersectionObserver((entries) => {
-          if (window.innerWidth >= 1024) return;
-          entries.forEach((entry) => {
-            const slot = entry.target;
-            const idx = parseInt(slot.getAttribute('data-slot-index') || '0', 10);
-            if (entry.isIntersecting) {
-              slot.classList.remove('is-down');
-              slot.style.animationDelay = ((idx % 2) * 90) + 'ms';
-              slot.classList.add('is-up-spring');
-            } else if (entry.boundingClientRect.top > 0) {
-              slot.classList.remove('is-up-spring');
-              slot.classList.add('is-down');
-            }
-          });
-        }, { threshold: 0.16 });
-        slots.forEach((slot) => mobObserver.observe(slot));
-      }
-
-      window.addEventListener('scroll', scheduleRunwayUpdate, { passive: true });
-      window.addEventListener('resize', scheduleRunwayUpdate, { passive: true });
-      targetProgress = computeTargetProgress();
-      smoothedProgress = targetProgress;
-      applyProgressToSlots(smoothedProgress);
+      // Scroll runway choreography handled by /runway-scroll.js
 
       const modalEl = document.getElementById('sticker-detail-modal');
       const modalBackdrop = document.getElementById('sticker-modal-backdrop');
@@ -1176,12 +1090,10 @@
           const emailInput = newsletterForm.querySelector('input[name="email"]');
           const emailVal = emailInput ? emailInput.value.trim() : '';
           if (!emailVal) return;
-          if (typeof window.showSuccessToast === 'function') {
-            window.showSuccessToast({
-              title: 'Subscribed Successfully',
-              message: 'Thank you! We will send automation dispatches to ' + emailVal + '.',
-              type: 'general'
-            });
+          const note = newsletterForm.parentElement && newsletterForm.parentElement.querySelector('[data-rs-nl-status]');
+          if (note) {
+            note.textContent = 'Subscribed with ' + emailVal + '.';
+            note.classList.remove('hidden');
           }
           newsletterForm.reset();
         });
@@ -1189,8 +1101,10 @@
     })();
   </script>
 
-  <script src="/luxury-reels.js?v=20261202-13" defer></script>
-  <script src="/hero-workbench.js?v=20261202-4" defer></script>
+  <script src="/pixabay-media.js?v=20261203-2" defer></script>
+  <script src="/luxury-reels.js?v=20261203-2" defer></script>
+  <script src="/runway-scroll.js?v=20261205-1" defer></script>
+  <script src="/hero-workbench.js?v=20261206-4" defer></script>
   <script src="/service-inquiry.js?v=20261202-1" defer></script>
   <script src="/toast.js" defer></script>
   <script src="/theme-lang.js" defer></script>

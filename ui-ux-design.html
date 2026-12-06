@@ -80,10 +80,19 @@
     @keyframes rsModalOpen { from{opacity:0;transform:translate3d(0,26px,0) scale(0.95);} to{opacity:1;transform:translate3d(0,0,0) scale(1);} }
 
     @media (max-width:1023px) {
-      .rs-sticker-slot.is-down { transform:translate3d(0,44px,0) scale(0.95); opacity:.35; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
-      .rs-sticker-slot.is-up-spring { animation:rsMobileSpringStand .78s cubic-bezier(.22,1,.36,1) forwards; }
+      .rs-sticker-slot.is-down { transform:translate3d(0,18px,0); opacity:.88; transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .38s ease; }
+      .rs-sticker-slot.is-up-spring { animation:rsMobileSpringStand .56s cubic-bezier(.22,1,.36,1) forwards; }
     }
-    @keyframes rsMobileSpringStand { 0%{transform:translate3d(0,44px,0) scale(0.95);opacity:.35;} 100%{transform:translate3d(0,0,0) scale(1);opacity:1;} }
+    @keyframes rsMobileSpringStand { 0%{transform:translate3d(0,18px,0);opacity:.88;} 100%{transform:translate3d(0,0,0);opacity:1;} }
+    .rs-hero-studio { position:relative; overflow:hidden; color:#0B1222; padding:24px 0 28px; display:flex; flex-direction:column; }
+    .rs-hero-studio.rs-hero-uiux-dynamic { background:linear-gradient(118deg,#FAF8FF 0%,#EDE9FE 34%,#C4B5FD 78%,#7C3AED 100%); }
+    @media (min-width:1024px) {
+      .rs-hero-studio { min-height:max(670px,calc(100vh - 76px)); justify-content:center; padding:30px 0 34px; }
+    }
+    .rs-hero-studio-inner { position:relative; z-index:5; order:1; width:100%; max-width:1600px; margin:0 auto; padding:0 16px; }
+    @media (min-width:640px) { .rs-hero-studio-inner { padding:0 28px; } }
+    @media (min-width:1024px) { .rs-hero-studio-inner { padding:0 48px; } }
+
     @media (prefers-reduced-motion:reduce) {
       .rs-btn-gradient,.rs-photo-drift,.rs-foil-card::after { animation:none !important; }
       .rs-sticker-slot { transform:none !important; }
@@ -255,14 +264,14 @@
   </nav>
 
   <main>
-    <section class="rs-hero-studio border-b border-amber-200/70 bg-[#FCF2D4] text-[#0B1222] py-6 lg:py-8">
+    <section class="rs-hero-studio rs-hero-uiux-dynamic border-b border-violet-200/70 bg-[#EDE9FE] text-[#0B1222] py-6 lg:py-8">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center gap-3.5 mb-8">
           <button type="button" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white hover:border-[#7C3AED] hover:text-[#7C3AED] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
             <i class="fa-solid fa-arrow-left text-[11px]"></i><span data-srv-i18n="backBtn">Back</span>
           </button>
           <span class="text-slate-300" aria-hidden="true">|</span>
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-600">
             <a href="/" class="hover:text-[#7C3AED] transition-colors" data-srv-i18n="navHome">Home</a>
             <span aria-hidden="true">/</span>
             <a href="/services" class="hover:text-[#7C3AED] transition-colors" data-srv-i18n="navServices">Services</a>
@@ -273,8 +282,8 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           <div class="lg:col-span-7 flex flex-col justify-center">
-            <p class="text-xs font-semibold tracking-wide text-[#7DD3FC] mb-3" data-srv-i18n="heroKicker">Product Strategy, Figma Auto-Layout &amp; Token Libraries</p>
-            <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-srv-i18n="heroTitle">UI/UX Product &amp; <br class="hidden sm:inline" />Figma Design Systems</h1>
+            <p class="text-xs font-semibold tracking-wide text-[#5B21B6] mb-3" data-srv-i18n="heroKicker">Product Strategy, Figma Auto-Layout &amp; Token Libraries</p>
+            <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-srv-i18n="heroTitle">UI/UX Product &amp; <br class="hidden sm:inline" /><span class="rs-uiux-hero-accent">Figma Design Systems</span></h1>
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8" data-srv-i18n="heroDesc">We craft research-driven product interfaces, scalable Figma component libraries with semantic variables, interactive prototypes, and WCAG AA accessibility handoffs built for engineering speed.</p>
             <div class="flex flex-wrap items-center gap-3.5">
               <a href="/contact.html?type=quote&amp;service=UI%2FUX+Figma+Design" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0"><span data-srv-i18n="heroCtaPrimary">Start a UI/UX Sprint</span><i class="fa-solid fa-arrow-right text-xs"></i></a>
@@ -299,8 +308,8 @@
       </div>
     </section>
 
-    <section id="service-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 lg:min-h-[162vh]">
-      <div id="service-stickers-sticky" class="lg:sticky lg:top-20 lg:overflow-visible pt-10 pb-12 sm:pt-12 sm:pb-14">
+    <section id="service-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 py-12 sm:py-14 lg:py-16">
+      <div id="service-stickers-sticky" class="relative overflow-visible">
         <div class="max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
           <div class="mb-7 max-w-2xl">
             <p class="text-xs font-semibold text-[#6D28D9] mb-1.5" data-srv-i18n="stickersKicker">Figma Design Architecture</p>
@@ -407,6 +416,8 @@
         </div>
       </div>
     </section>
+
+    <section id="rs-service-kinetic-banner" class="rs-kb-section" aria-label="UI/UX Product & Figma Design Systems"></section>
   </main>
 
   <div id="sticker-detail-modal" class="hidden fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="modal-step-title">
@@ -467,6 +478,7 @@
             <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-3.5 text-white outline-none transition-colors font-medium placeholder-slate-400" />
             <button type="submit" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm whitespace-nowrap cursor-pointer"><span>Subscribe Now</span></button>
           </form>
+          <p data-rs-nl-status class="hidden mt-2.5 text-xs font-semibold text-emerald-300" aria-live="polite"></p>
         </div>
       </div>
 
@@ -527,50 +539,7 @@
   <script>
     (function () {
       'use strict';
-      const runway = document.getElementById('service-stickers-runway');
-      const stickyEl = document.getElementById('service-stickers-sticky');
-      const slots = Array.from(document.querySelectorAll('.rs-sticker-slot'));
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function springRiseY(u, startOffset) { if (u <= 0) return startOffset; if (u >= 1) return 0; return startOffset * (1 - (1 - Math.pow(1 - u, 3.1))); }
-      let targetProgress = 0, smoothedProgress = 0, animFrameId = null;
-      function computeTargetProgress() {
-        if (!runway) return 0;
-        const rect = runway.getBoundingClientRect();
-        const stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight * 0.82);
-        const totalTravel = Math.max(1, runway.offsetHeight - stickyH);
-        const scrolledInto = -rect.top + (window.innerHeight * 0.45);
-        return Math.max(0, Math.min(1, scrolledInto / (totalTravel + window.innerHeight * 0.08)));
-      }
-      function applyProgressToSlots(p) {
-        if (window.innerWidth < 1024 || prefersReducedMotion) { slots.forEach((s) => { s.style.transform = ''; }); return; }
-        const total = Math.max(1, slots.length - 1);
-        slots.forEach((slot, i) => {
-          const start = i * (0.34 / total), u = Math.max(0, Math.min(1, (p - start) / 0.34));
-          slot.style.transform = 'translate3d(0, ' + springRiseY(u, 220 + i * 32).toFixed(2) + 'px, 0)';
-        });
-      }
-      function tickSmoothScroll() {
-        animFrameId = null;
-        if (prefersReducedMotion || window.innerWidth < 1024) { applyProgressToSlots(1); return; }
-        const diff = targetProgress - smoothedProgress;
-        if (Math.abs(diff) < 0.0008) { smoothedProgress = targetProgress; applyProgressToSlots(smoothedProgress); return; }
-        smoothedProgress += diff * 0.115; applyProgressToSlots(smoothedProgress); animFrameId = requestAnimationFrame(tickSmoothScroll);
-      }
-      function scheduleRunwayUpdate() { targetProgress = computeTargetProgress(); if (!animFrameId) animFrameId = requestAnimationFrame(tickSmoothScroll); }
-      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        const mobObserver = new IntersectionObserver((entries) => {
-          if (window.innerWidth >= 1024) return;
-          entries.forEach((entry) => {
-            const slot = entry.target, idx = parseInt(slot.getAttribute('data-slot-index') || '0', 10);
-            if (entry.isIntersecting) { slot.classList.remove('is-down'); slot.style.animationDelay = ((idx % 2) * 90) + 'ms'; slot.classList.add('is-up-spring'); }
-            else if (entry.boundingClientRect.top > 0) { slot.classList.remove('is-up-spring'); slot.classList.add('is-down'); }
-          });
-        }, { threshold: 0.16 });
-        slots.forEach((slot) => mobObserver.observe(slot));
-      }
-      window.addEventListener('scroll', scheduleRunwayUpdate, { passive: true });
-      window.addEventListener('resize', scheduleRunwayUpdate, { passive: true });
-      targetProgress = computeTargetProgress(); smoothedProgress = targetProgress; applyProgressToSlots(smoothedProgress);
+      // Scroll runway choreography handled by /runway-scroll.js
 
       const modalEl = document.getElementById('sticker-detail-modal'), modalBackdrop = document.getElementById('sticker-modal-backdrop'), modalSheet = document.getElementById('sticker-modal-sheet');
       const modalCloseBtn = document.getElementById('sticker-modal-close'), modalPrevBtn = document.getElementById('modal-prev-btn'), modalNextBtn = document.getElementById('modal-next-btn');
@@ -651,15 +620,21 @@
           const emailInput = newsletterForm.querySelector('input[name="email"]');
           const emailVal = emailInput ? emailInput.value.trim() : '';
           if (!emailVal) return;
-          if (typeof window.showSuccessToast === 'function') window.showSuccessToast({ title: 'Subscribed Successfully', message: 'Thank you! We will send UI/UX systems notes to ' + emailVal + '.', type: 'general' });
+          const note = newsletterForm.parentElement && newsletterForm.parentElement.querySelector('[data-rs-nl-status]');
+          if (note) {
+            note.textContent = 'Subscribed with ' + emailVal + '.';
+            note.classList.remove('hidden');
+          }
           newsletterForm.reset();
         });
       }
     })();
   </script>
 
-  <script src="/luxury-reels.js?v=20261202-13" defer></script>
-  <script src="/hero-workbench.js?v=20261202-4" defer></script>
+  <script src="/pixabay-media.js?v=20261203-2" defer></script>
+  <script src="/luxury-reels.js?v=20261203-2" defer></script>
+  <script src="/runway-scroll.js?v=20261205-1" defer></script>
+  <script src="/hero-workbench.js?v=20261206-4" defer></script>
   <script src="/service-inquiry.js?v=20261202-1" defer></script>
   <script src="/toast.js" defer></script>
   <script src="/theme-lang.js" defer></script>

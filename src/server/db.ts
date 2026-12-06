@@ -96,9 +96,14 @@ export async function allAsync(sql: string, params: any[] = []): Promise<any[]> 
 }
 
 export async function initDatabase() {
-  await initSqlJsDb();
+  const db = await initSqlJsDb();
+  let bootDirty = false;
+  const runBoot = (sql: string, params: any[] = []) => {
+    db.run(sql, params);
+    bootDirty = true;
+  };
 
-  await runAsync(`
+  runBoot(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
@@ -299,19 +304,21 @@ export async function initDatabase() {
     )
   `);
 
-  // Seed or ensure default super admin exists with password adminrsrs2026
+  // Seed or ensure default super admin exists
   const existingAdmin = await getAsync(`SELECT * FROM users WHERE email = ?`, ['mdnafijusman@gmail.com']);
   const adminPass = process.env.ADMIN_PASSWORD || 'adminrsrs2026';
-  const salt = bcrypt.genSaltSync(10);
-  const hash = bcrypt.hashSync(adminPass, salt);
   if (!existingAdmin) {
-    await runAsync(
+    const salt = bcrypt.genSaltSync(10);
+    const hash = bcrypt.hashSync(adminPass, salt);
+    runBoot(
       `INSERT INTO users (name, email, password_hash, role, status) VALUES (?, ?, ?, ?, ?)`,
       ['MD Nafij Usman', 'mdnafijusman@gmail.com', hash, 'super_admin', 'active']
     );
-    console.log(`Default Super Admin seeded: mdnafijusman@gmail.com with password ${adminPass}`);
-  } else {
-    await runAsync(`UPDATE users SET password_hash = ?, status = 'active' WHERE email = ?`, [hash, 'mdnafijusman@gmail.com']);
+    console.log(`Default Super Admin seeded: mdnafijusman@gmail.com`);
+  } else if (!bcrypt.compareSync(adminPass, existingAdmin.password_hash) || existingAdmin.status !== 'active') {
+    const salt = bcrypt.genSaltSync(10);
+    const hash = bcrypt.hashSync(adminPass, salt);
+    runBoot(`UPDATE users SET password_hash = ?, status = 'active' WHERE email = ?`, [hash, 'mdnafijusman@gmail.com']);
     console.log(`Default Super Admin password updated/verified for: mdnafijusman@gmail.com`);
   }
 
@@ -375,5 +382,8 @@ export async function initDatabase() {
     );
   }
 
+  if (bootDirty) {
+    saveDb();
+  }
   console.log('Database initialized and seeded successfully.');
 }

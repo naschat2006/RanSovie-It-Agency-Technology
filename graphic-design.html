@@ -25,7 +25,7 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="/studio-theme.css?v=20261201-5" />
 
@@ -64,6 +64,7 @@
     /* Alternating Up-Down & Middle Bright Architectural Cards (border-radius: 10px) */
     .rs-sticker-slot {
       will-change: transform;
+      backface-visibility: hidden;
       opacity: 1;
     }
     .rs-sticker-card {
@@ -175,18 +176,28 @@
     /* Mobile Smooth Depth-Emergence When Scrolled Into View */
     @media (max-width: 1023px) {
       .rs-sticker-slot.is-down {
-        transform: translate3d(0, 44px, 0) scale(0.95);
-        opacity: 0.35;
-        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+        transform: translate3d(0, 18px, 0);
+        opacity: 0.88;
+        transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
       }
       .rs-sticker-slot.is-up-spring {
-        animation: rsMobileSpringStand 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: rsMobileSpringStand 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
     }
     @keyframes rsMobileSpringStand {
-      0% { transform: translate3d(0, 44px, 0) scale(0.95); opacity: 0.35; }
-      100% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      0% { transform: translate3d(0, 18px, 0); opacity: 0.88; }
+      100% { transform: translate3d(0, 0, 0); opacity: 1; }
     }
+
+    /* Critical Zero-Flash Hero Studio Layout Before JS Hydration */
+    .rs-hero-studio { position:relative; overflow:hidden; color:#0B1222; padding:24px 0 28px; display:flex; flex-direction:column; }
+    .rs-hero-studio.rs-hero-brand-dynamic { background:linear-gradient(118deg,#FFFDF9 0%,#FFEDD5 30%,#FDBA74 72%,#F97316 100%); }
+    @media (min-width:1024px) {
+      .rs-hero-studio { min-height:max(620px,calc(100vh - 76px)); justify-content:center; padding:30px 0 34px; }
+    }
+    .rs-hero-studio-inner { position:relative; z-index:5; order:1; width:100%; max-width:1600px; margin:0 auto; padding:0 16px; }
+    @media (min-width:640px) { .rs-hero-studio-inner { padding:0 28px; } }
+    @media (min-width:1024px) { .rs-hero-studio-inner { padding:0 48px; } }
 
     @media (prefers-reduced-motion: reduce) {
       .rs-btn-gradient, .rs-btn-gradient:hover > span, .rs-btn-gradient:hover > i,
@@ -240,7 +251,7 @@
             sans: ['DM Sans', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
             manifesto: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
-            mono: ['Plus Jakarta Sans', 'DM Sans', 'ui-monospace', 'monospace'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           }
         }
       }
@@ -430,69 +441,55 @@
   </nav>
 
   <main>
-    <!-- Section 1: Clean Brand Design Hero -->
-    <section class="rs-hero-studio border-b border-amber-200/70 bg-[#FCF2D4] text-[#0B1222] py-6 lg:py-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section 1: Open Full-Screen Brand Design Craft Studio -->
+    <section class="rs-hero-studio rs-hero-brand-dynamic text-[#0B1222]">
+      <div class="rs-hero-studio-inner">
 
         <!-- Top-Left Back Button + Breadcrumb -->
         <div class="flex flex-wrap items-center gap-3.5 mb-8">
-          <button type="button" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white hover:border-[#B45309] hover:text-[#B45309] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
+          <button type="button" data-rs-back-btn="1" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white/85 hover:border-[#0B1222] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
             <i class="fa-solid fa-arrow-left text-[11px]"></i>
             <span data-bd-i18n="backBtn">Back</span>
           </button>
-          <span class="text-slate-300" aria-hidden="true">|</span>
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <a href="/" class="hover:text-[#B45309] transition-colors" data-bd-i18n="navHome">Home</a>
+          <span class="text-slate-400" aria-hidden="true">|</span>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-600">
+            <a href="/" class="hover:text-[#0B1222] transition-colors" data-bd-i18n="navHome">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="/services" class="hover:text-[#B45309] transition-colors" data-bd-i18n="navServices">Services</a>
+            <a href="/services" class="hover:text-[#0B1222] transition-colors" data-bd-i18n="navServices">Services</a>
             <span aria-hidden="true">/</span>
-            <span class="text-[#0B1222] font-semibold" data-bd-i18n="breadcrumb">Brand Design</span>
+            <span class="text-[#0B1222] font-bold" data-bd-i18n="breadcrumb">Brand Design</span>
           </nav>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div class="lg:col-span-7 flex flex-col justify-center">
-            <p class="text-xs font-semibold tracking-wide text-[#B45309] mb-3" data-bd-i18n="heroKicker">
+          <div class="lg:col-span-4 flex flex-col justify-center">
+            <p class="text-xs font-bold tracking-wide text-[#9A3412] mb-3" data-bd-i18n="heroKicker">
               Visual Identity &amp; Brand Architecture
             </p>
             <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-bd-i18n="heroTitle">
               Brand Design &amp; <br class="hidden sm:inline" />Visual Identity Systems
             </h1>
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8" data-bd-i18n="heroDesc">
+            <p class="text-base sm:text-lg text-slate-800 leading-relaxed max-w-2xl mb-8" data-bd-i18n="heroDesc">
               Great brands are crafted with precision—combining strategic positioning, clean vector geometry, disciplined color and type systems, luxury foil print, and complete brand guidelines.
             </p>
             <div class="flex flex-wrap items-center gap-3.5">
-              <a href="/contact.html?type=quote" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+              <a href="/contact.html?type=quote&amp;service=Brand+Design" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0">
                 <span data-bd-i18n="heroCtaPrimary">Start Brand Design Project</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
               </a>
-              <a href="#brand-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white hover:border-[#B45309] text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+              <a href="#brand-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white/80 hover:bg-white text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
                 <span data-bd-i18n="heroCtaSecondary">Explore Brand Disciplines</span>
-                <i class="fa-solid fa-arrow-down text-xs text-[#B45309]"></i>
+                <i class="fa-solid fa-arrow-down text-xs text-[#0B1222]"></i>
               </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5">
-            <div class="h-full min-h-[360px] sm:min-h-[395px] rounded-[10px] overflow-hidden border border-slate-200 bg-[#0B1528] rs-foil-card relative flex items-end">
-              <img src="/images/brand_foil_stationery_1796062647122.jpg" alt="RanSovie 400gsm matte black gold-foil corporate stationery and embossed brand kit" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover rs-photo-drift" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none"></div>
-              <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
-                <div>
-                  <p class="text-xs font-medium text-amber-300 mb-1" data-bd-i18n="heroMediaMeta">Studio Standard · Print &amp; Digital</p>
-                  <p class="font-display text-lg font-bold text-white leading-snug" data-bd-i18n="heroMediaTitle">Corporate Identity Kit &amp; Foil Suite</p>
-                </div>
-                <span class="font-mono-tabular text-xs font-semibold text-white/90 whitespace-nowrap shrink-0">300 DPI · CMYK</span>
-              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Bidirectional Scroll-Choreographed Alternating Vertical Cards -->
-    <section id="brand-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 lg:min-h-[162vh]">
-      <div id="brand-stickers-sticky" class="lg:sticky lg:top-20 lg:overflow-visible pt-10 pb-12 sm:pt-12 sm:pb-14">
+    <!-- Section 2: Real-Media Alternating Architectural Cards -->
+    <section id="brand-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 py-12 sm:py-14 lg:py-16">
+      <div id="brand-stickers-sticky" class="relative overflow-visible">
         <div class="max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
 
           <!-- Clean Header -->
@@ -508,11 +505,11 @@
           <!-- 5 Slightly Curved Vertical Stickers Grid -->
           <div id="stickers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 items-stretch">
 
-            <!-- Sticker 1: Strategy & Creative Brief (Multi-design composition) -->
+            <!-- Sticker 1: Strategy & Creative Brief -->
             <div class="rs-sticker-slot" data-slot-index="0">
               <article class="rs-sticker-card" data-sticker-open="0" tabindex="0" role="button" aria-label="Open Strategy and Brief details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/hero_design_uiux_1788153499618.jpg" alt="Brand strategy research and creative moodboard workspace" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-85" />
+                <div class="rs-sticker-visual bg-[#141210]">
+                  <img src="/images/hero_design_uiux_1788153499618.jpg" alt="Brand strategy research and creative moodboard workspace" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -532,8 +529,8 @@
             <!-- Sticker 2: Sketch & Vector Geometry -->
             <div class="rs-sticker-slot" data-slot-index="1">
               <article class="rs-sticker-card" data-sticker-open="1" tabindex="0" role="button" aria-label="Open Sketch and Vector details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/brand_sketch_grid_1796062646738.jpg" alt="Hand-drawn pencil logo sketch with brass compass and scale ruler" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-85" />
+                <div class="rs-sticker-visual bg-[#141210]">
+                  <img src="/images/brand_sketch_grid_1796062646738.jpg" alt="Hand-drawn pencil logo sketch with brass compass and scale ruler" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -553,8 +550,8 @@
             <!-- Sticker 3: Color & Typography -->
             <div class="rs-sticker-slot" data-slot-index="2">
               <article class="rs-sticker-card" data-sticker-open="2" tabindex="0" role="button" aria-label="Open Color and Typography details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/brand_foil_stationery_1796062647122.jpg" alt="Brand color palette and gold foil print typography specimen" referrerpolicy="no-referrer" class="w-full h-full object-cover opacity-30" />
+                <div class="rs-sticker-visual bg-[#141210]">
+                  <img src="/images/brand_foil_stationery_1796062647122.jpg" alt="Brand color palette and print typography specimen" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -574,8 +571,8 @@
             <!-- Sticker 4: Print & Packaging -->
             <div class="rs-sticker-slot" data-slot-index="3">
               <article class="rs-sticker-card" data-sticker-open="3" tabindex="0" role="button" aria-label="Open Print and Packaging details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/brand_packaging_box_1796062647315.jpg" alt="Custom rigid gift box packaging, foil bag, and embossed corporate stationery" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-90" />
+                <div class="rs-sticker-visual bg-[#141210]">
+                  <img src="/images/brand_packaging_box_1796062647315.jpg" alt="Custom rigid gift box packaging, foil bag, and embossed corporate stationery" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -595,8 +592,8 @@
             <!-- Sticker 5: Brand Guidelines -->
             <div class="rs-sticker-slot" data-slot-index="4">
               <article class="rs-sticker-card" data-sticker-open="4" tabindex="0" role="button" aria-label="Open Brand Guidelines details">
-                <div class="rs-sticker-visual bg-[#EEF2F7]">
-                  <img src="/images/brand_guidelines_book_1796062648376.jpg" alt="Open hardcover Brand Identity Guidelines manual with Pantone swatch fan" referrerpolicy="no-referrer" class="w-full h-full object-cover rs-photo-drift opacity-85" />
+                <div class="rs-sticker-visual bg-[#141210]">
+                  <img src="/images/brand_guidelines_book_1796062648376.jpg" alt="Open hardcover Brand Identity Guidelines manual with Pantone swatch fan" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
@@ -686,6 +683,8 @@
         </div>
       </div>
     </section>
+
+    <section id="rs-service-kinetic-banner" class="rs-kb-section" aria-label="Brand Design & Visual Identity Systems"></section>
   </main>
 
   <!-- Expanded Sticker Studio Page Modal (Opens Smoothly When Clicking Any Sticker) -->
@@ -776,6 +775,7 @@
               <span>Subscribe Now</span>
             </button>
           </form>
+          <p data-rs-nl-status class="hidden mt-2.5 text-xs font-semibold text-emerald-300" aria-live="polite"></p>
         </div>
       </div>
 
@@ -867,98 +867,7 @@
     (function () {
       'use strict';
 
-      const runway = document.getElementById('brand-stickers-runway');
-      const stickyEl = document.getElementById('brand-stickers-sticky');
-      const slots = Array.from(document.querySelectorAll('.rs-sticker-slot'));
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // Monotonic smooth slow rise directly to 0px baseline (prevents any card hanging above sibling row)
-      function springRiseY(u, startOffset) {
-        if (u <= 0) return startOffset;
-        if (u >= 1) return 0;
-        const ease = 1 - Math.pow(1 - u, 3.1);
-        return startOffset * (1 - ease);
-      }
-
-      let targetProgress = 0;
-      let smoothedProgress = 0;
-      let animFrameId = null;
-
-      function computeTargetProgress() {
-        if (!runway) return 0;
-        const rect = runway.getBoundingClientRect();
-        const stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight * 0.82);
-        const totalTravel = Math.max(1, runway.offsetHeight - stickyH);
-        const scrolledInto = -rect.top + (window.innerHeight * 0.45);
-        return Math.max(0, Math.min(1, scrolledInto / (totalTravel + window.innerHeight * 0.08)));
-      }
-
-      function applyProgressToSlots(p) {
-        if (window.innerWidth < 1024 || prefersReducedMotion) {
-          slots.forEach((s) => { s.style.transform = ''; });
-          return;
-        }
-        const total = Math.max(1, slots.length - 1);
-        slots.forEach((slot, i) => {
-          const start = i * (0.34 / total);
-          const span = 0.34;
-          const u = Math.max(0, Math.min(1, (p - start) / span));
-          const deepOffset = 220 + i * 32;
-          const yPx = springRiseY(u, deepOffset);
-          slot.style.transform = 'translate3d(0, ' + yPx.toFixed(2) + 'px, 0)';
-        });
-      }
-
-      function tickSmoothScroll() {
-        animFrameId = null;
-        if (prefersReducedMotion || window.innerWidth < 1024) {
-          applyProgressToSlots(1);
-          return;
-        }
-        const diff = targetProgress - smoothedProgress;
-        if (Math.abs(diff) < 0.0008) {
-          smoothedProgress = targetProgress;
-          applyProgressToSlots(smoothedProgress);
-          return;
-        }
-        smoothedProgress += diff * 0.115;
-        applyProgressToSlots(smoothedProgress);
-        animFrameId = requestAnimationFrame(tickSmoothScroll);
-      }
-
-      function scheduleRunwayUpdate() {
-        targetProgress = computeTargetProgress();
-        if (!animFrameId) {
-          animFrameId = requestAnimationFrame(tickSmoothScroll);
-        }
-      }
-
-      // Mobile / Tablet Reversible Intersection Observer
-      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        const mobObserver = new IntersectionObserver((entries) => {
-          if (window.innerWidth >= 1024) return;
-          entries.forEach((entry) => {
-            const slot = entry.target;
-            const idx = parseInt(slot.getAttribute('data-slot-index') || '0', 10);
-            if (entry.isIntersecting) {
-              slot.classList.remove('is-down');
-              slot.style.animationDelay = ((idx % 2) * 90) + 'ms';
-              slot.classList.add('is-up-spring');
-            } else if (entry.boundingClientRect.top > 0) {
-              slot.classList.remove('is-up-spring');
-              slot.classList.add('is-down');
-            }
-          });
-        }, { threshold: 0.16 });
-
-        slots.forEach((slot) => mobObserver.observe(slot));
-      }
-
-      window.addEventListener('scroll', scheduleRunwayUpdate, { passive: true });
-      window.addEventListener('resize', scheduleRunwayUpdate, { passive: true });
-      targetProgress = computeTargetProgress();
-      smoothedProgress = targetProgress;
-      applyProgressToSlots(smoothedProgress);
+      // Scroll runway choreography handled by /runway-scroll.js
 
       // Expanded Sticker Modal Sheet Controller (Click any sticker -> opens dedicated studio view)
       const modalEl = document.getElementById('sticker-detail-modal');
@@ -1312,12 +1221,10 @@
           const emailInput = newsletterForm.querySelector('input[name="email"]');
           const emailVal = emailInput ? emailInput.value.trim() : '';
           if (!emailVal) return;
-          if (typeof window.showSuccessToast === 'function') {
-            window.showSuccessToast({
-              title: 'Subscribed Successfully',
-              message: 'Thank you! We will send brand & engineering dispatches to ' + emailVal + '.',
-              type: 'general'
-            });
+          const note = newsletterForm.parentElement && newsletterForm.parentElement.querySelector('[data-rs-nl-status]');
+          if (note) {
+            note.textContent = 'Subscribed with ' + emailVal + '.';
+            note.classList.remove('hidden');
           }
           newsletterForm.reset();
         });
@@ -1326,8 +1233,10 @@
   </script>
 
   <!-- Core Interactive Modules (Unified Site Scripts) -->
-  <script src="/luxury-reels.js?v=20261202-13" defer></script>
-  <script src="/hero-workbench.js?v=20261202-4" defer></script>
+  <script src="/pixabay-media.js?v=20261203-2" defer></script>
+  <script src="/luxury-reels.js?v=20261203-2" defer></script>
+  <script src="/runway-scroll.js?v=20261205-1" defer></script>
+  <script src="/hero-workbench.js?v=20261206-4" defer></script>
   <script src="/service-inquiry.js?v=20261202-1" defer></script>
   <script src="/toast.js" defer></script>
   <script src="/theme-lang.js" defer></script>

@@ -439,10 +439,11 @@
           <p class="text-slate-300 font-medium text-lg">Subscribe to our newsletter for the latest insights in strategy, tech, and design.</p>
         </div>
         <div class="relative z-10 lg:w-1/2 w-full">
-          <form onsubmit="event.preventDefault(); if(window.showSuccessToast){window.showSuccessToast({title:'Subscribed Successfully',message:'Thank you! Dispatches will be sent to '+(this.email?this.email.value:'your email')+'.',type:'general'});} this.reset();" class="flex flex-col sm:flex-row gap-3">
+          <form onsubmit="event.preventDefault(); var v=this.email?this.email.value.trim():''; var s=this.parentElement&&this.parentElement.querySelector('[data-rs-nl-status]'); if(v&&s){s.textContent='Subscribed with '+v+'.';s.classList.remove('hidden');} this.reset();" class="flex flex-col sm:flex-row gap-3">
             <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-4 text-white outline-none transition-colors font-medium placeholder-slate-400">
             <button type="submit" class="bg-brandRed hover:bg-red-600 text-white px-8 py-4 rounded-lg font-bold transition-colors shadow-lg shadow-brandRed/20 whitespace-nowrap">Subscribe Now</button>
           </form>
+          <p data-rs-nl-status class="hidden mt-2.5 text-xs font-semibold text-emerald-300" aria-live="polite"></p>
         </div>
       </div>
       

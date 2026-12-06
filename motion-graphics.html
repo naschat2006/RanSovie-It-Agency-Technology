@@ -51,7 +51,7 @@
     .rs-photo-drift { animation:rsPhotoDrift 10s ease-in-out infinite alternate; will-change:transform; }
     @keyframes rsPhotoDrift { 0%{transform:scale(1) translate3d(0,0,0);} 100%{transform:scale(1.06) translate3d(-.8%,-.8%,0);} }
     .rs-foil-card { position:relative; overflow:hidden; }
-    .rs-foil-card::after { content:''; position:absolute; inset:-40% auto -40% -65%; width:52%; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.2) 48%,rgba(129,140,248,.34) 52%,transparent 80%); transform:skewX(-18deg); animation:rsFoilSheen 3.5s ease-in-out infinite; pointer-events:none; }
+    .rs-foil-card::after { content:''; position:absolute; inset:-40% auto -40% -65%; width:52%; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.2) 48%,rgba(37,99,235,.28) 52%,transparent 80%); transform:skewX(-18deg); animation:rsFoilSheen 3.5s ease-in-out infinite; pointer-events:none; }
     @keyframes rsFoilSheen { 0%{left:-65%;} 48%{left:135%;} 100%{left:135%;} }
     .rs-playhead { animation:rsPlayheadScrub 5.2s linear infinite; }
     @keyframes rsPlayheadScrub { 0%{left:8%;} 100%{left:90%;} }
@@ -64,7 +64,7 @@
     .rs-export-ticker { display:flex; gap:.85rem; width:max-content; animation:rsExportTicker 11s linear infinite; }
     @keyframes rsExportTicker { 0%{transform:translateX(0%);} 100%{transform:translateX(-50%);} }
 
-    .rs-sticker-slot { will-change:transform; opacity:1; }
+    .rs-sticker-slot { will-change:transform; backface-visibility:hidden; opacity:1; }
     .rs-sticker-card {
       position:relative; display:flex; flex-direction:column; height:100%; background:#FFFFFF;
       border:1px solid #E2E8F0; border-radius:10px; overflow:hidden; min-height:492px;
@@ -72,7 +72,16 @@
       transition:transform .28s cubic-bezier(.16,1,.3,1),border-color .25s ease,box-shadow .28s ease;
       cursor:pointer;
     }
-    .rs-sticker-card:hover { transform:translate3d(0,-6px,0); border-color:#4F46E5; box-shadow:0 22px 42px -18px rgba(79,70,229,0.22); }
+    .rs-sticker-card:hover { transform:translate3d(0,-6px,0); border-color:#1D4ED8; box-shadow:0 22px 42px -18px rgba(29,78,216,0.22); }
+    .rs-sticker-card h3 { transition:transform .28s cubic-bezier(.16,1,.3,1),color .22s ease; }
+    .rs-sticker-card:hover h3 { transform:translate3d(3px,0,0); color:#1D4ED8; }
+    .rs-spec-row { transition:background-color .22s ease; }
+    .rs-spec-row-title { display:inline-block; transition:transform .24s cubic-bezier(.16,1,.3,1),color .2s ease; }
+    .rs-spec-row:hover .rs-spec-row-title { transform:translate3d(5px,0,0); color:#1D4ED8; }
+    .rs-spec-row-val { display:inline-block; transition:transform .24s cubic-bezier(.16,1,.3,1); }
+    .rs-spec-row:hover .rs-spec-row-val { transform:translate3d(-3px,0,0); }
+    .rs-motion-tool-chip { display:inline-block; cursor:default; transition:transform .22s cubic-bezier(.16,1,.3,1),color .2s ease; }
+    .rs-motion-tool-chip:hover { transform:translateY(-2.5px); color:#1D4ED8; }
     .rs-sticker-visual { position:relative; height:252px; overflow:hidden; background:#EEF2F7; flex-shrink:0; }
     @media (min-width:640px) {
       .rs-sticker-slot[data-slot-index="0"] .rs-sticker-card,
@@ -93,13 +102,24 @@
     @keyframes rsModalOpen { from{opacity:0;transform:translate3d(0,26px,0) scale(0.95);} to{opacity:1;transform:translate3d(0,0,0) scale(1);} }
 
     @media (max-width:1023px) {
-      .rs-sticker-slot.is-down { transform:translate3d(0,44px,0) scale(0.95); opacity:.35; transition:transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease; }
-      .rs-sticker-slot.is-up-spring { animation:rsMobileSpringStand .78s cubic-bezier(.22,1,.36,1) forwards; }
+      .rs-sticker-slot.is-down { transform:translate3d(0,18px,0); opacity:.88; transition:transform .42s cubic-bezier(.22,1,.36,1), opacity .38s ease; }
+      .rs-sticker-slot.is-up-spring { animation:rsMobileSpringStand .56s cubic-bezier(.22,1,.36,1) forwards; }
     }
-    @keyframes rsMobileSpringStand { 0%{transform:translate3d(0,44px,0) scale(0.95);opacity:.35;} 100%{transform:translate3d(0,0,0) scale(1);opacity:1;} }
+    @keyframes rsMobileSpringStand { 0%{transform:translate3d(0,18px,0);opacity:.88;} 100%{transform:translate3d(0,0,0);opacity:1;} }
+
+    /* Critical Zero-Flash Hero Studio Layout Before JS Hydration */
+    .rs-hero-studio { position:relative; overflow:hidden; color:#0B1222; padding:24px 0 28px; display:flex; flex-direction:column; }
+    .rs-hero-studio.rs-hero-motion-dynamic { background:linear-gradient(118deg,#F7FBFF 0%,#DBEAFE 32%,#93C5FD 72%,#2563EB 100%); }
+    @media (min-width:1024px) {
+      .rs-hero-studio { min-height:max(660px,calc(100vh - 76px)); justify-content:center; padding:30px 0 34px; }
+    }
+    .rs-hero-studio-inner { position:relative; z-index:5; order:1; width:100%; max-width:1600px; margin:0 auto; padding:0 16px; }
+    @media (min-width:640px) { .rs-hero-studio-inner { padding:0 28px; } }
+    @media (min-width:1024px) { .rs-hero-studio-inner { padding:0 48px; } }
+
     @media (prefers-reduced-motion:reduce) {
       .rs-btn-gradient,.rs-photo-drift,.rs-foil-card::after,.rs-playhead,.rs-eq-bar,.rs-curve-draw,.rs-mini-float,.rs-export-ticker { animation:none !important; }
-      .rs-sticker-slot { transform:none !important; }
+      .rs-sticker-slot,.rs-sticker-card h3,.rs-spec-row-title,.rs-spec-row-val,.rs-motion-tool-chip { transform:none !important; }
     }
   </style>
 
@@ -146,7 +166,7 @@
     };
   </script>
 </head>
-<body data-rs-service="motion" class="bg-white text-[#0B1222] antialiased overflow-x-clip selection:bg-indigo-500/20 selection:text-[#0B1528]">
+<body data-rs-service="motion" class="bg-white text-[#0B1222] antialiased overflow-x-clip selection:bg-blue-600/20 selection:text-[#0B1528]">
 
   <!-- Midnight Navy Navigation Bar -->
   <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 border-b border-[#1E2E4A] shadow-sm transition-colors duration-300">
@@ -210,11 +230,11 @@
                   </div>
                 </a>
                 <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-indigo-500 text-white flex items-center justify-center text-sm shrink-0 transition-colors">
+                  <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm shrink-0 transition-colors">
                     <i class="fa-solid fa-film"></i>
                   </div>
                   <div>
-                    <div class="text-sm font-bold text-indigo-400">Motion Graphics</div>
+                    <div class="text-sm font-bold text-blue-400">Motion Graphics</div>
                     <div class="text-[11px] text-slate-300">2D/3D Animation &amp; Reels</div>
                   </div>
                 </a>
@@ -304,7 +324,7 @@
           <a href="/graphic-design" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Brand Design</a>
           <a href="/digital-marketing" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Digital Marketing</a>
           <a href="/ai-automation" class="block py-1 text-sm text-slate-200 hover:text-brandGold">AI Automation</a>
-          <a href="/motion-graphics" class="block py-1 text-sm text-indigo-400 font-bold">Motion Graphics</a>
+          <a href="/motion-graphics" class="block py-1 text-sm text-blue-400 font-bold">Motion Graphics</a>
           <a href="/app-development" class="block py-1 text-sm text-slate-200 hover:text-brandGold">App Development</a>
           <a href="/ui-ux-design" class="block py-1 text-sm text-slate-200 hover:text-brandGold">UI/UX &middot; Figma</a>
           <a href="/api-integration" class="block py-1 text-sm text-slate-200 hover:text-brandGold">API Integration</a>
@@ -323,73 +343,59 @@
   </nav>
 
   <main>
-    <!-- Section 1: Clean Motion Studio Hero -->
-    <section class="rs-hero-studio border-b border-amber-200/70 bg-[#FCF2D4] text-[#0B1222] py-6 lg:py-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section 1: Left-Column Editorial Copy Over Full-Canvas Blended Motion Studio -->
+    <section class="rs-hero-studio rs-hero-motion-dynamic text-[#0B1222] py-6 lg:py-8">
+      <div class="rs-hero-studio-inner">
 
         <!-- Top-Left Back Button + Breadcrumb -->
         <div class="flex flex-wrap items-center gap-3.5 mb-8">
-          <button type="button" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white hover:border-[#4F46E5] hover:text-[#4F46E5] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
+          <button type="button" data-rs-back-btn="1" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white/85 hover:border-[#0B1222] hover:-translate-y-0.5 text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
             <i class="fa-solid fa-arrow-left text-[11px]"></i>
             <span data-srv-i18n="backBtn">Back</span>
           </button>
-          <span class="text-slate-300" aria-hidden="true">|</span>
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-500">
-            <a href="/" class="hover:text-[#4F46E5] transition-colors" data-srv-i18n="navHome">Home</a>
+          <span class="text-slate-400" aria-hidden="true">|</span>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-600">
+            <a href="/" class="hover:text-[#0B1222] hover:-translate-y-0.5 transition-all inline-block" data-srv-i18n="navHome">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="/services" class="hover:text-[#4F46E5] transition-colors" data-srv-i18n="navServices">Services</a>
+            <a href="/services" class="hover:text-[#0B1222] hover:-translate-y-0.5 transition-all inline-block" data-srv-i18n="navServices">Services</a>
             <span aria-hidden="true">/</span>
-            <span class="text-[#0B1222] font-semibold" data-srv-i18n="breadcrumb">Motion Graphics</span>
+            <span class="text-[#0B1222] font-bold" data-srv-i18n="breadcrumb">Motion Graphics</span>
           </nav>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          <div class="lg:col-span-7 flex flex-col justify-center">
-            <p class="text-xs font-semibold tracking-wide text-[#FBBF24] mb-3" data-srv-i18n="heroKicker">
+          <div class="lg:col-span-4 flex flex-col justify-center">
+            <p class="text-xs font-bold tracking-wide text-[#1E3A8A] mb-3" data-srv-i18n="heroKicker">
               Cinema Animation &amp; Visual Storytelling
             </p>
-            <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-srv-i18n="heroTitle">
+            <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.15rem, 3.8vw, 3.45rem);" data-srv-i18n="heroTitle">
               Motion Graphics &amp; <br class="hidden sm:inline" />2D/3D Video Production
             </h1>
-            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mb-8" data-srv-i18n="heroDesc">
-              Turn complex software features and brand stories into unforgettable motion—from 4K 60fps 3D product reveals and kinetic typography reels to ultra-light Lottie animations for apps.
+            <p class="text-base sm:text-lg text-slate-800 leading-relaxed max-w-2xl mb-8" data-srv-i18n="heroDesc">
+              Turn complex software features and brand stories into unforgettable motion—from 4K 60fps 3D product reveals and DaVinci grades to After Effects speed curves and ultra-light Lottie &amp; Rive interactions.
             </p>
             <div class="flex flex-wrap items-center gap-3.5">
               <a href="/contact.html?type=quote&amp;service=Motion+Graphics" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm inline-flex items-center gap-2 whitespace-nowrap shrink-0">
                 <span data-srv-i18n="heroCtaPrimary">Start Motion Project</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
               </a>
-              <a href="#service-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white hover:border-[#F59E0B] text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+              <a href="#service-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white/80 hover:bg-white hover:-translate-y-0.5 text-[#0B1222] text-sm font-semibold transition-all inline-flex items-center gap-2 whitespace-nowrap shrink-0">
                 <span data-srv-i18n="heroCtaSecondary">Explore Motion Workflow</span>
-                <i class="fa-solid fa-arrow-down text-xs text-[#F59E0B]"></i>
+                <i class="fa-solid fa-arrow-down text-xs text-[#0B1222]"></i>
               </a>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5">
-            <div class="h-full min-h-[360px] sm:min-h-[395px] rounded-[10px] overflow-hidden border border-slate-200 bg-[#0B1528] rs-foil-card relative flex items-end">
-              <img src="/images/motion_cinema_studio_1796128122528.jpg" alt="RanSovie motion graphics and 3D cinema animation desk with dual monitors" referrerpolicy="no-referrer" class="absolute inset-0 w-full h-full object-cover rs-photo-drift" />
-              <div class="absolute inset-0 bg-gradient-to-t from-[#0B1528]/90 via-[#0B1528]/25 to-transparent pointer-events-none"></div>
-              <div class="relative z-10 p-6 w-full flex items-end justify-between gap-4">
-                <div>
-                  <p class="text-xs font-medium text-indigo-300 mb-1" data-srv-i18n="heroMediaMeta">Studio Render · After Effects &amp; Blender</p>
-                  <p class="font-display text-lg font-bold text-white leading-snug" data-srv-i18n="heroMediaTitle">Keyframe Precision &amp; 4K Reels</p>
-                </div>
-                <span class="font-mono-tabular text-xs font-semibold text-white/95 whitespace-nowrap shrink-0">4K · 60fps</span>
-              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Bidirectional Smooth Scroll-Choreographed Alternating Vertical Cards -->
-    <section id="service-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 lg:min-h-[162vh]">
-      <div id="service-stickers-sticky" class="lg:sticky lg:top-20 lg:overflow-visible pt-10 pb-12 sm:pt-12 sm:pb-14">
+    <!-- Section 2: Smooth Scroll-Choreographed Alternating Vertical Cards -->
+    <section id="service-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 py-12 sm:py-14 lg:py-16">
+      <div id="service-stickers-sticky" class="relative overflow-visible">
         <div class="max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
 
           <div class="mb-7 max-w-2xl">
-            <p class="text-xs font-semibold text-[#4338CA] mb-1.5" data-srv-i18n="stickersKicker">
+            <p class="text-xs font-semibold text-[#1D4ED8] mb-1.5" data-srv-i18n="stickersKicker">
               Motion Production Pipeline
             </p>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight" data-srv-i18n="stickersHeading">
@@ -517,68 +523,74 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-5">
-            <p class="text-xs font-semibold text-[#4338CA] mb-2" data-srv-i18n="specsKicker">Production Deliverables</p>
+            <p class="text-xs font-semibold text-[#1D4ED8] mb-2" data-srv-i18n="specsKicker">Production Deliverables</p>
             <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-4" data-srv-i18n="specsHeading">
               Broadcast Cinema Clarity &amp; Featherweight Web Motion
             </h2>
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6" data-srv-i18n="specsDesc">
               Whether shipping a 4K product trailer or ultra-fast interactive Lottie icons inside your SaaS dashboard, every frame arrives calibrated and ready to publish.
             </p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-700">
-              <span>After Effects</span>
+            <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-slate-700">
+              <span class="rs-motion-tool-chip">Premiere Pro</span>
               <span class="text-slate-300" aria-hidden="true">·</span>
-              <span>Premiere Pro</span>
+              <span class="rs-motion-tool-chip">DaVinci Resolve</span>
               <span class="text-slate-300" aria-hidden="true">·</span>
-              <span>Blender 3D</span>
+              <span class="rs-motion-tool-chip">Final Cut Pro</span>
               <span class="text-slate-300" aria-hidden="true">·</span>
-              <span>DaVinci Resolve</span>
+              <span class="rs-motion-tool-chip">After Effects</span>
               <span class="text-slate-300" aria-hidden="true">·</span>
-              <span>Lottie &amp; Rive</span>
+              <span class="rs-motion-tool-chip">Cinema 4D</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span class="rs-motion-tool-chip">Blender 3D</span>
+              <span class="text-slate-300" aria-hidden="true">·</span>
+              <span class="rs-motion-tool-chip">Lottie &amp; Rive</span>
             </div>
           </div>
 
           <div class="lg:col-span-7 bg-white rounded-[10px] border border-slate-200 overflow-hidden">
             <div class="divide-y divide-slate-100">
-              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="rs-spec-row p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Master Video Resolution &amp; Frame Rate</div>
+                  <div class="rs-spec-row-title text-sm font-bold text-[#0B1222]">Master Video Resolution &amp; Frame Rate</div>
                   <div class="text-xs text-slate-500">Crisp high-bitrate H.264/H.265 and Apple ProRes transparency masters</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-[#4338CA] whitespace-nowrap">4K 60fps MP4 / ProRes</span>
+                <span class="rs-spec-row-val font-mono-tabular text-xs font-bold text-[#1D4ED8] whitespace-nowrap">4K 60fps MP4 / ProRes</span>
               </div>
-              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="rs-spec-row p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Web &amp; Mobile App UI Motion</div>
+                  <div class="rs-spec-row-title text-sm font-bold text-[#0B1222]">Web &amp; Mobile App UI Motion</div>
                   <div class="text-xs text-slate-500">Scalable vector micro-animations without heavy GIF bloat</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-emerald-700 whitespace-nowrap">Lottie JSON · Rive</span>
+                <span class="rs-spec-row-val font-mono-tabular text-xs font-bold text-emerald-700 whitespace-nowrap">Lottie JSON · Rive</span>
               </div>
-              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="rs-spec-row p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Multi-Platform Aspect Framing</div>
+                  <div class="rs-spec-row-title text-sm font-bold text-[#0B1222]">Multi-Platform Aspect Framing</div>
                   <div class="text-xs text-slate-500">Purpose-composed crops for YouTube, Meta Reels, TikTok &amp; LinkedIn</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">16:9 · 9:16 · 1:1</span>
+                <span class="rs-spec-row-val font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">16:9 · 9:16 · 1:1</span>
               </div>
-              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="rs-spec-row p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Audio Mixing &amp; Commercial SFX</div>
+                  <div class="rs-spec-row-title text-sm font-bold text-[#0B1222]">Audio Mixing &amp; Commercial SFX</div>
                   <div class="text-xs text-slate-500">Broadcast-normalized voiceover, sound effects, and cleared music stems</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">Licensed SFX + Mix</span>
+                <span class="rs-spec-row-val font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">Licensed SFX + Mix</span>
               </div>
-              <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="rs-spec-row p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Project Source Transfer</div>
+                  <div class="rs-spec-row-title text-sm font-bold text-[#0B1222]">Project Source Transfer</div>
                   <div class="text-xs text-slate-500">Clean After Effects &amp; Blender project files available for internal teams</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-[#2563EB] whitespace-nowrap">100% Commercial Rights</span>
+                <span class="rs-spec-row-val font-mono-tabular text-xs font-bold text-[#2563EB] whitespace-nowrap">100% Commercial Rights</span>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <section id="rs-service-kinetic-banner" class="rs-kb-section" aria-label="Motion Graphics & 2D/3D Video Production"></section>
   </main>
 
   <!-- Expanded Sticker Modal -->
@@ -588,8 +600,8 @@
       <div id="sticker-modal-sheet" class="rs-modal-sheet pointer-events-auto relative w-full max-w-6xl bg-white border border-slate-200 rounded-[10px] shadow-2xl overflow-hidden my-auto">
 
         <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#F8FAFC]">
-          <span id="modal-step-kicker" class="text-xs font-semibold text-[#4338CA]">Motion Production Discipline</span>
-          <button id="sticker-modal-close" type="button" class="w-9 h-9 rounded-[8px] border border-slate-200 bg-white hover:border-[#4F46E5] text-slate-700 hover:text-[#4F46E5] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close detail view">
+          <span id="modal-step-kicker" class="text-xs font-semibold text-[#1D4ED8]">Motion Production Discipline</span>
+          <button id="sticker-modal-close" type="button" class="w-9 h-9 rounded-[8px] border border-slate-200 bg-white hover:border-[#2563EB] text-slate-700 hover:text-[#2563EB] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close detail view">
             <i class="fa-solid fa-xmark text-base"></i>
           </button>
         </div>
@@ -605,8 +617,8 @@
               <h3 id="modal-step-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-3"></h3>
               <p id="modal-step-summary" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5"></p>
 
-              <div class="mb-5 rounded-[8px] border border-indigo-200 bg-indigo-50/60 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                <span id="modal-step-spec-label" class="text-xs font-bold text-[#4338CA]">Studio Render Spec</span>
+              <div class="mb-5 rounded-[8px] border border-blue-200 bg-blue-50/60 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span id="modal-step-spec-label" class="text-xs font-bold text-[#1D4ED8]">Studio Render Spec</span>
                 <span id="modal-step-spec-value" class="font-mono-tabular text-xs font-bold text-[#0B1222]"></span>
               </div>
 
@@ -620,11 +632,11 @@
 
             <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-2">
-                <button id="modal-prev-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#4F46E5] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <button id="modal-prev-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#2563EB] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
                   <i class="fa-solid fa-arrow-left text-[10px]"></i>
                   <span id="modal-prev-label">Previous</span>
                 </button>
-                <button id="modal-next-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#4F46E5] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <button id="modal-next-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#2563EB] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
                   <span id="modal-next-label">Next</span>
                   <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </button>
@@ -662,6 +674,7 @@
               <span>Subscribe Now</span>
             </button>
           </form>
+          <p data-rs-nl-status class="hidden mt-2.5 text-xs font-semibold text-emerald-300" aria-live="polite"></p>
         </div>
       </div>
 
@@ -751,93 +764,7 @@
     (function () {
       'use strict';
 
-      const runway = document.getElementById('service-stickers-runway');
-      const stickyEl = document.getElementById('service-stickers-sticky');
-      const slots = Array.from(document.querySelectorAll('.rs-sticker-slot'));
-      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function springRiseY(u, startOffset) {
-        if (u <= 0) return startOffset;
-        if (u >= 1) return 0;
-        const ease = 1 - Math.pow(1 - u, 3.1);
-        return startOffset * (1 - ease);
-      }
-
-      let targetProgress = 0;
-      let smoothedProgress = 0;
-      let animFrameId = null;
-
-      function computeTargetProgress() {
-        if (!runway) return 0;
-        const rect = runway.getBoundingClientRect();
-        const stickyH = stickyEl ? stickyEl.offsetHeight : (window.innerHeight * 0.82);
-        const totalTravel = Math.max(1, runway.offsetHeight - stickyH);
-        const scrolledInto = -rect.top + (window.innerHeight * 0.45);
-        return Math.max(0, Math.min(1, scrolledInto / (totalTravel + window.innerHeight * 0.08)));
-      }
-
-      function applyProgressToSlots(p) {
-        if (window.innerWidth < 1024 || prefersReducedMotion) {
-          slots.forEach((s) => { s.style.transform = ''; });
-          return;
-        }
-        const total = Math.max(1, slots.length - 1);
-        slots.forEach((slot, i) => {
-          const start = i * (0.34 / total);
-          const span = 0.34;
-          const u = Math.max(0, Math.min(1, (p - start) / span));
-          const deepOffset = 220 + i * 32;
-          const yPx = springRiseY(u, deepOffset);
-          slot.style.transform = 'translate3d(0, ' + yPx.toFixed(2) + 'px, 0)';
-        });
-      }
-
-      function tickSmoothScroll() {
-        animFrameId = null;
-        if (prefersReducedMotion || window.innerWidth < 1024) {
-          applyProgressToSlots(1);
-          return;
-        }
-        const diff = targetProgress - smoothedProgress;
-        if (Math.abs(diff) < 0.0008) {
-          smoothedProgress = targetProgress;
-          applyProgressToSlots(smoothedProgress);
-          return;
-        }
-        smoothedProgress += diff * 0.115;
-        applyProgressToSlots(smoothedProgress);
-        animFrameId = requestAnimationFrame(tickSmoothScroll);
-      }
-
-      function scheduleRunwayUpdate() {
-        targetProgress = computeTargetProgress();
-        if (!animFrameId) animFrameId = requestAnimationFrame(tickSmoothScroll);
-      }
-
-      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        const mobObserver = new IntersectionObserver((entries) => {
-          if (window.innerWidth >= 1024) return;
-          entries.forEach((entry) => {
-            const slot = entry.target;
-            const idx = parseInt(slot.getAttribute('data-slot-index') || '0', 10);
-            if (entry.isIntersecting) {
-              slot.classList.remove('is-down');
-              slot.style.animationDelay = ((idx % 2) * 90) + 'ms';
-              slot.classList.add('is-up-spring');
-            } else if (entry.boundingClientRect.top > 0) {
-              slot.classList.remove('is-up-spring');
-              slot.classList.add('is-down');
-            }
-          });
-        }, { threshold: 0.16 });
-        slots.forEach((slot) => mobObserver.observe(slot));
-      }
-
-      window.addEventListener('scroll', scheduleRunwayUpdate, { passive: true });
-      window.addEventListener('resize', scheduleRunwayUpdate, { passive: true });
-      targetProgress = computeTargetProgress();
-      smoothedProgress = targetProgress;
-      applyProgressToSlots(smoothedProgress);
+      // Scroll runway choreography handled by /runway-scroll.js
 
       const modalEl = document.getElementById('sticker-detail-modal');
       const modalBackdrop = document.getElementById('sticker-modal-backdrop');
@@ -1038,7 +965,7 @@
           item.bullets.forEach((txt) => {
             const li = document.createElement('li');
             li.className = 'flex items-start gap-2.5';
-            li.innerHTML = '<i class="fa-solid fa-check text-xs text-[#4F46E5] mt-1 shrink-0"></i><span></span>';
+            li.innerHTML = '<i class="fa-solid fa-check text-xs text-[#2563EB] mt-1 shrink-0"></i><span></span>';
             li.querySelector('span').textContent = txt;
             modalBullets.appendChild(li);
           });
@@ -1178,12 +1105,10 @@
           const emailInput = newsletterForm.querySelector('input[name="email"]');
           const emailVal = emailInput ? emailInput.value.trim() : '';
           if (!emailVal) return;
-          if (typeof window.showSuccessToast === 'function') {
-            window.showSuccessToast({
-              title: 'Subscribed Successfully',
-              message: 'Thank you! We will send motion & creative dispatches to ' + emailVal + '.',
-              type: 'general'
-            });
+          const note = newsletterForm.parentElement && newsletterForm.parentElement.querySelector('[data-rs-nl-status]');
+          if (note) {
+            note.textContent = 'Subscribed with ' + emailVal + '.';
+            note.classList.remove('hidden');
           }
           newsletterForm.reset();
         });
@@ -1191,8 +1116,10 @@
     })();
   </script>
 
-  <script src="/luxury-reels.js?v=20261202-13" defer></script>
-  <script src="/hero-workbench.js?v=20261202-4" defer></script>
+  <script src="/pixabay-media.js?v=20261203-2" defer></script>
+  <script src="/luxury-reels.js?v=20261203-2" defer></script>
+  <script src="/runway-scroll.js?v=20261205-1" defer></script>
+  <script src="/hero-workbench.js?v=20261206-4" defer></script>
   <script src="/service-inquiry.js?v=20261202-1" defer></script>
   <script src="/toast.js" defer></script>
   <script src="/theme-lang.js" defer></script>

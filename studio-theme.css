@@ -12,10 +12,66 @@
   --rs-sapphire: #2563EB;
 }
 
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 body {
   font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
   color: var(--rs-ink);
   background-color: var(--rs-white);
+}
+
+.rs-scroll-thumb {
+  position: fixed;
+  top: 0;
+  right: 3px;
+  width: 4px;
+  min-height: 28px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.42);
+  box-shadow: 0 0 0 1px rgba(11, 21, 40, 0.14);
+  z-index: 9999;
+  opacity: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform, opacity;
+  transition: opacity 0.35s ease, width 0.18s ease, background-color 0.18s ease;
+}
+
+.rs-scroll-thumb.is-idle {
+  opacity: 0.18;
+}
+
+.rs-scroll-thumb.is-active,
+.rs-scroll-thumb:hover {
+  opacity: 0.62;
+  width: 6px;
+  background: rgba(148, 163, 184, 0.72);
+}
+
+.rs-scroll-thumb.is-dragging {
+  opacity: 0.84;
+  width: 6px;
+  background: rgba(212, 175, 55, 0.86);
+  cursor: grabbing;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .rs-scroll-thumb {
+    display: none;
+  }
 }
 
 h1, h2, h3, h4, .font-display {

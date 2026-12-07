@@ -430,9 +430,6 @@ const htmlContent = `<!DOCTYPE html>
       </div>
     </div>
   </footer>
-
-  <!-- RanSovie IT Agency & Technology AI Assistant (RanSovie AI) -->
-  <script src="/chatbot.js" defer></script>
 </body>
 </html>
 `;

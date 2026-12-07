@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="/studio-theme.css?v=20261201-5" />
+  <link rel="stylesheet" href="/studio-theme.css?v=20261207-1" />
   <style id="ransovie-core-styles">
     :root { --rs-white:#FFFFFF; --rs-gray:#F6F6F6; --rs-ink:#0B1222; --rs-ink-muted:#475569; --rs-navy:#0B1528; --rs-navy-card:#111C32; --rs-navy-border:#1E2E4A; --rs-gold:#D4AF37; --rs-gold-bright:#EAB308; --rs-sapphire:#2563EB; }
     body { font-family:'DM Sans',system-ui,-apple-system,sans-serif; color:var(--rs-ink); background-color:var(--rs-white); }
@@ -1461,43 +1461,6 @@
         </div>
       </div>
 
-      <!-- Clean 4-Step Delivery Workflow Strip -->
-      <div class="mt-20 bg-[#0B1528] border border-[#1E2E4A] rounded-2xl p-7 sm:p-9 text-white">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-7 border-b border-[#1E2E4A]">
-          <div>
-            <span class="text-xs uppercase tracking-[0.18em] text-brandGold font-bold">How We Deliver</span>
-            <h3 class="font-display font-bold text-2xl text-white mt-1">From Discovery to Global Launch</h3>
-          </div>
-          <a href="/services" class="text-xs font-bold text-brandGold hover:text-white transition-colors inline-flex items-center gap-2">
-            <span>View Full Service Hub</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="border border-[#1E2E4A] bg-[#111C32] rounded-xl p-5">
-            <div class="text-xs font-bold text-brandGold mb-2">Step 01 · Discovery</div>
-            <h4 class="font-display font-bold text-base text-white mb-1.5">Strategy &amp; Scoping</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">We audit your goals, finalize technical requirements, and lock your milestone schedule.</p>
-          </div>
-          <div class="border border-[#1E2E4A] bg-[#111C32] rounded-xl p-5">
-            <div class="text-xs font-bold text-brandGold mb-2">Step 02 · Architecture</div>
-            <h4 class="font-display font-bold text-base text-white mb-1.5">UX &amp; Brand System</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">Interactive Figma wireframes and visual identity approved cleanly before coding starts.</p>
-          </div>
-          <div class="border border-[#1E2E4A] bg-[#111C32] rounded-xl p-5">
-            <div class="text-xs font-bold text-brandGold mb-2">Step 03 · Build</div>
-            <h4 class="font-display font-bold text-base text-white mb-1.5">Engineering &amp; AI</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">Clean full-stack code, API integrations, and automated AI workflows tested on staging.</p>
-          </div>
-          <div class="border border-[#1E2E4A] bg-[#111C32] rounded-xl p-5">
-            <div class="text-xs font-bold text-brandGold mb-2">Step 04 · Launch</div>
-            <h4 class="font-display font-bold text-base text-white mb-1.5">QA &amp; Warranty</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">Cross-device speed audit, production rollout, source handover, and ongoing warranty.</p>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -1916,14 +1879,14 @@
               Still have questions about your specific project?
             </h3>
             <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Ask our RanSovie AI specialist immediately or request a tailored architecture &amp; cost breakdown from our engineering directors.
+              Connect directly with our engineering directors or request a tailored architecture &amp; cost breakdown for your project.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
-            <button type="button" id="faq-ask-ai-btn" class="rs-btn-gradient inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm cursor-pointer">
-              <i class="fa-solid fa-robot"></i>
-              <span>Ask RanSovie AI</span>
-            </button>
+            <a href="https://wa.me/8801348107191?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="rs-btn-gradient inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>WhatsApp Consultation</span>
+            </a>
             <a href="/contact.html?type=quote" class="rs-btn-gradient inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm">
               <span>Request a Quote</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
@@ -3518,18 +3481,6 @@
         });
       });
 
-      const askAiBtn = document.getElementById('faq-ask-ai-btn');
-      if (askAiBtn) {
-        askAiBtn.addEventListener('click', () => {
-          const botTrigger = document.getElementById('robotWrapper');
-          if (botTrigger) {
-            botTrigger.click();
-          } else {
-            window.location.href = '/contact.html?type=quote';
-          }
-        });
-      }
-
       // 5. Newsletter Interactive Feedback
       const newsletterForm = document.getElementById('footer-newsletter-form');
       if (newsletterForm) {
@@ -3553,8 +3504,7 @@
   <script src="/hero-workbench.js?v=20261206-6" defer></script>
   <script src="/pixabay-media.js?v=20261203-5" defer></script>
   <script src="/toast.js" defer></script>
-  <script src="/theme-lang.js" defer></script>
+  <script src="/theme-lang.js?v=20261207-1" defer></script>
   <script src="/search.js" defer></script>
-  <script src="/chatbot.js" defer></script>
 </body>
 </html>

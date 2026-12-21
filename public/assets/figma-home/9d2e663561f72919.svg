@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="234.891" height="18.544" viewBox="0 0 234.891 18.544" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Slider">
+<rect id="Rectangle" x="2.21453e-05" y="6.18181" width="234.891" height="4.12089" rx="2.06044" fill="#3C3639"/>
+<rect id="Rectangle_2" x="2.21453e-05" y="6.18181" width="154.533" height="4.12089" rx="2.06044" fill="#896BFF"/>
+<g id="Ellipse" filter="url(#filter0_d_0_1735)">
+<circle cx="154.534" cy="8.24177" r="6.18133" fill="#1E1C1C" stroke-width="2.06044" stroke="#896BFF"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1735" x="145.262" y="-2.04284e-08" width="18.544" height="18.544" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.03022"/>
+<feGaussianBlur stdDeviation="1.03022"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.09 0 0 0 0 0.09 0 0 0 0 0.13 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1735"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1735" result="shape"/>
+</filter>
+</defs>
+</svg>

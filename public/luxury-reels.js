@@ -72,7 +72,7 @@
       '  position: absolute; left: 50%; top: 50%;',
       '  overflow: hidden; background: #FFFFFF;',
       '  border-width: 1.5px; border-style: solid;',
-      '  box-shadow: 0 10px 22px -10px rgba(11, 21, 40, 0.32);',
+      '  box-shadow: 0 10px 22px -10px rgba(10, 13, 18, 0.32);',
       '  transition: border-color 0.6s ease;',
       '  will-change: transform, opacity;',
       '}',
@@ -149,9 +149,9 @@
       /* Modal Scene Switcher Dock */
       '.rs-modal-dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 20; background: #FFFFFF; border-top: 1px solid #E2E8F0; padding: 12px 18px 14px 18px; }',
       '.rs-modal-tabs-row { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 6px; }',
-      '.rs-modal-tab-btn { flex: 1 1 auto; min-width: 0; text-align: center; padding: 7px 8px; border-radius: 7px; border: 1px solid #E2E8F0; background: #F8FAFC; color: #334155; font-size: 11px; font-weight: 700; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; cursor: pointer; white-space: nowrap; }',
-      '.rs-modal-tab-btn:hover { background: #F1F5F9; border-color: #94A3B8; color: #0B1222; }',
-      '.rs-modal-tab-btn.is-active { color: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(11,21,40,0.45); }',
+      '.rs-modal-tab-btn { flex: 1 1 auto; min-width: 0; text-align: center; padding: 7px 8px; border-radius: 7px; border: 1px solid #E2E8F0; background: #F4FBF8; color: #5C5E65; font-size: 11px; font-weight: 700; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1); cursor: pointer; white-space: nowrap; }',
+      '.rs-modal-tab-btn:hover { background: #E6F4EA; border-color: #00A878; color: #0A0D12; }',
+      '.rs-modal-tab-btn.is-active { color: #FFFFFF; box-shadow: 0 6px 14px -8px rgba(0, 108, 76, 0.45); }',
 
       '@media (prefers-reduced-motion: reduce) {',
       '  .rs-calm-photo, .rs-svg-trace, .rs-live-dot, .rs-spin-slow, .rs-spin-rev, .rs-bar-eq, .rs-kf-slide, .rs-sw-breath, .rs-code-pulse, .rs-conveyor-node, .rs-radar-ping { animation: none !important; stroke-dashoffset: 0 !important; }',
@@ -159,10 +159,10 @@
       '}',
 
       /* Web Engineering: 6 Distinct Full-Bleed Real-Media Architectures (Zero Toy Boxes) */
-      '.rs-web-stage { position:relative; width:100%; height:100%; overflow:hidden; background:#0F172A; }',
+      '.rs-web-stage { position:relative; width:100%; height:100%; overflow:hidden; background:#0A0D12; }',
       '.rs-web-frame { position:absolute; inset:0; overflow:hidden; will-change:transform,opacity,clip-path; }',
       '.rs-web-frame img, .rs-web-frame video { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }',
-      '.rs-web-scrim { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(11,18,34,0.06) 0%,rgba(11,18,34,0.02) 60%,rgba(11,18,34,0.28) 100%); z-index:8; }',
+      '.rs-web-scrim { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(10,13,18,0.06) 0%,rgba(10,13,18,0.02) 60%,rgba(10,13,18,0.28) 100%); z-index:8; }',
 
       /* Card 0 (System Architecture): Horizontal Curtain Wipe + Orthogonal Crosshair */
       '@keyframes rsArchPan { 0% { transform:scale(1.06) translate3d(-2%,0,0); } 100% { transform:scale(1.06) translate3d(2%,0,0); } }',
@@ -172,8 +172,8 @@
       '.rs-web-mode-0 .rs-web-frame.is-top { clip-path:inset(0 0 0 0); opacity:1; z-index:4; }',
       '.rs-web-mode-0 .rs-web-frame.is-under img, .rs-web-mode-0 .rs-web-frame.is-top img { animation:rsArchPan 9s ease-in-out infinite alternate; }',
       '.rs-web-arch-axis { position:absolute; inset:0; pointer-events:none; z-index:9; }',
-      '.rs-web-arch-axis-v { position:absolute; top:14px; bottom:14px; left:50%; width:1px; background:rgba(37,99,235,0.42); animation:rsArchReticleX 6.5s ease-in-out infinite; }',
-      '.rs-web-arch-axis-h { position:absolute; left:14px; right:14px; top:50%; height:1px; background:rgba(37,99,235,0.26); }',
+      '.rs-web-arch-axis-v { position:absolute; top:14px; bottom:14px; left:50%; width:1px; background:rgba(0,168,120,0.48); animation:rsArchReticleX 6.5s ease-in-out infinite; }',
+      '.rs-web-arch-axis-h { position:absolute; left:14px; right:14px; top:50%; height:1px; background:rgba(0,168,120,0.28); }',
 
       /* Card 1 (UI System & Prototype): Dual-Diagonal Viewport Split + Optical Zoom */
       '@keyframes rsUiKenBurns { 0% { transform:scale(1); } 100% { transform:scale(1.08); } }',
@@ -192,10 +192,10 @@
       /* Card 3 (Backend & APIs): Opposing Vertical Dual-Strip Corridor Pan */
       '@keyframes rsStripDown { 0% { transform:translate3d(0,-3%,0) scale(1.08); } 100% { transform:translate3d(0,3%,0) scale(1.08); } }',
       '@keyframes rsStripUp { 0% { transform:translate3d(0,3%,0) scale(1.08); } 100% { transform:translate3d(0,-3%,0) scale(1.08); } }',
-      '.rs-web-mode-3 .rs-web-frame { display:grid; grid-template-columns:68fr 32fr; gap:2px; background:#38BDF8; transition:opacity 0.78s ease; opacity:0; z-index:2; }',
+      '.rs-web-mode-3 .rs-web-frame { display:grid; grid-template-columns:68fr 32fr; gap:2px; background:#00A878; transition:opacity 0.78s ease; opacity:0; z-index:2; }',
       '.rs-web-mode-3 .rs-web-frame.is-under { opacity:1; z-index:2; }',
       '.rs-web-mode-3 .rs-web-frame.is-top { opacity:1; z-index:4; }',
-      '.rs-web-mode-3 .rs-web-pane { position:relative; width:100%; height:100%; overflow:hidden; background:#0B1528; }',
+      '.rs-web-mode-3 .rs-web-pane { position:relative; width:100%; height:100%; overflow:hidden; background:#0A0D12; }',
       '.rs-web-mode-3 .rs-web-frame.is-top .rs-web-pane-a img { animation:rsStripDown 7s ease-in-out infinite alternate; }',
       '.rs-web-mode-3 .rs-web-frame.is-top .rs-web-pane-b img { animation:rsStripUp 7s ease-in-out infinite alternate; }',
 
@@ -204,7 +204,7 @@
       '.rs-web-mode-4 .rs-web-frame { transition:clip-path 1.05s cubic-bezier(0.25,0.8,0.25,1); clip-path:inset(0 100% 0 0); opacity:1; z-index:2; }',
       '.rs-web-mode-4 .rs-web-frame.is-under { clip-path:inset(0 0 0 0); z-index:2; }',
       '.rs-web-mode-4 .rs-web-frame.is-top { clip-path:inset(0 0 0 0); z-index:4; }',
-      '.rs-web-scan-beam { position:absolute; top:0; bottom:0; left:-4%; width:3px; background:linear-gradient(180deg,transparent,#38BDF8,#2563EB,transparent); box-shadow:0 0 18px 4px rgba(56,189,248,0.55); pointer-events:none; z-index:10; transition:transform 1.05s cubic-bezier(0.25,0.8,0.25,1), opacity 0.25s ease; opacity:0; }',
+      '.rs-web-scan-beam { position:absolute; top:0; bottom:0; left:-4%; width:3px; background:linear-gradient(180deg,transparent,#00A878,#006C4C,transparent); box-shadow:0 0 18px 4px rgba(0,168,120,0.55); pointer-events:none; z-index:10; transition:transform 1.05s cubic-bezier(0.25,0.8,0.25,1), opacity 0.25s ease; opacity:0; }',
 
       /* Card 5 (Cloud CI/CD & Care): Radial Iris Bloom + Lateral Dolly Pan */
       '@keyframes rsCloudDolly { 0% { transform:scale(1.07) translate3d(2%,0,0); } 100% { transform:scale(1.07) translate3d(-2%,0,0); } }',
@@ -215,17 +215,17 @@
       '.rs-web-corners { position:absolute; inset:10px; pointer-events:none; z-index:9; }',
 
       /* Web Detail Modal Full-Frame Gallery */
-      '.rs-web-modal-stage { position:relative; width:100%; height:100%; overflow:hidden; background:#0B1528; }',
-      '.rs-web-modal-view { position:absolute; inset:0 0 92px 0; overflow:hidden; background:#0B1528; }',
+      '.rs-web-modal-stage { position:relative; width:100%; height:100%; overflow:hidden; background:#0A0D12; }',
+      '.rs-web-modal-view { position:absolute; inset:0 0 92px 0; overflow:hidden; background:#0A0D12; }',
       '.rs-web-modal-slide { position:absolute; inset:0; opacity:0; transition:opacity 0.45s ease; pointer-events:none; }',
       '.rs-web-modal-slide.is-active { opacity:1; pointer-events:auto; z-index:4; }',
       '.rs-web-modal-slide img, .rs-web-modal-slide video { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }',
 
-      /* Brand Design: 5 Distinct Full-Bleed Studio Architectures (Zero Boxes, Zero Purple) */
-      '.rs-brand-stage { position:relative; width:100%; height:100%; overflow:hidden; background:#141210; }',
+      /* Brand Design: 5 Distinct Full-Bleed Studio Architectures (Precision Emerald & Obsidian) */
+      '.rs-brand-stage { position:relative; width:100%; height:100%; overflow:hidden; background:#0A0D12; }',
       '.rs-brand-frame { position:absolute; inset:0; overflow:hidden; will-change:transform,opacity,clip-path; }',
       '.rs-brand-frame img, .rs-brand-frame video { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }',
-      '.rs-brand-scrim { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(17,15,12,0.06) 0%,rgba(17,15,12,0.02) 60%,rgba(17,15,12,0.28) 100%); z-index:8; }',
+      '.rs-brand-scrim { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(10,13,18,0.06) 0%,rgba(10,13,18,0.02) 60%,rgba(10,13,18,0.28) 100%); z-index:8; }',
 
       /* Card 0 (Strategy & Brief): Horizontal Curtain Wipe + Drafting Crosshair Axis */
       '@keyframes rsBrandPan { 0% { transform:scale(1.06) translate3d(-2%,0,0); } 100% { transform:scale(1.06) translate3d(2%,0,0); } }',
@@ -235,8 +235,8 @@
       '.rs-brand-mode-0 .rs-brand-frame.is-top { clip-path:inset(0 0 0 0); opacity:1; z-index:4; }',
       '.rs-brand-mode-0 .rs-brand-frame.is-under img, .rs-brand-mode-0 .rs-brand-frame.is-top img { animation:rsBrandPan 9s ease-in-out infinite alternate; }',
       '.rs-brand-axis { position:absolute; inset:0; pointer-events:none; z-index:9; }',
-      '.rs-brand-axis-v { position:absolute; top:14px; bottom:14px; left:50%; width:1px; background:rgba(217,119,6,0.48); animation:rsBrandReticle 6.5s ease-in-out infinite; }',
-      '.rs-brand-axis-h { position:absolute; left:14px; right:14px; top:50%; height:1px; background:rgba(217,119,6,0.28); }',
+      '.rs-brand-axis-v { position:absolute; top:14px; bottom:14px; left:50%; width:1px; background:rgba(0,168,120,0.52); animation:rsBrandReticle 6.5s ease-in-out infinite; }',
+      '.rs-brand-axis-h { position:absolute; left:14px; right:14px; top:50%; height:1px; background:rgba(0,168,120,0.28); }',
 
       /* Card 1 (Sketch & Vector): Real Live Studio Sketching Video + Vertical Rise Reveal */
       '.rs-brand-mode-1 .rs-brand-frame { transition:transform 0.85s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease; transform:translate3d(0,100%,0); opacity:0; z-index:2; }',
@@ -254,10 +254,10 @@
       '.rs-brand-mode-2 .rs-brand-frame.is-top img { animation:rsBrandZoom 8.5s ease-in-out infinite alternate; }',
 
       /* Card 3 (Print & Packaging): Opposing Vertical Dual-Strip Press Pan */
-      '.rs-brand-mode-3 .rs-brand-frame { display:grid; grid-template-columns:66fr 34fr; gap:2px; background:#D4AF37; transition:opacity 0.78s ease; opacity:0; z-index:2; }',
+      '.rs-brand-mode-3 .rs-brand-frame { display:grid; grid-template-columns:66fr 34fr; gap:2px; background:#00A878; transition:opacity 0.78s ease; opacity:0; z-index:2; }',
       '.rs-brand-mode-3 .rs-brand-frame.is-under { opacity:1; z-index:2; }',
       '.rs-brand-mode-3 .rs-brand-frame.is-top { opacity:1; z-index:4; }',
-      '.rs-brand-mode-3 .rs-brand-pane { position:relative; width:100%; height:100%; overflow:hidden; background:#141210; }',
+      '.rs-brand-mode-3 .rs-brand-pane { position:relative; width:100%; height:100%; overflow:hidden; background:#0A0D12; }',
       '.rs-brand-mode-3 .rs-brand-frame.is-top .rs-brand-pane-a img { animation:rsStripDown 7s ease-in-out infinite alternate; }',
       '.rs-brand-mode-3 .rs-brand-frame.is-top .rs-brand-pane-b img { animation:rsStripUp 7s ease-in-out infinite alternate; }',
 
@@ -297,10 +297,10 @@
       '.rs-mkt-mode-2 .rs-mkt-frame.is-top { transform:translate3d(0,0,0); opacity:1; z-index:4; }',
 
       /* Card 3 (Server-Side CAPI Tracking): Opposing Vertical Dual-Strip Pan */
-      '.rs-mkt-mode-3 .rs-mkt-frame { display:grid; grid-template-columns:66fr 34fr; gap:2px; background:#0284C7; transition:opacity 0.78s ease; opacity:0; z-index:2; }',
+      '.rs-mkt-mode-3 .rs-mkt-frame { display:grid; grid-template-columns:66fr 34fr; gap:2px; background:#00A878; transition:opacity 0.78s ease; opacity:0; z-index:2; }',
       '.rs-mkt-mode-3 .rs-mkt-frame.is-under { opacity:1; z-index:2; }',
       '.rs-mkt-mode-3 .rs-mkt-frame.is-top { opacity:1; z-index:4; }',
-      '.rs-mkt-mode-3 .rs-mkt-pane { position:relative; width:100%; height:100%; overflow:hidden; background:#091916; }',
+      '.rs-mkt-mode-3 .rs-mkt-pane { position:relative; width:100%; height:100%; overflow:hidden; background:#0A0D12; }',
       '.rs-mkt-mode-3 .rs-mkt-frame.is-top .rs-mkt-pane-a img { animation:rsStripDown 7s ease-in-out infinite alternate; }',
       '.rs-mkt-mode-3 .rs-mkt-frame.is-top .rs-mkt-pane-b img { animation:rsStripUp 7s ease-in-out infinite alternate; }',
 
@@ -311,11 +311,11 @@
       '.rs-mkt-mode-4 .rs-mkt-frame.is-top img { animation:rsCloudDolly 9s ease-in-out infinite alternate; }',
       '.rs-mkt-corners { position:absolute; inset:10px; pointer-events:none; z-index:9; }',
 
-      /* AI Automation: 5 Distinct Full-Bleed Real-Media Stages (Zero Boxes, Zero Purple) */
-      '.rs-ai-stage { position:relative; width:100%; height:100%; overflow:hidden; background:#071722; }',
+      /* AI Automation: 5 Distinct Full-Bleed Real-Media Stages */
+      '.rs-ai-stage { position:relative; width:100%; height:100%; overflow:hidden; background:#0A0D12; }',
       '.rs-ai-frame { position:absolute; inset:0; overflow:hidden; will-change:transform,opacity,clip-path; }',
       '.rs-ai-frame img, .rs-ai-frame video { width:100%; height:100%; object-fit:cover; object-position:center; display:block; }',
-      '.rs-ai-scrim { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(7,23,34,0.06) 0%,rgba(7,23,34,0.02) 60%,rgba(7,23,34,0.34) 100%); z-index:8; }',
+      '.rs-ai-scrim { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(10,13,18,0.06) 0%,rgba(10,13,18,0.02) 60%,rgba(10,13,18,0.34) 100%); z-index:8; }',
 
       /* Card 0 (Process Audit & Map): Horizontal Curtain Wipe + Audit Axis Reticle */
       '.rs-ai-mode-0 .rs-ai-frame { transition:clip-path 0.95s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease; clip-path:inset(0 100% 0 0); opacity:0; z-index:2; }',
@@ -323,8 +323,8 @@
       '.rs-ai-mode-0 .rs-ai-frame.is-top { clip-path:inset(0 0 0 0); opacity:1; z-index:4; }',
       '.rs-ai-mode-0 .rs-ai-frame.is-under img, .rs-ai-mode-0 .rs-ai-frame.is-top img { animation:rsBrandPan 9s ease-in-out infinite alternate; }',
       '.rs-ai-axis { position:absolute; inset:0; pointer-events:none; z-index:9; }',
-      '.rs-ai-axis-v { position:absolute; top:14px; bottom:14px; left:50%; width:1px; background:rgba(14,165,233,0.58); animation:rsBrandReticle 6.5s ease-in-out infinite; }',
-      '.rs-ai-axis-h { position:absolute; left:14px; right:14px; top:50%; height:1px; background:rgba(14,165,233,0.30); }',
+      '.rs-ai-axis-v { position:absolute; top:14px; bottom:14px; left:50%; width:1px; background:rgba(0,168,120,0.58); animation:rsBrandReticle 6.5s ease-in-out infinite; }',
+      '.rs-ai-axis-h { position:absolute; left:14px; right:14px; top:50%; height:1px; background:rgba(0,168,120,0.30); }',
 
       /* Card 1 (n8n Workflow Design): Live AI Video Stream + Vertical Rise Reveal */
       '.rs-ai-mode-1 .rs-ai-frame { transition:transform 0.85s cubic-bezier(0.22,1,0.36,1), opacity 0.45s ease; transform:translate3d(0,100%,0); opacity:0; z-index:2; }',
@@ -341,10 +341,10 @@
       '.rs-ai-mode-2 .rs-ai-frame.is-top img { animation:rsBrandZoom 8.5s ease-in-out infinite alternate; }',
 
       /* Card 3 (CRM & WhatsApp Sync): Opposing Vertical Dual-Strip Pan */
-      '.rs-ai-mode-3 .rs-ai-frame { display:grid; grid-template-columns:66fr 34fr; gap:2px; background:#0284C7; transition:opacity 0.78s ease; opacity:0; z-index:2; }',
+      '.rs-ai-mode-3 .rs-ai-frame { display:grid; grid-template-columns:66fr 34fr; gap:2px; background:#00A878; transition:opacity 0.78s ease; opacity:0; z-index:2; }',
       '.rs-ai-mode-3 .rs-ai-frame.is-under { opacity:1; z-index:2; }',
       '.rs-ai-mode-3 .rs-ai-frame.is-top { opacity:1; z-index:4; }',
-      '.rs-ai-mode-3 .rs-ai-pane { position:relative; width:100%; height:100%; overflow:hidden; background:#071722; }',
+      '.rs-ai-mode-3 .rs-ai-pane { position:relative; width:100%; height:100%; overflow:hidden; background:#0A0D12; }',
       '.rs-ai-mode-3 .rs-ai-frame.is-top .rs-ai-pane-a img { animation:rsStripDown 7s ease-in-out infinite alternate; }',
       '.rs-ai-mode-3 .rs-ai-frame.is-top .rs-ai-pane-b img { animation:rsStripUp 7s ease-in-out infinite alternate; }',
 
@@ -363,92 +363,92 @@
   }
 
   /* ------------------------------------------------------------------
-   * 2. 12 Clean High-Craft Studio Color Palettes
+   * 2. Precision Emerald Studio Color Palettes (Obsidian, Porcelain, Mint, Emerald)
    * ------------------------------------------------------------------ */
   var PALETTES = {
     cobaltSlate: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #EEF4FF 0%, #DCE7FE 70%, #C6D8FA 100%)',
-      surface: '#0F1C36', surfaceAlt: '#192D54',
-      primary: '#2563EB', secondary: '#60A5FA', soft: '#DBEAFE',
-      frameBorder: '#2563EB', frameGlow: 'rgba(37, 99, 235, 0.34)',
-      thumbBorder: '#3B82F6', stepInk: '#1D4ED8'
+      stageBg: 'radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F4FBF8 70%, #E6F4EA 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#00A878', secondary: '#E6F4EA', soft: '#F4FBF8',
+      frameBorder: '#00A878', frameGlow: 'rgba(0, 168, 120, 0.28)',
+      thumbBorder: '#008860', stepInk: '#006C4C'
     },
     emeraldMist: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #ECFDF5 0%, #D1FAE5 70%, #A7F3D0 100%)',
-      surface: '#0A2920', surfaceAlt: '#124234',
-      primary: '#059669', secondary: '#34D399', soft: '#D1FAE5',
-      frameBorder: '#059669', frameGlow: 'rgba(5, 150, 105, 0.32)',
-      thumbBorder: '#10B981', stepInk: '#047857'
+      stageBg: 'radial-gradient(circle at 50% 42%, #F4FBF8 0%, #E6F4EA 70%, #D1FAE5 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#00A878', secondary: '#34D399', soft: '#E6F4EA',
+      frameBorder: '#00A878', frameGlow: 'rgba(0, 168, 120, 0.32)',
+      thumbBorder: '#008860', stepInk: '#006C4C'
     },
     champagneIvory: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #FFFDF7 0%, #F5ECDA 70%, #E8D9BC 100%)',
-      surface: '#1F1810', surfaceAlt: '#332719',
-      primary: '#B45309', secondary: '#D4AF37', soft: '#FEF3C7',
-      frameBorder: '#B45309', frameGlow: 'rgba(180, 83, 9, 0.30)',
-      thumbBorder: '#D4AF37', stepInk: '#92400E'
+      stageBg: 'radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F4FBF8 70%, #E2E8F0 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#006C4C', secondary: '#00A878', soft: '#E6F4EA',
+      frameBorder: '#008860', frameGlow: 'rgba(0, 136, 96, 0.28)',
+      thumbBorder: '#00A878', stepInk: '#006C4C'
     },
     midnightSapphire: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #172B52 0%, #0E1B36 70%, #091226 100%)',
-      surface: '#0B162C', surfaceAlt: '#162A52',
-      primary: '#3B82F6', secondary: '#38BDF8', soft: '#E0F2FE',
-      frameBorder: '#38BDF8', frameGlow: 'rgba(56, 189, 248, 0.38)',
-      thumbBorder: '#60A5FA', stepInk: '#1D4ED8'
+      stageBg: 'radial-gradient(circle at 50% 42%, #191C21 0%, #12161E 70%, #0A0D12 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#00A878', secondary: '#E6F4EA', soft: '#F4FBF8',
+      frameBorder: '#00A878', frameGlow: 'rgba(0, 168, 120, 0.38)',
+      thumbBorder: '#008860', stepInk: '#006C4C'
     },
     arcticCyan: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #ECFEFF 0%, #CFFAFE 70%, #A5F3FC 100%)',
-      surface: '#0B2B36', surfaceAlt: '#134252',
-      primary: '#0891B2', secondary: '#22D3EE', soft: '#CFFAFE',
-      frameBorder: '#0E7490', frameGlow: 'rgba(8, 145, 178, 0.32)',
-      thumbBorder: '#06B6D4', stepInk: '#0E7490'
+      stageBg: 'radial-gradient(circle at 50% 42%, #F4FBF8 0%, #E6F4EA 70%, #CCFBF1 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#008860', secondary: '#00A878', soft: '#E6F4EA',
+      frameBorder: '#008860', frameGlow: 'rgba(0, 136, 96, 0.30)',
+      thumbBorder: '#00A878', stepInk: '#006C4C'
     },
     lavenderQuartz: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #F6F3FF 0%, #E9E2FE 70%, #D5C8FC 100%)',
-      surface: '#1E1538', surfaceAlt: '#312359',
-      primary: '#7C3AED', secondary: '#A78BFA', soft: '#EDE9FE',
-      frameBorder: '#6D28D9', frameGlow: 'rgba(109, 40, 217, 0.30)',
-      thumbBorder: '#8B5CF6', stepInk: '#6D28D9'
+      stageBg: 'radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F4FBF8 70%, #E2E8F0 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#00A878', secondary: '#E6F4EA', soft: '#F4FBF8',
+      frameBorder: '#00A878', frameGlow: 'rgba(0, 168, 120, 0.28)',
+      thumbBorder: '#008860', stepInk: '#006C4C'
     },
     roseAlabaster: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #FFF1F3 0%, #FFE0E5 70%, #FEC5CF 100%)',
-      surface: '#2B1118', surfaceAlt: '#471B27',
-      primary: '#E11D48', secondary: '#FB7185', soft: '#FFE4E6',
-      frameBorder: '#BE123C', frameGlow: 'rgba(190, 18, 60, 0.30)',
-      thumbBorder: '#F43F5E', stepInk: '#BE123C'
+      stageBg: 'radial-gradient(circle at 50% 42%, #F4FBF8 0%, #E6F4EA 70%, #D1FAE5 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#00A878', secondary: '#E6F4EA', soft: '#F4FBF8',
+      frameBorder: '#008860', frameGlow: 'rgba(0, 136, 96, 0.28)',
+      thumbBorder: '#00A878', stepInk: '#006C4C'
     },
     indigoAurora: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #21225A 0%, #15163D 70%, #0E0E29 100%)',
-      surface: '#141538', surfaceAlt: '#242663',
-      primary: '#6366F1', secondary: '#A5B4FC', soft: '#E0E7FF',
-      frameBorder: '#818CF8', frameGlow: 'rgba(99, 102, 241, 0.40)',
-      thumbBorder: '#818CF8', stepInk: '#4338CA'
+      stageBg: 'radial-gradient(circle at 50% 42%, #191C21 0%, #12161E 70%, #0A0D12 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#00A878', secondary: '#34D399', soft: '#E6F4EA',
+      frameBorder: '#00A878', frameGlow: 'rgba(0, 168, 120, 0.38)',
+      thumbBorder: '#00A878', stepInk: '#006C4C'
     },
     terracottaClay: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #FFF5EE 0%, #FDE3D1 70%, #F8CBB0 100%)',
-      surface: '#291711', surfaceAlt: '#42251B',
-      primary: '#C2410C', secondary: '#FB923C', soft: '#FFEDD5',
-      frameBorder: '#C2410C', frameGlow: 'rgba(194, 65, 12, 0.30)',
-      thumbBorder: '#EA580C', stepInk: '#C2410C'
+      stageBg: 'radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F4FBF8 70%, #E6F4EA 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#008860', secondary: '#00A878', soft: '#E6F4EA',
+      frameBorder: '#008860', frameGlow: 'rgba(0, 136, 96, 0.30)',
+      thumbBorder: '#00A878', stepInk: '#006C4C'
     },
     obsidianGold: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #1E2433 0%, #121722 70%, #0B0F17 100%)',
-      surface: '#111622', surfaceAlt: '#1F283D',
-      primary: '#D97706', secondary: '#FBBF24', soft: '#FEF3C7',
-      frameBorder: '#F59E0B', frameGlow: 'rgba(245, 158, 11, 0.38)',
-      thumbBorder: '#FBBF24', stepInk: '#B45309'
+      stageBg: 'radial-gradient(circle at 50% 42%, #191C21 0%, #12161E 70%, #0A0D12 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#00A878', secondary: '#34D399', soft: '#E6F4EA',
+      frameBorder: '#00A878', frameGlow: 'rgba(0, 168, 120, 0.38)',
+      thumbBorder: '#00A878', stepInk: '#006C4C'
     },
     tealDeep: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #11343D 0%, #0B2128 70%, #07151A 100%)',
-      surface: '#0B2229', surfaceAlt: '#143B47',
-      primary: '#0D9488', secondary: '#2DD4BF', soft: '#CCFBF1',
-      frameBorder: '#2DD4BF', frameGlow: 'rgba(45, 212, 191, 0.38)',
-      thumbBorder: '#14B8A6', stepInk: '#0F766E'
+      stageBg: 'radial-gradient(circle at 50% 42%, #191C21 0%, #0E1715 70%, #0A0D12 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#00A878', secondary: '#34D399', soft: '#E6F4EA',
+      frameBorder: '#00A878', frameGlow: 'rgba(0, 168, 120, 0.38)',
+      thumbBorder: '#008860', stepInk: '#006C4C'
     },
     porcelainGraphite: {
-      stageBg: 'radial-gradient(circle at 50% 42%, #F8FAFC 0%, #E2E8F0 70%, #CBD5E1 100%)',
-      surface: '#0F172A', surfaceAlt: '#1E293B',
-      primary: '#0284C7', secondary: '#38BDF8', soft: '#E0F2FE',
-      frameBorder: '#0284C7', frameGlow: 'rgba(2, 132, 199, 0.28)',
-      thumbBorder: '#0EA5E9', stepInk: '#0369A1'
+      stageBg: 'radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F4FBF8 70%, #E2E8F0 100%)',
+      surface: '#0A0D12', surfaceAlt: '#191C21',
+      primary: '#006C4C', secondary: '#00A878', soft: '#E6F4EA',
+      frameBorder: '#006C4C', frameGlow: 'rgba(0, 108, 76, 0.28)',
+      thumbBorder: '#00A878', stepInk: '#006C4C'
     }
   };
 
@@ -731,7 +731,7 @@
     brand: [
       [
         { en: 'Moodboard',     pal: 'champagneIvory',  kind: 'editorialMagazineSpread', cfg: { leftImg: PHOTOS.moodboard, rightImg: PHOTOS.specimen } },
-        { en: 'Palette Plan',  pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.moodboard, colors: ['#0B1528', '#D4AF37', '#059669', '#FEF3C7'] } },
+        { en: 'Palette Plan',  pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.moodboard, colors: ['#0A0D12', '#00A878', '#006C4C', '#E6F4EA'] } },
         { en: 'Positioning',   pal: 'cobaltSlate',     kind: 'diagonalSplitDiptych',    cfg: { leftImg: PHOTOS.moodboard, rightImg: PHOTOS.crest } },
         { en: 'Brand Audit',   pal: 'roseAlabaster',   kind: 'swissBentoMosaic',        cfg: { img: PHOTOS.sketch, insetImg: PHOTOS.moodboard } },
         { en: 'Brief Trio',    pal: 'obsidianGold',    kind: 'layeredPassportFolio',    cfg: { leftImg: PHOTOS.moodboard, rightImg: PHOTOS.specimen, centerImg: PHOTOS.crest } }
@@ -744,7 +744,7 @@
         { en: 'Vector Draft',  pal: 'emeraldMist',     kind: 'diagonalSplitDiptych',    cfg: { leftImg: PHOTOS.sketch, rightImg: PHOTOS.crest } }
       ],
       [
-        { en: '60-30-10 Ink',  pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.specimen, colors: ['#FFFFFF', '#0B1528', '#D4AF37', '#10B981'] } },
+        { en: '60-30-10 Ink',  pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.specimen, colors: ['#FFFFFF', '#0A0D12', '#00A878', '#E6F4EA'] } },
         { en: 'Type Spread',   pal: 'champagneIvory',  kind: 'editorialMagazineSpread', cfg: { leftImg: PHOTOS.specimen, rightImg: PHOTOS.guidelines } },
         { en: 'Contrast Curve',pal: 'roseAlabaster',   kind: 'kineticWaveDock',         cfg: { leftImg: PHOTOS.specimen, rightImg: PHOTOS.moodboard } },
         { en: 'Font Grid',     pal: 'arcticCyan',      kind: 'swissBentoMosaic',        cfg: { img: PHOTOS.specimen, insetImg: PHOTOS.foil } },
@@ -753,7 +753,7 @@
       [
         { en: 'Die-Line Box',  pal: 'terracottaClay',  kind: 'packagingDielineBox',     cfg: { img: PHOTOS.unboxing, insetImg: PHOTOS.foil } },
         { en: 'Unboxing Fan',  pal: 'obsidianGold',    kind: 'layeredPassportFolio',    cfg: { leftImg: PHOTOS.foil, rightImg: PHOTOS.packaging, centerImg: PHOTOS.unboxing } },
-        { en: 'Foil Ink Plan', pal: 'cobaltSlate',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.foil, colors: ['#0B1528', '#C89D28', '#0284C7', '#FAF8F2'] } },
+        { en: 'Foil Ink Plan', pal: 'cobaltSlate',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.foil, colors: ['#0A0D12', '#00A878', '#006C4C', '#F4FBF8'] } },
         { en: 'Print Slice',   pal: 'emeraldMist',     kind: 'diagonalSplitDiptych',    cfg: { leftImg: PHOTOS.foil, rightImg: PHOTOS.packaging } },
         { en: 'Press Proof',   pal: 'champagneIvory',  kind: 'draftingBoardSpec',       cfg: { img: PHOTOS.packaging } }
       ],
@@ -762,7 +762,7 @@
         { en: 'Manual Spread', pal: 'champagneIvory',  kind: 'editorialMagazineSpread', cfg: { leftImg: PHOTOS.guidelines, rightImg: PHOTOS.specimen } },
         { en: 'Clearspace',    pal: 'cobaltSlate',     kind: 'goldenCompassVector',     cfg: { img: PHOTOS.guidelines } },
         { en: 'Rollout Trio',  pal: 'roseAlabaster',   kind: 'layeredPassportFolio',    cfg: { leftImg: PHOTOS.foil, rightImg: PHOTOS.unboxing, centerImg: PHOTOS.guidelines } },
-        { en: 'Master Rules',  pal: 'obsidianGold',    kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.guidelines, colors: ['#0B1528', '#D4AF37', '#FFFFFF', '#E11D48'] } }
+        { en: 'Master Rules',  pal: 'obsidianGold',    kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.guidelines, colors: ['#0A0D12', '#00A878', '#FFFFFF', '#E6F4EA'] } }
       ]
     ],
 
@@ -814,7 +814,7 @@
     marketing: [
       [
         { en: 'Funnel Audit',  pal: 'emeraldMist',     kind: 'radialSignalRadar',       cfg: { img: PHOTOS.growth } },
-        { en: 'Profit Split',  pal: 'champagneIvory',  kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.growth, colors: ['#334155', '#047857', '#10B981', '#D4AF37'] } },
+        { en: 'Profit Split',  pal: 'champagneIvory',  kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.growth, colors: ['#0A0D12', '#006C4C', '#00A878', '#E6F4EA'] } },
         { en: 'Growth Slope',  pal: 'cobaltSlate',     kind: 'kineticWaveDock',         cfg: { leftImg: PHOTOS.growth, rightImg: PHOTOS.ads } },
         { en: 'Ad Bento',      pal: 'roseAlabaster',   kind: 'swissBentoMosaic',        cfg: { img: PHOTOS.ads, insetImg: PHOTOS.growth } },
         { en: 'Audit Reticle', pal: 'terracottaClay',  kind: 'draftingBoardSpec',       cfg: { img: PHOTOS.growth } }
@@ -827,7 +827,7 @@
         { en: 'Content Slice', pal: 'arcticCyan',      kind: 'diagonalSplitDiptych',    cfg: { leftImg: PHOTOS.webShowcase, rightImg: PHOTOS.growth } }
       ],
       [
-        { en: 'ROAS Stack',    pal: 'roseAlabaster',   kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.ads, colors: ['#334155', '#1D4ED8', '#047857', '#D4AF37'] } },
+        { en: 'ROAS Stack',    pal: 'roseAlabaster',   kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.ads, colors: ['#0A0D12', '#191C21', '#006C4C', '#00A878'] } },
         { en: 'Ad Formats',    pal: 'indigoAurora',    kind: 'layeredPassportFolio',    cfg: { leftImg: PHOTOS.ads, rightImg: PHOTOS.growth, centerImg: PHOTOS.fintechApp } },
         { en: 'Scale Radar',   pal: 'emeraldMist',     kind: 'radialSignalRadar',       cfg: { img: PHOTOS.ads } },
         { en: 'Paid Funnel',   pal: 'obsidianGold',    kind: 'kineticWaveDock',         cfg: { leftImg: PHOTOS.ads, rightImg: PHOTOS.growth } },
@@ -842,7 +842,7 @@
       ],
       [
         { en: 'Checkout CRO',  pal: 'champagneIvory',  kind: 'deviceViewportMockup',    cfg: { leftImg: PHOTOS.webShowcase, rightImg: PHOTOS.fintechApp } },
-        { en: 'AOV Lift',      pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.growth, colors: ['#334155', '#047857', '#10B981', '#D4AF37'] } },
+        { en: 'AOV Lift',      pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.growth, colors: ['#0A0D12', '#006C4C', '#00A878', '#E6F4EA'] } },
         { en: 'Page Slice',    pal: 'terracottaClay',  kind: 'diagonalSplitDiptych',    cfg: { leftImg: PHOTOS.fintechApp, rightImg: PHOTOS.growth } },
         { en: 'LTV Curve',     pal: 'obsidianGold',    kind: 'bezierCurveCraft',        cfg: { img: PHOTOS.ads } },
         { en: 'CRO Speed',     pal: 'roseAlabaster',   kind: 'lighthouseSecurityShield',cfg: { img: PHOTOS.fintechApp } }
@@ -858,7 +858,7 @@
         { en: 'Audit Deck',    pal: 'tealDeep',        kind: 'serverMeshStack',         cfg: { img: PHOTOS.aiStudio } }
       ],
       [
-        { en: 'Node Tiers',    pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.aiStudio, colors: ['#0E7490', '#0B1528', '#047857', '#1D4ED8'] } },
+        { en: 'Node Tiers',    pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.aiStudio, colors: ['#006C4C', '#0A0D12', '#00A878', '#191C21'] } },
         { en: 'n8n Canvas',    pal: 'arcticCyan',      kind: 'neuralNodeGraph',         cfg: { img: PHOTOS.aiStudio } },
         { en: 'Server Stack',  pal: 'obsidianGold',    kind: 'serverMeshStack',         cfg: { img: PHOTOS.blueprint } },
         { en: 'Task Radar',    pal: 'roseAlabaster',   kind: 'radialSignalRadar',       cfg: { img: PHOTOS.aiStudio } },
@@ -880,7 +880,7 @@
       ],
       [
         { en: 'Guardrails',    pal: 'terracottaClay',  kind: 'lighthouseSecurityShield',cfg: { img: PHOTOS.aiStudio } },
-        { en: 'SLA Swatches',  pal: 'cobaltSlate',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.tech, colors: ['#0B1528', '#0E7490', '#047857', '#D4AF37'] } },
+        { en: 'SLA Swatches',  pal: 'cobaltSlate',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.tech, colors: ['#0A0D12', '#008860', '#00A878', '#E6F4EA'] } },
         { en: 'Key Isolation', pal: 'emeraldMist',     kind: 'serverMeshStack',         cfg: { img: PHOTOS.aiStudio } },
         { en: 'Token Usage',   pal: 'arcticCyan',      kind: 'kineticWaveDock',         cfg: { leftImg: PHOTOS.blueprint, rightImg: PHOTOS.aiStudio } },
         { en: 'Bot Spec',      pal: 'roseAlabaster',   kind: 'draftingBoardSpec',       cfg: { img: PHOTOS.aiBot } }
@@ -890,7 +890,7 @@
     motion: [
       [
         { en: 'Storyboard',    pal: 'indigoAurora',    kind: 'cinemaColorWheel',        cfg: { img: PHOTOS.cinema } },
-        { en: 'Color Look',    pal: 'obsidianGold',    kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.motion3d, colors: ['#0B1528', '#3730A3', '#B45309', '#F8FAFC'] } },
+        { en: 'Color Look',    pal: 'obsidianGold',    kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.motion3d, colors: ['#0A0D12', '#191C21', '#00A878', '#F4FBF8'] } },
         { en: 'Script Split',  pal: 'roseAlabaster',   kind: 'diagonalSplitDiptych',    cfg: { leftImg: PHOTOS.cinema, rightImg: PHOTOS.motion3d } },
         { en: 'Styleframes',   pal: 'emeraldMist',     kind: 'swissBentoMosaic',        cfg: { img: PHOTOS.cinema, insetImg: PHOTOS.motion3d } },
         { en: 'Hook Curve',    pal: 'cobaltSlate',     kind: 'kineticWaveDock',         cfg: { leftImg: PHOTOS.cinema, rightImg: PHOTOS.motion3d } }
@@ -911,7 +911,7 @@
       ],
       [
         { en: 'Color Wheels',  pal: 'obsidianGold',    kind: 'cinemaColorWheel',        cfg: { img: PHOTOS.cinema } },
-        { en: 'Color LUT',     pal: 'lavenderQuartz',  kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.cinema, colors: ['#0B1528', '#3730A3', '#B45309', '#FAF8F2'] } },
+        { en: 'Color LUT',     pal: 'lavenderQuartz',  kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.cinema, colors: ['#0A0D12', '#191C21', '#00A878', '#F4FBF8'] } },
         { en: 'Audio Wave',    pal: 'emeraldMist',     kind: 'kineticWaveDock',         cfg: { leftImg: PHOTOS.cinema, rightImg: PHOTOS.motion3d } },
         { en: 'Post Trio',     pal: 'roseAlabaster',   kind: 'layeredPassportFolio',    cfg: { leftImg: PHOTOS.motion3d, rightImg: PHOTOS.uiux, centerImg: PHOTOS.cinema } },
         { en: 'Grade Spec',    pal: 'champagneIvory',  kind: 'draftingBoardSpec',       cfg: { img: PHOTOS.cinema } }
@@ -930,7 +930,7 @@
         { en: 'App Flow',      pal: 'roseAlabaster',   kind: 'deviceViewportMockup',    cfg: { leftImg: PHOTOS.uiux, rightImg: PHOTOS.fintechApp } },
         { en: 'UX Matrix',     pal: 'cobaltSlate',     kind: 'swissBentoMosaic',        cfg: { img: PHOTOS.fintechApp, insetImg: PHOTOS.uiux } },
         { en: 'Screen Fan',    pal: 'lavenderQuartz',  kind: 'layeredPassportFolio',    cfg: { leftImg: PHOTOS.uiux, rightImg: PHOTOS.webShowcase, centerImg: PHOTOS.fintechApp } },
-        { en: 'Color UI',      pal: 'champagneIvory',  kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.fintechApp, colors: ['#E11D48', '#0B1528', '#F8FAFC', '#D4AF37'] } },
+        { en: 'Color UI',      pal: 'champagneIvory',  kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.fintechApp, colors: ['#00A878', '#0A0D12', '#F4FBF8', '#006C4C'] } },
         { en: 'Gestures',      pal: 'emeraldMist',     kind: 'bezierCurveCraft',        cfg: { img: PHOTOS.fintechApp } }
       ],
       [
@@ -979,9 +979,9 @@
         { en: 'Grid Matrix',   pal: 'emeraldMist',     kind: 'swissBentoMosaic',        cfg: { img: PHOTOS.webShowcase, insetImg: PHOTOS.uiux } }
       ],
       [
-        { en: 'Design Tokens', pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.uiux, colors: ['#7C3AED', '#0B1528', '#38BDF8', '#F8FAFC'] } },
+        { en: 'Design Tokens', pal: 'emeraldMist',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.uiux, colors: ['#00A878', '#0A0D12', '#E6F4EA', '#F4FBF8'] } },
         { en: 'Type Hierarchy',pal: 'lavenderQuartz',  kind: 'editorialMagazineSpread', cfg: { leftImg: PHOTOS.uiux, rightImg: PHOTOS.fintechApp } },
-        { en: 'Color Swatches',pal: 'obsidianGold',    kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.webShowcase, colors: ['#0B1528', '#D4AF37', '#7C3AED', '#FFFFFF'] } },
+        { en: 'Color Swatches',pal: 'obsidianGold',    kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.webShowcase, colors: ['#0A0D12', '#00A878', '#006C4C', '#FFFFFF'] } },
         { en: 'UI Variables',  pal: 'cobaltSlate',     kind: 'codeBuildReel',           cfg: { img: PHOTOS.uiux } },
         { en: 'Component Spec',pal: 'roseAlabaster',   kind: 'draftingBoardSpec',       cfg: { img: PHOTOS.webShowcase } }
       ],
@@ -1011,7 +1011,7 @@
       ],
       [
         { en: 'Payment Rails', pal: 'emeraldMist',     kind: 'webhookBridgePair',       cfg: { leftImg: PHOTOS.fintechApp, rightImg: PHOTOS.blueprint } },
-        { en: 'Stripe & bKash',pal: 'cobaltSlate',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.fintechApp, colors: ['#2563EB', '#E2136E', '#059669', '#0B1528'] } },
+        { en: 'Stripe & bKash',pal: 'cobaltSlate',     kind: 'chromaticSwatchFan',      cfg: { img: PHOTOS.fintechApp, colors: ['#00A878', '#006C4C', '#191C21', '#0A0D12'] } },
         { en: 'Checkout Pipe', pal: 'tealDeep',        kind: 'cicdConveyorReel',        cfg: { img: PHOTOS.fintechApp } },
         { en: 'Ledger Sync',   pal: 'indigoAurora',    kind: 'dbErdFlow',               cfg: { img: PHOTOS.blueprint } },
         { en: 'Pay Telemetry', pal: 'champagneIvory',  kind: 'radialSignalRadar',       cfg: { img: PHOTOS.fintechApp } }
@@ -1077,17 +1077,17 @@
     /* Exclusive Service Backdrop Guide */
     var guideSvg = '';
     if (mode === 'globe3d') {
-      guideSvg = '<svg viewBox="0 0 200 200" width="190" height="190" class="rs-stage-guide" fill="none"><circle cx="100" cy="100" r="76" stroke="rgba(180,83,9,0.24)" stroke-width="1" stroke-dasharray="4 4"/><ellipse cx="100" cy="100" rx="76" ry="28" transform="rotate(-18 100 100)" stroke="rgba(180,83,9,0.28)" stroke-width="1"/><ellipse cx="100" cy="100" rx="34" ry="76" transform="rotate(-18 100 100)" stroke="rgba(180,83,9,0.18)" stroke-width="1"/></svg>';
+      guideSvg = '<svg viewBox="0 0 200 200" width="190" height="190" class="rs-stage-guide" fill="none"><circle cx="100" cy="100" r="76" stroke="rgba(0,168,120,0.28)" stroke-width="1" stroke-dasharray="4 4"/><ellipse cx="100" cy="100" rx="76" ry="28" transform="rotate(-18 100 100)" stroke="rgba(0,168,120,0.32)" stroke-width="1"/><ellipse cx="100" cy="100" rx="34" ry="76" transform="rotate(-18 100 100)" stroke="rgba(0,108,76,0.22)" stroke-width="1"/></svg>';
     } else if (mode === 'tunnelWarp') {
-      guideSvg = '<svg viewBox="0 0 200 200" width="212" height="212" class="rs-stage-guide" fill="none"><circle cx="100" cy="100" r="88" stroke="rgba(37,99,235,0.24)" stroke-width="1"/><circle cx="100" cy="100" r="56" stroke="rgba(37,99,235,0.24)" stroke-width="1"/><circle cx="100" cy="100" r="26" stroke="rgba(37,99,235,0.32)" stroke-width="1"/></svg>';
+      guideSvg = '<svg viewBox="0 0 200 200" width="212" height="212" class="rs-stage-guide" fill="none"><circle cx="100" cy="100" r="88" stroke="rgba(0,168,120,0.24)" stroke-width="1"/><circle cx="100" cy="100" r="56" stroke="rgba(0,168,120,0.28)" stroke-width="1"/><circle cx="100" cy="100" r="26" stroke="rgba(0,108,76,0.34)" stroke-width="1"/></svg>';
     } else if (mode === 'radarRipple') {
-      guideSvg = '<svg viewBox="0 0 200 200" width="210" height="210" class="rs-stage-guide" fill="none"><circle cx="100" cy="100" r="78" stroke="rgba(5,150,105,0.24)" stroke-width="1.2" class="rs-radar-ping"/><circle cx="100" cy="100" r="52" stroke="rgba(5,150,105,0.26)" stroke-width="1"/></svg>';
+      guideSvg = '<svg viewBox="0 0 200 200" width="210" height="210" class="rs-stage-guide" fill="none"><circle cx="100" cy="100" r="78" stroke="rgba(0,168,120,0.28)" stroke-width="1.2" class="rs-radar-ping"/><circle cx="100" cy="100" r="52" stroke="rgba(0,108,76,0.28)" stroke-width="1"/></svg>';
     } else if (mode === 'saturnDiagonal') {
-      guideSvg = '<svg viewBox="0 0 220 220" width="210" height="210" class="rs-stage-guide" fill="none"><ellipse cx="110" cy="110" rx="92" ry="30" transform="rotate(-28 110 110)" stroke="rgba(99,102,241,0.32)" stroke-width="1.2"/></svg>';
+      guideSvg = '<svg viewBox="0 0 220 220" width="210" height="210" class="rs-stage-guide" fill="none"><ellipse cx="110" cy="110" rx="92" ry="30" transform="rotate(-28 110 110)" stroke="rgba(0,168,120,0.36)" stroke-width="1.2"/></svg>';
     } else if (mode === 'artboardGrid') {
-      guideSvg = '<svg viewBox="0 0 220 220" width="210" height="210" class="rs-stage-guide" fill="none"><defs><pattern id="rsFigGrid_' + cardIdx + '" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0 L0 0 0 18" fill="none" stroke="rgba(124,58,237,0.16)" stroke-width="1"/></pattern></defs><rect width="220" height="220" fill="url(#rsFigGrid_' + cardIdx + ')"/></svg>';
+      guideSvg = '<svg viewBox="0 0 220 220" width="210" height="210" class="rs-stage-guide" fill="none"><defs><pattern id="rsFigGrid_' + cardIdx + '" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0 L0 0 0 18" fill="none" stroke="rgba(0,168,120,0.18)" stroke-width="1"/></pattern></defs><rect width="220" height="220" fill="url(#rsFigGrid_' + cardIdx + ')"/></svg>';
     } else if (mode === 'gatewayBridge') {
-      guideSvg = '<svg viewBox="0 0 220 220" width="210" height="210" class="rs-stage-guide" fill="none"><line x1="10" y1="64" x2="210" y2="64" stroke="rgba(2,132,199,0.24)" stroke-dasharray="4 4" stroke-width="1.2"/><line x1="10" y1="156" x2="210" y2="156" stroke="rgba(2,132,199,0.24)" stroke-dasharray="4 4" stroke-width="1.2"/></svg>';
+      guideSvg = '<svg viewBox="0 0 220 220" width="210" height="210" class="rs-stage-guide" fill="none"><line x1="10" y1="64" x2="210" y2="64" stroke="rgba(0,168,120,0.28)" stroke-dasharray="4 4" stroke-width="1.2"/><line x1="10" y1="156" x2="210" y2="156" stroke="rgba(0,168,120,0.28)" stroke-dasharray="4 4" stroke-width="1.2"/></svg>';
     }
     if (guideSvg) stage.insertAdjacentHTML('beforeend', guideSvg);
 
@@ -1371,7 +1371,7 @@
     var topRow = document.createElement('div');
     topRow.className = 'flex items-center justify-between gap-3 mb-2';
     var dockTitle = document.createElement('div');
-    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0B1222] truncate';
+    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0A0D12] truncate';
     topRow.appendChild(dockTitle);
     dock.appendChild(topRow);
 
@@ -1618,7 +1618,7 @@
       stage.appendChild(scanBeam);
     } else if (cardIdx === 5) {
       stage.insertAdjacentHTML('beforeend',
-        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-web-corners"><path d="M2 10 L2 2 L10 2 M90 2 L98 2 L98 10 M2 90 L2 98 L10 98 M90 98 L98 98 L98 90" fill="none" stroke="rgba(217,119,6,0.72)" stroke-width="1.4"/></svg>');
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-web-corners"><path d="M2 10 L2 2 L10 2 M90 2 L98 2 L98 10 M2 90 L2 98 L10 98 M90 98 L98 98 L98 90" fill="none" stroke="rgba(0,168,120,0.82)" stroke-width="1.4"/></svg>');
     }
     stage.insertAdjacentHTML('beforeend', '<div class="rs-web-scrim"></div>');
     container.appendChild(stage);
@@ -1715,7 +1715,7 @@
     var topRow = document.createElement('div');
     topRow.className = 'flex items-center justify-between gap-3 mb-2';
     var dockTitle = document.createElement('div');
-    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0B1222] truncate';
+    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0A0D12] truncate';
     topRow.appendChild(dockTitle);
     dock.appendChild(topRow);
 
@@ -1754,8 +1754,8 @@
           btn.className = 'rs-modal-tab-btn' + (tabIdx === activeScene ? ' is-active' : '');
           btn.textContent = labels[tabIdx];
           if (tabIdx === activeScene) {
-            btn.style.background = '#1D4ED8';
-            btn.style.borderColor = '#1D4ED8';
+            btn.style.background = '#006C4C';
+            btn.style.borderColor = '#006C4C';
           }
           btn.addEventListener('click', function () { goTo(tabIdx); });
           tabRow.appendChild(btn);
@@ -1771,8 +1771,8 @@
       tabBtns.forEach(function (btn, idx) {
         var active = (idx === activeScene);
         btn.classList.toggle('is-active', active);
-        btn.style.background = active ? '#1D4ED8' : '';
-        btn.style.borderColor = active ? '#1D4ED8' : '';
+        btn.style.background = active ? '#006C4C' : '';
+        btn.style.borderColor = active ? '#006C4C' : '';
       });
       dockTitle.textContent = labels[activeScene];
     }
@@ -1882,10 +1882,10 @@
         '<div class="rs-brand-axis"><div class="rs-brand-axis-v"></div><div class="rs-brand-axis-h"></div></div>');
     } else if (cardIdx === 1) {
       stage.insertAdjacentHTML('beforeend',
-        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-brand-golden-guide"><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(234,179,8,0.52)" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="50" y1="8" x2="50" y2="92" stroke="rgba(255,255,255,0.34)" stroke-width="0.7" stroke-dasharray="2 2"/></svg>');
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-brand-golden-guide"><circle cx="50" cy="50" r="30" fill="none" stroke="rgba(0,168,120,0.62)" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="50" y1="8" x2="50" y2="92" stroke="rgba(255,255,255,0.34)" stroke-width="0.7" stroke-dasharray="2 2"/></svg>');
     } else if (cardIdx === 4) {
       stage.insertAdjacentHTML('beforeend',
-        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-brand-corners"><path d="M2 10 L2 2 L10 2 M90 2 L98 2 L98 10 M2 90 L2 98 L10 98 M90 98 L98 98 L98 90" fill="none" stroke="rgba(234,179,8,0.78)" stroke-width="1.4"/></svg>');
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-brand-corners"><path d="M2 10 L2 2 L10 2 M90 2 L98 2 L98 10 M2 90 L2 98 L10 98 M90 98 L98 98 L98 90" fill="none" stroke="rgba(0,168,120,0.82)" stroke-width="1.4"/></svg>');
     }
     stage.insertAdjacentHTML('beforeend', '<div class="rs-brand-scrim"></div>');
     container.appendChild(stage);
@@ -1957,7 +1957,7 @@
     var topRow = document.createElement('div');
     topRow.className = 'flex items-center justify-between gap-3 mb-2';
     var dockTitle = document.createElement('div');
-    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0B1222] truncate';
+    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0A0D12] truncate';
     topRow.appendChild(dockTitle);
     dock.appendChild(topRow);
 
@@ -1999,8 +1999,8 @@
           btn.className = 'rs-modal-tab-btn' + (tabIdx === activeScene ? ' is-active' : '');
           btn.textContent = labels[tabIdx];
           if (tabIdx === activeScene) {
-            btn.style.background = '#B45309';
-            btn.style.borderColor = '#B45309';
+            btn.style.background = '#006C4C';
+            btn.style.borderColor = '#006C4C';
           }
           btn.addEventListener('click', function () { goTo(tabIdx); });
           tabRow.appendChild(btn);
@@ -2016,8 +2016,8 @@
       tabBtns.forEach(function (btn, idx) {
         var active = (idx === activeScene);
         btn.classList.toggle('is-active', active);
-        btn.style.background = active ? '#B45309' : '';
-        btn.style.borderColor = active ? '#B45309' : '';
+        btn.style.background = active ? '#006C4C' : '';
+        btn.style.borderColor = active ? '#006C4C' : '';
       });
       dockTitle.textContent = labels[activeScene];
     }
@@ -2185,7 +2185,7 @@
     var topRow = document.createElement('div');
     topRow.className = 'flex items-center justify-between gap-3 mb-2';
     var dockTitle = document.createElement('div');
-    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0B1222] truncate';
+    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0A0D12] truncate';
     topRow.appendChild(dockTitle);
     dock.appendChild(topRow);
 
@@ -2227,8 +2227,8 @@
           btn.className = 'rs-modal-tab-btn' + (tabIdx === activeScene ? ' is-active' : '');
           btn.textContent = labels[tabIdx];
           if (tabIdx === activeScene) {
-            btn.style.background = '#047857';
-            btn.style.borderColor = '#047857';
+            btn.style.background = '#006C4C';
+            btn.style.borderColor = '#006C4C';
           }
           btn.addEventListener('click', function () { goTo(tabIdx); });
           tabRow.appendChild(btn);
@@ -2244,8 +2244,8 @@
       tabBtns.forEach(function (btn, idx) {
         var active = (idx === activeScene);
         btn.classList.toggle('is-active', active);
-        btn.style.background = active ? '#047857' : '';
-        btn.style.borderColor = active ? '#047857' : '';
+        btn.style.background = active ? '#006C4C' : '';
+        btn.style.borderColor = active ? '#006C4C' : '';
       });
       dockTitle.textContent = labels[activeScene];
     }
@@ -2341,10 +2341,10 @@
         '<div class="rs-ai-axis"><div class="rs-ai-axis-v"></div><div class="rs-ai-axis-h"></div></div>');
     } else if (cardIdx === 1) {
       stage.insertAdjacentHTML('beforeend',
-        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-ai-node-guide"><circle cx="24" cy="50" r="6" fill="none" stroke="rgba(14,165,233,0.68)" stroke-width="1"/><circle cx="76" cy="50" r="6" fill="none" stroke="rgba(16,185,129,0.72)" stroke-width="1"/><line x1="30" y1="50" x2="70" y2="50" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" stroke-dasharray="3 2"/></svg>');
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-ai-node-guide"><circle cx="24" cy="50" r="6" fill="none" stroke="rgba(0,168,120,0.72)" stroke-width="1"/><circle cx="76" cy="50" r="6" fill="none" stroke="rgba(16,185,129,0.78)" stroke-width="1"/><line x1="30" y1="50" x2="70" y2="50" stroke="rgba(255,255,255,0.55)" stroke-width="0.9" stroke-dasharray="3 2"/></svg>');
     } else if (cardIdx === 4) {
       stage.insertAdjacentHTML('beforeend',
-        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-ai-corners"><path d="M2 10 L2 2 L10 2 M90 2 L98 2 L98 10 M2 90 L2 98 L10 98 M90 98 L98 98 L98 90" fill="none" stroke="rgba(14,165,233,0.82)" stroke-width="1.4"/></svg>');
+        '<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="rs-ai-corners"><path d="M2 10 L2 2 L10 2 M90 2 L98 2 L98 10 M2 90 L2 98 L10 98 M90 98 L98 98 L98 90" fill="none" stroke="rgba(0,168,120,0.82)" stroke-width="1.4"/></svg>');
     }
     stage.insertAdjacentHTML('beforeend', '<div class="rs-ai-scrim"></div>');
     container.appendChild(stage);
@@ -2416,7 +2416,7 @@
     var topRow = document.createElement('div');
     topRow.className = 'flex items-center justify-between gap-3 mb-2';
     var dockTitle = document.createElement('div');
-    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0B1222] truncate';
+    dockTitle.className = 'font-display font-extrabold text-sm sm:text-base text-[#0A0D12] truncate';
     topRow.appendChild(dockTitle);
     dock.appendChild(topRow);
 
@@ -2458,8 +2458,8 @@
           btn.className = 'rs-modal-tab-btn' + (tabIdx === activeScene ? ' is-active' : '');
           btn.textContent = labels[tabIdx];
           if (tabIdx === activeScene) {
-            btn.style.background = '#0E7490';
-            btn.style.borderColor = '#0E7490';
+            btn.style.background = '#006C4C';
+            btn.style.borderColor = '#006C4C';
           }
           btn.addEventListener('click', function () { goTo(tabIdx); });
           tabRow.appendChild(btn);
@@ -2475,8 +2475,8 @@
       tabBtns.forEach(function (btn, idx) {
         var active = (idx === activeScene);
         btn.classList.toggle('is-active', active);
-        btn.style.background = active ? '#0E7490' : '';
-        btn.style.borderColor = active ? '#0E7490' : '';
+        btn.style.background = active ? '#006C4C' : '';
+        btn.style.borderColor = active ? '#006C4C' : '';
       });
       dockTitle.textContent = labels[activeScene];
     }

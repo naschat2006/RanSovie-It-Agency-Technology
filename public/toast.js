@@ -40,22 +40,22 @@
       /* Individual Toast Card */
       .albaraqah-toast {
         pointer-events: auto;
-        background: #090D16;
-        background: linear-gradient(135deg, #0B1120 0%, #070B14 100%);
-        color: #F8FAFC;
-        border: 1px solid rgba(212, 175, 55, 0.35);
+        background: #0A0D12;
+        background: linear-gradient(135deg, #12161E 0%, #0A0D12 100%);
+        color: #FFFFFF;
+        border: 1px solid #2E3036;
         border-radius: 16px;
-        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7), 0 0 25px rgba(212, 175, 55, 0.15);
+        box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7), 0 0 24px rgba(0, 168, 120, 0.18);
         overflow: hidden;
         position: relative;
-        animation: albaraqahToastSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation: albaraqahToastSlideIn 0.3s cubic-bezier(0.2, 0, 0, 1) forwards;
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         font-family: 'Inter', system-ui, -apple-system, sans-serif;
       }
 
       .albaraqah-toast.is-leaving {
-        animation: albaraqahToastSlideOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+        animation: albaraqahToastSlideOut 0.25s cubic-bezier(0.4, 0, 1, 1) forwards;
       }
 
       /* Subtle Checkmark SVG Animation */
@@ -98,7 +98,7 @@
         bottom: 0;
         left: 0;
         height: 3px;
-        background: linear-gradient(90deg, #10B981, #D4AF37);
+        background: #00A878;
         width: 100%;
         transform-origin: left;
       }
@@ -135,7 +135,7 @@
 
     const title = options.title || 'Message Sent Successfully!';
     const message = options.message || 'Thank you for reaching out. Our team will review your request and reply shortly.';
-    const referenceId = options.referenceId || ('AB-' + Math.floor(100000 + Math.random() * 900000));
+    const referenceId = options.referenceId || ('RS-' + Math.floor(100000 + Math.random() * 900000));
     const duration = options.duration || 5000;
     const isQuote = options.type === 'quote';
 
@@ -147,42 +147,39 @@
       <div style="padding: 16px 18px 18px 16px; display: flex; align-items: flex-start; gap: 14px;">
         
         <!-- Subtle Animated SVG Check Circle -->
-        <div style="position: relative; width: 44px; height: 44px; shrink-0; display: flex; align-items: center; justify-content: center;">
-          <div style="position: absolute; inset: -4px; background: rgba(16, 185, 129, 0.15); border-radius: 50%; filter: blur(6px);"></div>
+        <div style="position: relative; width: 44px; height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+          <div style="position: absolute; inset: -4px; background: rgba(0, 168, 120, 0.18); border-radius: 50%; filter: blur(6px);"></div>
           <svg width="40" height="40" viewBox="0 0 48 48" fill="none" style="display: block; position: relative;">
-            <!-- Outer soft gold/emerald background circle -->
-            <circle cx="24" cy="24" r="20" stroke="rgba(212, 175, 55, 0.25)" stroke-width="2.5" />
-            <!-- Animated Drawing Circle -->
-            <circle class="albaraqah-check-circle" cx="24" cy="24" r="20" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
-            <!-- Animated Drawing Checkmark Stem -->
-            <path class="albaraqah-check-stem" d="M14.5 24.5L21.5 31.5L33.5 17.5" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24" cy="24" r="20" stroke="rgba(0, 168, 120, 0.28)" stroke-width="2.5" />
+            <circle class="albaraqah-check-circle" cx="24" cy="24" r="20" stroke="#00A878" stroke-width="3" stroke-linecap="round" />
+            <path class="albaraqah-check-stem" d="M14.5 24.5L21.5 31.5L33.5 17.5" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
 
         <!-- Content Body -->
         <div style="flex: 1; min-width: 0;">
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
-            <span style="font-weight: 800; font-size: 14px; color: #FFFFFF; letter-spacing: -0.01em;">
+            <span style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 800; font-size: 14px; color: #FFFFFF; letter-spacing: -0.02em;">
               ${title}
             </span>
-            <span style="font-size: 10px; font-family: monospace; font-weight: 700; color: #D4AF37; background: rgba(212, 175, 55, 0.15); padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(212, 175, 55, 0.3);">
+            <span style="font-size: 10px; font-variant-numeric: tabular-nums; font-weight: 700; color: #0A0D12; background: #00A878; padding: 2px 7px; border-radius: 6px;">
               #${referenceId}
             </span>
           </div>
 
-          <p style="font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.75); margin: 0 0 8px 0;">
+          <p style="font-size: 12.5px; line-height: 1.5; color: #A9ABB2; margin: 0 0 8px 0;">
             ${message}
           </p>
 
-          <div style="display: flex; align-items: center; gap: 12px; font-size: 11px; color: rgba(255, 255, 255, 0.45); font-weight: 500;">
-            <span><i class="fa-regular fa-clock" style="color:#D4AF37; margin-right:4px;"></i> 24h Response SLA</span>
-            <span>•</span>
-            <span style="color:#10B981;"><i class="fa-solid fa-shield-halved" style="margin-right:4px;"></i> Confidential</span>
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 11px; color: #A9ABB2; font-weight: 500;">
+            <span><i class="fa-regular fa-clock" style="color:#00A878; margin-right:4px;"></i> 24h Response SLA</span>
+            <span aria-hidden="true">·</span>
+            <span style="color:#00A878;"><i class="fa-solid fa-lock" style="margin-right:4px;"></i> Confidential</span>
           </div>
         </div>
 
         <!-- Close Button -->
-        <button type="button" class="albaraqah-toast-close" style="background: transparent; border: none; color: rgba(255, 255, 255, 0.4); hover:color: #FFFFFF; cursor: pointer; padding: 4px; font-size: 14px; line-height: 1; transition: color 0.2s;" title="Dismiss notification" aria-label="Close notification">
+        <button type="button" class="albaraqah-toast-close" style="background: transparent; border: none; color: #A9ABB2; cursor: pointer; padding: 4px; font-size: 14px; line-height: 1; transition: color 0.15s;" title="Dismiss notification" aria-label="Close notification">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>

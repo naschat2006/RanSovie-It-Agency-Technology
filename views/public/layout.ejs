@@ -16,7 +16,7 @@
   <meta property="og:description" content="<%= typeof seoDesc !== 'undefined' && seoDesc ? seoDesc : (settings.footer_text || '') %>">
   <meta property="og:url" content="https://ransovieitagency.com<%= currentPath || '/' %>">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="<%= typeof ogImage !== 'undefined' && ogImage ? ogImage : 'https://ransovieitagency.com/01.png' %>">
+  <meta property="og:image" content="<%= typeof ogImage !== 'undefined' && ogImage ? ogImage : 'https://ransovieitagency.com/images/ransovie-logo.svg' %>">
   
   <!-- Favicon Suite -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -27,28 +27,44 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="canonical" href="https://ransovieitagency.com<%= currentPath || '/' %>">
 
-  <!-- Tailwind CSS CDN or Vite -->
+  <!-- Fonts & Studio Theme -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/studio-theme.css?v=20261207-2" />
+
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           colors: {
-            brand: {
-              navy: '#0B132B',
-              dark: '#1C2541',
-              gold: '#F4D35E',
-              red: '#EE6C4D',
-              light: '#F8F9FA'
-            }
+            brandObsidian: '#0A0D12',
+            brandObsidianCard: '#191C21',
+            brandObsidianBorder: '#2E3036',
+            brandEmerald: '#00A878',
+            brandEmeraldHover: '#008860',
+            brandEmeraldDeep: '#006C4C',
+            brandMint: '#F4FBF8',
+            brandMintSoft: '#E6F4EA',
+            brandInk: '#0A0D12',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
           }
         }
       }
     }
   </script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #0A0D12; background-color: #FFFFFF; }
+    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
+  </style>
+
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
@@ -56,7 +72,7 @@
     "@type": "Organization",
     "name": "RanSovie IT Agency & Technology",
     "url": "https://ransovieitagency.com",
-    "logo": "https://ransovieitagency.com/01.png",
+    "logo": "https://ransovieitagency.com/images/ransovie-logo.svg",
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "<%= settings.phone %>",
@@ -82,64 +98,66 @@
     localStorage.theme = 'light';
   </script>
 </head>
-<body class="bg-white text-[#0B1222] transition-colors duration-300 antialiased overflow-x-hidden">
+<body class="bg-white text-[#0A0D12] antialiased overflow-x-hidden selection:bg-[#00A878]/20 selection:text-[#0A0D12]">
   <!-- Top Bar -->
-  <div class="bg-slate-950 border-b border-slate-800 text-xs py-2 px-4 text-gray-400">
+  <div class="bg-[#0A0D12] border-b border-[#2E3036] text-xs py-2 px-4 text-[#A9ABB2]">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
       <div class="flex items-center gap-4">
-        <a href="tel:<%= settings.phone %>" class="hover:text-yellow-400 transition flex items-center gap-1.5"><i class="fa-solid fa-phone text-yellow-500"></i> <%= settings.phone %></a>
-        <a href="mailto:<%= settings.email %>" class="hover:text-yellow-400 transition flex items-center gap-1.5"><i class="fa-solid fa-envelope text-yellow-500"></i> <%= settings.email %></a>
+        <a href="tel:<%= settings.phone %>" class="hover:text-[#34D399] transition flex items-center gap-1.5"><i class="fa-solid fa-phone text-[#00A878]"></i> <%= settings.phone %></a>
+        <a href="mailto:<%= settings.email %>" class="hover:text-[#34D399] transition flex items-center gap-1.5"><i class="fa-solid fa-envelope text-[#00A878]"></i> <%= settings.email %></a>
       </div>
       <div class="flex items-center gap-4">
-        <span><i class="fa-solid fa-clock text-yellow-500"></i> <%= settings.working_hours %></span>
+        <span><i class="fa-solid fa-clock text-[#00A878]"></i> <%= settings.working_hours %></span>
       </div>
     </div>
   </div>
 
   <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-[#0B1528] backdrop-blur border-b border-[#1E2E4A] shadow-md">
-    <div class="w-full px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3">
-        <img src="/01.png" alt="RanSovie Logo" class="h-10 w-10 object-contain rounded-lg bg-[#111C32] p-1 border border-[#1E2E4A]">
+  <header class="sticky top-0 z-50 bg-[#0A0D12] backdrop-blur border-b border-[#2E3036] shadow-sm">
+    <div class="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto h-20 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(0,168,120,0.45)]">
+        </div>
         <div>
-          <span class="text-xl font-extrabold tracking-tight text-white block">RanSovie <span class="text-brandGold">IT</span></span>
-          <span class="text-[10px] text-brandGold tracking-wider uppercase block"><%= lang === 'bn' ? 'এজেন্সি এন্ড টেকনোলজি' : 'Agency & Technology' %></span>
+          <span class="font-display text-xl font-extrabold tracking-tight text-white block group-hover:text-[#00A878] transition-colors">RanSovie</span>
+          <span class="text-[9px] text-[#00A878] tracking-widest uppercase font-semibold block"><%= lang === 'bn' ? 'এজেন্সি এন্ড টেকনোলজি' : 'IT Agency & Technology' %></span>
         </div>
       </a>
-      
+
       <nav class="hidden md:flex items-center gap-8 font-medium text-sm">
-        <a href="/" class="hover:text-brandGold transition <%= currentPath === '/' ? 'text-brandGold font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'হোম' : 'Home' %></a>
-        <a href="/services" class="hover:text-brandGold transition <%= currentPath && currentPath.startsWith('/services') ? 'text-brandGold font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'সেবাসমূহ' : 'Services' %></a>
-        <a href="/portfolio" class="hover:text-brandGold transition <%= currentPath === '/portfolio' ? 'text-brandGold font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'পোর্টফোলিও' : 'Portfolio' %></a>
-        <a href="/pricing" class="hover:text-brandGold transition <%= currentPath === '/pricing' ? 'text-brandGold font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'মূল্যতালিকা' : 'Pricing' %></a>
-        <a href="/blog" class="hover:text-brandGold transition <%= currentPath && currentPath.startsWith('/blog') ? 'text-brandGold font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'ব্লগ' : 'Blog' %></a>
-        <a href="/about" class="hover:text-brandGold transition <%= currentPath === '/about' ? 'text-brandGold font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About' %></a>
-        <a href="/contact" class="hover:text-brandGold transition <%= currentPath === '/contact' ? 'text-brandGold font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'যোগাযোগ' : 'Contact' %></a>
+        <a href="/" class="hover:text-[#34D399] transition <%= currentPath === '/' ? 'text-[#34D399] font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'হোম' : 'Home' %></a>
+        <a href="/services" class="hover:text-[#34D399] transition <%= currentPath && currentPath.startsWith('/services') ? 'text-[#34D399] font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'সেবাসমূহ' : 'Services' %></a>
+        <a href="/portfolio" class="hover:text-[#34D399] transition <%= currentPath === '/portfolio' ? 'text-[#34D399] font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'পোর্টফোলিও' : 'Portfolio' %></a>
+        <a href="/pricing" class="hover:text-[#34D399] transition <%= currentPath === '/pricing' ? 'text-[#34D399] font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'মূল্যতালিকা' : 'Pricing' %></a>
+        <a href="/blog" class="hover:text-[#34D399] transition <%= currentPath && currentPath.startsWith('/blog') ? 'text-[#34D399] font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'ব্লগ' : 'Blog' %></a>
+        <a href="/about" class="hover:text-[#34D399] transition <%= currentPath === '/about' ? 'text-[#34D399] font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About' %></a>
+        <a href="/contact" class="hover:text-[#34D399] transition <%= currentPath === '/contact' ? 'text-[#34D399] font-bold' : 'text-slate-200' %>"><%= lang === 'bn' ? 'যোগাযোগ' : 'Contact' %></a>
       </nav>
 
       <div class="hidden md:flex items-center gap-4">
-        <a href="<%= settings.calendly || '/contact' %>" target="_blank" class="bg-brandGold hover:bg-yellow-400 text-brandNavyDark px-5 py-2.5 rounded-xl font-bold text-sm shadow-lg transition flex items-center gap-2">
+        <a href="<%= settings.calendly || '/contact' %>" target="_blank" class="bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] px-5 py-2.5 rounded-lg font-bold text-sm shadow-sm transition flex items-center gap-2">
           <i class="fa-solid fa-calendar-check"></i> <%= lang === 'bn' ? 'বুক কনসালটেশন' : 'Book Call' %>
         </a>
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobileMenuBtn" class="md:hidden text-slate-200 hover:text-brandGold text-2xl focus:outline-none">
+      <button id="mobileMenuBtn" type="button" class="md:hidden text-slate-200 hover:text-[#34D399] text-2xl focus:outline-none">
         <i class="fa-solid fa-bars"></i>
       </button>
     </div>
 
     <!-- Mobile Dropdown -->
-    <div id="mobileMenu" class="hidden md:hidden bg-[#0B1528] border-b border-[#1E2E4A] px-4 pt-2 pb-6 space-y-3">
-      <a href="/" class="block py-2 text-slate-200 hover:text-brandGold font-medium"><%= lang === 'bn' ? 'হোম' : 'Home' %></a>
-      <a href="/services" class="block py-2 text-slate-200 hover:text-brandGold font-medium"><%= lang === 'bn' ? 'সেবাসমূহ' : 'Services' %></a>
-      <a href="/portfolio" class="block py-2 text-slate-200 hover:text-brandGold font-medium"><%= lang === 'bn' ? 'পোর্টফোলিও' : 'Portfolio' %></a>
-      <a href="/pricing" class="block py-2 text-slate-200 hover:text-brandGold font-medium"><%= lang === 'bn' ? 'মূল্যতালিকা' : 'Pricing' %></a>
-      <a href="/blog" class="block py-2 text-slate-200 hover:text-brandGold font-medium"><%= lang === 'bn' ? 'ব্লগ' : 'Blog' %></a>
-      <a href="/about" class="block py-2 text-slate-200 hover:text-brandGold font-medium"><%= lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About' %></a>
-      <a href="/contact" class="block py-2 text-slate-200 hover:text-brandGold font-medium"><%= lang === 'bn' ? 'যোগাযোগ' : 'Contact' %></a>
+    <div id="mobileMenu" class="hidden md:hidden bg-[#0A0D12] border-b border-[#2E3036] px-4 pt-2 pb-6 space-y-3">
+      <a href="/" class="block py-2 text-slate-200 hover:text-[#34D399] font-medium"><%= lang === 'bn' ? 'হোম' : 'Home' %></a>
+      <a href="/services" class="block py-2 text-slate-200 hover:text-[#34D399] font-medium"><%= lang === 'bn' ? 'সেবাসমূহ' : 'Services' %></a>
+      <a href="/portfolio" class="block py-2 text-slate-200 hover:text-[#34D399] font-medium"><%= lang === 'bn' ? 'পোর্টফোলিও' : 'Portfolio' %></a>
+      <a href="/pricing" class="block py-2 text-slate-200 hover:text-[#34D399] font-medium"><%= lang === 'bn' ? 'মূল্যতালিকা' : 'Pricing' %></a>
+      <a href="/blog" class="block py-2 text-slate-200 hover:text-[#34D399] font-medium"><%= lang === 'bn' ? 'ব্লগ' : 'Blog' %></a>
+      <a href="/about" class="block py-2 text-slate-200 hover:text-[#34D399] font-medium"><%= lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About' %></a>
+      <a href="/contact" class="block py-2 text-slate-200 hover:text-[#34D399] font-medium"><%= lang === 'bn' ? 'যোগাযোগ' : 'Contact' %></a>
       <div class="pt-2">
-        <a href="<%= settings.calendly || '/contact' %>" class="block text-center bg-brandGold text-brandNavyDark py-2.5 rounded-xl font-bold"><%= lang === 'bn' ? 'বুক কনসালটেশন' : 'Book Call' %></a>
+        <a href="<%= settings.calendly || '/contact' %>" class="block text-center bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] py-2.5 rounded-lg font-bold"><%= lang === 'bn' ? 'বুক কনসালটেশন' : 'Book Call' %></a>
       </div>
     </div>
   </header>
@@ -150,63 +168,65 @@
   </main>
 
   <!-- Footer -->
-  <footer class="bg-[#0B1528] border-t border-[#1E2E4A] pt-16 pb-12 text-slate-300 text-sm">
+  <footer class="bg-[#0A0D12] border-t border-[#2E3036] pt-16 pb-12 text-[#A9ABB2] text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
       <div class="space-y-4">
         <div class="flex items-center gap-3">
-          <img src="/01.png" alt="RanSovie Logo" class="h-8 w-8 object-contain rounded bg-[#111C32] p-1 border border-[#1E2E4A]">
-          <span class="text-lg font-bold text-white">RanSovie <span class="text-brandGold">IT</span></span>
+          <div class="w-9 h-9 flex items-center justify-center shrink-0">
+            <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(0,168,120,0.35)]">
+          </div>
+          <span class="font-display text-lg font-extrabold text-white tracking-tight">RanSovie</span>
         </div>
-        <p class="text-slate-400 text-xs leading-relaxed"><%= lang === 'bn' ? settings.footer_text_bn || settings.footer_text : settings.footer_text %></p>
-        <p class="text-xs text-yellow-500 font-medium"><%= lang === 'bn' ? settings.concern_of_bn || settings.concern_of : settings.concern_of %></p>
+        <p class="text-[#A9ABB2] text-xs leading-relaxed"><%= lang === 'bn' ? settings.footer_text_bn || settings.footer_text : settings.footer_text %></p>
+        <p class="text-xs text-[#34D399] font-medium"><%= lang === 'bn' ? settings.concern_of_bn || settings.concern_of : settings.concern_of %></p>
       </div>
 
       <div>
-        <h3 class="text-white font-semibold mb-4 text-base"><%= lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links' %></h3>
+        <h3 class="font-display text-white font-semibold mb-4 text-base"><%= lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links' %></h3>
         <ul class="space-y-2 text-xs">
-          <li><a href="/services" class="hover:text-yellow-400 transition"><%= lang === 'bn' ? 'আমাদের সেবাসমূহ' : 'Our Services' %></a></li>
-          <li><a href="/portfolio" class="hover:text-yellow-400 transition"><%= lang === 'bn' ? 'প্রোজেক্ট পোর্টফোলিও' : 'Portfolio Projects' %></a></li>
-          <li><a href="/pricing" class="hover:text-yellow-400 transition"><%= lang === 'bn' ? 'মূল্য নির্ধারণ পরিকল্পনা' : 'Pricing Plans' %></a></li>
-          <li><a href="/blog" class="hover:text-yellow-400 transition"><%= lang === 'bn' ? 'টেক ব্লগ ও আর্টিকেল' : 'Tech Blog' %></a></li>
-          <li><a href="/about" class="hover:text-yellow-400 transition"><%= lang === 'bn' ? 'কোম্পানি সম্পর্কে' : 'About Company' %></a></li>
+          <li><a href="/services" class="hover:text-[#34D399] transition"><%= lang === 'bn' ? 'আমাদের সেবাসমূহ' : 'Our Services' %></a></li>
+          <li><a href="/portfolio" class="hover:text-[#34D399] transition"><%= lang === 'bn' ? 'প্রোজেক্ট পোর্টফোলিও' : 'Portfolio Projects' %></a></li>
+          <li><a href="/pricing" class="hover:text-[#34D399] transition"><%= lang === 'bn' ? 'মূল্য নির্ধারণ পরিকল্পনা' : 'Pricing Plans' %></a></li>
+          <li><a href="/blog" class="hover:text-[#34D399] transition"><%= lang === 'bn' ? 'টেক ব্লগ ও আর্টিকেল' : 'Tech Blog' %></a></li>
+          <li><a href="/about" class="hover:text-[#34D399] transition"><%= lang === 'bn' ? 'কোম্পানি সম্পর্কে' : 'About Company' %></a></li>
         </ul>
       </div>
 
       <div>
-        <h3 class="text-white font-semibold mb-4 text-base"><%= lang === 'bn' ? 'আইনি নীতিমালা' : 'Legal & Policies' %></h3>
+        <h3 class="font-display text-white font-semibold mb-4 text-base"><%= lang === 'bn' ? 'আইনি নীতিমালা' : 'Legal & Policies' %></h3>
         <ul class="space-y-2 text-xs">
-          <li><a href="/privacy" class="hover:text-yellow-400 transition">Privacy Policy</a></li>
-          <li><a href="/terms" class="hover:text-yellow-400 transition">Terms of Service</a></li>
-          <li><a href="/refund" class="hover:text-yellow-400 transition">Refund Policy</a></li>
-          <li><a href="/cookie" class="hover:text-yellow-400 transition">Cookie Policy</a></li>
+          <li><a href="/privacy" class="hover:text-[#34D399] transition">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-[#34D399] transition">Terms of Service</a></li>
+          <li><a href="/refund" class="hover:text-[#34D399] transition">Refund Policy</a></li>
+          <li><a href="/cookie" class="hover:text-[#34D399] transition">Cookie Policy</a></li>
         </ul>
       </div>
 
       <div class="space-y-4">
-        <h3 class="text-white font-semibold text-base"><%= lang === 'bn' ? 'যোগাযোগ ও অবস্থান' : 'Contact & Location' %></h3>
-        <p class="text-xs"><i class="fa-solid fa-location-dot text-yellow-500 mr-2"></i> <%= settings.address %></p>
-        <p class="text-xs"><i class="fa-solid fa-phone text-yellow-500 mr-2"></i> <%= settings.phone %></p>
-        <p class="text-xs"><i class="fa-solid fa-envelope text-yellow-500 mr-2"></i> <%= settings.email %></p>
-        
+        <h3 class="font-display text-white font-semibold text-base"><%= lang === 'bn' ? 'যোগাযোগ ও অবস্থান' : 'Contact & Location' %></h3>
+        <p class="text-xs"><i class="fa-solid fa-location-dot text-[#00A878] mr-2"></i> <%= settings.address %></p>
+        <p class="text-xs"><i class="fa-solid fa-phone text-[#00A878] mr-2"></i> <%= settings.phone %></p>
+        <p class="text-xs"><i class="fa-solid fa-envelope text-[#00A878] mr-2"></i> <%= settings.email %></p>
+
         <div class="flex items-center gap-3 pt-2">
           <% if (settings.facebook) { %>
-          <a href="<%= settings.facebook %>" target="_blank" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-gray-300 hover:bg-yellow-500 hover:text-slate-950 transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="<%= settings.facebook %>" target="_blank" class="w-8 h-8 rounded-lg bg-[#191C21] border border-[#2E3036] flex items-center justify-center text-[#A9ABB2] hover:bg-[#00A878] hover:text-[#0A0D12] hover:border-[#008860] transition"><i class="fa-brands fa-facebook-f"></i></a>
           <% } %>
           <% if (settings.linkedin) { %>
-          <a href="<%= settings.linkedin %>" target="_blank" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-gray-300 hover:bg-yellow-500 hover:text-slate-950 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="<%= settings.linkedin %>" target="_blank" class="w-8 h-8 rounded-lg bg-[#191C21] border border-[#2E3036] flex items-center justify-center text-[#A9ABB2] hover:bg-[#00A878] hover:text-[#0A0D12] hover:border-[#008860] transition"><i class="fa-brands fa-linkedin-in"></i></a>
           <% } %>
           <% if (settings.github) { %>
-          <a href="<%= settings.github %>" target="_blank" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-gray-300 hover:bg-yellow-500 hover:text-slate-950 transition"><i class="fa-brands fa-github"></i></a>
+          <a href="<%= settings.github %>" target="_blank" class="w-8 h-8 rounded-lg bg-[#191C21] border border-[#2E3036] flex items-center justify-center text-[#A9ABB2] hover:bg-[#00A878] hover:text-[#0A0D12] hover:border-[#008860] transition"><i class="fa-brands fa-github"></i></a>
           <% } %>
         </div>
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-900 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#2E3036] pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-[#A9ABB2] gap-4">
       <p><%= lang === 'bn' ? settings.copyright_bn || settings.copyright : settings.copyright %></p>
       <div class="flex items-center gap-6">
-        <a href="/contact" class="hover:text-white transition"><%= lang === 'bn' ? 'সাপোর্ট পান' : 'Get Support' %></a>
-        <a href="/sitemap.xml" class="hover:text-white transition">Sitemap</a>
+        <a href="/contact" class="hover:text-[#34D399] transition"><%= lang === 'bn' ? 'সাপোর্ট পান' : 'Get Support' %></a>
+        <a href="/sitemap.xml" class="hover:text-[#34D399] transition">Sitemap</a>
       </div>
     </div>
   </footer>

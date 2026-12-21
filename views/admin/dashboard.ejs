@@ -1,35 +1,35 @@
 <div class="space-y-8">
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <h1 class="text-2xl font-black text-white">Dashboard Overview</h1>
-    <span class="text-xs font-medium text-slate-300">Welcome back, <%= (typeof session !== 'undefined' && session) ? (session.name || session.email || 'Admin') : 'Admin' %></span>
+    <h1 class="font-display text-2xl font-extrabold text-white tracking-tight">Dashboard Overview</h1>
+    <span class="text-xs font-medium text-[#A9ABB2]">Welcome back, <%= (typeof session !== 'undefined' && session) ? (session.name || session.email || 'Admin') : 'Admin' %></span>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-2">
-      <p class="text-xs text-slate-300 font-semibold uppercase tracking-wide">New Messages & Quotes</p>
-      <div class="text-3xl font-black text-yellow-400"><%= stats.messagesCount %></div>
+    <div class="bg-[#191C21] border border-[#2E3036] p-6 rounded-2xl space-y-2">
+      <p class="text-xs text-[#A9ABB2] font-semibold uppercase tracking-wide">New Messages & Quotes</p>
+      <div class="text-3xl font-extrabold text-[#34D399] tabular-nums"><%= stats.messagesCount %></div>
     </div>
-    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-2">
-      <p class="text-xs text-slate-300 font-semibold uppercase tracking-wide">Newsletter Subscribers</p>
-      <div class="text-3xl font-black text-yellow-400"><%= stats.subscribersCount %></div>
+    <div class="bg-[#191C21] border border-[#2E3036] p-6 rounded-2xl space-y-2">
+      <p class="text-xs text-[#A9ABB2] font-semibold uppercase tracking-wide">Newsletter Subscribers</p>
+      <div class="text-3xl font-extrabold text-[#34D399] tabular-nums"><%= stats.subscribersCount %></div>
     </div>
-    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-2">
-      <p class="text-xs text-slate-300 font-semibold uppercase tracking-wide">Published Blog Posts</p>
-      <div class="text-3xl font-black text-yellow-400"><%= stats.postsCount %></div>
+    <div class="bg-[#191C21] border border-[#2E3036] p-6 rounded-2xl space-y-2">
+      <p class="text-xs text-[#A9ABB2] font-semibold uppercase tracking-wide">Published Blog Posts</p>
+      <div class="text-3xl font-extrabold text-[#34D399] tabular-nums"><%= stats.postsCount %></div>
     </div>
-    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-2">
-      <p class="text-xs text-slate-300 font-semibold uppercase tracking-wide">Active Services</p>
-      <div class="text-3xl font-black text-yellow-400"><%= stats.servicesCount %></div>
+    <div class="bg-[#191C21] border border-[#2E3036] p-6 rounded-2xl space-y-2">
+      <p class="text-xs text-[#A9ABB2] font-semibold uppercase tracking-wide">Active Services</p>
+      <div class="text-3xl font-extrabold text-[#34D399] tabular-nums"><%= stats.servicesCount %></div>
     </div>
   </div>
 
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-    <h2 class="text-lg font-bold text-white">Quick Actions</h2>
+  <div class="bg-[#191C21] border border-[#2E3036] rounded-2xl p-6 space-y-4">
+    <h2 class="font-display text-lg font-bold text-white tracking-tight">Quick Actions</h2>
     <div class="flex flex-wrap gap-4">
-      <a href="/rsadminn/settings" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 transition">Update Global Settings</a>
-      <a href="/rsadminn/services" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 transition">Manage Services</a>
-      <a href="/rsadminn/blog" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 transition">Write New Blog Post</a>
-      <a href="/rsadminn/backup" class="bg-yellow-500 hover:bg-yellow-400 text-slate-950 px-4 py-2.5 rounded-xl text-xs font-bold transition">Source & Backup ZIP</a>
+      <a href="/rsadminn/settings" class="bg-[#0A0D12] hover:bg-[#2E3036] text-white px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#2E3036] transition">Update Global Settings</a>
+      <a href="/rsadminn/services" class="bg-[#0A0D12] hover:bg-[#2E3036] text-white px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#2E3036] transition">Manage Services</a>
+      <a href="/rsadminn/blog" class="bg-[#0A0D12] hover:bg-[#2E3036] text-white px-4 py-2.5 rounded-xl text-xs font-semibold border border-[#2E3036] transition">Write New Blog Post</a>
+      <a href="/rsadminn/backup" class="bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] px-4 py-2.5 rounded-xl text-xs font-bold transition">Source & Backup ZIP</a>
     </div>
   </div>
 </div>

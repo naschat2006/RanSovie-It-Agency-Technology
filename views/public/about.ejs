@@ -1,76 +1,78 @@
-<section class="py-20 bg-slate-950">
+<section class="py-20 bg-[#F4FBF8]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
     <div class="text-center max-w-3xl mx-auto space-y-4">
-      <div class="inline-flex items-center gap-2 bg-yellow-500/10 text-yellow-400 px-4 py-1.5 rounded-full text-xs font-semibold">
+      <div class="inline-flex items-center gap-2 bg-[#E6F4EA] text-[#006C4C] border border-[#00A878]/25 px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest">
         <i class="fa-solid fa-building"></i> <%= lang === 'bn' ? 'আমাদের গল্প' : 'About RanSovie' %>
       </div>
-      <h1 class="text-4xl sm:text-5xl font-black text-white"><%= lang === 'bn' ? 'ডিজিটাল উদ্ভাবনে অগ্রপথিক' : 'Pioneering Digital Innovation & Excellence' %></h1>
-      <p class="text-gray-300 text-base leading-relaxed">
+      <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-[#0A0D12]"><%= lang === 'bn' ? 'ডিজিটাল উদ্ভাবনে অগ্রপথিক' : 'Pioneering Digital Innovation & Excellence' %></h1>
+      <p class="text-[#5C5E65] text-base leading-relaxed font-medium">
         <%= lang === 'bn' ? 'র‍্যানসোভি আইটি এজেন্সি এন্ড টেকনোলজি হলো ' + settings.concern_of_bn + ' এর একটি অঙ্গপ্রতিষ্ঠান। আমরা বিশ্বমানের সফটওয়্যার এবং এআই সলিউশন প্রদানে প্রতিশ্রুতিবদ্ধ।' : 'RanSovie IT Agency & Technology is ' + settings.concern_of + '. We build robust software solutions that empower enterprises worldwide.' %>
       </p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center space-y-3">
-        <div class="text-3xl font-black text-yellow-400">100+</div>
-        <h3 class="text-white font-bold"><%= lang === 'bn' ? 'সফল প্রজেক্ট' : 'Successful Projects' %></h3>
-        <p class="text-xs text-gray-400"><%= lang === 'bn' ? 'বিশ্বের বিভিন্ন দেশে সফলভাবে ডেলিভারি।' : 'Delivered across global markets.' %></p>
+      <div class="bg-white border border-[#E2E8F0] p-8 rounded-2xl text-center space-y-3 shadow-sm">
+        <div class="font-display text-3xl font-extrabold text-[#006C4C] tabular-nums">100+</div>
+        <h3 class="text-[#0A0D12] font-bold"><%= lang === 'bn' ? 'সফল প্রজেক্ট' : 'Successful Projects' %></h3>
+        <p class="text-xs text-[#5C5E65]"><%= lang === 'bn' ? 'বিশ্বের বিভিন্ন দেশে সফলভাবে ডেলিভারি।' : 'Delivered across global markets.' %></p>
       </div>
-      <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center space-y-3">
-        <div class="text-3xl font-black text-yellow-400">10+</div>
-        <h3 class="text-white font-bold"><%= lang === 'bn' ? 'বিশেষজ্ঞ ইঞ্জিনিয়ার' : 'Expert Engineers' %></h3>
-        <p class="text-xs text-gray-400"><%= lang === 'bn' ? 'অভিজ্ঞ ও দক্ষ টিম।' : 'Dedicated development squad.' %></p>
+      <div class="bg-white border border-[#E2E8F0] p-8 rounded-2xl text-center space-y-3 shadow-sm">
+        <div class="font-display text-3xl font-extrabold text-[#006C4C] tabular-nums">10+</div>
+        <h3 class="text-[#0A0D12] font-bold"><%= lang === 'bn' ? 'বিশেষজ্ঞ ইঞ্জিনিয়ার' : 'Expert Engineers' %></h3>
+        <p class="text-xs text-[#5C5E65]"><%= lang === 'bn' ? 'অভিজ্ঞ ও দক্ষ টিম।' : 'Dedicated development squad.' %></p>
       </div>
-      <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl text-center space-y-3">
-        <div class="text-3xl font-black text-yellow-400">99%</div>
-        <h3 class="text-white font-bold"><%= lang === 'bn' ? 'ক্লায়েন্ট সন্তুষ্টি' : 'Client Satisfaction' %></h3>
-        <p class="text-xs text-gray-400"><%= lang === 'bn' ? 'দীর্ঘমেয়াদী ব্যবসায়িক অংশীদারিত্ব।' : 'Long-term client relationships.' %></p>
+      <div class="bg-white border border-[#E2E8F0] p-8 rounded-2xl text-center space-y-3 shadow-sm">
+        <div class="font-display text-3xl font-extrabold text-[#006C4C] tabular-nums">99%</div>
+        <h3 class="text-[#0A0D12] font-bold"><%= lang === 'bn' ? 'ক্লায়েন্ট সন্তুষ্টি' : 'Client Satisfaction' %></h3>
+        <p class="text-xs text-[#5C5E65]"><%= lang === 'bn' ? 'দীর্ঘমেয়াদী ব্যবসায়িক অংশীদারিত্ব।' : 'Long-term client relationships.' %></p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="py-20 bg-slate-900">
+<section class="py-20 bg-[#0A0D12] border-t border-[#2E3036]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <h2 class="text-3xl font-black text-white mb-12"><%= lang === 'bn' ? 'আমাদের নেতৃত্ব' : 'Our Leadership' %></h2>
+    <h2 class="font-display text-3xl font-extrabold text-white mb-12"><%= lang === 'bn' ? 'আমাদের নেতৃত্ব' : 'Our Leadership' %></h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
       <!-- Chairman & Founder -->
-      <div class="bg-slate-950 p-8 rounded-2xl border border-slate-800 space-y-4 flex flex-col justify-between">
-        <div class="space-y-4">
+      <div class="bg-[#191C21] p-8 rounded-2xl border border-[#2E3036] space-y-4 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878]"></div>
+        <div class="space-y-4 pt-2">
           <div>
-            <h3 class="text-xl font-bold text-white"><%= lang === 'bn' ? 'মুহাঃ আশরাফুল আলম' : 'Md. Ashraful Alam' %></h3>
-            <p class="text-yellow-400 font-semibold mt-1"><%= lang === 'bn' ? 'চেয়ারম্যান ও প্রতিষ্ঠাতা' : 'Chairman & Founder' %></p>
+            <h3 class="font-display text-xl font-bold text-white"><%= lang === 'bn' ? 'মুহাঃ আশরাফুল আলম' : 'Md. Ashraful Alam' %></h3>
+            <p class="text-[#34D399] font-semibold mt-1"><%= lang === 'bn' ? 'চেয়ারম্যান ও প্রতিষ্ঠাতা' : 'Chairman & Founder' %></p>
           </div>
-          <p class="text-gray-400 text-sm leading-relaxed text-justify">
+          <p class="text-[#A9ABB2] text-sm leading-relaxed text-justify">
             <%= lang === 'bn' ? 'মুহাঃ আশরাফুল আলম RanSovie IT Agency & Technology-এর চেয়ারম্যান ও প্রতিষ্ঠাতা। তিনি প্রতিষ্ঠানের দীর্ঘমেয়াদি লক্ষ্য ও দিকনির্দেশনা ঠিক করেন, এবং ক্লায়েন্ট ও টিমের সাথে এমন সম্পর্ক গড়েন যা সবার বড় হতে সাহায্য করে।' : 'Md. Ashraful Alam is the Chairman and Founder of RanSovie IT Agency & Technology. He sets the company’s long-term vision and direction, and builds the partnerships that help our clients and our team grow.' %>
           </p>
         </div>
-        <div class="space-y-4 pt-4 border-t border-slate-800">
+        <div class="space-y-4 pt-4 border-t border-[#2E3036]">
           <p class="text-white italic text-sm">
             <%= lang === 'bn' ? '"ভালো ব্যবসা দাঁড়ায় বিশ্বাসের ওপর, আর বিশ্বাস গড়ে ওঠে একটা একটা কাজের মধ্য দিয়ে।"' : '"A good business is built on trust, and trust is built one project at a time."' %>
           </p>
-          <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20connect%20with%20Chairman%20Md.%20Ashraful%20Alam." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow-md">
+          <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20connect%20with%20Chairman%20Md.%20Ashraful%20Alam." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow-sm">
             <i class="fa-brands fa-whatsapp text-lg"></i>
             <span><%= lang === 'bn' ? 'হোয়াটসঅ্যাপ' : 'WhatsApp' %></span>
           </a>
         </div>
       </div>
-      <!-- CEO & Founder -->
-      <div class="bg-slate-950 p-8 rounded-2xl border border-slate-800 space-y-4 flex flex-col justify-between">
-        <div class="space-y-4">
+      <!-- Chief Executive Officer (CEO) -->
+      <div class="bg-[#191C21] p-8 rounded-2xl border border-[#2E3036] space-y-4 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878]"></div>
+        <div class="space-y-4 pt-2">
           <div>
-            <h3 class="text-xl font-bold text-white"><%= lang === 'bn' ? 'নাফিস ইকবাল' : 'Nafis Iqbal' %></h3>
-            <p class="text-yellow-400 font-semibold mt-1"><%= lang === 'bn' ? 'সিইও ও প্রতিষ্ঠাতা' : 'CEO & Founder' %></p>
+            <h3 class="font-display text-xl font-bold text-white"><%= lang === 'bn' ? 'নাফিস ইকবাল' : 'Nafis Iqbal' %></h3>
+            <p class="text-[#34D399] font-semibold mt-1"><%= lang === 'bn' ? 'প্রধান নির্বাহী কর্মকর্তা (সিইও)' : 'Chief Executive Officer (CEO)' %></p>
           </div>
-          <p class="text-gray-400 text-sm leading-relaxed text-justify">
-            <%= lang === 'bn' ? 'নাফিস ইকবাল RanSovie IT Agency & Technology-এর সিইও ও প্রতিষ্ঠাতা। তিনি প্রতিষ্ঠানের প্রতিদিনের কাজ পরিচালনা করেন, এবং নিশ্চিত করেন প্রতিটা প্রজেক্ট ভালোভাবে পরিকল্পনা হোক, সময়মতো শেষ হোক এবং যত্নের সাথে হস্তান্তর হোক।' : 'Nafis Iqbal is the CEO and Founder of RanSovie IT Agency & Technology. He leads the day-to-day work of the company, making sure every project is planned well, delivered on time and handed over with care.' %>
+          <p class="text-[#A9ABB2] text-sm leading-relaxed text-justify">
+            <%= lang === 'bn' ? 'নাফিস ইকবাল RanSovie IT Agency & Technology-এর প্রধান নির্বাহী কর্মকর্তা (সিইও)। তিনি প্রতিষ্ঠানের প্রতিদিনের কাজ পরিচালনা করেন, এবং নিশ্চিত করেন প্রতিটা প্রজেক্ট ভালোভাবে পরিকল্পনা হোক, সময়মতো শেষ হোক এবং যত্নের সাথে হস্তান্তর হোক।' : 'Nafis Iqbal is the Chief Executive Officer (CEO) of RanSovie IT Agency & Technology. He leads the day-to-day work of the company, making sure every project is planned well, delivered on time and handed over with care.' %>
           </p>
         </div>
-        <div class="space-y-4 pt-4 border-t border-slate-800">
+        <div class="space-y-4 pt-4 border-t border-[#2E3036]">
           <p class="text-white italic text-sm">
             <%= lang === 'bn' ? '"আমরা শুধু ওয়েবসাইট তৈরি করি না, আমরা ডিজিটাল ব্যবসা তৈরি করি।"' : '"We don’t just build websites, we build digital businesses."' %>
           </p>
-          <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20connect%20with%20CEO%20Nafis%20Iqbal." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow-md">
+          <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%2C%20I%20would%20like%20to%20connect%20with%20CEO%20Nafis%20Iqbal." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow-sm">
             <i class="fa-brands fa-whatsapp text-lg"></i>
             <span><%= lang === 'bn' ? 'হোয়াটসঅ্যাপ' : 'WhatsApp' %></span>
           </a>

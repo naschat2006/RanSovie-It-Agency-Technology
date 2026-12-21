@@ -176,15 +176,15 @@
     if (document.getElementById('ransovie-search-overlay')) return;
 
     const modalHTML = `
-      <div id="ransovie-search-overlay" class="fixed inset-0 z-[100] bg-brandNavyDark/60 backdrop-blur-md hidden opacity-0 transition-opacity duration-200 flex items-start justify-center p-3 sm:p-6 lg:p-10 overflow-y-auto">
+      <div id="ransovie-search-overlay" class="fixed inset-0 z-[100] bg-[#0A0D12]/65 backdrop-blur-md hidden opacity-0 transition-opacity duration-200 flex items-start justify-center p-3 sm:p-6 lg:p-10 overflow-y-auto">
         
         <!-- Modal Card Container -->
-        <div id="ransovie-search-card" class="relative w-full max-w-5xl bg-[#FAF9F6] text-gray-900 rounded-3xl border border-gray-200 shadow-2xl overflow-hidden my-auto transform scale-95 transition-transform duration-200">
+        <div id="ransovie-search-card" class="relative w-full max-w-5xl bg-[#F4FBF8] text-[#0A0D12] rounded-2xl border border-[#E2E8F0] shadow-2xl overflow-hidden my-auto transform scale-95 transition-transform duration-150">
           
           <!-- Top Input Bar -->
-          <div class="p-4 sm:p-6 bg-white border-b border-gray-200">
+          <div class="p-4 sm:p-6 bg-white border-b border-[#E2E8F0]">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-brandGold/10 text-brandGold flex items-center justify-center shrink-0 text-base">
+              <div class="w-10 h-10 rounded-xl bg-[#E6F4EA] text-[#006C4C] flex items-center justify-center shrink-0 text-base">
                 <i class="fa-solid fa-magnifying-glass"></i>
               </div>
               
@@ -192,7 +192,7 @@
                 <input 
                   type="text" 
                   id="ransovie-search-input" 
-                  class="w-full bg-transparent text-gray-900 placeholder-gray-400 font-semibold text-base sm:text-lg focus:outline-none"
+                  class="w-full bg-transparent text-[#0A0D12] placeholder-[#5C5E65] font-semibold text-base sm:text-lg focus:outline-none"
                   placeholder="Search RanSovie, services, founders, CEO..."
                   autocomplete="off"
                   spellcheck="false"
@@ -200,25 +200,25 @@
               </div>
 
               <!-- Clear Query Button -->
-              <button id="ransovie-search-clear" class="hidden text-gray-400 hover:text-gray-600 p-1 text-sm transition-colors" title="Clear">
+              <button id="ransovie-search-clear" class="hidden text-[#5C5E65] hover:text-[#0A0D12] p-1 text-sm transition-colors" title="Clear">
                 <i class="fa-solid fa-circle-xmark"></i>
               </button>
 
               <!-- Close Modal Button -->
-              <button id="ransovie-search-close" class="p-2 sm:px-3 sm:py-1.5 rounded-xl border border-gray-200 hover:border-brandGold text-gray-500 hover:text-brandGold text-xs font-bold transition flex items-center gap-1.5" title="Close (Esc)">
+              <button id="ransovie-search-close" class="p-2 sm:px-3 sm:py-1.5 rounded-lg border border-[#E2E8F0] hover:border-[#00A878] text-[#5C5E65] hover:text-[#006C4C] text-xs font-bold transition flex items-center gap-1.5" title="Close (Esc)">
                 <span class="hidden sm:inline">ESC</span>
                 <i class="fa-solid fa-xmark text-sm"></i>
               </button>
             </div>
 
-            <!-- Quick Filter Pills -->
+            <!-- Quick Filter Controls -->
             <div class="mt-3 flex items-center gap-2 overflow-x-auto pb-1 text-xs">
-              <span class="text-gray-400 font-bold uppercase tracking-wider text-[10px] shrink-0">Quick Filter:</span>
-              <button type="button" class="search-tag-pill active px-3 py-1 rounded-full bg-brandNavyDark text-white font-semibold shrink-0" data-filter="all">All</button>
-              <button type="button" class="search-tag-pill px-3 py-1 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold shrink-0" data-filter="ransovie">RanSovie Agency</button>
-              <button type="button" class="search-tag-pill px-3 py-1 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold shrink-0" data-filter="leadership">Founders & Leadership</button>
-              <button type="button" class="search-tag-pill px-3 py-1 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold shrink-0" data-filter="services">Services</button>
-              <button type="button" class="search-tag-pill px-3 py-1 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold shrink-0" data-filter="portfolio">Projects</button>
+              <span class="text-[#5C5E65] font-semibold uppercase tracking-wider text-[10px] shrink-0">Filter:</span>
+              <button type="button" class="search-tag-pill active px-3 py-1 rounded-lg bg-[#0A0D12] text-white font-semibold shrink-0" data-filter="all">All</button>
+              <button type="button" class="search-tag-pill px-3 py-1 rounded-lg bg-[#F4FBF8] hover:bg-[#E6F4EA] border border-[#E2E8F0] text-[#0A0D12] font-semibold shrink-0" data-filter="ransovie">RanSovie Agency</button>
+              <button type="button" class="search-tag-pill px-3 py-1 rounded-lg bg-[#F4FBF8] hover:bg-[#E6F4EA] border border-[#E2E8F0] text-[#0A0D12] font-semibold shrink-0" data-filter="leadership">Founders &amp; Leadership</button>
+              <button type="button" class="search-tag-pill px-3 py-1 rounded-lg bg-[#F4FBF8] hover:bg-[#E6F4EA] border border-[#E2E8F0] text-[#0A0D12] font-semibold shrink-0" data-filter="services">Services</button>
+              <button type="button" class="search-tag-pill px-3 py-1 rounded-lg bg-[#F4FBF8] hover:bg-[#E6F4EA] border border-[#E2E8F0] text-[#0A0D12] font-semibold shrink-0" data-filter="portfolio">Projects</button>
             </div>
           </div>
 
@@ -226,10 +226,10 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[460px] max-h-[70vh] overflow-y-auto">
             
             <!-- LEFT COLUMN: Matched Results -->
-            <div class="lg:col-span-7 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-gray-200 space-y-3">
-              <div class="flex items-center justify-between text-xs text-gray-500 mb-2">
-                <span id="search-status-text" class="font-bold uppercase tracking-wider text-[11px] text-brandGold">Featured Results</span>
-                <span id="search-count-badge" class="bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full font-mono text-[10px]">10 items</span>
+            <div class="lg:col-span-7 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#E2E8F0] space-y-3">
+              <div class="flex items-center justify-between text-xs text-[#5C5E65] mb-2">
+                <span id="search-status-text" class="font-bold uppercase tracking-wider text-[11px] text-[#006C4C]">Featured Results</span>
+                <span id="search-count-badge" class="text-[#5C5E65] font-medium tabular-nums text-[11px]">10 items</span>
               </div>
 
               <!-- Dynamic Results List -->
@@ -242,62 +242,62 @@
             <div class="lg:col-span-5 p-4 sm:p-6 bg-white space-y-5">
               
               <!-- Knowledge Panel Header -->
-              <div class="border-b border-gray-100 pb-4">
+              <div class="border-b border-[#E2E8F0] pb-4">
                 <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-black uppercase tracking-widest text-brandGold flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-widest text-[#006C4C] flex items-center gap-1.5">
                     <i class="fa-solid fa-circle-check"></i>
                     <span id="kp-badge-label">Verified Knowledge Panel</span>
                   </span>
-                  <span class="text-[10px] font-mono text-gray-400">Google Graph ID</span>
+                  <span class="text-[10px] text-[#5C5E65]">Studio Directory</span>
                 </div>
                 
                 <div class="flex items-center gap-3 mt-2">
-                  <div class="w-12 h-12 rounded-2xl bg-brandNavyDark p-1.5 flex items-center justify-center border border-brandGold/40 shadow-sm shrink-0">
-                    <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow">
+                  <div class="w-12 h-12 rounded-xl bg-[#0A0D12] p-1.5 flex items-center justify-center border border-[#2E3036] shadow-sm shrink-0">
+                    <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain">
                   </div>
                   <div>
-                    <h3 class="font-extrabold text-brandNavyDark text-lg leading-tight">RanSovie IT Agency</h3>
-                    <p class="text-xs text-gray-500 font-medium">A Ar Raiyan International Group of Company</p>
+                    <h3 class="font-extrabold text-[#0A0D12] text-lg leading-tight tracking-tight">RanSovie IT Agency</h3>
+                    <p class="text-xs text-[#5C5E65] font-medium">A Ar Raiyan International Group of Company</p>
                   </div>
                 </div>
               </div>
 
               <!-- Key Leadership: Chairman & CEO Cards -->
               <div class="space-y-3">
-                <h4 class="text-xs font-bold text-gray-700 uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fa-solid fa-users text-brandGold"></i>
-                  <span id="kp-leadership-heading">Company Founders & Leadership</span>
+                <h4 class="text-xs font-bold text-[#0A0D12] uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-users text-[#006C4C]"></i>
+                  <span id="kp-leadership-heading">Company Founders &amp; Leadership</span>
                 </h4>
 
                 <!-- Person 1: Chairman & Founder -->
-                <div class="p-3.5 rounded-2xl bg-[#FAF9F6] border border-gray-200/90 shadow-2xs hover:border-brandGold/50 transition">
+                <div class="p-3.5 rounded-xl bg-[#F4FBF8] border border-[#E2E8F0] hover:border-[#00A878] transition">
                   <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between">
-                      <h5 class="text-sm font-extrabold text-brandNavyDark truncate" id="kp-chairman-name">Md. Ashraful Alam</h5>
-                      <span class="text-[10px] bg-brandGold/15 text-brandNavyDark font-black px-2 py-0.5 rounded-md uppercase">Chairman</span>
+                    <div class="flex items-center justify-between gap-2">
+                      <h5 class="text-sm font-extrabold text-[#0A0D12] truncate" id="kp-chairman-name">Md. Ashraful Alam</h5>
+                      <span class="text-[11px] text-[#006C4C] font-semibold">Chairman</span>
                     </div>
-                    <p class="text-[11px] text-brandGold font-bold mb-1" id="kp-chairman-role">Chairman & Founder</p>
-                    <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed" id="kp-chairman-bio">
+                    <p class="text-[11px] text-[#006C4C] font-bold mb-1" id="kp-chairman-role">Chairman &amp; Founder</p>
+                    <p class="text-xs text-[#5C5E65] line-clamp-2 leading-relaxed" id="kp-chairman-bio">
                       Sets the company's long-term vision, direction, and executive business partnerships.
                     </p>
-                    <p class="text-[11px] text-gray-800 italic mt-1.5 font-medium border-t border-gray-200/60 pt-1" id="kp-chairman-quote">
+                    <p class="text-[11px] text-[#0A0D12] italic mt-1.5 font-medium border-t border-[#E2E8F0] pt-1" id="kp-chairman-quote">
                       “A good business is built on trust, and trust is built one project at a time.”
                     </p>
                   </div>
                 </div>
 
                 <!-- Person 2: CEO & Founder -->
-                <div class="p-3.5 rounded-2xl bg-[#FAF9F6] border border-gray-200/90 shadow-2xs hover:border-brandGold/50 transition">
+                <div class="p-3.5 rounded-xl bg-[#F4FBF8] border border-[#E2E8F0] hover:border-[#00A878] transition">
                   <div class="flex-1 min-w-0">
-                    <div class="flex items-center justify-between">
-                      <h5 class="text-sm font-extrabold text-brandNavyDark truncate" id="kp-ceo-name">Nafis Iqbal</h5>
-                      <span class="text-[10px] bg-brandGold/15 text-brandNavyDark font-black px-2 py-0.5 rounded-md uppercase">CEO</span>
+                    <div class="flex items-center justify-between gap-2">
+                      <h5 class="text-sm font-extrabold text-[#0A0D12] truncate" id="kp-ceo-name">Nafis Iqbal</h5>
+                      <span class="text-[11px] text-[#006C4C] font-semibold">CEO</span>
                     </div>
-                    <p class="text-[11px] text-brandGold font-bold mb-1" id="kp-ceo-role">CEO & Founder</p>
-                    <p class="text-xs text-gray-600 line-clamp-2 leading-relaxed" id="kp-ceo-bio">
+                    <p class="text-[11px] text-[#006C4C] font-bold mb-1" id="kp-ceo-role">CEO &amp; Founder</p>
+                    <p class="text-xs text-[#5C5E65] line-clamp-2 leading-relaxed" id="kp-ceo-bio">
                       Leads day-to-day operations, technical system architecture, and timely project delivery.
                     </p>
-                    <p class="text-[11px] text-gray-800 italic mt-1.5 font-medium border-t border-gray-200/60 pt-1" id="kp-ceo-quote">
+                    <p class="text-[11px] text-[#0A0D12] italic mt-1.5 font-medium border-t border-[#E2E8F0] pt-1" id="kp-ceo-quote">
                       “We don’t just build websites, we build digital businesses.”
                     </p>
                   </div>
@@ -305,27 +305,27 @@
               </div>
 
               <!-- Quick Agency Fast Facts -->
-              <div class="pt-2 border-t border-gray-100 text-xs space-y-2 text-gray-600 font-medium">
-                <div class="flex items-center justify-between py-1 border-b border-gray-100/60">
-                  <span class="text-gray-400">Headquarters:</span>
-                  <span class="font-semibold text-gray-900 text-right">Jamalpur-2000, Bangladesh</span>
+              <div class="pt-2 border-t border-[#E2E8F0] text-xs space-y-2 text-[#5C5E65] font-medium">
+                <div class="flex items-center justify-between py-1 border-b border-[#E2E8F0]/70">
+                  <span class="text-[#5C5E65]">Headquarters:</span>
+                  <span class="font-semibold text-[#0A0D12] text-right">Jamalpur-2000, Bangladesh</span>
                 </div>
-                <div class="flex items-center justify-between py-1 border-b border-gray-100/60">
-                  <span class="text-gray-400">Direct Helpline:</span>
-                  <a href="tel:+8809638661612" class="font-bold text-brandGold hover:underline">+8809638661612</a>
+                <div class="flex items-center justify-between py-1 border-b border-[#E2E8F0]/70">
+                  <span class="text-[#5C5E65]">Direct Helpline:</span>
+                  <a href="tel:+8809638661612" class="font-bold text-[#006C4C] hover:underline tabular-nums">+8809638661612</a>
                 </div>
                 <div class="flex items-center justify-between py-1">
-                  <span class="text-gray-400">Primary Services:</span>
-                  <span class="font-semibold text-gray-900">Web Dev, UI/UX, Growth SEO</span>
+                  <span class="text-[#5C5E65]">Primary Services:</span>
+                  <span class="font-semibold text-[#0A0D12]">Web Dev, UI/UX, Growth SEO</span>
                 </div>
               </div>
 
               <!-- Direct CTA Actions -->
               <div class="pt-2 flex flex-wrap items-center gap-2">
-                <a href="/about" class="flex-1 text-center py-2 px-3 rounded-xl bg-brandNavyDark text-white hover:bg-gray-800 text-xs font-bold transition shadow-sm">
-                  <span id="kp-btn-leadership">Full About & Team</span>
+                <a href="/about" class="flex-1 text-center py-2.5 px-3 rounded-full bg-[#0A0D12] text-white hover:bg-[#191C21] text-xs font-bold transition shadow-sm">
+                  <span id="kp-btn-leadership">Full About &amp; Team</span>
                 </a>
-                <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%20IT%20Agency%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-xl bg-[#16A34A] text-white hover:bg-[#15803D] text-xs font-bold transition shadow-sm inline-flex items-center justify-center gap-1.5">
+                <a href="https://wa.me/8809638661612?text=Hello%20RanSovie%20IT%20Agency%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-full bg-[#00A878] text-[#0A0D12] hover:bg-[#008860] text-xs font-bold transition shadow-sm inline-flex items-center justify-center gap-1.5">
                   <i class="fa-brands fa-whatsapp text-sm"></i>
                   <span id="kp-btn-whatsapp">WhatsApp</span>
                 </a>
@@ -335,13 +335,10 @@
 
           </div>
 
-          <!-- Bottom Status Footer -->
-          <div class="p-3 bg-gray-50 border-t border-gray-200 flex items-center justify-between text-[11px] text-gray-500 px-6">
-            <span class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-              <span id="search-footer-hint">Tip: Type "RanSovie", "Founder", "CEO", or any service</span>
-            </span>
-            <span class="hidden sm:inline font-mono">RanSovie Instant Index v2.6</span>
+          <!-- Bottom Footer -->
+          <div class="p-3 bg-[#F4FBF8] border-t border-[#E2E8F0] flex items-center justify-between text-[11px] text-[#5C5E65] px-6">
+            <span id="search-footer-hint">Tip: Type "RanSovie", "Founder", "CEO", or any service</span>
+            <span class="hidden sm:inline font-medium">RanSovie Studio Search</span>
           </div>
 
         </div>
@@ -440,11 +437,11 @@
     filterPills.forEach(pill => {
       pill.addEventListener('click', () => {
         filterPills.forEach(p => {
-          p.classList.remove('active', 'bg-brandNavyDark', 'text-white');
-          p.classList.add('bg-gray-100', 'text-gray-700');
+          p.classList.remove('active', 'bg-[#0A0D12]', 'text-white');
+          p.classList.add('bg-[#F4FBF8]', 'text-[#5C5E65]', 'border', 'border-[#E2E8F0]');
         });
-        pill.classList.add('active', 'bg-brandNavyDark', 'text-white');
-        pill.classList.remove('bg-gray-100', 'text-gray-700');
+        pill.classList.add('active', 'bg-[#0A0D12]', 'text-white');
+        pill.classList.remove('bg-[#F4FBF8]', 'text-[#5C5E65]', 'border', 'border-[#E2E8F0]');
         
         const filter = pill.getAttribute('data-filter');
         renderSearchResults(input.value.trim(), filter);
@@ -491,15 +488,15 @@
 
     if (filtered.length === 0) {
       container.innerHTML = `
-        <div class="text-center py-12 px-4 rounded-2xl bg-white border border-gray-200/80">
-          <div class="w-12 h-12 mx-auto rounded-full bg-gray-100 text-gray-400 flex items-center justify-center text-xl mb-3">
+        <div class="text-center py-12 px-4 rounded-2xl bg-white border border-[#E2E8F0]">
+          <div class="w-12 h-12 mx-auto rounded-full bg-[#F4FBF8] text-[#006C4C] flex items-center justify-center text-xl mb-3">
             <i class="fa-solid fa-magnifying-glass"></i>
           </div>
-          <h5 class="text-sm font-bold text-gray-800 mb-1">${isBn ? 'কোনো ফলাফল পাওয়া যায়নি' : 'No direct matches found'}</h5>
-          <p class="text-xs text-gray-500 max-w-sm mx-auto mb-4">${isBn ? 'অনুগ্রহ করে "RanSovie", "Founder", "CEO" অথবা "Web Development" লিখে সার্চ করে দেখুন।' : 'Try searching for "RanSovie", "Founder", "CEO", or "Web Development".'}</p>
-          <a href="/contact" class="inline-flex items-center gap-2 bg-brandGold text-brandNavyDark font-bold px-4 py-2 rounded-xl text-xs shadow-xs hover:bg-yellow-500 transition">
+          <h5 class="text-sm font-bold text-[#0A0D12] mb-1">${isBn ? 'কোনো ফলাফল পাওয়া যায়নি' : 'No direct matches found'}</h5>
+          <p class="text-xs text-[#5C5E65] max-w-sm mx-auto mb-4">${isBn ? 'অনুগ্রহ করে "RanSovie", "Founder", "CEO" অথবা "Web Development" লিখে সার্চ করে দেখুন।' : 'Try searching for "RanSovie", "Founder", "CEO", or "Web Development".'}</p>
+          <a href="/contact" class="inline-flex items-center gap-2 bg-[#00A878] text-[#0A0D12] font-bold px-4 py-2 rounded-xl text-xs shadow-xs hover:bg-[#008860] transition">
             <span>${isBn ? 'কাস্টম কোটেশন চান?' : 'Need custom assistance?'}</span>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
         </div>
       `;
@@ -512,20 +509,20 @@
       const category = isBn ? item.categoryBn : item.category;
 
       return `
-        <a href="${item.url}" class="group block p-3.5 rounded-2xl bg-white border border-gray-200/80 hover:border-brandGold hover:shadow-md transition-all duration-200 text-left">
+        <a href="${item.url}" class="group block p-3.5 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#00A878] hover:shadow-md transition-all duration-150 text-left">
           <div class="flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-gray-100 text-brandNavyDark flex items-center justify-center text-sm shrink-0 group-hover:bg-brandGold group-hover:text-brandNavyDark transition-colors">
+            <div class="w-10 h-10 rounded-xl bg-[#F4FBF8] text-[#006C4C] flex items-center justify-center text-sm shrink-0 group-hover:bg-[#00A878] group-hover:text-[#0A0D12] transition-colors">
               <i class="${item.icon}"></i>
             </div>
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-brandGold">${category}</span>
-                <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-md font-mono">${item.badge}</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-[#006C4C]">${category}</span>
+                <span class="text-[10px] bg-[#F4FBF8] text-[#5C5E65] border border-[#E2E8F0] px-2 py-0.5 rounded-md tabular-nums font-medium">${item.badge}</span>
               </div>
-              <h5 class="text-sm font-bold text-gray-900 group-hover:text-brandNavyDark truncate transition-colors">${title}</h5>
-              <p class="text-xs text-gray-500 line-clamp-2 mt-0.5 leading-relaxed">${desc}</p>
+              <h5 class="text-sm font-bold text-[#0A0D12] group-hover:text-[#006C4C] truncate transition-colors">${title}</h5>
+              <p class="text-xs text-[#5C5E65] line-clamp-2 mt-0.5 leading-relaxed">${desc}</p>
             </div>
-            <div class="text-gray-300 group-hover:text-brandGold group-hover:translate-x-1 transition-all pt-2">
+            <div class="text-[#94A3B8] group-hover:text-[#00A878] group-hover:translate-x-1 transition-all pt-2">
               <i class="fa-solid fa-chevron-right text-xs"></i>
             </div>
           </div>

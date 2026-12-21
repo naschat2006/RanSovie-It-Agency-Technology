@@ -25,36 +25,35 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="/studio-theme.css?v=20261207-1" />
+  <link rel="stylesheet" href="/studio-theme.css?v=20261207-2" />
 
   <style id="ransovie-core-styles">
-    :root { --rs-white:#FFFFFF; --rs-gray:#F6F6F6; --rs-ink:#0B1222; --rs-ink-muted:#475569; --rs-navy:#0B1528; --rs-navy-card:#111C32; --rs-navy-border:#1E2E4A; --rs-gold:#D4AF37; --rs-gold-bright:#EAB308; --rs-sapphire:#2563EB; }
-    body { font-family:'DM Sans',system-ui,-apple-system,sans-serif; color:var(--rs-ink); background-color:var(--rs-white); }
-    h1,h2,h3,h4,.font-display { font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; text-wrap:balance; }
-    .font-editorial-serif { font-family:'Playfair Display',Georgia,serif; }
-    .font-mono-tabular { font-family:'Plus Jakarta Sans','DM Sans',system-ui,sans-serif !important; font-variant-numeric:tabular-nums !important; font-feature-settings:"zero" 0 !important; }
+    :root { --rs-white:#FFFFFF; --rs-gray:#F4FBF8; --rs-ink:#0A0D12; --rs-ink-muted:#5C5E65; --rs-obsidian:#0A0D12; --rs-obsidian-card:#191C21; --rs-obsidian-border:#2E3036; --rs-emerald:#00A878; --rs-emerald-hover:#008860; --rs-emerald-deep:#006C4C; }
+    body { font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--rs-ink); background-color:var(--rs-white); }
+    h1,h2,h3,h4,.font-display { font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; letter-spacing:-0.03em; text-wrap:balance; }
+    .font-mono-tabular { font-family:'Inter','Plus Jakarta Sans',system-ui,sans-serif !important; font-variant-numeric:tabular-nums !important; font-feature-settings:"zero" 0 !important; }
     .nav-link { position:relative; transition:transform .2s cubic-bezier(.16,1,.3,1),color .2s ease; display:inline-block; white-space:nowrap; }
     .nav-link:hover { transform:translateY(-1px); }
-    .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-4px; left:0; background:linear-gradient(90deg,#D4AF37,#EAB308); transition:width .22s cubic-bezier(.16,1,.3,1); }
+    .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-4px; left:0; background:#00A878; transition:width .22s cubic-bezier(.16,1,.3,1); }
     .nav-link:hover::after,.nav-link.active::after { width:100%; }
-    .nav-link.active { color:#D4AF37 !important; font-weight:700; }
+    .nav-link.active { color:#34D399 !important; font-weight:700; }
 
-    /* Signature Atelier Champagne Gold CTA */
-    .rs-btn-gradient { background:linear-gradient(115deg,#C89D28 0%,#E8C96B 36%,#D4AF37 68%,#E8C96B 100%); background-size:240% 100%; color:#0B1222 !important; font-weight:800; border:1px solid rgba(11,21,40,.14); box-shadow:0 10px 24px -10px rgba(180,126,18,.48); transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,filter .22s ease,background-position .45s ease; perspective:900px; }
+    /* Signature Precision Emerald CTA */
+    .rs-btn-gradient { background:#00A878; color:#0A0D12 !important; font-weight:700; border:1px solid #008860; box-shadow:0 10px 24px -10px rgba(0,168,120,.38); transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,background-color .22s ease; perspective:900px; }
     .rs-btn-gradient > span,.rs-btn-gradient > i { display:inline-block; transform-origin:center center; transform-style:preserve-3d; backface-visibility:visible; will-change:transform; }
-    .rs-btn-gradient:hover { transform:translateY(-2px); background-position:100% 50%; box-shadow:0 14px 30px -10px rgba(180,126,18,.62); filter:brightness(1.03); }
+    .rs-btn-gradient:hover { transform:translateY(-2px); background:#008860; box-shadow:0 14px 30px -10px rgba(0,168,120,.48); }
     .rs-btn-gradient:hover > span { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1); }
     .rs-btn-gradient:hover > i { animation:rsBtnTextFlipStand .62s cubic-bezier(.22,1,.36,1) .05s; }
-    .rs-btn-gradient i { color:#0B1222 !important; }
+    .rs-btn-gradient i { color:#0A0D12 !important; }
     @keyframes rsBtnTextFlipStand { 0%{transform:rotateX(0deg) translateY(0);} 50%{transform:rotateX(180deg) translateY(-1px);} 100%{transform:rotateX(360deg) translateY(0);} }
 
     /* Shared Studio Visual Motion */
     .rs-photo-drift { animation:rsPhotoDrift 10s ease-in-out infinite alternate; will-change:transform; }
     @keyframes rsPhotoDrift { 0%{transform:scale(1) translate3d(0,0,0);} 100%{transform:scale(1.06) translate3d(-.8%,-.8%,0);} }
     .rs-foil-card { position:relative; overflow:hidden; }
-    .rs-foil-card::after { content:''; position:absolute; inset:-40% auto -40% -65%; width:52%; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.26) 48%,rgba(212,175,55,.38) 52%,transparent 80%); transform:skewX(-18deg); animation:rsFoilSheen 3.2s ease-in-out infinite; pointer-events:none; }
+    .rs-foil-card::after { content:''; position:absolute; inset:-40% auto -40% -65%; width:52%; background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.26) 48%,rgba(0,168,120,.32) 52%,transparent 80%); transform:skewX(-18deg); animation:rsFoilSheen 3.2s ease-in-out infinite; pointer-events:none; }
     @keyframes rsFoilSheen { 0%{left:-65%;} 48%{left:135%;} 100%{left:135%;} }
     .rs-brush-draw { stroke-dasharray:260; animation:rsBrushDraw 3.4s ease-in-out infinite; }
     @keyframes rsBrushDraw { 0%{stroke-dashoffset:260;opacity:.45;} 45%{stroke-dashoffset:0;opacity:1;} 85%{stroke-dashoffset:0;opacity:1;} 100%{stroke-dashoffset:-260;opacity:.45;} }
@@ -77,14 +76,14 @@
       border-radius: 10px;
       overflow: hidden;
       min-height: 492px;
-      box-shadow: 0 12px 26px -18px rgba(11, 21, 40, 0.14);
+      box-shadow: 0 12px 26px -18px rgba(10, 13, 18, 0.12);
       transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.28s ease;
       cursor: pointer;
     }
     .rs-sticker-card:hover {
       transform: translate3d(0, -6px, 0);
-      border-color: #B45309;
-      box-shadow: 0 22px 42px -18px rgba(11, 21, 40, 0.22);
+      border-color: #00A878;
+      box-shadow: 0 22px 42px -18px rgba(0, 168, 120, 0.2);
     }
     .rs-modal-sheet {
       animation: rsModalOpen 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -97,7 +96,7 @@
       position: relative;
       height: 252px;
       overflow: hidden;
-      background: #EEF2F7;
+      background: #F4FBF8;
       flex-shrink: 0;
     }
     @media (min-width: 640px) {
@@ -190,8 +189,8 @@
     }
 
     /* Critical Zero-Flash Hero Studio Layout Before JS Hydration */
-    .rs-hero-studio { position:relative; overflow:hidden; color:#0B1222; padding:24px 0 28px; display:flex; flex-direction:column; }
-    .rs-hero-studio.rs-hero-brand-dynamic { background:linear-gradient(118deg,#FFFDF9 0%,#FFEDD5 30%,#FDBA74 72%,#F97316 100%); }
+    .rs-hero-studio { position:relative; overflow:hidden; color:#0A0D12; padding:24px 0 28px; display:flex; flex-direction:column; }
+    .rs-hero-studio.rs-hero-brand-dynamic { background:linear-gradient(125deg,#FFFFFF 0%,#F4FBF8 48%,#E6F4EA 100%); }
     @media (min-width:1024px) {
       .rs-hero-studio { min-height:max(620px,calc(100vh - 76px)); justify-content:center; padding:30px 0 34px; }
     }
@@ -240,201 +239,142 @@
       theme: {
         extend: {
           colors: {
-            brandNavyDark: '#0B1528',
-            brandNavyCard: '#111C32',
-            brandGold: '#D4AF37',
-            brandGoldHover: '#EAB308',
-            brandSapphire: '#2563EB',
-            brandInk: '#0B1222',
+            brandObsidian: '#0A0D12',
+            brandObsidianCard: '#191C21',
+            brandObsidianBorder: '#2E3036',
+            brandEmerald: '#00A878',
+            brandEmeraldHover: '#008860',
+            brandEmeraldDeep: '#006C4C',
+            brandMint: '#F4FBF8',
+            brandMintSoft: '#E6F4EA',
+            brandInk: '#0A0D12',
           },
           fontFamily: {
-            sans: ['DM Sans', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            manifesto: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
           }
         }
       }
     };
   </script>
 </head>
-<body data-rs-service="brand" class="bg-white text-[#0B1222] antialiased overflow-x-clip selection:bg-[#D4AF37]/25 selection:text-[#0B1528]">
+<body data-rs-service="brand" class="bg-white text-[#0A0D12] antialiased overflow-x-clip selection:bg-[#00A878]/20 selection:text-[#0A0D12]">
 
-  <!-- Midnight Navy Navigation Bar (Unified with Homepage) -->
-  <nav id="navbar" class="bg-[#0B1528] sticky top-0 z-50 border-b border-[#1E2E4A] shadow-sm transition-colors duration-300">
+  <!-- Deep Obsidian Navigation Bar -->
+  <nav id="navbar" class="bg-[#0A0D12] sticky top-0 z-50 border-b border-[#2E3036] shadow-sm transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
-        <!-- Brand Logo -->
         <a href="/" class="flex items-center gap-3 group shrink-0">
           <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.45)]" />
+            <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(0,168,120,0.35)]" />
           </div>
           <div class="flex flex-col">
-            <span class="font-display font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandGold transition-colors">RanSovie</span>
-            <span class="text-[9px] font-semibold text-brandGold tracking-widest uppercase">IT Agency &amp; Technology</span>
+            <span class="font-display font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandEmerald transition-colors">RanSovie</span>
+            <span class="text-[9px] font-semibold text-brandEmerald tracking-widest uppercase">IT Agency &amp; Technology</span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
         <div class="hidden lg:flex items-center space-x-7">
-          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Home</a>
-
-          <!-- Services Dropdown -->
+          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition whitespace-nowrap">Home</a>
           <div class="relative group" id="services-nav-group">
-            <a href="/services" class="nav-link active text-brandGold font-bold text-sm hover:text-brandGold transition flex items-center gap-1.5 py-4 whitespace-nowrap">
+            <a href="/services" class="nav-link active text-[#34D399] font-bold text-sm hover:text-[#34D399] transition flex items-center gap-1.5 py-4 whitespace-nowrap">
               <span>Services</span>
-              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-brandGold"></i>
+              <i class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-[#34D399]"></i>
             </a>
-
-            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-[520px] bg-[#0B1528] border border-[#1E2E4A] rounded-xl shadow-2xl p-3.5 z-50">
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-[520px] bg-[#0A0D12] border border-[#2E3036] rounded-xl shadow-2xl p-3.5 z-50">
               <div class="grid grid-cols-2 gap-1.5">
                 <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-[#2563EB]/15 text-blue-400 group-hover/item:bg-[#2563EB] group-hover/item:text-white flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-code"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-blue-400 transition-colors">Web Development</div>
-                    <div class="text-[11px] text-slate-400">Custom Apps &amp; Systems</div>
-                  </div>
+                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors"><i class="fa-solid fa-code"></i></div>
+                  <div><div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">Web Development</div><div class="text-[11px] text-[#A9ABB2]">Custom Apps &amp; Systems</div></div>
                 </a>
                 <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-brandGold text-brandNavyDark flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-pen-nib"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-brandGold">Brand Design</div>
-                    <div class="text-[11px] text-slate-300">Logo, Identity &amp; Print</div>
-                  </div>
+                  <div class="w-9 h-9 rounded-lg bg-[#00A878] text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors"><i class="fa-solid fa-pen-nib"></i></div>
+                  <div><div class="text-sm font-bold text-[#34D399]">Brand Design</div><div class="text-[11px] text-slate-300">Logo, Identity &amp; Print</div></div>
                 </a>
                 <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 group-hover/item:bg-emerald-500 group-hover/item:text-white flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-chart-line"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-emerald-400 transition-colors">Digital Marketing</div>
-                    <div class="text-[11px] text-slate-400">SEO, Ads &amp; Growth</div>
-                  </div>
+                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors"><i class="fa-solid fa-chart-line"></i></div>
+                  <div><div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">Digital Marketing</div><div class="text-[11px] text-[#A9ABB2]">SEO, Ads &amp; Growth</div></div>
                 </a>
                 <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-cyan-500/15 text-cyan-400 group-hover/item:bg-cyan-500 group-hover/item:text-white flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-robot"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-cyan-400 transition-colors">AI Automation</div>
-                    <div class="text-[11px] text-slate-400">Workflows, Agents &amp; Bots</div>
-                  </div>
+                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors"><i class="fa-solid fa-robot"></i></div>
+                  <div><div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">AI Automation</div><div class="text-[11px] text-[#A9ABB2]">Workflows, Agents &amp; Bots</div></div>
                 </a>
                 <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-400 group-hover/item:bg-indigo-500 group-hover/item:text-white flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-film"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-indigo-400 transition-colors">Motion Graphics</div>
-                    <div class="text-[11px] text-slate-400">2D/3D Animation &amp; Reels</div>
-                  </div>
+                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors"><i class="fa-solid fa-film"></i></div>
+                  <div><div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">Motion Graphics</div><div class="text-[11px] text-[#A9ABB2]">2D/3D Animation &amp; Reels</div></div>
                 </a>
                 <a href="/app-development" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-400 group-hover/item:bg-rose-600 group-hover/item:text-white flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-rose-400 transition-colors">App Development</div>
-                    <div class="text-[11px] text-slate-400">iOS, Android &amp; Biometric</div>
-                  </div>
+                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                  <div><div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">App Development</div><div class="text-[11px] text-[#A9ABB2]">iOS, Android &amp; Biometric</div></div>
                 </a>
                 <a href="/ui-ux-design" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-violet-500/15 text-violet-400 group-hover/item:bg-violet-600 group-hover/item:text-white flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-compass-drafting"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-violet-400 transition-colors">UI/UX &middot; Figma</div>
-                    <div class="text-[11px] text-slate-400">Prototypes &amp; Design Systems</div>
-                  </div>
+                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors"><i class="fa-solid fa-compass-drafting"></i></div>
+                  <div><div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">UI/UX &middot; Figma</div><div class="text-[11px] text-[#A9ABB2]">Prototypes &amp; Design Systems</div></div>
                 </a>
                 <a href="/api-integration" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 group-hover/item:bg-sky-600 group-hover/item:text-white flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-network-wired"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-sky-400 transition-colors">API Integration</div>
-                    <div class="text-[11px] text-slate-400">Payments, ERP &amp; Webhooks</div>
-                  </div>
+                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors"><i class="fa-solid fa-network-wired"></i></div>
+                  <div><div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">API Integration</div><div class="text-[11px] text-[#A9ABB2]">Payments, ERP &amp; Webhooks</div></div>
                 </a>
               </div>
-
-              <div class="mt-2.5 pt-2.5 border-t border-[#1E2E4A]">
-                <a href="/services" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold text-brandGold hover:bg-white/5 transition-colors">
-                  <span>View Services Hub</span>
-                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
+              <div class="mt-2.5 pt-2.5 border-t border-[#2E3036]">
+                <a href="/services" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold text-[#34D399] hover:bg-white/5 transition-colors">
+                  <span>View Services Hub</span><i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
               </div>
             </div>
           </div>
-
-          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Portfolio</a>
-          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Pricing</a>
-          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">About Us</a>
-          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Contact Us</a>
-          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-brandGold transition whitespace-nowrap">Blog</a>
+          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition whitespace-nowrap">Portfolio</a>
+          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition whitespace-nowrap">Pricing</a>
+          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition whitespace-nowrap">About Us</a>
+          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition whitespace-nowrap">Contact Us</a>
+          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition whitespace-nowrap">Blog</a>
         </div>
 
-        <!-- Desktop Utility Actions -->
         <div class="hidden lg:flex items-center space-x-3 shrink-0">
-          <button id="search-modal-trigger" type="button" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#1E2E4A] bg-[#111C32] hover:border-brandGold hover:text-brandGold text-xs font-semibold text-slate-200 transition cursor-pointer" title="Search RanSovie &amp; Leadership (Ctrl+K)">
-            <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
+          <button id="search-modal-trigger" type="button" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#2E3036] bg-[#191C21] hover:border-[#00A878] hover:text-[#34D399] text-xs font-semibold text-slate-200 transition cursor-pointer" title="Search RanSovie &amp; Leadership (Ctrl+K)">
+            <i class="fa-solid fa-magnifying-glass text-[#00A878]"></i>
             <span class="search-btn-label">Search...</span>
-            <kbd class="text-[10px] bg-[#0B1528] text-slate-400 px-1.5 py-0.5 rounded border border-[#1E2E4A] font-mono">⌘K</kbd>
+            <kbd class="text-[10px] bg-[#0A0D12] text-[#A9ABB2] px-1.5 py-0.5 rounded border border-[#2E3036] font-mono">⌘K</kbd>
           </button>
-
-          <a href="/contact.html?type=quote" class="rs-btn-gradient px-5 py-2.5 rounded-lg text-sm whitespace-nowrap inline-flex items-center gap-1.5">
-            <span>Request a Quote</span>
-          </a>
+          <a href="/contact.html?type=quote" class="rs-btn-gradient px-5 py-2.5 rounded-lg text-sm whitespace-nowrap inline-flex items-center gap-1.5"><span>Request a Quote</span></a>
         </div>
 
-        <!-- Mobile Controls -->
         <div class="lg:hidden flex items-center gap-2">
-          <button id="search-modal-trigger-mobile" type="button" class="w-9 h-9 rounded-lg border border-[#1E2E4A] bg-[#111C32] flex items-center justify-center text-xs text-slate-200 hover:border-brandGold hover:text-brandGold transition cursor-pointer" title="Search Agency">
-            <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
-          </button>
-          <button id="mobile-menu-btn" type="button" class="p-1.5 text-2xl text-white focus:outline-none hover:text-brandGold transition-colors" aria-label="Toggle Menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
+          <button id="search-modal-trigger-mobile" type="button" class="w-9 h-9 rounded-lg border border-[#2E3036] bg-[#191C21] flex items-center justify-center text-xs text-slate-200 hover:border-[#00A878] hover:text-[#34D399] transition cursor-pointer" title="Search Agency"><i class="fa-solid fa-magnifying-glass text-[#00A878]"></i></button>
+          <button id="mobile-menu-btn" type="button" class="p-1.5 text-2xl text-white focus:outline-none hover:text-[#34D399] transition-colors" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-[#0B1528] border-b border-[#1E2E4A] shadow-2xl px-4 py-6 space-y-3 transition-all">
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0A0D12] border-b border-[#2E3036] shadow-2xl px-4 py-6 space-y-3 transition-all">
       <div class="px-2 pb-2">
-        <button id="search-modal-trigger-drawer" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#111C32] hover:bg-[#162544] border border-[#1E2E4A] rounded-lg text-xs font-semibold text-slate-200 transition">
-          <span class="flex items-center gap-2">
-            <i class="fa-solid fa-magnifying-glass text-brandGold"></i>
-            <span>Search Agency &amp; Leadership...</span>
-          </span>
-          <span class="text-[10px] bg-[#0B1528] px-2 py-0.5 rounded border border-[#1E2E4A] font-mono text-slate-400">⌘K</span>
+        <button id="search-modal-trigger-drawer" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#191C21] hover:bg-[#2E3036]/60 border border-[#2E3036] rounded-lg text-xs font-semibold text-slate-200 transition">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-magnifying-glass text-[#00A878]"></i><span>Search Agency &amp; Leadership...</span></span>
+          <span class="text-[10px] bg-[#0A0D12] px-2 py-0.5 rounded border border-[#2E3036] font-mono text-[#A9ABB2]">⌘K</span>
         </button>
       </div>
-      <a href="/" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Home</a>
+      <a href="/" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Home</a>
       <div class="px-4 py-2">
-        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Services</span>
-        <div class="mt-2 space-y-1 pl-3 border-l border-[#1E2E4A]">
-          <a href="/web-development" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Web Development</a>
-          <a href="/graphic-design" class="block py-1 text-sm text-brandGold font-bold">Brand Design</a>
-          <a href="/digital-marketing" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Digital Marketing</a>
-          <a href="/ai-automation" class="block py-1 text-sm text-slate-200 hover:text-brandGold">AI Automation</a>
-          <a href="/motion-graphics" class="block py-1 text-sm text-slate-200 hover:text-brandGold">Motion Graphics</a>
-          <a href="/app-development" class="block py-1 text-sm text-slate-200 hover:text-brandGold">App Development</a>
-          <a href="/ui-ux-design" class="block py-1 text-sm text-slate-200 hover:text-brandGold">UI/UX &middot; Figma</a>
-          <a href="/api-integration" class="block py-1 text-sm text-slate-200 hover:text-brandGold">API Integration</a>
-          <a href="/services" class="block py-1 text-xs text-brandGold font-semibold">View All Services →</a>
+        <span class="text-xs font-bold text-[#A9ABB2] uppercase tracking-wider">Services</span>
+        <div class="mt-2 space-y-1 pl-3 border-l border-[#2E3036]">
+          <a href="/web-development" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">Web Development</a>
+          <a href="/graphic-design" class="block py-1 text-sm text-[#34D399] font-bold">Brand Design</a>
+          <a href="/digital-marketing" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">Digital Marketing</a>
+          <a href="/ai-automation" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">AI Automation</a>
+          <a href="/motion-graphics" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">Motion Graphics</a>
+          <a href="/app-development" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">App Development</a>
+          <a href="/ui-ux-design" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">UI/UX &middot; Figma</a>
+          <a href="/api-integration" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">API Integration</a>
+          <a href="/services" class="block py-1 text-xs text-[#34D399] font-semibold">View All Services →</a>
         </div>
       </div>
-      <a href="/portfolio" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Portfolio</a>
-      <a href="/pricing" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Pricing</a>
-      <a href="/about" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">About Us</a>
-      <a href="/contact" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Contact Us</a>
-      <a href="/blog" class="block px-4 py-2 font-semibold text-slate-200 hover:text-brandGold hover:bg-white/5 rounded-lg">Blog</a>
-      <div class="pt-3 border-t border-[#1E2E4A] px-4">
+      <a href="/portfolio" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Portfolio</a>
+      <a href="/pricing" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Pricing</a>
+      <a href="/about" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">About Us</a>
+      <a href="/contact" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Contact Us</a>
+      <a href="/blog" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Blog</a>
+      <div class="pt-3 border-t border-[#2E3036] px-4">
         <a href="/contact.html?type=quote" class="rs-btn-gradient w-full justify-center inline-flex items-center px-4 py-2.5 rounded-lg text-xs">Request Quote</a>
       </div>
     </div>
@@ -442,34 +382,32 @@
 
   <main>
     <!-- Section 1: Open Full-Screen Brand Design Craft Studio -->
-    <section class="rs-hero-studio rs-hero-brand-dynamic text-[#0B1222]">
+    <section class="rs-hero-studio rs-hero-brand-dynamic text-[#0A0D12]">
       <div class="rs-hero-studio-inner">
-
-        <!-- Top-Left Back Button + Breadcrumb -->
         <div class="flex flex-wrap items-center gap-3.5 mb-8">
-          <button type="button" data-rs-back-btn="1" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-slate-300 bg-white/85 hover:border-[#0B1222] text-xs font-bold text-[#0B1222] transition-all shadow-xs cursor-pointer">
+          <button type="button" data-rs-back-btn="1" onclick="if(window.history.length>1){window.history.back();}else{window.location.href='/services';}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[8px] border border-[#E2E8F0] bg-white hover:border-[#00A878] text-xs font-bold text-[#0A0D12] transition-all shadow-xs cursor-pointer">
             <i class="fa-solid fa-arrow-left text-[11px]"></i>
             <span data-bd-i18n="backBtn">Back</span>
           </button>
-          <span class="text-slate-400" aria-hidden="true">|</span>
-          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-slate-600">
-            <a href="/" class="hover:text-[#0B1222] transition-colors" data-bd-i18n="navHome">Home</a>
+          <span class="text-slate-300" aria-hidden="true">|</span>
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-medium text-[#5C5E65]">
+            <a href="/" class="hover:text-[#006C4C] transition-colors" data-bd-i18n="navHome">Home</a>
             <span aria-hidden="true">/</span>
-            <a href="/services" class="hover:text-[#0B1222] transition-colors" data-bd-i18n="navServices">Services</a>
+            <a href="/services" class="hover:text-[#006C4C] transition-colors" data-bd-i18n="navServices">Services</a>
             <span aria-hidden="true">/</span>
-            <span class="text-[#0B1222] font-bold" data-bd-i18n="breadcrumb">Brand Design</span>
+            <span class="text-[#0A0D12] font-bold" data-bd-i18n="breadcrumb">Brand Design</span>
           </nav>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           <div class="lg:col-span-4 flex flex-col justify-center">
-            <p class="text-xs font-bold tracking-wide text-[#9A3412] mb-3" data-bd-i18n="heroKicker">
+            <p class="text-xs font-bold tracking-wide text-[#006C4C] mb-3" data-bd-i18n="heroKicker">
               Visual Identity &amp; Brand Architecture
             </p>
-            <h1 class="font-display font-extrabold tracking-tight text-[#0B1222] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-bd-i18n="heroTitle">
+            <h1 class="font-display font-extrabold tracking-tight text-[#0A0D12] leading-[1.08] mb-5" style="font-size: clamp(2.25rem, 4vw, 3.65rem);" data-bd-i18n="heroTitle">
               Brand Design &amp; <br class="hidden sm:inline" />Visual Identity Systems
             </h1>
-            <p class="text-base sm:text-lg text-slate-800 leading-relaxed max-w-2xl mb-8" data-bd-i18n="heroDesc">
+            <p class="text-base sm:text-lg text-[#5C5E65] leading-relaxed max-w-2xl mb-8" data-bd-i18n="heroDesc">
               Great brands are crafted with precision—combining strategic positioning, clean vector geometry, disciplined color and type systems, luxury foil print, and complete brand guidelines.
             </p>
             <div class="flex flex-wrap items-center gap-3.5">
@@ -477,9 +415,9 @@
                 <span data-bd-i18n="heroCtaPrimary">Start Brand Design Project</span>
                 <i class="fa-solid fa-arrow-right text-xs"></i>
               </a>
-              <a href="#brand-stickers-runway" class="px-6 py-3.5 rounded-lg border border-slate-300 bg-white/80 hover:bg-white text-[#0B1222] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
+              <a href="#brand-stickers-runway" class="px-6 py-3.5 rounded-lg border border-[#E2E8F0] bg-white hover:border-[#00A878] text-[#0A0D12] text-sm font-semibold transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0">
                 <span data-bd-i18n="heroCtaSecondary">Explore Brand Disciplines</span>
-                <i class="fa-solid fa-arrow-down text-xs text-[#0B1222]"></i>
+                <i class="fa-solid fa-arrow-down text-xs text-[#006C4C]"></i>
               </a>
             </div>
           </div>
@@ -488,16 +426,16 @@
     </section>
 
     <!-- Section 2: Real-Media Alternating Architectural Cards -->
-    <section id="brand-stickers-runway" class="relative bg-[#F4F5F7] border-b border-slate-200 py-12 sm:py-14 lg:py-16">
+    <section id="brand-stickers-runway" class="relative bg-[#F4FBF8] border-b border-[#E2E8F0] py-12 sm:py-14 lg:py-16">
       <div id="brand-stickers-sticky" class="relative overflow-visible">
         <div class="max-w-[1380px] mx-auto w-full px-4 sm:px-6 lg:px-8">
 
           <!-- Clean Header -->
           <div class="mb-7 max-w-2xl">
-            <p class="text-xs font-semibold text-[#B45309] mb-1.5" data-bd-i18n="stickersKicker">
+            <p class="text-xs font-semibold text-[#006C4C] mb-1.5" data-bd-i18n="stickersKicker">
               Brand Identity Workflow
             </p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight" data-bd-i18n="stickersHeading">
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] tracking-tight" data-bd-i18n="stickersHeading">
               How We Craft Every Brand Identity
             </h2>
           </div>
@@ -508,17 +446,17 @@
             <!-- Sticker 1: Strategy & Creative Brief -->
             <div class="rs-sticker-slot" data-slot-index="0">
               <article class="rs-sticker-card" data-sticker-open="0" tabindex="0" role="button" aria-label="Open Strategy and Brief details">
-                <div class="rs-sticker-visual bg-[#141210]">
+                <div class="rs-sticker-visual bg-[#0A0D12]">
                   <img src="/images/hero_design_uiux_1788153499618.jpg" alt="Brand strategy research and creative moodboard workspace" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 01</div>
+                  <div class="font-mono-tabular text-[11px] font-semibold text-[#5C5E65] mb-3">Step 01</div>
                   <div>
-                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s1Title">
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0A0D12] leading-snug mb-2" data-bd-i18n="s1Title">
                       Strategy &amp; Brief
                     </h3>
-                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s1Desc">
+                    <p class="text-[13px] text-[#5C5E65] leading-relaxed" data-bd-i18n="s1Desc">
                       Before drawing begins, we study your ideal customers, audit competing brands in your sector, define your brand voice and emotional positioning, and curate a focused visual moodboard so every creative choice matches business goals.
                     </p>
                   </div>
@@ -534,12 +472,12 @@
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 02</div>
+                  <div class="font-mono-tabular text-[11px] font-semibold text-[#5C5E65] mb-3">Step 02</div>
                   <div>
-                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s2Title">
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0A0D12] leading-snug mb-2" data-bd-i18n="s2Title">
                       Sketch &amp; Vector
                     </h3>
-                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s2Desc">
+                    <p class="text-[13px] text-[#5C5E65] leading-relaxed" data-bd-i18n="s2Desc">
                       Original pencil concepts are explored on paper and converted into mathematically balanced Golden Ratio (1:1.618) Bezier curves—producing clean icon, monogram, and wordmark variations that scale sharply from 16px favicons to outdoor signage.
                     </p>
                   </div>
@@ -550,17 +488,17 @@
             <!-- Sticker 3: Color & Typography -->
             <div class="rs-sticker-slot" data-slot-index="2">
               <article class="rs-sticker-card" data-sticker-open="2" tabindex="0" role="button" aria-label="Open Color and Typography details">
-                <div class="rs-sticker-visual bg-[#141210]">
+                <div class="rs-sticker-visual bg-[#0A0D12]">
                   <img src="/images/brand_foil_stationery_1796062647122.jpg" alt="Brand color palette and print typography specimen" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 03</div>
+                  <div class="font-mono-tabular text-[11px] font-semibold text-[#5C5E65] mb-3">Step 03</div>
                   <div>
-                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s3Title">
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0A0D12] leading-snug mb-2" data-bd-i18n="s3Title">
                       Color &amp; Typography
                     </h3>
-                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s3Desc">
+                    <p class="text-[13px] text-[#5C5E65] leading-relaxed" data-bd-i18n="s3Desc">
                       Establishes a disciplined 60-30-10 color balance calibrated across RGB screens and CMYK/Pantone print presses—paired with custom display and body font hierarchies tested for crisp WCAG contrast on every background.
                     </p>
                   </div>
@@ -571,17 +509,17 @@
             <!-- Sticker 4: Print & Packaging -->
             <div class="rs-sticker-slot" data-slot-index="3">
               <article class="rs-sticker-card" data-sticker-open="3" tabindex="0" role="button" aria-label="Open Print and Packaging details">
-                <div class="rs-sticker-visual bg-[#141210]">
+                <div class="rs-sticker-visual bg-[#0A0D12]">
                   <img src="/images/brand_packaging_box_1796062647315.jpg" alt="Custom rigid gift box packaging, foil bag, and embossed corporate stationery" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 04</div>
+                  <div class="font-mono-tabular text-[11px] font-semibold text-[#5C5E65] mb-3">Step 04</div>
                   <div>
-                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s4Title">
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0A0D12] leading-snug mb-2" data-bd-i18n="s4Title">
                       Print &amp; Packaging
                     </h3>
-                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s4Desc">
+                    <p class="text-[13px] text-[#5C5E65] leading-relaxed" data-bd-i18n="s4Desc">
                       Builds production-ready physical touchpoints including 400gsm matte gold-foil business cards, corporate staff ID lanyards, letterheads, envelopes, and 300 DPI retail box die-lines with exact 3mm press bleed margins.
                     </p>
                   </div>
@@ -592,17 +530,17 @@
             <!-- Sticker 5: Brand Guidelines -->
             <div class="rs-sticker-slot" data-slot-index="4">
               <article class="rs-sticker-card" data-sticker-open="4" tabindex="0" role="button" aria-label="Open Brand Guidelines details">
-                <div class="rs-sticker-visual bg-[#141210]">
+                <div class="rs-sticker-visual bg-[#0A0D12]">
                   <img src="/images/brand_guidelines_book_1796062648376.jpg" alt="Open hardcover Brand Identity Guidelines manual with Pantone swatch fan" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="p-5 flex-1 flex flex-col justify-between bg-white">
-                  <div class="font-mono-tabular text-[11px] font-semibold text-slate-500 mb-3">Step 05</div>
+                  <div class="font-mono-tabular text-[11px] font-semibold text-[#5C5E65] mb-3">Step 05</div>
                   <div>
-                    <h3 class="font-display text-[17px] font-extrabold text-[#0B1222] leading-snug mb-2" data-bd-i18n="s5Title">
+                    <h3 class="font-display text-[17px] font-extrabold text-[#0A0D12] leading-snug mb-2" data-bd-i18n="s5Title">
                       Brand Guidelines
                     </h3>
-                    <p class="text-[13px] text-slate-600 leading-relaxed" data-bd-i18n="s5Desc">
+                    <p class="text-[13px] text-[#5C5E65] leading-relaxed" data-bd-i18n="s5Desc">
                       Documents clearspace minimum rules, misuse do-and-don't examples, social media templates, and delivers your complete Brand Bible manual along with 100% client-owned AI, SVG, EPS, PDF, and web master source files.
                     </p>
                   </div>
@@ -619,18 +557,18 @@
     <section id="rs-service-intake-mount"></section>
 
     <!-- Section 3: Technical Deliverables & Print Standards Table -->
-    <section class="py-16 sm:py-20 bg-[#F8FAFC]">
+    <section class="py-16 sm:py-20 bg-white border-t border-[#E2E8F0]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-5">
-            <p class="text-xs font-semibold text-[#B45309] mb-2" data-bd-i18n="specsKicker">Production Specifications</p>
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-4" data-bd-i18n="specsHeading">
+            <p class="text-xs font-semibold text-[#006C4C] mb-2" data-bd-i18n="specsKicker">Production Specifications</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] tracking-tight mb-4" data-bd-i18n="specsHeading">
               Print-Ready Precision &amp; Digital Token Standards
             </h2>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6" data-bd-i18n="specsDesc">
+            <p class="text-sm sm:text-base text-[#5C5E65] leading-relaxed mb-6" data-bd-i18n="specsDesc">
               Every brand identity leaves our studio verified for both offset metallic printing and crisp digital UI rendering—with zero blurry bitmaps or locked vendor formats.
             </p>
-            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-slate-700">
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-[#0A0D12]">
               <span>Adobe Illustrator</span>
               <span class="text-slate-300" aria-hidden="true">·</span>
               <span>Figma Design Tokens</span>
@@ -641,42 +579,42 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7 bg-white rounded-[10px] border border-slate-200 overflow-hidden">
-            <div class="divide-y divide-slate-100">
+          <div class="lg:col-span-7 bg-white rounded-[10px] border border-[#E2E8F0] overflow-hidden">
+            <div class="divide-y divide-[#E2E8F0]/70">
               <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Master Vector Formats</div>
-                  <div class="text-xs text-slate-500">Infinite resolution scaling from favicons to outdoor signage</div>
+                  <div class="text-sm font-bold text-[#0A0D12]">Master Vector Formats</div>
+                  <div class="text-xs text-[#5C5E65]">Infinite resolution scaling from favicons to outdoor signage</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-[#B45309] whitespace-nowrap">AI · SVG · EPS · PDF</span>
+                <span class="font-mono-tabular text-xs font-bold text-[#006C4C] whitespace-nowrap">AI · SVG · EPS · PDF</span>
               </div>
               <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Print &amp; Foil Calibration</div>
-                  <div class="text-xs text-slate-500">Offset press margin safety and metallic spot-foil masks</div>
+                  <div class="text-sm font-bold text-[#0A0D12]">Print &amp; Foil Calibration</div>
+                  <div class="text-xs text-[#5C5E65]">Offset press margin safety and metallic spot-foil masks</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">300 DPI · CMYK · 3mm Bleed</span>
+                <span class="font-mono-tabular text-xs font-bold text-[#0A0D12] whitespace-nowrap">300 DPI · CMYK · 3mm Bleed</span>
               </div>
               <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Contrast &amp; Digital Accessibility</div>
-                  <div class="text-xs text-slate-500">Verified brand colors across light and dark UI surfaces</div>
+                  <div class="text-sm font-bold text-[#0A0D12]">Contrast &amp; Digital Accessibility</div>
+                  <div class="text-xs text-[#5C5E65]">Verified brand colors across light and dark UI surfaces</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-emerald-700 whitespace-nowrap">&ge; 4.5:1 WCAG AA / AAA</span>
+                <span class="font-mono-tabular text-xs font-bold text-[#006C4C] whitespace-nowrap">&ge; 4.5:1 WCAG AA / AAA</span>
               </div>
               <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Clearspace &amp; Brand Bible</div>
-                  <div class="text-xs text-slate-500">Logo grid, safe zones, typography rules &amp; misuse lockups</div>
+                  <div class="text-sm font-bold text-[#0A0D12]">Clearspace &amp; Brand Bible</div>
+                  <div class="text-xs text-[#5C5E65]">Logo grid, safe zones, typography rules &amp; misuse lockups</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-[#0B1222] whitespace-nowrap">2x Cap-Height Safe Margin</span>
+                <span class="font-mono-tabular text-xs font-bold text-[#0A0D12] whitespace-nowrap">2x Cap-Height Safe Margin</span>
               </div>
               <div class="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <div class="text-sm font-bold text-[#0B1222]">Full IP Ownership</div>
-                  <div class="text-xs text-slate-500">Editable source files, font licensing &amp; commercial rights</div>
+                  <div class="text-sm font-bold text-[#0A0D12]">Full IP Ownership</div>
+                  <div class="text-xs text-[#5C5E65]">Editable source files, font licensing &amp; commercial rights</div>
                 </div>
-                <span class="font-mono-tabular text-xs font-bold text-[#2563EB] whitespace-nowrap">100% Client Transfer</span>
+                <span class="font-mono-tabular text-xs font-bold text-[#006C4C] whitespace-nowrap">100% Client Transfer</span>
               </div>
             </div>
           </div>
@@ -687,55 +625,50 @@
     <section id="rs-service-kinetic-banner" class="rs-kb-section" aria-label="Brand Design & Visual Identity Systems"></section>
   </main>
 
-  <!-- Expanded Sticker Studio Page Modal (Opens Smoothly When Clicking Any Sticker) -->
+  <!-- Expanded Sticker Studio Page Modal -->
   <div id="sticker-detail-modal" class="hidden fixed inset-0 z-[80]" role="dialog" aria-modal="true" aria-labelledby="modal-step-title">
-    <div id="sticker-modal-backdrop" class="fixed inset-0 bg-[#0B1528]/75 backdrop-blur-sm"></div>
+    <div id="sticker-modal-backdrop" class="fixed inset-0 bg-[#0A0D12]/75 backdrop-blur-sm"></div>
     <div class="fixed inset-0 overflow-y-auto p-4 sm:p-6 lg:p-10 flex items-center justify-center pointer-events-none">
-      <div id="sticker-modal-sheet" class="rs-modal-sheet pointer-events-auto relative w-full max-w-6xl bg-white border border-slate-200 rounded-[10px] shadow-2xl overflow-hidden my-auto">
+      <div id="sticker-modal-sheet" class="rs-modal-sheet pointer-events-auto relative w-full max-w-6xl bg-white border border-[#E2E8F0] rounded-[10px] shadow-2xl overflow-hidden my-auto">
 
-        <!-- Top Close Bar -->
-        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-[#F8FAFC]">
-          <span id="modal-step-kicker" class="text-xs font-semibold text-[#B45309]">Brand Identity Discipline</span>
-          <button id="sticker-modal-close" type="button" class="w-9 h-9 rounded-[8px] border border-slate-200 bg-white hover:border-[#B45309] text-slate-700 hover:text-[#B45309] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close detail view">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-[#E2E8F0] bg-[#F4FBF8]">
+          <span id="modal-step-kicker" class="text-xs font-semibold text-[#006C4C]">Brand Identity Discipline</span>
+          <button id="sticker-modal-close" type="button" class="w-9 h-9 rounded-[8px] border border-[#E2E8F0] bg-white hover:border-[#00A878] text-[#0A0D12] hover:text-[#006C4C] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close detail view">
             <i class="fa-solid fa-xmark text-base"></i>
           </button>
         </div>
 
-        <!-- Expanded Two-Column Studio Content -->
         <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left Enlarged Live 5-Design Luxury Showcase Stage -->
-          <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[420px] lg:min-h-[490px] bg-[#E9EEF5] border-r border-slate-200 overflow-hidden">
+          <div class="lg:col-span-6 relative min-h-[360px] sm:min-h-[420px] lg:min-h-[490px] bg-[#F4FBF8] border-r border-[#E2E8F0] overflow-hidden">
             <img id="modal-step-image" src="/images/hero_design_uiux_1788153499618.jpg" alt="Brand design discipline visual" referrerpolicy="no-referrer" class="sr-only" />
             <div id="modal-reel-mount" class="absolute inset-0 z-10"></div>
           </div>
 
-          <!-- Right Detailed Walkthrough -->
           <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
-              <h3 id="modal-step-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B1222] tracking-tight mb-3"></h3>
-              <p id="modal-step-summary" class="text-sm sm:text-base text-slate-600 leading-relaxed mb-5"></p>
+              <h3 id="modal-step-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] tracking-tight mb-3"></h3>
+              <p id="modal-step-summary" class="text-sm sm:text-base text-[#5C5E65] leading-relaxed mb-5"></p>
 
-              <div class="mb-5 rounded-[8px] border border-amber-200 bg-[#FDFBF7] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                <span id="modal-step-spec-label" class="text-xs font-bold text-[#B45309]">Studio Standard</span>
-                <span id="modal-step-spec-value" class="font-mono-tabular text-xs font-bold text-[#0B1222]"></span>
+              <div class="mb-5 rounded-[8px] border border-[#00A878]/25 bg-[#F4FBF8] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <span id="modal-step-spec-label" class="text-xs font-bold text-[#006C4C]">Studio Standard</span>
+                <span id="modal-step-spec-value" class="font-mono-tabular text-xs font-bold text-[#0A0D12]"></span>
               </div>
 
-              <div class="border-t border-slate-200 pt-5 space-y-4">
+              <div class="border-t border-[#E2E8F0] pt-5 space-y-4">
                 <div>
-                  <h4 id="modal-deliverables-heading" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">What Goes Into This Stage</h4>
-                  <ul id="modal-step-bullets" class="space-y-2.5 text-sm text-[#0B1222]"></ul>
+                  <h4 id="modal-deliverables-heading" class="text-xs font-bold uppercase tracking-wider text-[#5C5E65] mb-2.5">What Goes Into This Stage</h4>
+                  <ul id="modal-step-bullets" class="space-y-2.5 text-sm text-[#0A0D12]"></ul>
                 </div>
               </div>
             </div>
 
-            <!-- Modal Footer Actions -->
-            <div class="pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <div class="pt-5 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-2">
-                <button id="modal-prev-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#B45309] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <button id="modal-prev-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-[#E2E8F0] bg-white hover:border-[#00A878] text-xs font-semibold text-[#0A0D12] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
                   <i class="fa-solid fa-arrow-left text-[10px]"></i>
                   <span id="modal-prev-label">Previous</span>
                 </button>
-                <button id="modal-next-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-slate-300 bg-white hover:border-[#B45309] text-xs font-semibold text-[#0B1222] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                <button id="modal-next-btn" type="button" class="px-4 py-2.5 rounded-[8px] border border-[#E2E8F0] bg-white hover:border-[#00A878] text-xs font-semibold text-[#0A0D12] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
                   <span id="modal-next-label">Next</span>
                   <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </button>
@@ -754,28 +687,28 @@
   </div>
 
   <!-- Back to Top Button -->
-  <button id="btt-btn" type="button" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-gray-200 hover:border-brandGold text-gray-800 hover:text-brandGold rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
+  <button id="btt-btn" type="button" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-[#E2E8F0] hover:border-[#00A878] text-[#0A0D12] hover:text-[#006C4C] rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <!-- Comprehensive Midnight Navy Footer (Unified with Homepage) -->
-  <footer class="bg-[#0B1528] text-white pt-20 border-t border-[#1E2E4A] overflow-hidden relative">
+  <!-- Unified Deep Obsidian Footer -->
+  <footer class="bg-[#0A0D12] text-white pt-20 border-t border-[#2E3036] overflow-hidden relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
       <!-- Newsletter Subscription -->
-      <div class="bg-[#111C32] border border-[#1E2E4A] rounded-2xl p-8 md:p-12 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden shadow-xl">
+      <div class="bg-[#191C21] border border-[#2E3036] rounded-2xl p-8 md:p-12 mb-16 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden shadow-xl">
         <div class="relative z-10 lg:w-1/2 text-center lg:text-left">
           <h3 class="font-display text-2xl md:text-3xl font-bold mb-3 text-white">Stay ahead of the curve.</h3>
-          <p class="text-slate-300 font-medium text-base">Subscribe to our newsletter for insights in brand architecture, engineering, and growth.</p>
+          <p class="text-[#A9ABB2] font-medium text-base">Subscribe to our newsletter for insights in brand architecture, engineering, and growth.</p>
         </div>
         <div class="relative z-10 lg:w-1/2 w-full">
           <form id="footer-newsletter-form" class="flex flex-col sm:flex-row gap-3">
-            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0B1528] border border-[#1E2E4A] focus:border-brandGold focus:ring-1 focus:ring-brandGold rounded-lg px-5 py-3.5 text-white outline-none transition-colors font-medium placeholder-slate-400" />
+            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0A0D12] border border-[#2E3036] focus:border-[#00A878] focus:ring-1 focus:ring-[#00A878] rounded-lg px-5 py-3.5 text-white outline-none transition-colors font-medium placeholder-[#A9ABB2]/60" />
             <button type="submit" class="rs-btn-gradient px-7 py-3.5 rounded-lg text-sm whitespace-nowrap cursor-pointer">
               <span>Subscribe Now</span>
             </button>
           </form>
-          <p data-rs-nl-status class="hidden mt-2.5 text-xs font-semibold text-emerald-300" aria-live="polite"></p>
+          <p data-rs-nl-status class="hidden mt-2.5 text-xs font-semibold text-[#34D399]" aria-live="polite"></p>
         </div>
       </div>
 
@@ -784,64 +717,64 @@
         <div class="lg:col-span-4">
           <a href="/" class="flex items-center gap-3 mb-5 group">
             <div class="relative w-11 h-11 flex items-center justify-center">
-              <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(212,175,55,0.4)]" />
+              <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(0,168,120,0.35)]" />
             </div>
             <div class="flex flex-col">
               <span class="font-display font-bold text-xl tracking-tight text-white leading-tight">RanSovie</span>
-              <span class="text-[10px] text-brandGold font-semibold uppercase tracking-widest">IT Agency &amp; Technology</span>
+              <span class="text-[10px] text-[#00A878] font-semibold uppercase tracking-widest">IT Agency &amp; Technology</span>
             </div>
           </a>
-          <p class="text-slate-300 mb-6 text-sm leading-relaxed font-medium pr-4">
+          <p class="text-[#A9ABB2] mb-6 text-sm leading-relaxed font-medium pr-4">
             Strategic Design, Advanced Tech &amp; Targeted Growth. We partner with ambitious leaders to build exceptional brand and software experiences.
           </p>
           <div class="flex space-x-3">
-            <a href="mailto:ransovieiatechnologybd@gmail.com" aria-label="Email RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-envelope text-base"></i></a>
-            <a href="https://wa.me/8809638661612" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-brands fa-whatsapp text-lg"></i></a>
-            <a href="/portfolio" aria-label="RanSovie Portfolio" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-briefcase text-base"></i></a>
-            <a href="/contact" aria-label="Contact RanSovie" class="w-10 h-10 rounded-lg bg-[#111C32] flex items-center justify-center text-slate-300 hover:text-brandGold hover:bg-[#162544] transition-all border border-[#1E2E4A] hover:border-brandGold"><i class="fa-solid fa-globe text-base"></i></a>
+            <a href="mailto:ransovieiatechnologybd@gmail.com" aria-label="Email RanSovie" class="w-10 h-10 rounded-lg bg-[#191C21] flex items-center justify-center text-[#A9ABB2] hover:text-[#34D399] hover:bg-[#2E3036]/60 transition-all border border-[#2E3036] hover:border-[#00A878]"><i class="fa-solid fa-envelope text-base"></i></a>
+            <a href="https://wa.me/8809638661612" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RanSovie" class="w-10 h-10 rounded-lg bg-[#191C21] flex items-center justify-center text-[#A9ABB2] hover:text-[#34D399] hover:bg-[#2E3036]/60 transition-all border border-[#2E3036] hover:border-[#00A878]"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+            <a href="/portfolio" aria-label="RanSovie Portfolio" class="w-10 h-10 rounded-lg bg-[#191C21] flex items-center justify-center text-[#A9ABB2] hover:text-[#34D399] hover:bg-[#2E3036]/60 transition-all border border-[#2E3036] hover:border-[#00A878]"><i class="fa-solid fa-briefcase text-base"></i></a>
+            <a href="/contact" aria-label="Contact RanSovie" class="w-10 h-10 rounded-lg bg-[#191C21] flex items-center justify-center text-[#A9ABB2] hover:text-[#34D399] hover:bg-[#2E3036]/60 transition-all border border-[#2E3036] hover:border-[#00A878]"><i class="fa-solid fa-globe text-base"></i></a>
           </div>
         </div>
 
         <div class="lg:col-span-2 lg:col-start-6">
           <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Explore</h4>
-          <ul class="space-y-3 text-sm text-slate-300 font-medium">
-            <li><a href="/" class="hover:text-brandGold transition-colors">Home</a></li>
-            <li><a href="/services" class="hover:text-brandGold transition-colors">Services</a></li>
-            <li><a href="/about" class="hover:text-brandGold transition-colors">About</a></li>
-            <li><a href="/portfolio" class="hover:text-brandGold transition-colors">Portfolio</a></li>
-            <li><a href="/pricing" class="hover:text-brandGold transition-colors">Pricing</a></li>
-            <li><a href="/blog" class="hover:text-brandGold transition-colors">Blog</a></li>
-            <li><a href="/contact" class="hover:text-brandGold transition-colors">Contact</a></li>
+          <ul class="space-y-3 text-sm text-[#A9ABB2] font-medium">
+            <li><a href="/" class="hover:text-[#34D399] transition-colors">Home</a></li>
+            <li><a href="/services" class="hover:text-[#34D399] transition-colors">Services</a></li>
+            <li><a href="/about" class="hover:text-[#34D399] transition-colors">About</a></li>
+            <li><a href="/portfolio" class="hover:text-[#34D399] transition-colors">Portfolio</a></li>
+            <li><a href="/pricing" class="hover:text-[#34D399] transition-colors">Pricing</a></li>
+            <li><a href="/blog" class="hover:text-[#34D399] transition-colors">Blog</a></li>
+            <li><a href="/contact" class="hover:text-[#34D399] transition-colors">Contact</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-2">
           <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Legal</h4>
-          <ul class="space-y-3 text-sm text-slate-300 font-medium">
-            <li><a href="/privacy" class="hover:text-brandGold transition-colors">Privacy Policy</a></li>
-            <li><a href="/terms" class="hover:text-brandGold transition-colors">Terms of Service</a></li>
-            <li><a href="/refund" class="hover:text-brandGold transition-colors">Refund Policy</a></li>
-            <li><a href="/cookie" class="hover:text-brandGold transition-colors">Cookie Policy</a></li>
+          <ul class="space-y-3 text-sm text-[#A9ABB2] font-medium">
+            <li><a href="/privacy" class="hover:text-[#34D399] transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms" class="hover:text-[#34D399] transition-colors">Terms of Service</a></li>
+            <li><a href="/refund" class="hover:text-[#34D399] transition-colors">Refund Policy</a></li>
+            <li><a href="/cookie" class="hover:text-[#34D399] transition-colors">Cookie Policy</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-3" id="contact">
           <h4 class="font-display text-sm font-bold mb-5 text-white uppercase tracking-wider">Get in Touch</h4>
-          <ul class="space-y-4 text-sm text-slate-300 mb-6 font-medium">
+          <ul class="space-y-4 text-sm text-[#A9ABB2] mb-6 font-medium">
             <li class="flex items-start gap-3">
-              <i class="fa-solid fa-location-dot mt-1 text-brandGold"></i>
+              <i class="fa-solid fa-location-dot mt-1 text-[#00A878]"></i>
               <span class="leading-relaxed">IMUM Madani Chattar, BGB Battalion-35, Pathalia, Jamalpur-2000.</span>
             </li>
             <li class="flex items-center gap-3">
-              <i class="fa-solid fa-envelope text-brandGold"></i>
-              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-brandGold transition-colors break-all">ransovieiatechnologybd@gmail.com</a>
+              <i class="fa-solid fa-envelope text-[#00A878]"></i>
+              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-[#34D399] transition-colors break-all">ransovieiatechnologybd@gmail.com</a>
             </li>
             <li class="flex items-center gap-3">
-              <i class="fa-solid fa-phone text-brandGold"></i>
-              <a href="tel:+8809638661612" class="hover:text-brandGold transition-colors font-mono-tabular">+8809638661612</a>
+              <i class="fa-solid fa-phone text-[#00A878]"></i>
+              <a href="tel:+8809638661612" class="hover:text-[#34D399] transition-colors font-mono-tabular">+8809638661612</a>
             </li>
             <li class="flex items-center gap-3">
-              <i class="fa-solid fa-clock text-brandGold"></i>
+              <i class="fa-solid fa-clock text-[#00A878]"></i>
               <span>9am – 10pm (GMT+6 / US &amp; UK Sync)</span>
             </li>
           </ul>
@@ -852,10 +785,10 @@
         </div>
       </div>
 
-      <div class="border-t border-[#1E2E4A] py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-slate-400 text-xs font-medium">
+      <div class="border-t border-[#2E3036] py-7 flex flex-col md:flex-row items-center justify-between gap-4 text-[#A9ABB2] text-xs font-medium">
         <p>&copy; 2026 RanSovie IT Agency &amp; Technology. All rights reserved.</p>
-        <p class="tracking-wide flex items-center gap-2 text-brandGold font-semibold">
-          <i class="fa-solid fa-gem text-brandGold"></i>
+        <p class="tracking-wide flex items-center gap-2 text-[#34D399] font-semibold">
+          <i class="fa-solid fa-gem text-[#00A878]"></i>
           A Ar Raiyan International Group of Company
         </p>
       </div>
@@ -1073,7 +1006,7 @@
           item.bullets.forEach((txt) => {
             const li = document.createElement('li');
             li.className = 'flex items-start gap-2.5';
-            li.innerHTML = '<i class="fa-solid fa-check text-xs text-[#B45309] mt-1 shrink-0"></i><span></span>';
+            li.innerHTML = '<i class="fa-solid fa-check text-xs text-[#006C4C] mt-1 shrink-0"></i><span></span>';
             li.querySelector('span').textContent = txt;
             modalBullets.appendChild(li);
           });
@@ -1236,7 +1169,7 @@
   <script src="/pixabay-media.js?v=20261203-2" defer></script>
   <script src="/luxury-reels.js?v=20261203-2" defer></script>
   <script src="/runway-scroll.js?v=20261205-1" defer></script>
-  <script src="/hero-workbench.js?v=20261206-6" defer></script>
+  <script src="/hero-workbench.js?v=20261207-2" defer></script>
   <script src="/service-inquiry.js?v=20261202-1" defer></script>
   <script src="/toast.js" defer></script>
   <script src="/theme-lang.js?v=20261207-1" defer></script>

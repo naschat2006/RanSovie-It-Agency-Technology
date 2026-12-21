@@ -1,49 +1,49 @@
-<section class="py-20 bg-[#0B1528]">
+<section class="py-20 bg-[#F4FBF8]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-      <p class="text-xs font-bold tracking-widest uppercase text-yellow-400"><%= lang === 'bn' ? 'প্রাইসিং ও ইনভেস্টমেন্ট' : 'Pricing & Investment' %></p>
-      <h1 class="text-4xl font-black text-white"><%= lang === 'bn' ? 'স্বচ্ছ ও সাশ্রয়ী মূল্যতালিকা' : 'Transparent Pricing Plans' %></h1>
-      <p class="text-slate-300 text-base"><%= lang === 'bn' ? 'আপনার প্রজেক্টের রিকোয়ারমেন্ট অনুযায়ী পারফেক্ট প্ল্যান বেছে নিন।' : 'Choose the ideal plan that matches your business scale and software requirements.' %></p>
+      <p class="text-xs font-bold tracking-widest uppercase text-[#006C4C]"><%= lang === 'bn' ? 'প্রাইসিং ও ইনভেস্টমেন্ট' : 'Pricing & Investment' %></p>
+      <h1 class="font-display text-4xl font-extrabold text-[#0A0D12]"><%= lang === 'bn' ? 'স্বচ্ছ ও সাশ্রয়ী মূল্যতালিকা' : 'Transparent Pricing Plans' %></h1>
+      <p class="text-[#5C5E65] text-base"><%= lang === 'bn' ? 'আপনার প্রজেক্টের রিকোয়ারমেন্ট অনুযায়ী পারফেক্ট প্ল্যান বেছে নিন।' : 'Choose the ideal plan that matches your business scale and software requirements.' %></p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
       <% if (pricing && pricing.length > 0) { %>
         <% pricing.forEach(plan => { %>
-        <div class="bg-[#111C32] border <%= plan.is_popular ? 'border-2 border-yellow-500 shadow-2xl md:-translate-y-2' : 'border-slate-700/80 shadow-lg' %> p-8 rounded-2xl flex flex-col justify-between relative">
+        <div class="<%= plan.is_popular ? 'bg-[#0A0D12] border-2 border-[#00A878] text-white shadow-2xl md:-translate-y-2' : 'bg-white border border-[#E2E8F0] text-[#0A0D12] shadow-sm' %> p-8 rounded-2xl flex flex-col justify-between relative">
           <% if (plan.is_popular) { %>
-          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-yellow-500 text-slate-950 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-[#00A878] text-[#0A0D12] border border-[#008860] px-4 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider shadow">
             <%= lang === 'bn' ? 'সবচেয়ে জনপ্রিয়' : 'Most Popular' %>
           </span>
           <% } %>
           <div class="space-y-6">
-            <div class="pb-4 border-b border-slate-700/70">
-              <h2 class="text-2xl font-extrabold text-white"><%= lang === 'bn' ? plan.title_bn : plan.title_en %></h2>
+            <div class="pb-4 border-b <%= plan.is_popular ? 'border-[#2E3036]' : 'border-[#E2E8F0]' %>">
+              <h2 class="font-display text-2xl font-extrabold <%= plan.is_popular ? 'text-white' : 'text-[#0A0D12]' %>"><%= lang === 'bn' ? plan.title_bn : plan.title_en %></h2>
             </div>
-            <div class="bg-[#0B1528] border border-slate-700/80 rounded-xl p-5">
-              <div class="text-3xl font-black text-yellow-400 tabular-nums">
+            <div class="<%= plan.is_popular ? 'bg-[#191C21] border border-[#2E3036]' : 'bg-[#F4FBF8] border border-[#E2E8F0]' %> rounded-xl p-5">
+              <div class="font-display text-3xl font-extrabold <%= plan.is_popular ? 'text-[#34D399]' : 'text-[#006C4C]' %> tabular-nums">
                 <%= lang === 'bn' ? '৳' + plan.price_bdt : '$' + plan.price_usd %>
-                <span class="text-xs text-slate-300 font-medium">/ <%= plan.billing_cycle %></span>
+                <span class="text-xs <%= plan.is_popular ? 'text-[#A9ABB2]' : 'text-[#5C5E65]' %> font-medium">/ <%= plan.billing_cycle %></span>
               </div>
             </div>
-            <ul class="divide-y divide-slate-800 text-sm text-slate-200">
+            <ul class="divide-y <%= plan.is_popular ? 'divide-[#2E3036] text-slate-200' : 'divide-[#E2E8F0] text-[#5C5E65]' %> text-sm">
               <% const features = (lang === 'bn' ? plan.features_bn : plan.features_en).split('\n'); %>
               <% features.forEach(feat => { %>
                 <% if (feat.trim()) { %>
-                <li class="flex items-start gap-2.5 py-2.5"><i class="fa-solid fa-check text-yellow-400 mt-1 shrink-0"></i> <span><%= feat.trim() %></span></li>
+                <li class="flex items-start gap-2.5 py-2.5"><i class="fa-solid fa-check <%= plan.is_popular ? 'text-[#34D399]' : 'text-[#006C4C]' %> mt-1 shrink-0"></i> <span><%= feat.trim() %></span></li>
                 <% } %>
               <% }) %>
             </ul>
           </div>
-          <div class="pt-6 mt-6 border-t border-slate-700/70">
-            <a href="/contact?plan=<%= encodeURIComponent(plan.title_en) %>" class="block text-center <%= plan.is_popular ? 'bg-yellow-500 hover:bg-yellow-400 text-slate-950' : 'bg-white hover:bg-slate-100 text-slate-950' %> py-3 rounded-xl font-bold text-sm transition shadow">
+          <div class="pt-6 mt-6 border-t <%= plan.is_popular ? 'border-[#2E3036]' : 'border-[#E2E8F0]' %>">
+            <a href="/contact?plan=<%= encodeURIComponent(plan.title_en) %>" class="block text-center <%= plan.is_popular ? 'bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860]' : 'bg-[#0A0D12] hover:bg-[#191C21] text-white border border-[#0A0D12]' %> py-3 rounded-xl font-bold text-sm transition shadow-sm">
               <%= lang === 'bn' ? 'এই প্ল্যানটি বেছে নিন' : 'Choose Plan' %>
             </a>
           </div>
         </div>
         <% }) %>
       <% } else { %>
-        <div class="col-span-3 text-center py-16 bg-[#111C32] border border-slate-700 rounded-2xl">
-          <p class="text-slate-300"><%= lang === 'bn' ? 'কোনো প্রাইসিং প্ল্যান পাওয়া যায়নি।' : 'No pricing plans currently available.' %></p>
+        <div class="col-span-3 text-center py-16 bg-white border border-[#E2E8F0] rounded-2xl shadow-sm">
+          <p class="text-[#5C5E65]"><%= lang === 'bn' ? 'কোনো প্রাইসিং প্ল্যান পাওয়া যায়নি।' : 'No pricing plans currently available.' %></p>
         </div>
       <% } %>
     </div>

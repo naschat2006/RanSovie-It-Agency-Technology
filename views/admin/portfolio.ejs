@@ -1,13 +1,13 @@
 <div class="space-y-6">
   <div class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-black text-white">Manage Portfolio Projects</h1>
-    <a href="/rsadminn/portfolio/add" class="bg-yellow-500 hover:bg-yellow-400 text-slate-950 px-4 py-2 rounded-xl text-sm font-bold transition">Add Project</a>
+    <h1 class="font-display text-2xl font-extrabold text-white tracking-tight">Manage Portfolio Projects</h1>
+    <a href="/rsadminn/portfolio/add" class="bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] px-4 py-2 rounded-xl text-sm font-bold transition">Add Project</a>
   </div>
   
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+  <div class="bg-[#191C21] border border-[#2E3036] rounded-2xl overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left min-w-[600px]">
-        <thead class="bg-slate-800 text-slate-200 uppercase text-xs font-semibold">
+        <thead class="bg-[#0A0D12] border-b border-[#2E3036] text-[#A9ABB2] uppercase text-xs font-semibold">
           <tr>
             <th class="px-6 py-4">Title (EN)</th>
             <th class="px-6 py-4">Client</th>
@@ -16,19 +16,19 @@
             <th class="px-6 py-4 text-right">Actions</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-800">
+        <tbody class="divide-y divide-[#2E3036]">
           <% portfolio.forEach(item => { %>
-          <tr class="hover:bg-slate-800/50 transition">
+          <tr class="hover:bg-[#0A0D12]/60 transition">
             <td class="px-6 py-4 font-semibold text-white"><%= item.title_en %></td>
-            <td class="px-6 py-4 text-slate-200"><%= item.client %></td>
-            <td class="px-6 py-4 text-slate-200"><%= item.category %></td>
+            <td class="px-6 py-4 text-[#A9ABB2]"><%= item.client %></td>
+            <td class="px-6 py-4 text-[#A9ABB2]"><%= item.category %></td>
             <td class="px-6 py-4">
-              <span class="px-2.5 py-1 rounded text-[11px] font-bold <%= item.is_active ? 'bg-emerald-500/15 text-emerald-300' : 'bg-red-500/15 text-red-300' %>">
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold <%= item.is_active ? 'bg-[#00A878]/15 text-[#34D399]' : 'bg-red-500/15 text-red-300' %>">
                 <%= item.is_active ? 'Active' : 'Inactive' %>
               </span>
             </td>
             <td class="px-6 py-4 text-right space-x-2">
-              <a href="/rsadminn/portfolio/edit/<%= item.id %>" class="text-yellow-400 hover:text-yellow-300 transition"><i class="fa-solid fa-pen"></i></a>
+              <a href="/rsadminn/portfolio/edit/<%= item.id %>" class="text-[#34D399] hover:text-white transition"><i class="fa-solid fa-pen"></i></a>
               <form action="/rsadminn/portfolio/delete/<%= item.id %>" method="POST" class="inline-block" onsubmit="return confirm('Are you sure?')">
                 <button type="submit" class="text-red-400 hover:text-red-300 transition"><i class="fa-solid fa-trash"></i></button>
               </form>

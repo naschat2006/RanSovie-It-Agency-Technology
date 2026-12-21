@@ -1,15 +1,19 @@
-/* RanSovie IT Agency & Technology — Enterprise Studio Stylesheet */
+/* RanSovie IT Agency & Technology — Precision Emerald Studio Stylesheet */
 :root {
   --rs-white: #FFFFFF;
-  --rs-gray: #F6F6F6;
-  --rs-ink: #0B1222;
-  --rs-ink-muted: #475569;
-  --rs-navy: #0B1528;
-  --rs-navy-card: #111C32;
-  --rs-navy-border: #1E2E4A;
-  --rs-gold: #D4AF37;
-  --rs-gold-bright: #EAB308;
-  --rs-sapphire: #2563EB;
+  --rs-mint: #F4FBF8;
+  --rs-mint-soft: #E6F4EA;
+  --rs-gray: #F4FBF8;
+  --rs-ink: #0A0D12;
+  --rs-ink-muted: #5C5E65;
+  --rs-obsidian: #0A0D12;
+  --rs-obsidian-card: #191C21;
+  --rs-obsidian-border: #2E3036;
+  --rs-obsidian-muted: #A9ABB2;
+  --rs-emerald: #00A878;
+  --rs-emerald-hover: #008860;
+  --rs-emerald-deep: #006C4C;
+  --rs-border: #E2E8F0;
 }
 
 html,
@@ -26,7 +30,7 @@ body::-webkit-scrollbar {
 }
 
 body {
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   color: var(--rs-ink);
   background-color: var(--rs-white);
 }
@@ -38,8 +42,8 @@ body {
   width: 4px;
   min-height: 28px;
   border-radius: 9999px;
-  background: rgba(148, 163, 184, 0.42);
-  box-shadow: 0 0 0 1px rgba(11, 21, 40, 0.14);
+  background: rgba(92, 94, 101, 0.42);
+  box-shadow: 0 0 0 1px rgba(10, 13, 18, 0.14);
   z-index: 9999;
   opacity: 0;
   cursor: grab;
@@ -47,7 +51,7 @@ body {
   user-select: none;
   -webkit-user-select: none;
   will-change: transform, opacity;
-  transition: opacity 0.35s ease, width 0.18s ease, background-color 0.18s ease;
+  transition: opacity 0.35s ease, width 0.15s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .rs-scroll-thumb.is-idle {
@@ -58,13 +62,13 @@ body {
 .rs-scroll-thumb:hover {
   opacity: 0.62;
   width: 6px;
-  background: rgba(148, 163, 184, 0.72);
+  background: rgba(92, 94, 101, 0.72);
 }
 
 .rs-scroll-thumb.is-dragging {
-  opacity: 0.84;
+  opacity: 0.88;
   width: 6px;
-  background: rgba(212, 175, 55, 0.86);
+  background: rgba(0, 168, 120, 0.88);
   cursor: grabbing;
 }
 
@@ -76,25 +80,27 @@ body {
 
 h1, h2, h3, h4, .font-display {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .font-manifesto {
-  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.025em;
 }
 
 .font-editorial-serif {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
 
 .font-mono-tabular {
-  font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
   font-variant-numeric: tabular-nums !important;
   font-feature-settings: "zero" 0 !important;
 }
 
 .font-code-mono {
-  font-family: 'DM Sans', 'Plus Jakarta Sans', ui-monospace, monospace;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-variant-numeric: tabular-nums;
   font-feature-settings: "zero" 0;
 }
@@ -102,7 +108,7 @@ h1, h2, h3, h4, .font-display {
 /* Primary Nav Link Animation */
 .nav-link {
   position: relative;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+  transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), color 0.15s cubic-bezier(0.2, 0, 0, 1);
   display: inline-block;
   white-space: nowrap;
 }
@@ -118,8 +124,8 @@ h1, h2, h3, h4, .font-display {
   height: 2px;
   bottom: -4px;
   left: 0;
-  background: linear-gradient(90deg, #D4AF37, #EAB308);
-  transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #00A878;
+  transition: width 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .nav-link:hover::after,
@@ -128,19 +134,19 @@ h1, h2, h3, h4, .font-display {
 }
 
 .nav-link.active {
-  color: #D4AF37 !important;
+  color: #00A878 !important;
   font-weight: 700;
 }
 
 /* Crisp Studio Card Hover */
 .studio-card {
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+  transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.15s cubic-bezier(0.2, 0, 0, 1), border-color 0.15s cubic-bezier(0.2, 0, 0, 1);
 }
 
 .studio-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 36px -12px rgba(11, 21, 40, 0.12);
-  border-color: rgba(212, 175, 55, 0.75);
+  box-shadow: 0 18px 36px -14px rgba(10, 13, 18, 0.12);
+  border-color: #00A878;
 }
 
 /* Hero Typewriter & Color-Transition Character Animation */
@@ -151,11 +157,11 @@ h1, h2, h3, h4, .font-display {
 }
 
 .hero-type-char.is-colored {
-  color: #0B1222;
+  color: #0A0D12;
 }
 
 .hero-type-char.is-accent.is-colored {
-  color: var(--hero-accent-color, #D4AF37);
+  color: var(--hero-accent-color, #006C4C);
 }
 
 .hero-type-caret {
@@ -164,7 +170,7 @@ h1, h2, h3, h4, .font-display {
   height: 0.9em;
   margin-left: 4px;
   vertical-align: -0.08em;
-  background-color: #D4AF37;
+  background-color: #00A878;
   animation: rsCaretBlink 0.9s steps(2, start) infinite;
 }
 
@@ -217,7 +223,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .rs-scrub-word.is-lit {
-  color: #0B1222;
+  color: #0A0D12;
   opacity: 1;
   transform: translateX(0px);
 }
@@ -238,8 +244,8 @@ h1, h2, h3, h4, .font-display {
 
 /* Inner Stage Floating & Interactive Animations */
 .rs-studio-grid {
-  background-color: #F8FAFC;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  background-color: #F4FBF8;
+  background-image: radial-gradient(rgba(10, 13, 18, 0.07) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
@@ -362,7 +368,7 @@ h1, h2, h3, h4, .font-display {
   100% { left: 92%; opacity: 0; }
 }
 
-/* Brand Pen / Vector Path & Golden Ratio Grid Drawing */
+/* Brand Pen / Vector Path & Precision Grid Drawing */
 .rs-brush-draw {
   stroke-dasharray: 260;
   animation: rsBrushDraw 3.4s ease-in-out infinite;
@@ -385,7 +391,7 @@ h1, h2, h3, h4, .font-display {
   to   { stroke-dashoffset: 0; opacity: 0.85; }
 }
 
-/* Luxury Hot-Foil Metallic Card Sheen Sweep */
+/* Precision Emerald Metallic Card Sheen Sweep */
 .rs-foil-card {
   position: relative;
   overflow: hidden;
@@ -396,7 +402,7 @@ h1, h2, h3, h4, .font-display {
   position: absolute;
   inset: -40% auto -40% -65%;
   width: 55%;
-  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.24) 48%, rgba(212, 175, 55, 0.32) 52%, transparent 80%);
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.24) 48%, rgba(0, 168, 120, 0.28) 52%, transparent 80%);
   transform: skewX(-18deg);
   animation: rsFoilSheen 3.2s ease-in-out infinite;
   pointer-events: none;
@@ -561,50 +567,39 @@ h1, h2, h3, h4, .font-display {
   100% { transform: translateY(-50%); }
 }
 
-/* Signature Atelier Champagne Gold Button CTA + Smooth 360° Hover Rollover */
+/* Precision Emerald-Teal Primary Studio Button CTA */
 .rs-btn-gradient {
-  background: linear-gradient(115deg, #C89D28 0%, #E8C96B 36%, #D4AF37 68%, #E8C96B 100%);
-  background-size: 240% 100%;
-  color: #0B1222 !important;
-  font-weight: 800;
-  border: 1px solid rgba(11, 21, 40, 0.14);
-  box-shadow: 0 10px 24px -10px rgba(180, 126, 18, 0.48);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, filter 0.22s ease, background-position 0.45s ease;
+  background: #00A878;
+  color: #0A0D12 !important;
+  font-weight: 700;
+  border: 1px solid #008860;
+  box-shadow: 0 10px 24px -10px rgba(0, 168, 120, 0.36);
+  transition: transform 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
   perspective: 900px;
 }
 
 .rs-btn-gradient > span,
-.rs-btn-gradient > i {
+.rs-btn-gradient > i,
+.rs-btn-gradient > svg {
   display: inline-block;
   transform-origin: center center;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
   will-change: transform;
 }
 
 .rs-btn-gradient:hover {
   transform: translateY(-2px);
-  background-position: 100% 50%;
-  box-shadow: 0 14px 30px -10px rgba(180, 126, 18, 0.62);
-  filter: brightness(1.03);
+  background: #008860;
+  border-color: #006C4C;
+  box-shadow: 0 14px 28px -10px rgba(0, 136, 96, 0.48);
 }
 
-.rs-btn-gradient:hover > span {
-  animation: rsBtnTextFlipStand 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+.rs-btn-gradient:hover > svg {
+  transform: translate(1.5px, -1.5px);
 }
 
-.rs-btn-gradient:hover > i {
-  animation: rsBtnTextFlipStand 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
-}
-
-@keyframes rsBtnTextFlipStand {
-  0%   { transform: rotateX(0deg) translateY(0px); }
-  50%  { transform: rotateX(180deg) translateY(-1px); }
-  100% { transform: rotateX(360deg) translateY(0px); }
-}
-
-.rs-btn-gradient i {
-  color: #0B1222 !important;
+.rs-btn-gradient i,
+.rs-btn-gradient svg {
+  color: #0A0D12 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -643,7 +638,8 @@ h1, h2, h3, h4, .font-display {
   .rs-wm-left-track,
   .rs-btn-gradient,
   .rs-btn-gradient:hover > span,
-  .rs-btn-gradient:hover > i {
+  .rs-btn-gradient:hover > i,
+  .rs-btn-gradient:hover > svg {
     animation: none;
   }
   .testimonial-marquee-track {

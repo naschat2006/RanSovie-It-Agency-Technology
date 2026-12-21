@@ -701,7 +701,8 @@ void main() {
     tile.insertBefore(meshB, grain);
     tile.insertBefore(meshA, meshB);
 
-    const tileTopCounter = tile.querySelector('span.text-\\[\\#7da4ff\\]');
+    const oldTopCounter = tile.querySelector('span.text-\\[\\#7da4ff\\]');
+    if (oldTopCounter) oldTopCounter.remove();
     const tileBottomKicker = tile.querySelector('p.relative.z-10');
 
     // ---------- 3. Upgrade Right Text Panel with Staggered Exit/Enter + Chips ----------
@@ -713,16 +714,13 @@ void main() {
 
     function renderText(idx) {
       const svc = SERVICES[idx];
-      const pad = String(idx + 1).padStart(2, '0');
       const chipsHtml = svc.chips
-        .map((chip, ci) => `<li class="rs-svc-si" style="--i:${4 + ci}">${chip}</li>`)
+        .map((chip, ci) => `<li class="rs-svc-si" style="--i:${3 + ci}">${chip}</li>`)
         .join('');
       sw.innerHTML =
-        `<span class="rs-svc-tg rs-svc-si font-display" style="--i:0">${pad} / 0${total}</span>` +
-        `<h3 class="font-display font-medium text-[clamp(30px,3.6vw,48px)] leading-[1.12] tracking-[-0.04em] text-white rs-svc-nm rs-svc-si" style="--i:1">${svc.name}</h3>` +
-        `<p class="text-[#b8b8b8] rs-svc-ds rs-svc-si" style="--i:2">${svc.desc}</p>` +
+        `<h3 class="font-display font-medium text-[clamp(30px,3.6vw,48px)] leading-[1.12] tracking-[-0.04em] text-white rs-svc-nm rs-svc-si" style="--i:0">${svc.name}</h3>` +
+        `<p class="text-[#b8b8b8] rs-svc-ds rs-svc-si" style="--i:1">${svc.desc}</p>` +
         `<ul class="rs-svc-cp">${chipsHtml}</ul>`;
-      if (tileTopCounter) tileTopCounter.textContent = `${pad} / 0${total}`;
       if (tileBottomKicker) tileBottomKicker.textContent = svc.kicker;
     }
 

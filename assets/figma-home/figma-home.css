@@ -436,7 +436,8 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   padding: 0 1rem;
   border-radius: 6px;
   background: #111;
-  border: 1px solid #222630;
+  border: 0 !important;
+  outline: none;
   color: #cbd5e1;
   overflow: hidden;
   isolation: isolate;
@@ -449,7 +450,8 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
     padding: 0 1.25rem;
   }
 }
-.rs-svc-tab:hover { border-color: #2f5fb8; }
+.rs-svc-tab:hover { background: #181a20; }
+.rs-svc-tab:focus-visible { outline: 2px solid rgba(125, 164, 255, 0.45); outline-offset: 2px; }
 .rs-svc-tab .rs-svc-fill {
   position: absolute;
   inset: 0;
@@ -473,15 +475,12 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   z-index: 3;
   pointer-events: none;
 }
-.rs-svc-tab[aria-pressed="true"] {
-  border-color: #135be2;
-}
 .rs-svc-tile {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   background: #030712 !important;
-  border: 1px solid rgba(125, 164, 255, 0.14);
+  border: 0 !important;
   height: 320px !important;
 }
 @media (min-width: 40rem) {
@@ -595,4 +594,10 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   .rs-svc-si { transition-duration: 0.01s !important; transition-delay: 0s !important; transform: none !important; }
   .rs-svc-mesh { transition: none; }
 }
+
+/* Backend-Ready Animated Stats Counters */
+.rs-stat-counter {
+  font-variant-numeric: tabular-nums;
+}
+
 

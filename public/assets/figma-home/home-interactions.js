@@ -853,12 +853,156 @@
     void timerId;
   }
 
+  // ---------- 13. Backend-Ready Scroll-Triggered Stats Counter (0 → target) ----------
+  function initStatsCounter() {
+    const group = document.querySelector('[data-stats-group]');
+    if (!group) return;
+    const items = Array.from(group.querySelectorAll('[data-metric-key]'));
+    if (!items.length) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rafIds = new WeakMap();
+    let inView = false;
+
+    function formatValue(val, el) {
+      const decimals = Math.max(0, Number(el.getAttribute('data-count-decimals') || '0') || 0);
+      const prefix = el.getAttribute('data-count-prefix') || '';
+      const suffix = el.getAttribute('data-count-suffix') || '';
+      const formatted = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+      return `${prefix}${formatted}${suffix}`;
+    }
+
+    function getTarget(el) {
+      const raw = Number(el.getAttribute('data-count-to'));
+      return Number.isFinite(raw) ? raw : 0;
+    }
+
+    function resetAllToZero() {
+      items.forEach((el) => {
+        const prevRaf = rafIds.get(el);
+        if (prevRaf) {
+          window.cancelAnimationFrame(prevRaf);
+          rafIds.delete(el);
+        }
+        el.textContent = formatValue(0, el);
+        el.setAttribute('data-current-value', '0');
+      });
+    }
+
+    function animateEl(el, fromVal, toVal, durationMs, delayMs) {
+      const prevRaf = rafIds.get(el);
+      if (prevRaf) window.cancelAnimationFrame(prevRaf);
+
+      if (prefersReduced || durationMs <= 0) {
+        el.textContent = formatValue(toVal, el);
+        el.setAttribute('data-current-value', String(toVal));
+        return;
+      }
+
+      const startAt = performance.now() + (delayMs || 0);
+      el.textContent = formatValue(fromVal, el);
+      el.setAttribute('data-current-value', String(fromVal));
+
+      function tick(now) {
+        if (now < startAt) {
+          rafIds.set(el, window.requestAnimationFrame(tick));
+          return;
+        }
+        const t = Math.min(1, (now - startAt) / durationMs);
+        const eased = 1 - Math.pow(1 - t, 4); // smooth easeOutQuart
+        const current = fromVal + (toVal - fromVal) * eased;
+        el.textContent = formatValue(current, el);
+        el.setAttribute('data-current-value', String(current));
+        if (t < 1) {
+          rafIds.set(el, window.requestAnimationFrame(tick));
+        } else {
+          el.textContent = formatValue(toVal, el);
+          el.setAttribute('data-current-value', String(toVal));
+          rafIds.delete(el);
+        }
+      }
+
+      rafIds.set(el, window.requestAnimationFrame(tick));
+    }
+
+    function triggerCountAll() {
+      items.forEach((el, idx) => {
+        const target = getTarget(el);
+        animateEl(el, 0, target, 1500, idx * 80);
+      });
+    }
+
+    // Start at 0 so every entry visibly counts from 0
+    if (!prefersReduced) {
+      resetAllToZero();
+    }
+
+    if (window.IntersectionObserver && !prefersReduced) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          if (entry.isIntersecting) {
+            if (!inView) {
+              inView = true;
+              triggerCountAll();
+            }
+          } else if (inView) {
+            inView = false;
+            resetAllToZero();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(group);
+    } else {
+      triggerCountAll();
+    }
+
+    // Public backend hook: call window.__rsUpdateStats({ products_shipped: 72, ... })
+    function applyMetrics(payload) {
+      if (!payload || typeof payload !== 'object') return;
+      items.forEach((el, idx) => {
+        const key = el.getAttribute('data-metric-key');
+        if (!key || !(key in payload)) return;
+        const entry = payload[key];
+        let nextVal;
+        if (entry && typeof entry === 'object') {
+          nextVal = Number(entry.value);
+          if (typeof entry.prefix === 'string') el.setAttribute('data-count-prefix', entry.prefix);
+          if (typeof entry.suffix === 'string') el.setAttribute('data-count-suffix', entry.suffix);
+          if (Number.isFinite(entry.decimals)) el.setAttribute('data-count-decimals', String(entry.decimals));
+        } else {
+          nextVal = Number(entry);
+        }
+        if (!Number.isFinite(nextVal)) return;
+        el.setAttribute('data-count-to', String(nextVal));
+        if (inView || prefersReduced) {
+          const cur = Number(el.getAttribute('data-current-value'));
+          animateEl(el, Number.isFinite(cur) ? cur : 0, nextVal, 900, idx * 60);
+        }
+      });
+    }
+
+    window.__rsUpdateStats = applyMetrics;
+
+    // Optional automatic fetch when data-stats-endpoint is wired to a backend URL later
+    const endpoint = (group.getAttribute('data-stats-endpoint') || '').trim();
+    if (endpoint && typeof window.fetch === 'function') {
+      window.fetch(endpoint, { headers: { Accept: 'application/json' } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => { if (data) applyMetrics(data); })
+        .catch(() => {});
+    }
+  }
+
   function init() {
     initHeroPreview();
     initHeroLiveCoding();
     initLogoMarquee();
     initAboutTransition();
     initServicesShowcase();
+    initStatsCounter();
     initPricingToggle();
     initVoicesMarquee();
     initHeaderDropdown();

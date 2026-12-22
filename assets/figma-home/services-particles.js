@@ -627,6 +627,7 @@ void main() {
   function initServicesShowcase() {
     const section = document.getElementById('services');
     if (!section) return;
+    const headingRow = section.children[0];
     const trackWrap = section.children[1];
     if (!trackWrap) return;
     const sticky = trackWrap.firstElementChild;
@@ -640,13 +641,20 @@ void main() {
     const arrowsGroup = sticky.querySelector('[role="group"][aria-label="Browse services"]');
     const runway = trackWrap.children[1];
     if (!btnGroup || !article || !tile || !detailCol) return;
+
+    // Move the heading row into the sticky frame so the entire showcase locks in view while scrolling
+    if (headingRow && headingRow !== trackWrap && headingRow.parentElement === section) {
+      sticky.insertBefore(headingRow, sticky.firstChild);
+    }
+    section.classList.add('rs-svc-section');
+    sticky.classList.add('rs-svc-sticky-frame');
     if (gridWrap) gridWrap.classList.add('rs-svc-grid');
     article.classList.add('rs-svc-card');
 
     const total = SERVICES.length;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mqSticky = window.matchMedia(
-      '(min-width: 64rem) and (min-height: 680px) and (prefers-reduced-motion: no-preference)'
+      '(min-width: 64rem) and (min-height: 540px) and (prefers-reduced-motion: no-preference)'
     );
 
     // Stretch desktop scroll runway smoothly for all 7 services
@@ -714,12 +722,14 @@ void main() {
 
     function renderText(idx) {
       const svc = SERVICES[idx];
+      const pad = String(idx + 1).padStart(2, '0');
       const chipsHtml = svc.chips
-        .map((chip, ci) => `<li class="rs-svc-si" style="--i:${3 + ci}">${chip}</li>`)
+        .map((chip, ci) => `<li class="rs-svc-si" style="--i:${4 + ci}">${chip}</li>`)
         .join('');
       sw.innerHTML =
-        `<h3 class="font-display font-medium text-[clamp(30px,3.6vw,48px)] leading-[1.12] tracking-[-0.04em] text-white rs-svc-nm rs-svc-si" style="--i:0">${svc.name}</h3>` +
-        `<p class="text-[#b8b8b8] rs-svc-ds rs-svc-si" style="--i:1">${svc.desc}</p>` +
+        `<span class="rs-svc-tg rs-svc-si font-display" style="--i:0">${pad} / 0${total}</span>` +
+        `<h3 class="font-display font-medium text-[clamp(30px,3.6vw,48px)] leading-[1.12] tracking-[-0.04em] text-white rs-svc-nm rs-svc-si" style="--i:1">${svc.name}</h3>` +
+        `<p class="text-[#b8b8b8] rs-svc-ds rs-svc-si" style="--i:2">${svc.desc}</p>` +
         `<ul class="rs-svc-cp">${chipsHtml}</ul>`;
       if (tileBottomKicker) tileBottomKicker.textContent = svc.kicker;
     }

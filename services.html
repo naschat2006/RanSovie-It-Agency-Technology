@@ -1,812 +1,268 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services | RanSovie IT Agency Solutions</title>
-  <meta name="description" content="Explore our professional services including Web Development, Graphic Design, Digital Marketing, AI Automation, and Motion Graphics at RanSovie IT Agency." />
-  
-  
-  
-  <!-- Open Graph / Social -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://ransovieitagency.com/services" />
-  <meta property="og:title" content="Services | RanSovie IT Agency Solutions" />
-  <meta property="og:description" content="Explore our professional services including Web Development, Graphic Design, Digital Marketing, AI Automation, and Motion Graphics at RanSovie IT Agency." />
-  <meta property="og:image" content="https://ransovieitagency.com/images/ransovie-logo.svg" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/figma-home/db748e70c74a34ca.svg" />
+    <link rel="icon" type="image/png" href="/assets/figma-home/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Jersey+15&family=JetBrains+Mono:wght@400;500&family=Roboto+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Urbanist:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/figma-home/figma-home.css?v=20261222-21" />
+    <title>Services | RanSovie IT Agency &amp; Technology</title>
+    <meta name="description" content="Custom web applications, AI integrated platforms, API &amp; cloud delivery, UI/UX engineering, and scalable digital products by RanSovie IT Agency &amp; Technology." />
+    <meta property="og:title" content="Services | RanSovie IT Agency &amp; Technology" />
+    <meta property="og:description" content="Custom web applications, AI integrated platforms, API &amp; cloud delivery, UI/UX engineering, and scalable digital products by RanSovie IT Agency &amp; Technology." />
+    <link rel="canonical" href="https://ransovieitagency.com/services.html" />
+  </head>
+  <body class="bg-black text-[#e5e7eb]">
+    <div id="root">
+      <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
 
-
-  
-  <!-- Favicon Suite -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-  
-  <!-- Fonts & Icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/studio-theme.css?v=20261207-2" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brandObsidian: '#0A0D12',
-            brandObsidianCard: '#191C21',
-            brandObsidianBorder: '#2E3036',
-            brandEmerald: '#00A878',
-            brandEmeraldHover: '#008860',
-            brandEmeraldDeep: '#006C4C',
-            brandMint: '#F4FBF8',
-            brandMintSoft: '#E6F4EA',
-            brandInk: '#0A0D12',
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['ui-monospace', 'SFMono-Regular', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Custom CSS Styles -->
-  <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #0A0D12; background-color: #FFFFFF; }
-    h1, h2, h3, h4, .font-display { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; letter-spacing: -0.03em; text-wrap: balance; }
-    .nav-link { position: relative; transition: transform .2s cubic-bezier(.16,1,.3,1), color .2s ease; display: inline-block; white-space: nowrap; }
-    .nav-link:hover { transform: translateY(-1px); }
-    .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background: #00A878; transition: width .22s cubic-bezier(.16,1,.3,1); }
-    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
-    .nav-link.active { color: #34D399 !important; font-weight: 700; }
-    .card-hover:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 40px -18px rgba(0, 168, 120, 0.18);
-      border-color: #00A878;
-    }
-  </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "RanSovie",
-    "description": "RanSovie is a professional IT agency specializing in software development, web solutions, and digital transformation.",
-    "url": "https://ransovieitagency.com",
-    "image": "https://ransovieitagency.com/images/ransovie-logo.svg",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "BD"
-    }
-  }
-  </script>
-
-  <!-- Immediate Theme Initializer -->
-  <script>
-    document.documentElement.classList.remove('dark');
-    localStorage.theme = 'light';
-  </script>
-</head>
-<body class="bg-white text-[#0A0D12] antialiased overflow-x-hidden selection:bg-[#00A878]/20 selection:text-[#0A0D12]">
-
-  <!-- Deep Obsidian Navigation Bar -->
-  <nav id="navbar" class="bg-[#0A0D12] sticky top-0 z-50 border-b border-[#2E3036] shadow-sm transition-colors duration-300">
-    <div class="w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="flex justify-between items-center h-20">
-        <!-- Logo -->
-        <a href="/" class="flex items-center gap-3 group shrink-0">
-          <div class="relative w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(0,168,120,0.35)]" />
-          </div>
-          <div class="flex flex-col">
-            <span class="font-display font-extrabold text-white text-lg tracking-tight leading-tight group-hover:text-brandEmerald transition-colors">RanSovie</span>
-            <span class="text-[9px] font-semibold text-brandEmerald tracking-widest uppercase">IT Agency &amp; Technology</span>
-          </div>
-        </a>
-
-        <!-- Desktop Links -->
-        <div class="hidden lg:flex items-center space-x-7">
-          <a href="/" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition">Home</a>
-
-          <!-- Services Dropdown -->
-          <div class="relative group" id="services-nav-group">
-            <a href="/services" class="nav-link active text-[#34D399] font-bold text-sm hover:text-[#34D399] transition flex items-center gap-1.5 py-4">
-              <span>Services</span>
-              <i class="fa-solid fa-chevron-down text-[11px] transition-transform duration-200 group-hover:rotate-180 text-slate-400 group-hover:text-[#34D399]"></i>
-            </a>
-
-            <!-- Clean Dropdown Menu -->
-            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 top-full w-[520px] bg-[#0A0D12] border border-[#2E3036] rounded-xl shadow-2xl p-3.5 z-50">
-              <div class="grid grid-cols-2 gap-1.5">
-                <a href="/web-development" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-code"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">Web Development</div>
-                    <div class="text-[11px] text-[#A9ABB2]">Custom Apps &amp; Systems</div>
-                  </div>
-                </a>
-                <a href="/graphic-design" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-pen-nib"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">Brand Design</div>
-                    <div class="text-[11px] text-[#A9ABB2]">Logo, Identity &amp; Print</div>
-                  </div>
-                </a>
-                <a href="/digital-marketing" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-chart-line"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">Digital Marketing</div>
-                    <div class="text-[11px] text-[#A9ABB2]">SEO, Ads &amp; Growth</div>
-                  </div>
-                </a>
-                <a href="/ai-automation" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-robot"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">AI Automation</div>
-                    <div class="text-[11px] text-[#A9ABB2]">Workflows, Agents &amp; Bots</div>
-                  </div>
-                </a>
-                <a href="/motion-graphics" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-film"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">Motion Graphics</div>
-                    <div class="text-[11px] text-[#A9ABB2]">2D/3D Animation &amp; Reels</div>
-                  </div>
-                </a>
-                <a href="/app-development" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">App Development</div>
-                    <div class="text-[11px] text-[#A9ABB2]">iOS, Android &amp; Biometric</div>
-                  </div>
-                </a>
-                <a href="/ui-ux-design" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-compass-drafting"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">UI/UX &middot; Figma</div>
-                    <div class="text-[11px] text-[#A9ABB2]">Prototypes &amp; Design Systems</div>
-                  </div>
-                </a>
-                <a href="/api-integration" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-white/5 group/item transition-colors">
-                  <div class="w-9 h-9 rounded-lg bg-[#00A878]/15 text-[#34D399] group-hover/item:bg-[#00A878] group-hover/item:text-[#0A0D12] flex items-center justify-center text-sm shrink-0 transition-colors">
-                    <i class="fa-solid fa-network-wired"></i>
-                  </div>
-                  <div>
-                    <div class="text-sm font-bold text-white group-hover/item:text-[#34D399] transition-colors">API Integration</div>
-                    <div class="text-[11px] text-[#A9ABB2]">Payments, ERP &amp; Webhooks</div>
-                  </div>
-                </a>
-              </div>
-
-              <div class="mt-2.5 pt-2.5 border-t border-[#2E3036]">
-                <a href="/services" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold text-[#34D399] hover:bg-white/5 transition-colors">
-                  <span>View Services Hub</span>
-                  <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <a href="/portfolio" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition">Portfolio</a>
-          <a href="/pricing" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition">Pricing</a>
-          <a href="/about" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition">About Us</a>
-          <a href="/contact" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition">Contact Us</a>
-          <a href="/blog" class="nav-link text-slate-100 font-semibold text-sm hover:text-[#34D399] transition">Blog</a>
+      <!-- Dark Header + Dot-Wave Hero + 3-Panel Showcase Strip -->
+      <div id="home" class="relative isolate overflow-hidden bg-black">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 bottom-0 overflow-hidden">
+          <img alt="" class="absolute left-1/2 top-0 h-[clamp(900px,220vw,3164px)] w-[clamp(520px,128vw,1831px)] max-w-none -translate-x-1/2 -translate-y-[21.065%] -rotate-90 object-cover opacity-14" src="/assets/figma-home/17bd935e97520feb.png" loading="eager" />
         </div>
-
-        <!-- Actions (Search + CTA) -->
-        <div class="hidden lg:flex items-center space-x-3 shrink-0">
-          <button id="search-modal-trigger" type="button" class="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#2E3036] bg-[#191C21] hover:border-[#00A878] hover:text-[#34D399] text-xs font-semibold text-slate-200 transition cursor-pointer" title="Search RanSovie &amp; Leadership (Ctrl+K)">
-            <i class="fa-solid fa-magnifying-glass text-[#00A878]"></i>
-            <span class="search-btn-label">Search...</span>
-            <kbd class="text-[10px] bg-[#0A0D12] text-[#A9ABB2] px-1.5 py-0.5 rounded border border-[#2E3036] font-mono">⌘K</kbd>
-          </button>
-
-          <a href="/contact.html?type=quote" class="bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] font-bold px-5 py-2.5 rounded-lg text-sm transition border border-[#008860] shadow-sm flex items-center gap-2 whitespace-nowrap">
-            Request a Quote
+        <header class="mx-auto w-full max-w-[1440px] px-6 lg:px-10 relative z-10 flex flex-wrap items-center justify-between gap-3 pt-6 lg:pt-[39px]">
+          <a href="/" aria-label="RanSovie IT Agency &amp; Technology home" class="rs-brand-lockup flex min-h-14 items-center gap-3 shrink-0 lg:min-w-[258px]">
+            <img alt="RanSovie IT Agency &amp; Technology logo" class="size-12 sm:size-14 shrink-0" src="/assets/figma-home/db748e70c74a34ca.svg" loading="eager" />
+            <span class="rs-brand-name-full">
+              <span class="rs-brand-primary text-[22px] sm:text-[26px] text-white">RanSovie</span>
+              <span class="rs-brand-sub text-[11px] sm:text-[12px] text-neutral-300 whitespace-nowrap mt-0.5">IT Agency &amp; Technology</span>
+            </span>
           </a>
-        </div>
-
-        <!-- Mobile Menu Toggle & Search -->
-        <div class="lg:hidden flex items-center gap-2">
-          <button id="search-modal-trigger-mobile" type="button" class="w-9 h-9 rounded-lg border border-[#2E3036] bg-[#191C21] flex items-center justify-center text-xs text-slate-200 hover:border-[#00A878] hover:text-[#34D399] transition cursor-pointer" title="Search Agency">
-            <i class="fa-solid fa-magnifying-glass text-[#00A878]"></i>
-          </button>
-          <button id="mobile-menu-btn" type="button" class="p-1.5 text-2xl text-white focus:outline-none hover:text-[#34D399] transition-colors">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile Menu Dropdown -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-[#0A0D12] border-b border-[#2E3036] shadow-2xl px-4 py-6 space-y-3 transition-all">
-      <div class="px-2 pb-2">
-        <button id="search-modal-trigger-drawer" type="button" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-[#191C21] hover:bg-[#2E3036]/60 border border-[#2E3036] rounded-lg text-xs font-semibold text-slate-200 transition">
-          <span class="flex items-center gap-2">
-            <i class="fa-solid fa-magnifying-glass text-[#00A878]"></i>
-            <span>Search Agency &amp; Leadership...</span>
-          </span>
-          <span class="text-[10px] bg-[#0A0D12] px-2 py-0.5 rounded border border-[#2E3036] font-mono text-[#A9ABB2]">⌘K</span>
-        </button>
-      </div>
-      <a href="/" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Home</a>
-      <div class="px-4 py-2">
-        <span class="text-xs font-bold text-[#A9ABB2] uppercase tracking-wider">Services</span>
-        <div class="mt-2 space-y-1 pl-3 border-l border-[#2E3036]">
-          <a href="/web-development" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">Web Development</a>
-          <a href="/graphic-design" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">Brand Design</a>
-          <a href="/digital-marketing" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">Digital Marketing</a>
-          <a href="/ai-automation" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">AI Automation</a>
-          <a href="/motion-graphics" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">Motion Graphics</a>
-          <a href="/app-development" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">App Development</a>
-          <a href="/ui-ux-design" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">UI/UX &middot; Figma</a>
-          <a href="/api-integration" class="block py-1 text-sm text-slate-200 hover:text-[#34D399]">API Integration</a>
-          <a href="/services" class="block py-1 text-xs text-[#34D399] font-semibold">View All Services →</a>
-        </div>
-      </div>
-      <a href="/portfolio" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Portfolio</a>
-      <a href="/pricing" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Pricing</a>
-      <a href="/about" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">About Us</a>
-      <a href="/contact" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Contact Us</a>
-      <a href="/blog" class="block px-4 py-2 font-semibold text-slate-200 hover:text-[#34D399] hover:bg-white/5 rounded-lg">Blog</a>
-      <div class="pt-3 border-t border-[#2E3036] px-4">
-        <a href="/contact.html?type=quote" class="block text-center w-full bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] font-bold px-4 py-2.5 rounded-lg text-xs shadow">Request Quote</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Main Content: Services Hub -->
-  <section class="py-24 px-4 sm:px-6 lg:px-8 relative z-10 bg-white min-h-screen pt-32">
-    <div class="max-w-7xl mx-auto">
-
-      <!-- Hub Header -->
-      <div class="text-center mb-16 max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#E6F4EA] text-[#006C4C] border border-[#00A878]/25 text-xs font-bold mb-6 uppercase tracking-widest">
-          <i class="fa-solid fa-layer-group"></i> Dedicated Practices
-        </div>
-        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#0A0D12] mb-6 tracking-tight">
-          Our Core <span class="text-[#006C4C]">Services</span>
-        </h1>
-        <p class="text-base sm:text-lg text-[#5C5E65] leading-relaxed font-medium">
-          Select a dedicated service practice below to view specialized solutions, technical workflows, and deliverable packages.
-        </p>
-      </div>
-
-      <!-- 8 Distinct Dedicated Service Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-
-        <!-- Service 1: Web Development -->
-        <div class="bg-[#F4FBF8] rounded-2xl p-8 sm:p-10 border border-[#E2E8F0] hover:border-[#00A878] transition-all duration-300 card-hover flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div>
-            <div class="flex items-center justify-between mb-8">
-              <div class="w-16 h-16 rounded-xl bg-[#E6F4EA] text-[#006C4C] flex items-center justify-center text-3xl">
-                <i class="fa-solid fa-code"></i>
+          <nav aria-label="Main navigation" class="rs-header-nav hidden items-center gap-7 font-action lg:flex">
+            <a href="/" class="flex min-h-11 items-center hover:text-[#a5bfff]">Home</a>
+            <div class="rs-nav-dropdown" data-open="false">
+              <a href="/services.html" class="rs-nav-dropdown-link rs-ab-nav-active font-medium" aria-current="page">Service</a>
+              <button type="button" class="rs-nav-dropdown-trigger" aria-label="Toggle services menu" aria-expanded="false" aria-controls="desktop-services-menu">
+                <svg class="rs-nav-dropdown-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div id="desktop-services-menu" class="rs-nav-dropdown-menu" hidden>
+                <a href="/services.html" class="rs-nav-dropdown-all">All Services</a>
+                <a href="#brand-design">Brand Design</a>
+                <a href="#web-development">Web development</a>
+                <a href="#ai-automation">AI automation</a>
+                <a href="#app-development">App development</a>
+                <a href="#motion-graphics">Motion graphics</a>
+                <a href="#ui-ux-design">UI/UX design</a>
+                <a href="#api-integration">API integration</a>
               </div>
-              <span class="text-xs font-mono font-bold text-[#006C4C] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0]">PAGE 01</span>
             </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] mb-4 group-hover:text-[#006C4C] transition-colors">
-              Web Development
-            </h2>
-            <p class="text-[#5C5E65] text-sm leading-relaxed mb-6">
-              Custom web applications, e-commerce architectures, REST APIs, and scalable software built with modern tech stacks.
-            </p>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-[#0A0D12] mb-8">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Custom Web Apps &amp; SaaS</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> E-Commerce &amp; Storefronts</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Full-Stack &amp; API Integration</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Performance &amp; CMS Optimization</li>
-            </ul>
+            <a href="/about.html" class="flex min-h-11 items-center hover:text-[#a5bfff]">About</a>
+            <a href="/portfolio.html" class="flex min-h-11 items-center hover:text-[#a5bfff]">Project</a>
+            <a href="/contact.html" class="flex min-h-11 items-center hover:text-[#a5bfff]">Contact</a>
+            <a href="/blog.html" class="flex min-h-11 items-center hover:text-[#a5bfff]">Blog</a>
+          </nav>
+          <div class="flex items-center gap-2">
+            <button class="inline-flex min-h-14 w-fit items-center justify-center rounded gap-2.5 py-1 pl-5 text-center font-action font-medium text-[18px] leading-[1.4] transition-colors pr-1 bg-accent text-white hover:bg-[#0d52d5] hidden sm:inline-flex" type="button">
+              Book a Discovery Call
+              <span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" src="/assets/figma-home/3a08ff8fa49761e1.svg" loading="eager" /></span>
+            </button>
+            <button type="button" aria-expanded="false" aria-controls="mobile-navigation" class="min-h-11 rounded border border-neutral-700 px-3 font-action lg:hidden">Menu</button>
           </div>
+          <nav id="mobile-navigation" aria-label="Mobile navigation" class="grid w-full border border-neutral-700 bg-panel px-4 py-2 font-action lg:hidden" hidden>
+            <a href="/" class="flex min-h-11 items-center hover:text-[#a5bfff]">Home</a>
+            <a href="/services.html" class="flex min-h-11 items-center rs-ab-nav-active font-medium" aria-current="page">Service</a>
+            <a href="/about.html" class="flex min-h-11 items-center hover:text-[#a5bfff]">About</a>
+            <a href="/portfolio.html" class="flex min-h-11 items-center hover:text-[#a5bfff]">Project</a>
+            <a href="/contact.html" class="flex min-h-11 items-center hover:text-[#a5bfff]">Contact</a>
+            <a href="/blog.html" class="flex min-h-11 items-center hover:text-[#a5bfff]">Blog</a>
+            <button type="button" class="inline-flex min-h-14 w-fit items-center justify-center rounded gap-2.5 py-1 pl-5 pr-1 text-center font-action font-medium text-[18px] leading-[1.4] transition-colors bg-accent text-white hover:bg-[#0d52d5] my-2 sm:hidden">Book a Discovery Call<span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" src="/assets/figma-home/3a08ff8fa49761e1.svg" loading="eager"/></span></button>
+          </nav>
+        </header>
 
-          <div>
-            <a href="/web-development" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] rounded-xl font-bold text-sm transition-all shadow-sm">
-              <span>Explore Web Development Page</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 2: Graphic Design -->
-        <div class="bg-[#F4FBF8] rounded-2xl p-8 sm:p-10 border border-[#E2E8F0] hover:border-[#00A878] transition-all duration-300 card-hover flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div>
-            <div class="flex items-center justify-between mb-8">
-              <div class="w-16 h-16 rounded-xl bg-[#E6F4EA] text-[#006C4C] flex items-center justify-center text-3xl">
-                <i class="fa-solid fa-pen-nib"></i>
+        <section class="relative z-10 mx-auto w-full max-w-[1440px] px-6 lg:px-10 pt-16 lg:pt-[95px]">
+          <div class="rs-ab-hero-grid">
+            <div class="flex max-w-[740px] flex-col items-start gap-6">
+              <span class="inline-block w-fit px-3 py-1.5 text-sm leading-none bg-panel text-white">Home / Services / AI-Native Development Studio</span>
+              <h1 class="font-display font-medium text-[clamp(40px,5.2vw,68px)] leading-[1.06] tracking-[-0.04em] text-white">Build Scalable Web Apps<br />Without Hiring Headcount</h1>
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button class="inline-flex min-h-14 w-fit items-center justify-center rounded gap-2.5 py-1 pl-5 text-center font-action font-medium text-[18px] leading-[1.4] transition-colors pr-1 bg-accent text-white hover:bg-[#0d52d5]" type="button">
+                  Book a Discovery Call
+                  <span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" src="/assets/figma-home/3a08ff8fa49761e1.svg" loading="eager" /></span>
+                </button>
               </div>
-              <span class="text-xs font-mono font-bold text-[#006C4C] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0]">PAGE 02</span>
             </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] mb-4 group-hover:text-[#006C4C] transition-colors">
-              Brand &amp; Graphic Design
-            </h2>
-            <p class="text-[#5C5E65] text-sm leading-relaxed mb-6">
-              Visual brand identities, stationery, color systems, packaging die-lines, and print marketing collateral.
-            </p>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-[#0A0D12] mb-8">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Brand Identity &amp; Logo Systems</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Business Cards &amp; ID Stationery</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> High-CTR Social &amp; Ad Creatives</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Print &amp; Marketing Decks</li>
-            </ul>
+            <p class="max-w-[440px] text-[#d4d4d8] leading-[1.6]">We design, engineer, and ship reliable web applications, APIs, and scalable platforms tailored to growing startups and modern product teams.</p>
           </div>
+        </section>
 
-          <div>
-            <a href="/graphic-design" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] rounded-xl font-bold text-sm transition-all shadow-sm">
-              <span>Explore Brand Design Page</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
+        <!-- Staggered Edge-to-Edge 3-Phone Showcase (Matches Reference Screenshot) -->
+        <div class="relative z-10 mx-auto w-full max-w-[1440px]">
+          <div class="rs-sv-hero-strip" aria-label="Mobile product showcase">
+            <figure class="rs-sv-hero-card rs-sv-hero-card--left">
+              <img src="/assets/figma-home/svc-phone-1.jpg?v=20261222-08" alt="Mobile scheduling and timeline app interface" loading="eager" />
+            </figure>
+            <figure class="rs-sv-hero-card rs-sv-hero-card--mid">
+              <img src="/assets/figma-home/132cbc1c2663d71d.png" alt="Logistics and fleet dispatch analytics mobile app" loading="eager" />
+            </figure>
+            <figure class="rs-sv-hero-card rs-sv-hero-card--right">
+              <img src="/assets/figma-home/svc-phone-3.jpg?v=20261222-08" alt="Digital health tracking and vitals mobile app" loading="eager" />
+            </figure>
           </div>
-        </div>
-
-        <!-- Service 3: Digital Marketing -->
-        <div class="bg-[#F4FBF8] rounded-2xl p-8 sm:p-10 border border-[#E2E8F0] hover:border-[#00A878] transition-all duration-300 card-hover flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div>
-            <div class="flex items-center justify-between mb-8">
-              <div class="w-16 h-16 rounded-xl bg-[#E6F4EA] text-[#006C4C] flex items-center justify-center text-3xl">
-                <i class="fa-solid fa-chart-line"></i>
-              </div>
-              <span class="text-xs font-mono font-bold text-[#006C4C] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0]">PAGE 03</span>
-            </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] mb-4 group-hover:text-[#006C4C] transition-colors">
-              Digital Marketing
-            </h2>
-            <p class="text-[#5C5E65] text-sm leading-relaxed mb-6">
-              Search engine optimization (SEO), high-conversion Meta &amp; Google Ads (PPC), social management, and revenue funnels.
-            </p>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-[#0A0D12] mb-8">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Search Engine Optimization (SEO)</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Meta &amp; Google Ads (PPC)</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Server-Side CAPI Attribution</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> CRO &amp; Conversion Funnels</li>
-            </ul>
-          </div>
-
-          <div>
-            <a href="/digital-marketing" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] rounded-xl font-bold text-sm transition-all shadow-sm">
-              <span>Explore Digital Marketing Page</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 4: AI Automation -->
-        <div class="bg-[#F4FBF8] rounded-2xl p-8 sm:p-10 border border-[#E2E8F0] hover:border-[#00A878] transition-all duration-300 card-hover flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div>
-            <div class="flex items-center justify-between mb-8">
-              <div class="w-16 h-16 rounded-xl bg-[#E6F4EA] text-[#006C4C] flex items-center justify-center text-3xl">
-                <i class="fa-solid fa-robot"></i>
-              </div>
-              <span class="text-xs font-mono font-bold text-[#006C4C] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0]">PAGE 04</span>
-            </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] mb-4 group-hover:text-[#006C4C] transition-colors">
-              <span class="lang-text" data-en="AI Automation" data-bn="এআই অটোমেশন">AI Automation</span>
-            </h2>
-            <p class="text-[#5C5E65] text-sm leading-relaxed mb-6">
-              <span class="lang-text" data-en="Custom AI agents, WhatsApp/web support bots, CRM pipelines, and autonomous API workflow orchestration." data-bn="কাস্টম এআই এজেন্ট, হোয়াটসঅ্যাপ ও ওয়েব সাপোর্ট বট, সিআরএম পাইপলাইন এবং এপিআই ওয়ার্কফ্লো অটোমেশন।">Custom AI agents, WhatsApp/web support bots, CRM pipelines, and autonomous API workflow orchestration.</span>
-            </p>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-[#0A0D12] mb-8">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> <span class="lang-text" data-en="Custom AI Support Agents" data-bn="কাস্টম এআই সাপোর্ট এজেন্ট">Custom AI Support Agents</span></li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> <span class="lang-text" data-en="n8n, Make & API Workflows" data-bn="n8n, Make ও এপিআই ওয়ার্কফ্লো">n8n, Make &amp; API Workflows</span></li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> <span class="lang-text" data-en="Automated CRM & Lead Sync" data-bn="অটোমেটেড সিআরএম ও লিড সিঙ্ক">Automated CRM &amp; Lead Sync</span></li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> <span class="lang-text" data-en="Document & Invoice Parsing" data-bn="ডকুমেন্ট ও ইনভয়েস প্রসেসিং">Document &amp; Invoice Parsing</span></li>
-            </ul>
-          </div>
-
-          <div>
-            <a href="/ai-automation" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] rounded-xl font-bold text-sm transition-all shadow-sm">
-              <span class="lang-text" data-en="Explore AI Automation Page" data-bn="এআই অটোমেশন দেখুন">Explore AI Automation Page</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 5: Motion Graphics -->
-        <div class="bg-[#F4FBF8] rounded-2xl p-8 sm:p-10 border border-[#E2E8F0] hover:border-[#00A878] transition-all duration-300 card-hover flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div>
-            <div class="flex items-center justify-between mb-8">
-              <div class="w-16 h-16 rounded-xl bg-[#E6F4EA] text-[#006C4C] flex items-center justify-center text-3xl">
-                <i class="fa-solid fa-film"></i>
-              </div>
-              <span class="text-xs font-mono font-bold text-[#006C4C] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0]">PAGE 05</span>
-            </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] mb-4 group-hover:text-[#006C4C] transition-colors">
-              <span class="lang-text" data-en="Motion Graphics" data-bn="মোশন গ্রাফিক্স">Motion Graphics</span>
-            </h2>
-            <p class="text-[#5C5E65] text-sm leading-relaxed mb-6">
-              <span class="lang-text" data-en="2D/3D product animations, SaaS explainer videos, logo stingers, Lottie UI animations, and high-CTR video reels." data-bn="২ডি/৩ডি প্রোডাক্ট অ্যানিমেশন, এক্সপ্লেইনার ভিডিও, লোগো ইন্ট্রো, লটি ইউআই অ্যানিমেশন ও সোশ্যাল ভিডিও রিলস।">2D/3D product animations, SaaS explainer videos, logo stingers, Lottie UI animations, and high-CTR video reels.</span>
-            </p>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-[#0A0D12] mb-8">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> <span class="lang-text" data-en="SaaS & Product Explainers" data-bn="স্যাস ও প্রোডাক্ট এক্সপ্লেইনার">SaaS &amp; Product Explainers</span></li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> <span class="lang-text" data-en="Logo Stingers & Kinetic Type" data-bn="লোগো অ্যানিমেশন ও টাইপোগ্রাফি">Logo Stingers &amp; Kinetic Type</span></li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> <span class="lang-text" data-en="Social Reels & Ad Creatives" data-bn="সোশ্যাল রিলস ও ভিডিও অ্যাডস">Social Reels &amp; Ad Creatives</span></li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> <span class="lang-text" data-en="3D Renders & Lottie JSON" data-bn="৩ডি রেন্ডার ও লটি অ্যানিমেশন">3D Renders &amp; Lottie JSON</span></li>
-            </ul>
-          </div>
-
-          <div>
-            <a href="/motion-graphics" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] rounded-xl font-bold text-sm transition-all shadow-sm">
-              <span class="lang-text" data-en="Explore Motion Graphics Page" data-bn="মোশন গ্রাফিক্স দেখুন">Explore Motion Graphics Page</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 6: App Development -->
-        <div class="bg-[#F4FBF8] rounded-2xl p-8 sm:p-10 border border-[#E2E8F0] hover:border-[#00A878] transition-all duration-300 card-hover flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div>
-            <div class="flex items-center justify-between mb-8">
-              <div class="w-16 h-16 rounded-xl bg-[#E6F4EA] text-[#006C4C] flex items-center justify-center text-3xl">
-                <i class="fa-solid fa-mobile-screen-button"></i>
-              </div>
-              <span class="text-xs font-mono font-bold text-[#006C4C] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0]">PAGE 06</span>
-            </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] mb-4 group-hover:text-[#006C4C] transition-colors">
-              App Development
-            </h2>
-            <p class="text-[#5C5E65] text-sm leading-relaxed mb-6">
-              Dual-platform iOS &amp; Android engineering in React Native and Flutter with biometric auth, offline sync, and store release.
-            </p>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-[#0A0D12] mb-8">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> iOS &amp; Android Native Parity</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Face ID &amp; Offline SQLite Sync</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Push Telemetry &amp; Live GPS</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> App Store &amp; Play Store Ship</li>
-            </ul>
-          </div>
-
-          <div>
-            <a href="/app-development" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] rounded-xl font-bold text-sm transition-all shadow-sm">
-              <span>Explore App Development Page</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 7: UI/UX & Figma Design -->
-        <div class="bg-[#F4FBF8] rounded-2xl p-8 sm:p-10 border border-[#E2E8F0] hover:border-[#00A878] transition-all duration-300 card-hover flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div>
-            <div class="flex items-center justify-between mb-8">
-              <div class="w-16 h-16 rounded-xl bg-[#E6F4EA] text-[#006C4C] flex items-center justify-center text-3xl">
-                <i class="fa-solid fa-compass-drafting"></i>
-              </div>
-              <span class="text-xs font-mono font-bold text-[#006C4C] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0]">PAGE 07</span>
-            </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] mb-4 group-hover:text-[#006C4C] transition-colors">
-              UI/UX &middot; Figma Systems
-            </h2>
-            <p class="text-[#5C5E65] text-sm leading-relaxed mb-6">
-              Research-driven product flows, responsive Figma Auto-Layout component libraries, interactive prototypes, and WCAG QA.
-            </p>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-[#0A0D12] mb-8">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> UX Research &amp; Journey Maps</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Figma Variables &amp; Token Kits</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Interactive Smart Prototypes</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> WCAG AA &amp; Dev Mode Handoff</li>
-            </ul>
-          </div>
-
-          <div>
-            <a href="/ui-ux-design" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] rounded-xl font-bold text-sm transition-all shadow-sm">
-              <span>Explore UI/UX Figma Page</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Service 8: API Integration -->
-        <div class="bg-[#F4FBF8] rounded-2xl p-8 sm:p-10 border border-[#E2E8F0] hover:border-[#00A878] transition-all duration-300 card-hover flex flex-col justify-between relative overflow-hidden group">
-          <div class="absolute top-0 left-0 right-0 h-1.5 bg-[#00A878] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-          <div>
-            <div class="flex items-center justify-between mb-8">
-              <div class="w-16 h-16 rounded-xl bg-[#E6F4EA] text-[#006C4C] flex items-center justify-center text-3xl">
-                <i class="fa-solid fa-network-wired"></i>
-              </div>
-              <span class="text-xs font-mono font-bold text-[#006C4C] bg-white px-3 py-1 rounded-lg border border-[#E2E8F0]">PAGE 08</span>
-            </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] mb-4 group-hover:text-[#006C4C] transition-colors">
-              API Integration
-            </h2>
-            <p class="text-[#5C5E65] text-sm leading-relaxed mb-6">
-              Fault-tolerant REST &amp; GraphQL bridges uniting Stripe, bKash, SSLCommerz, courier dispatch, and ERP webhook streams.
-            </p>
-
-            <ul class="space-y-2.5 text-xs sm:text-sm font-medium text-[#0A0D12] mb-8">
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Stripe, bKash &amp; SSLCommerz</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Signed Webhook Retry Queues</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> Steadfast, Pathao &amp; ERP Sync</li>
-              <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-[#006C4C]"></i> 99.98% Uptime &amp; Trace SLA</li>
-            </ul>
-          </div>
-
-          <div>
-            <a href="/api-integration" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] rounded-xl font-bold text-sm transition-all shadow-sm">
-              <span>Explore API Integration Page</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Bottom Quick Contact Banner -->
-      <div class="rounded-2xl bg-[#F4FBF8] border border-[#E2E8F0] p-8 sm:p-12 text-center">
-        <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0D12] mb-3">Unsure Which Service You Need?</h3>
-        <p class="text-[#5C5E65] text-sm sm:text-base max-w-xl mx-auto mb-6">
-          Schedule a free consultation and our team will recommend the optimal roadmap for your business goals.
-        </p>
-        <a href="/contact" class="px-8 py-3.5 bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] rounded-xl font-bold text-sm transition-all shadow-sm inline-block">
-          Get a Free Consultation
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Back to Top Button -->
-  <button id="btt-btn" type="button" class="fixed bottom-24 right-6 z-40 w-12 h-12 bg-white border border-[#E2E8F0] hover:border-[#00A878] text-[#0A0D12] hover:text-[#006C4C] rounded-full flex items-center justify-center text-xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 focus:outline-none" aria-label="Back to Top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
-
-  <!-- Unified Deep Obsidian Footer -->
-  <footer class="bg-[#0A0D12] text-white pt-24 border-t border-[#2E3036] overflow-hidden relative">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-      <!-- Newsletter Subscription -->
-      <div class="bg-[#191C21] border border-[#2E3036] rounded-2xl p-8 md:p-14 mb-20 flex flex-col lg:flex-row items-center justify-between gap-10 relative overflow-hidden shadow-2xl">
-        <div class="relative z-10 lg:w-1/2 text-center lg:text-left">
-          <h3 class="font-display text-3xl md:text-4xl font-bold mb-4 text-white">Stay ahead of the curve.</h3>
-          <p class="text-[#A9ABB2] font-medium text-lg">Subscribe to our newsletter for the latest insights in strategy, tech, and design.</p>
-        </div>
-        <div class="relative z-10 lg:w-1/2 w-full">
-          <form onsubmit="event.preventDefault(); var v=this.email?this.email.value.trim():''; var s=this.parentElement&&this.parentElement.querySelector('[data-rs-nl-status]'); if(v&&s){s.textContent='Subscribed with '+v+'.';s.classList.remove('hidden');} this.reset();" class="flex flex-col sm:flex-row gap-3">
-            <input type="email" name="email" placeholder="Enter your email address" required class="flex-1 bg-[#0A0D12] border border-[#2E3036] focus:border-[#00A878] focus:ring-1 focus:ring-[#00A878] rounded-lg px-5 py-4 text-white outline-none transition-colors font-medium placeholder-[#A9ABB2]/60">
-            <button type="submit" class="bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] px-8 py-4 rounded-lg font-bold transition-colors whitespace-nowrap cursor-pointer">Subscribe Now</button>
-          </form>
-          <p data-rs-nl-status class="hidden mt-2.5 text-xs font-semibold text-[#34D399]" aria-live="polite"></p>
         </div>
       </div>
 
-      <!-- Footer Columns -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+      <!-- Client Logo Marquee (Exact Homepage Section) -->
+      <section aria-label="Studio client logos" class="mx-auto max-w-[1440px]"><div class="overflow-hidden"><div class="flex w-max motion-safe:animate-[studio-logo-loop_34s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:w-full"><ul class="flex shrink-0 motion-reduce:grid motion-reduce:w-full motion-reduce:grid-cols-2 motion-reduce:sm:grid-cols-3 motion-reduce:lg:grid-cols-5"><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/f8fb4986565a9035.svg" loading="eager"/><img alt="Partner Brand 1" class="rs-logo-word" src="/assets/figma-home/564bcae4b5325a9b.svg" loading="eager"/></li><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/642414946cf3f556.svg" loading="eager"/><img alt="Partner Brand 2" class="rs-logo-word" src="/assets/figma-home/e0093f895b3c2a0a.svg" loading="eager"/></li><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/ed49ee3fbef9d3ce.svg" loading="eager"/><img alt="Partner Brand 3" class="rs-logo-word" src="/assets/figma-home/edb76ad79a8ecdf8.svg" loading="eager"/></li><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/052d19e65362a8c4.svg" loading="eager"/><img alt="Partner Brand 4" class="rs-logo-word" src="/assets/figma-home/158bc86fc23493a8.svg" loading="eager"/></li><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/ad507f7e32d90900.svg" loading="eager"/><img alt="Partner Brand 5" class="rs-logo-word" src="/assets/figma-home/d1551c67fcf42bf2.svg" loading="eager"/></li></ul><ul aria-hidden="true" class="flex shrink-0 motion-reduce:hidden"><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/f8fb4986565a9035.svg" loading="eager"/><img alt="Partner Brand 1" class="rs-logo-word" src="/assets/figma-home/564bcae4b5325a9b.svg" loading="eager"/></li><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/642414946cf3f556.svg" loading="eager"/><img alt="Partner Brand 2" class="rs-logo-word" src="/assets/figma-home/e0093f895b3c2a0a.svg" loading="eager"/></li><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/ed49ee3fbef9d3ce.svg" loading="eager"/><img alt="Partner Brand 3" class="rs-logo-word" src="/assets/figma-home/edb76ad79a8ecdf8.svg" loading="eager"/></li><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/052d19e65362a8c4.svg" loading="eager"/><img alt="Partner Brand 4" class="rs-logo-word" src="/assets/figma-home/158bc86fc23493a8.svg" loading="eager"/></li><li class="rs-logo-cell"><img alt="" class="rs-logo-mark" src="/assets/figma-home/ad507f7e32d90900.svg" loading="eager"/><img alt="Partner Brand 5" class="rs-logo-word" src="/assets/figma-home/d1551c67fcf42bf2.svg" loading="eager"/></li></ul></div></div></section>
 
-        <!-- Column 1: Brand -->
-        <div class="lg:col-span-4">
-          <a href="/" class="flex items-center gap-3 mb-6 group">
-            <div class="relative w-12 h-12 flex items-center justify-center">
-              <img src="/images/ransovie-logo.svg" alt="RanSovie Logo" class="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(0,168,120,0.35)]" />
+      <main id="main">
+        <!-- 1. Development Services (White 3-Row Editorial List) -->
+        <section id="web-development" aria-labelledby="dev-services-heading" class="rs-sv-list-section">
+          <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10 py-16 lg:py-[100px]">
+            <div class="max-w-[650px]">
+              <h2 id="dev-services-heading" class="font-display font-medium text-[clamp(34px,4.2vw,52px)] leading-[1.12] tracking-[-0.04em] text-ink">Development Services</h2>
+              <p class="mt-4 max-w-[520px] text-[#454545] leading-[1.6]">At RanSovie, we build clean, scalable software engineered around your product goals, users, and long-term growth.</p>
             </div>
-            <div class="flex flex-col">
-              <span class="font-display font-bold text-2xl tracking-tight text-white leading-tight">RanSovie</span>
-              <span class="text-xs text-[#34D399] font-semibold uppercase tracking-widest">IT Agency &amp; Technology</span>
+
+            <div class="rs-sv-list">
+              <article id="app-development" class="rs-sv-row">
+                <span class="rs-sv-row-num">/01</span>
+                <h3 class="rs-sv-row-title">Custom<br />Web Applications</h3>
+                <p class="rs-sv-row-desc">High-performance web platforms, SaaS dashboards and customer portals built with modern frameworks, clean architecture and dependable maintainability.</p>
+              </article>
+              <article id="ai-automation" class="rs-sv-row">
+                <span class="rs-sv-row-num">/02</span>
+                <h3 class="rs-sv-row-title">AI<br />Integrated Platforms</h3>
+                <p class="rs-sv-row-desc">Smart AI-assisted workflows, LLM integrations, custom agents and automation pipelines seamlessly embedded into your existing business tools.</p>
+              </article>
+              <article id="api-integration" class="rs-sv-row">
+                <span class="rs-sv-row-num">/03</span>
+                <h3 class="rs-sv-row-title">API &amp;<br />Cloud Delivery</h3>
+                <p class="rs-sv-row-desc">Clean REST and GraphQL APIs, payment and CRM integrations, resilient cloud infrastructure and automated deployments built to stay fast under load.</p>
+              </article>
             </div>
-          </a>
-          <p class="text-[#A9ABB2] mb-8 leading-relaxed font-medium pr-4">
-            Strategic Design, Advanced Tech &amp; Targeted Growth. We partner with ambitious leaders to build exceptional digital experiences.
-          </p>
-          <div class="flex space-x-4">
-            <a href="mailto:ransovieiatechnologybd@gmail.com" aria-label="Email RanSovie" class="w-10 h-10 rounded-lg bg-[#191C21] flex items-center justify-center text-[#A9ABB2] hover:text-[#34D399] hover:bg-[#2E3036]/50 transition-all border border-[#2E3036] hover:border-[#00A878]"><i class="fa-solid fa-envelope text-base"></i></a>
-            <a href="https://wa.me/8809638661612" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp RanSovie" class="w-10 h-10 rounded-lg bg-[#191C21] flex items-center justify-center text-[#A9ABB2] hover:text-[#34D399] hover:bg-[#2E3036]/50 transition-all border border-[#2E3036] hover:border-[#00A878]"><i class="fa-brands fa-whatsapp text-lg"></i></a>
-            <a href="/portfolio" aria-label="RanSovie Portfolio" class="w-10 h-10 rounded-lg bg-[#191C21] flex items-center justify-center text-[#A9ABB2] hover:text-[#34D399] hover:bg-[#2E3036]/50 transition-all border border-[#2E3036] hover:border-[#00A878]"><i class="fa-solid fa-briefcase text-base"></i></a>
-            <a href="/contact" aria-label="Contact RanSovie" class="w-10 h-10 rounded-lg bg-[#191C21] flex items-center justify-center text-[#A9ABB2] hover:text-[#34D399] hover:bg-[#2E3036]/50 transition-all border border-[#2E3036] hover:border-[#00A878]"><i class="fa-solid fa-globe text-base"></i></a>
           </div>
-        </div>
+        </section>
 
-        <!-- Column 2: Quick Links -->
-        <div class="lg:col-span-2 lg:col-start-6">
-          <h4 class="font-display text-lg font-bold mb-6 text-white uppercase tracking-wider">Explore</h4>
-          <ul class="space-y-4 text-[#A9ABB2] font-medium">
-            <li><a href="/" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">Home</a></li>
-            <li><a href="/services" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">Services</a></li>
-            <li><a href="/about" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">About</a></li>
-            <li><a href="/portfolio" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">Portfolio</a></li>
-            <li><a href="/blog" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">Blog</a></li>
-            <li><a href="/contact" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">Contact</a></li>
-          </ul>
-        </div>
+        <!-- 2. The Studio Journey, From Idea to Growth (Sticky Left + 4 Phase Cards) -->
+        <section id="process" aria-labelledby="journey-heading" class="rs-sv-journey-section">
+          <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10 py-16 lg:py-[100px]">
+            <div class="rs-sv-journey-grid">
+              <div class="rs-sv-journey-sticky flex flex-col items-start gap-5">
+                <span class="inline-block w-fit px-3 py-1.5 text-sm leading-none bg-white border border-[#e5e7eb] text-ink">How It Works</span>
+                <h2 id="journey-heading" class="font-display font-medium text-[clamp(34px,4vw,52px)] leading-[1.12] tracking-[-0.04em] text-ink">The Studio journey, from idea to growth</h2>
+                <p class="max-w-[420px] text-[#454545] leading-[1.6]">A structured, transparent delivery process that takes your product from initial scoping through launch and ongoing scale.</p>
+                <div class="pt-2">
+                  <button class="inline-flex min-h-14 w-fit items-center justify-center rounded gap-2.5 py-1 pl-5 text-center font-action font-medium text-[18px] leading-[1.4] transition-colors pr-1 bg-accent text-white hover:bg-[#0d52d5]" type="button">
+                    Book a Discovery Call
+                    <span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" src="/assets/figma-home/3a08ff8fa49761e1.svg" loading="eager" /></span>
+                  </button>
+                </div>
+              </div>
 
-        <!-- Column 3: Legal -->
-        <div class="lg:col-span-2">
-          <h4 class="font-display text-lg font-bold mb-6 text-white uppercase tracking-wider">Legal</h4>
-          <ul class="space-y-4 text-[#A9ABB2] font-medium">
-            <li><a href="/privacy" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">Privacy Policy</a></li>
-            <li><a href="/terms" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">Terms of Service</a></li>
-            <li><a href="/refund" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">Refund Policy</a></li>
-            <li><a href="/cookie" class="hover:text-[#34D399] transition-colors inline-block hover:translate-x-1 transform duration-200">Cookie Policy</a></li>
-          </ul>
-        </div>
+              <div class="rs-sv-phase-stack">
+                <article id="brand-design" class="rs-sv-phase-card">
+                  <div class="rs-sv-phase-top">
+                    <span class="rs-sv-phase-num">/01</span>
+                    <span class="rs-sv-phase-time">Week 1–2</span>
+                  </div>
+                  <h3 class="rs-sv-phase-title">Discovery &amp; Architecture</h3>
+                  <ul class="rs-sv-phase-list">
+                    <li>Product scoping, user flows, wireframes and visual direction aligned with your business goals.</li>
+                    <li>Technical stack, data model, API contracts and clear delivery milestones approved upfront.</li>
+                  </ul>
+                </article>
+                <article id="ui-ux-design" class="rs-sv-phase-card">
+                  <div class="rs-sv-phase-top">
+                    <span class="rs-sv-phase-num">/02</span>
+                    <span class="rs-sv-phase-time">Week 3–6</span>
+                  </div>
+                  <h3 class="rs-sv-phase-title">Core Development</h3>
+                  <ul class="rs-sv-phase-list">
+                    <li>Pixel-true frontend components, scalable backend services and clean third-party integrations.</li>
+                    <li>Weekly live staging previews so you can click through progress and give feedback early.</li>
+                  </ul>
+                </article>
+                <article id="motion-graphics" class="rs-sv-phase-card">
+                  <div class="rs-sv-phase-top">
+                    <span class="rs-sv-phase-num">/03</span>
+                    <span class="rs-sv-phase-time">Week 7–8</span>
+                  </div>
+                  <h3 class="rs-sv-phase-title">QA, Security &amp; Launch</h3>
+                  <ul class="rs-sv-phase-list">
+                    <li>Cross-device testing, accessibility checks, technical SEO and Core Web Vitals optimization.</li>
+                    <li>Zero-downtime production deployment, security hardening and clean team handover docs.</li>
+                  </ul>
+                </article>
+                <article class="rs-sv-phase-card">
+                  <div class="rs-sv-phase-top">
+                    <span class="rs-sv-phase-num">/04</span>
+                    <span class="rs-sv-phase-time">Ongoing</span>
+                  </div>
+                  <h3 class="rs-sv-phase-title">Scale &amp; Optimize</h3>
+                  <ul class="rs-sv-phase-list">
+                    <li>Performance monitoring, analytics insights and rapid iteration based on real user feedback.</li>
+                    <li>Continuous feature delivery and engineering support as your product and team expand.</li>
+                  </ul>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <!-- Column 4: Contact -->
-        <div class="lg:col-span-3" id="contact">
-          <h4 class="font-display text-lg font-bold mb-6 text-white uppercase tracking-wider">Get in Touch</h4>
-          <ul class="space-y-5 text-[#A9ABB2] mb-8 font-medium">
-            <li class="flex items-start gap-4">
-              <i class="fa-solid fa-location-dot mt-1 text-[#00A878] text-lg"></i>
-              <span class="leading-relaxed">IMUM Madani Chattar, BGB Battalion-35, Pathalia, Jamalpur-2000.</span>
-            </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-envelope text-[#00A878] text-lg"></i>
-              <a href="mailto:ransovieiatechnologybd@gmail.com" class="hover:text-[#34D399] transition-colors">ransovieiatechnologybd@gmail.com</a>
-            </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-phone text-[#00A878] text-lg"></i>
-              <a href="tel:+8809638661612" class="hover:text-[#34D399] transition-colors">+8809638661612</a>
-            </li>
-            <li class="flex items-center gap-4">
-              <i class="fa-solid fa-clock text-[#00A878] text-lg"></i>
-              <span>9am - 10pm</span>
-            </li>
-          </ul>
-          <a href="/contact.html?type=quote" class="inline-block bg-[#00A878] hover:bg-[#008860] text-[#0A0D12] border border-[#008860] px-8 py-3 rounded-lg font-bold transition-all shadow-sm">
-            Book a 15-Min Call
-          </a>
-        </div>
-      </div>
+        <!-- 3. Dark Our Capabilities in Development (3x2 Grid) -->
+        <section id="capabilities" aria-labelledby="cap-heading" class="rs-sv-cap-section">
+          <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10 py-16 lg:py-[100px]">
+            <div class="rs-sv-cap-head">
+              <h2 id="cap-heading" class="font-display font-medium text-[clamp(34px,4.2vw,52px)] leading-[1.12] tracking-[-0.04em] text-white">Our Capabilities in<br />Development</h2>
+              <button class="inline-flex min-h-14 w-fit items-center justify-center rounded gap-2.5 py-1 pl-5 text-center font-action font-medium text-[18px] leading-[1.4] transition-colors pr-1 bg-accent text-white hover:bg-[#0d52d5] shrink-0" type="button">
+                Book a Discovery Call
+                <span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" src="/assets/figma-home/3a08ff8fa49761e1.svg" loading="eager" /></span>
+              </button>
+            </div>
 
-      <!-- Bottom Bar -->
-      <div class="border-t border-[#2E3036] py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[#A9ABB2] text-sm font-medium">
-        <p>&copy; 2026 RanSovie IT Agency &amp; Technology. All rights reserved.</p>
-        <p class="tracking-wide flex items-center gap-2 text-[#34D399]">
-          <i class="fa-solid fa-gem text-[#00A878]"></i>
-          A Ar Raiyan International Group of Company
-        </p>
-      </div>
-    </div>
-  </footer>
+            <div class="rs-sv-cap-grid">
+              <article class="rs-sv-cap-card">
+                <span class="rs-sv-cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+                <h3 class="rs-sv-cap-title">Custom Frontend &amp; Stack</h3>
+                <p class="rs-sv-cap-desc">Modern React, Next.js and TypeScript interfaces engineered for speed, accessibility and responsive precision.</p>
+              </article>
+              <article class="rs-sv-cap-card">
+                <span class="rs-sv-cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                <h3 class="rs-sv-cap-title">UI/UX &amp; API Integration</h3>
+                <p class="rs-sv-cap-desc">Design-system-driven screens seamlessly connected to dependable REST, GraphQL and realtime API layers.</p>
+              </article>
+              <article class="rs-sv-cap-card">
+                <span class="rs-sv-cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
+                <h3 class="rs-sv-cap-title">APIs &amp; Third-Party Sync</h3>
+                <p class="rs-sv-cap-desc">Smooth integrations across payment gateways, CRMs, ERPs, analytics suites and automated webhook flows.</p>
+              </article>
+              <article class="rs-sv-cap-card">
+                <span class="rs-sv-cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></span>
+                <h3 class="rs-sv-cap-title">CMS &amp; Dynamic Sites</h3>
+                <p class="rs-sv-cap-desc">Structured content platforms and headless CMS setups so your team can publish and update pages effortlessly.</p>
+              </article>
+              <article class="rs-sv-cap-card">
+                <span class="rs-sv-cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <h3 class="rs-sv-cap-title">Authentication &amp; Security</h3>
+                <p class="rs-sv-cap-desc">Role-based permissions, encrypted sessions, input validation and hardened production security standards.</p>
+              </article>
+              <article class="rs-sv-cap-card">
+                <span class="rs-sv-cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/></svg></span>
+                <h3 class="rs-sv-cap-title">Speed &amp; Cloud Deployment</h3>
+                <p class="rs-sv-cap-desc">Optimized Core Web Vitals, global edge caching, CI/CD automation and resilient cloud infrastructure.</p>
+              </article>
+            </div>
+          </div>
+        </section>
 
-  <!-- Vanilla JavaScript Logic -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      
-      // Theme and Language handling is managed centrally by /theme-lang.js
+        <!-- 4. Dark Testimonials Marquee (Exact Homepage Section) -->
+        <section id="client-voices" class="py-16 lg:py-[100px] flex flex-col gap-10 lg:gap-[60px] overflow-x-clip"><div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10"><div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"><div class="flex max-w-[740px] flex-col gap-6 items-start"><span class="inline-block w-fit px-3 py-1.5 text-sm leading-none bg-panel text-white">Client Voices</span><h2 class="font-client font-medium text-[clamp(34px,4.2vw,56px)] leading-[1.2] tracking-[-0.04em] max-w-[650px]">Built for Teams<br/>That Ship with Clarity</h2></div><div class="flex flex-col items-start lg:items-end gap-3"><p class="max-w-[479px] text-[#fdfdfd]">Engineering leaders share how we helped them modernize core systems, simplify releases, and ship reliably as their products grew.</p><button type="button" data-voices-toggle class="min-h-10 text-sm text-neutral-300 hover:text-white underline-offset-4 hover:underline motion-reduce:hidden">Pause reviews</button></div></div></div><div class="flex flex-col gap-5" data-voices-marquee><div class="rs-voices-viewport"><div class="rs-voices-track rs-voices-track-left"><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“They moved us off a brittle payment system, gave us a safer way to roll out changes, and kept checkout running throughout the migration.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Adrian Cole" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Adrian Cole</p><p class="font-quote text-[14px] text-neutral-300 italic">CTO at Cedarline</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">2.4×</p><p class="text-[12px] text-neutral-400">As many releases</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“Design, frontend, and backend worked as one squad. We cut our product launch window in half without sacrificing code quality.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Marcus Reed" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Marcus Reed</p><p class="font-quote text-[14px] text-neutral-300 italic">Engineering Lead at Harborline</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">95+</p><p class="text-[12px] text-neutral-400">Lighthouse score</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“Our new booking platform handles peak traffic effortlessly, and their post-launch support team actually responds in minutes.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Owen Bennett" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Owen Bennett</p><p class="font-quote text-[14px] text-neutral-300 italic">Co-founder at Fieldwork</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">99.9%</p><p class="text-[12px] text-neutral-400">Production uptime</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“They moved us off a brittle payment system, gave us a safer way to roll out changes, and kept checkout running throughout the migration.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Adrian Cole" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Adrian Cole</p><p class="font-quote text-[14px] text-neutral-300 italic">CTO at Cedarline</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">2.4×</p><p class="text-[12px] text-neutral-400">As many releases</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“Design, frontend, and backend worked as one squad. We cut our product launch window in half without sacrificing code quality.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Marcus Reed" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Marcus Reed</p><p class="font-quote text-[14px] text-neutral-300 italic">Engineering Lead at Harborline</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">95+</p><p class="text-[12px] text-neutral-400">Lighthouse score</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“Our new booking platform handles peak traffic effortlessly, and their post-launch support team actually responds in minutes.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Owen Bennett" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Owen Bennett</p><p class="font-quote text-[14px] text-neutral-300 italic">Co-founder at Fieldwork</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">99.9%</p><p class="text-[12px] text-neutral-400">Production uptime</p></div></div></article></div></div><div class="rs-voices-viewport"><div class="rs-voices-track rs-voices-track-right"><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“They automated our CRM, invoicing, and client onboarding flows. Our operations team now saves over 18 hours every week.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Elliot James" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Elliot James</p><p class="font-quote text-[14px] text-neutral-300 italic">Head of Product at Lumenwell</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">18h</p><p class="text-[12px] text-neutral-400">Saved every week</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“Clean TypeScript architecture, predictable milestones, and zero surprises at handoff. Exactly the engineering partner we needed.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Noah Clarke" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Noah Clarke</p><p class="font-quote text-[14px] text-neutral-300 italic">VP Engineering at Evertrail</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">4 wks</p><p class="text-[12px] text-neutral-400">To first release</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“They moved us off a brittle payment system, gave us a safer way to roll out changes, and kept checkout running throughout the migration.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Adrian Cole" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Adrian Cole</p><p class="font-quote text-[14px] text-neutral-300 italic">CTO at Cedarline</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">2.4×</p><p class="text-[12px] text-neutral-400">As many releases</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“They automated our CRM, invoicing, and client onboarding flows. Our operations team now saves over 18 hours every week.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Elliot James" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Elliot James</p><p class="font-quote text-[14px] text-neutral-300 italic">Head of Product at Lumenwell</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">18h</p><p class="text-[12px] text-neutral-400">Saved every week</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“Clean TypeScript architecture, predictable milestones, and zero surprises at handoff. Exactly the engineering partner we needed.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Noah Clarke" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Noah Clarke</p><p class="font-quote text-[14px] text-neutral-300 italic">VP Engineering at Evertrail</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">4 wks</p><p class="text-[12px] text-neutral-400">To first release</p></div></div></article><article class="rs-voice-card"><div class="grid gap-5"><img alt="" class="w-8 h-6 object-contain" src="/assets/figma-home/7f6cc5f78fac65cd.svg" loading="lazy"/><blockquote class="font-display text-[19px] sm:text-[21px] font-medium leading-[1.4] tracking-[-0.02em] text-white">“They moved us off a brittle payment system, gave us a safer way to roll out changes, and kept checkout running throughout the migration.”</blockquote></div><div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#2c2c2c] pt-5"><div class="flex items-center gap-3.5"><img alt="Adrian Cole" class="size-[52px] shrink-0 rounded-full object-cover" src="/assets/figma-home/dc19dc320776741d.png" loading="lazy"/><div class="grid gap-0.5"><p class="font-display font-medium text-[18px] leading-tight text-white">Adrian Cole</p><p class="font-quote text-[14px] text-neutral-300 italic">CTO at Cedarline</p></div></div><div class="grid gap-0.5 text-right"><p class="font-display font-medium text-[26px] leading-none text-white">2.4×</p><p class="text-[12px] text-neutral-400">As many releases</p></div></div></article></div></div></div></section>
 
-      // 3. Mobile Menu Toggle
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-          const isHidden = mobileMenu.classList.contains('hidden');
-          if (isHidden) {
-            mobileMenu.classList.remove('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
-          } else {
-            mobileMenu.classList.add('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-          }
-        });
-        
-        // Close menu on link click
-        mobileMenu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
-            mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
-          });
-        });
-      }
+        <!-- 5. Dark FAQ Accordion (Exact Homepage Section) -->
+        <section id="faq" class="mx-auto w-full max-w-[1440px] px-6 lg:px-10 py-16 lg:py-[100px] grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,744px)] lg:gap-16"><div class="flex flex-col items-start gap-6"><span class="inline-block w-fit px-3 py-1.5 text-sm leading-none bg-panel text-white">FAQ</span><h2 class="font-display font-medium text-[clamp(34px,4.2vw,56px)] leading-[1.2] tracking-[-0.04em]">Questions you’d ask before signing off</h2><p class="max-w-[479px]">Design, engineering and growth in the same room, working to one goal: a product that sells.</p><button class="inline-flex min-h-14 w-fit items-center justify-center rounded gap-2.5 py-1 pl-5 text-center font-action font-medium text-[18px] leading-[1.4] transition-colors pr-1 bg-accent text-white hover:bg-[#0d52d5] " type="button">Contact Us<span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" class="" src="/assets/figma-home/3a08ff8fa49761e1.svg" loading="eager"/></span></button></div><div class="grid gap-2"><div class="rounded bg-panel"><h3><button type="button" aria-expanded="true" aria-controls="faq-0" class="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-action hover:bg-neutral-800 lg:px-6">How long does a project take?<span class="rs-faq-chevron-box" aria-hidden="true"><svg class="rs-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3><p id="faq-0" class="px-5 pb-5 text-neutral-300 lg:px-6">Discovery typically takes two weeks. A full build depends on scope, integrations and how quickly we can review decisions together. We agree on milestones before work starts.</p></div><div class="rounded bg-panel"><h3><button type="button" aria-expanded="false" aria-controls="faq-1" class="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-action hover:bg-neutral-800 lg:px-6">Can we start with an existing product?<span class="rs-faq-chevron-box" aria-hidden="true"><svg class="rs-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3><p id="faq-1" hidden="" class="px-5 pb-5 text-neutral-300 lg:px-6">Yes. We can review your current design, code and analytics, then plan changes around what is already working.</p></div><div class="rounded bg-panel"><h3><button type="button" aria-expanded="false" aria-controls="faq-2" class="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-action hover:bg-neutral-800 lg:px-6">What happens during a discovery call?<span class="rs-faq-chevron-box" aria-hidden="true"><svg class="rs-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3><p id="faq-2" hidden="" class="px-5 pb-5 text-neutral-300 lg:px-6">We discuss your goals, constraints and timeline, then identify what is worth building first.</p></div><div class="rounded bg-panel"><h3><button type="button" aria-expanded="false" aria-controls="faq-3" class="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-action hover:bg-neutral-800 lg:px-6">Will we own the design and code?<span class="rs-faq-chevron-box" aria-hidden="true"><svg class="rs-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3><p id="faq-3" hidden="" class="px-5 pb-5 text-neutral-300 lg:px-6">The handoff includes the agreed source files, assets and documentation so your team can maintain the product.</p></div><div class="rounded bg-panel"><h3><button type="button" aria-expanded="false" aria-controls="faq-4" class="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-action hover:bg-neutral-800 lg:px-6">Can you integrate with our existing tools?<span class="rs-faq-chevron-box" aria-hidden="true"><svg class="rs-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3><p id="faq-4" hidden="" class="px-5 pb-5 text-neutral-300 lg:px-6">We review your payment, CRM and analytics tools in discovery and plan how they connect to the product.</p></div><div class="rounded bg-panel"><h3><button type="button" aria-expanded="false" aria-controls="faq-5" class="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-action hover:bg-neutral-800 lg:px-6">Do you offer post-launch support?<span class="rs-faq-chevron-box" aria-hidden="true"><svg class="rs-faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></h3><p id="faq-5" hidden="" class="px-5 pb-5 text-neutral-300 lg:px-6">Yes. Support is included in the listed plans for different periods, and ongoing work can be scoped separately.</p></div></div></section>
+      </main>
 
-            // 3.1 Mobile Services Accordion Toggle
-      const mobileServicesToggle = document.getElementById('mobile-services-toggle');
-      const mobileServicesMenu = document.getElementById('mobile-services-menu');
-      const mobileServicesIcon = document.getElementById('mobile-services-icon');
-      if (mobileServicesToggle && mobileServicesMenu) {
-        mobileServicesToggle.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const isMenuHidden = mobileServicesMenu.classList.contains('hidden');
-          if (isMenuHidden) {
-            mobileServicesMenu.classList.remove('hidden');
-            if (mobileServicesIcon) mobileServicesIcon.classList.add('rotate-180');
-          } else {
-            mobileServicesMenu.classList.add('hidden');
-            if (mobileServicesIcon) mobileServicesIcon.classList.remove('rotate-180');
-          }
-        });
-      }
+      <div class="relative isolate overflow-hidden"><div aria-hidden="true" class="pointer-events-none absolute inset-x-0 overflow-hidden -top-70 bottom-0"><img alt="" class="absolute left-1/2 top-0 h-[clamp(900px,220vw,3164px)] w-[clamp(520px,128vw,1831px)] max-w-none -translate-x-1/2 -translate-y-[21.065%] -rotate-90 object-cover opacity-14" src="/assets/figma-home/17bd935e97520feb.png" loading="eager"/></div><div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10 relative pt-16 pb-6 lg:pt-[100px] lg:pb-10"><section id="contact" class="flex max-w-[937px] flex-col items-start gap-6 pb-16 lg:pb-[100px]"><span class="inline-block w-fit px-3 py-1.5 text-sm leading-none bg-panel text-white">CTA</span><h2 class="font-display font-medium text-[clamp(34px,4.2vw,56px)] leading-[1.2] tracking-[-0.04em] max-w-[900px]">Let your work speak for itself we’ll handle the words</h2><p class="max-w-[479px]">Design, engineering and growth in the same room, working to one goal: a product that sells.</p><form class="flex w-full max-w-[690px] flex-wrap gap-2 pt-2 sm:flex-nowrap"><label class="sr-only" for="signup-email">Email address</label><input class="rs-cta-email-input min-h-14 w-full min-w-0 flex-1 basis-full rounded px-5 text-white sm:basis-auto" id="signup-email" type="email" autoComplete="email" placeholder="Enter your email…" required="" name="email"/><button class="rs-cta-signup-btn inline-flex min-h-14 w-fit shrink-0 items-center justify-center rounded gap-3 py-1 pl-6 pr-1 text-center font-action font-medium text-[18px] leading-[1.4] whitespace-nowrap transition-colors bg-accent text-white hover:bg-[#0d52d5]" type="submit">Sign up<span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" class="" src="/assets/figma-home/3a08ff8fa49761e1.svg" loading="eager"/></span></button></form><p role="status" class="break-all text-sm text-neutral-300">Preview only. This form does not create a subscription.</p></section></div><div class="rs-footer-shell"><footer class="bg-white px-6 pb-8 pt-12 text-ink lg:px-14 lg:pt-16"><div class="grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-[1.65fr_repeat(3,minmax(0,1fr))] lg:gap-x-8"><div class="col-span-2 flex flex-col items-start gap-6 sm:col-span-3 lg:col-span-1"><a href="/" aria-label="RanSovie IT Agency &amp; Technology home" class="rs-brand-lockup flex min-h-14 items-center gap-3 text-ink"><img alt="RanSovie IT Agency &amp; Technology logo" class="size-14 shrink-0" src="/assets/figma-home/d6873f06d4083483.svg" loading="lazy"/><span class="rs-brand-name-full"><span class="rs-brand-primary text-[28px] sm:text-[32px] text-ink">RanSovie</span><span class="rs-brand-sub text-[13px] text-[#454545] mt-0.5 whitespace-nowrap">IT Agency &amp; Technology</span></span></a><p class="font-display text-[32px] font-medium leading-[1.2] tracking-[-0.04em]">The studio for<br/>modern digital growth.</p><button class="inline-flex min-h-14 w-fit items-center justify-center rounded gap-2.5 py-1 pl-5 text-center font-action font-medium text-[18px] leading-[1.4] transition-colors pr-1 bg-accent text-white hover:bg-[#0d52d5] " type="button">Book a Discovery Call<span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" class="" src="/assets/figma-home/3a08ff8fa49761e1.svg" loading="eager"/></span></button></div><div class="border-l border-[#eaeaea] pl-4 lg:pl-6"><h2 class="font-display text-[18px] font-medium leading-[1.2] tracking-[-0.04em]">Explore</h2><ul class="mt-3 text-[#454545]"><li><a href="/" class="inline-flex min-h-11 items-center hover:underline">Home</a></li><li><a href="/about.html" class="inline-flex min-h-11 items-center hover:underline">About</a></li><li><a href="/portfolio.html" class="inline-flex min-h-11 items-center hover:underline">Project</a></li><li><a href="/blog.html" class="inline-flex min-h-11 items-center hover:underline">Blog</a></li><li><a href="/contact.html" class="inline-flex min-h-11 items-center hover:underline">Contact</a></li></ul></div><div class="border-l border-[#eaeaea] pl-4 lg:pl-6"><h2 class="font-display text-[18px] font-medium leading-[1.2] tracking-[-0.04em]">Services</h2><ul class="mt-3 text-[#454545]"><li><a href="/services.html#web-development" class="inline-flex min-h-11 items-center hover:underline">Web development</a></li><li><a href="/services.html#ui-ux-design" class="inline-flex min-h-11 items-center hover:underline">UI/UX Design</a></li><li><a href="/services.html#api-integration" class="inline-flex min-h-11 items-center hover:underline">API Integration</a></li><li><a href="/services.html#app-development" class="inline-flex min-h-11 items-center hover:underline">App development</a></li><li><a href="/services.html#ai-automation" class="inline-flex min-h-11 items-center hover:underline">AI Automation</a></li></ul></div><div class="border-l border-[#eaeaea] pl-4 lg:pl-6"><h2 class="font-display text-[18px] font-medium leading-[1.2] tracking-[-0.04em]">Follow us</h2><ul class="mt-3 text-[#454545]"><li><a href="/contact.html" class="rs-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span></a></li><li><a href="/contact.html" class="rs-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a></li><li><a href="/contact.html" class="rs-social-link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X (Twitter)</span></a></li><li><a href="/contact.html" class="rs-social-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span>Facebook</span></a></li></ul></div></div><div class="mt-10 flex flex-wrap items-center justify-between gap-x-6 border-t border-neutral-300 pt-3 lg:mt-[80px]"><div class="flex flex-wrap gap-x-6"><button class="min-h-11 hover:underline">Privacy Policy</button><button class="min-h-11 hover:underline">Terms &amp; Condition</button></div><p>© 2026 RanSovie IT Agency &amp; Technology. All rights reserved.</p><a href="#home" class="inline-flex min-h-11 items-center gap-2 text-sm font-medium hover:underline">Back to top <span aria-hidden="true">↑</span></a></div></footer></div></div>
 
-      // 4. Language Switcher & Full Translation is handled by /theme-lang.js
-
-      // 5. Live Statistics Counter (Intersection Observer)
-      const counters = document.querySelectorAll('.counter-value');
-      const duration = 2000; // 2 seconds
-      const interval = 20; // ms
-      const steps = duration / interval;
-      
-      const startCounters = (entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const counter = entry.target;
-            const target = +counter.getAttribute('data-target');
-            const inc = target / steps;
-            let count = 0;
-            
-            const updateCount = setInterval(() => {
-              count += inc;
-              if (count >= target) {
-                counter.innerText = target;
-                clearInterval(updateCount);
-              } else {
-                counter.innerText = Math.ceil(count);
-              }
-            }, interval);
-            
-            observer.unobserve(counter); // only run once
-          }
-        });
-      };
-      
-      const counterObserver = new IntersectionObserver(startCounters, { threshold: 0.5 });
-      counters.forEach(counter => counterObserver.observe(counter));
-
-      // 6. Back to Top Button
-      const bttBtn = document.getElementById('btt-btn');
-      if (bttBtn) {
-        window.addEventListener('scroll', () => {
-          if (window.scrollY > 400) {
-            bttBtn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
-            bttBtn.classList.add('opacity-100', 'translate-y-0');
-          } else {
-            bttBtn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
-            bttBtn.classList.remove('opacity-100', 'translate-y-0');
-          }
-        });
-        
-        bttBtn.addEventListener('click', () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      }
-      
-    });
-  </script>
-  <!-- Real-Media Pixabay Connector & Toast -->
-  <script src="/pixabay-media.js?v=20261203-1" defer></script>
-  <script src="/toast.js" defer></script>
-  <!-- Unified Theme (Dark/Light) & Language (EN/BN) Controller -->
-  <script src="/theme-lang.js?v=20261207-1" defer></script>
-  <!-- RanSovie Live Search & Leadership Knowledge Panel -->
-  <script src="/search.js" defer></script>
+    <dialog class="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-[620px] rounded-xl border border-neutral-700 bg-panel text-white backdrop:bg-black/70" aria-labelledby="dialog-title"></dialog>
+  </div>
+  <script src="/assets/figma-home/home-interactions.js?v=20261222-21" defer></script>
 </body>
 </html>

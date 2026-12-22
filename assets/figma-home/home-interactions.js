@@ -63,11 +63,12 @@
   ];
 
   const NAV_ITEMS = [
-    ['Home', '#home'],
-    ['Service', '#services'],
-    ['About', '#about'],
-    ['Project', '#projects'],
-    ['Blog', '#studio-notes']
+    ['Home', '/'],
+    ['Service', '/services.html'],
+    ['About', '/about.html'],
+    ['Project', '/portfolio.html'],
+    ['Contact', '/contact.html'],
+    ['Blog', '/blog.html']
   ];
 
   let selectServiceExternal = null;
@@ -236,11 +237,133 @@
     });
   }
 
-  // ---------- 3. About Section Scroll Color Transition ----------
+  // ---------- 3. About Section Scroll Transition & Character-by-Character Reveal ----------
+  function initAboutTextReveal(heading) {
+    if (!heading || heading.dataset.rsRevealInit === '1') return;
+    const rawText = (heading.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!rawText) return;
+    heading.dataset.rsRevealInit = '1';
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mqLock = window.matchMedia(
+      '(min-width: 768px) and (prefers-reduced-motion: no-preference)'
+    );
+
+    // Keep "About Studio" badge on the left, center the heading below it,
+    // and lock heading + 3 photos TOGETHER until the full text reveal completes.
+    const about = document.getElementById('about');
+    const inner = about ? about.firstElementChild : null;
+    const headerRow = heading.parentElement;
+    const photosGrid = headerRow ? headerRow.nextElementSibling : null;
+    let track = null;
+    let sticky = null;
+
+    if (headerRow) {
+      headerRow.classList.add('rs-about-header-centered');
+    }
+    if (inner && headerRow && photosGrid && headerRow.parentElement === inner) {
+      inner.classList.add('rs-about-inner-locked');
+      track = document.createElement('div');
+      track.className = 'rs-about-lock-track';
+      sticky = document.createElement('div');
+      sticky.className = 'rs-about-lock-sticky';
+      inner.insertBefore(track, headerRow);
+      track.appendChild(sticky);
+      sticky.appendChild(headerRow);
+      sticky.appendChild(photosGrid);
+    }
+
+    heading.setAttribute('aria-label', rawText);
+    heading.classList.add('rs-reveal-heading');
+    heading.textContent = '';
+
+    const words = rawText.split(' ');
+    const chars = [];
+    words.forEach((word, wi) => {
+      const wSpan = document.createElement('span');
+      wSpan.className = 'rs-reveal-word';
+      wSpan.setAttribute('aria-hidden', 'true');
+      for (let ci = 0; ci < word.length; ci++) {
+        const cSpan = document.createElement('span');
+        cSpan.className = 'rs-reveal-char';
+        cSpan.textContent = word[ci];
+        wSpan.appendChild(cSpan);
+        chars.push(cSpan);
+      }
+      heading.appendChild(wSpan);
+      if (wi < words.length - 1) {
+        heading.appendChild(document.createTextNode(' '));
+      }
+    });
+
+    const total = chars.length;
+    if (prefersReduced || total === 0) {
+      heading.classList.add('is-revealed');
+      chars.forEach((c) => {
+        c.style.color = 'rgb(10, 10, 10)';
+      });
+      return;
+    }
+
+    // Muted grey (#8a929e -> rgb(138,146,158)) to deep black (#0a0a0a -> rgb(10,10,10))
+    const startRGB = [138, 146, 158];
+    const endRGB = [10, 10, 10];
+    let revealed = false;
+    let rafId = 0;
+
+    function updateReveal() {
+      rafId = 0;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+      const hRect = heading.getBoundingClientRect();
+
+      // Subtle one-shot entrance fade + lift as it enters view
+      if (!revealed && hRect.top < vh * 0.96 && hRect.bottom > 0) {
+        revealed = true;
+        heading.classList.add('is-revealed');
+      }
+
+      // Desktop/tablet: locked sticky runway drives progress 0 -> 1 before unlocking!
+      let progress = 0;
+      if (track && sticky && mqLock.matches) {
+        const tRect = track.getBoundingClientRect();
+        const range = Math.max(1, track.offsetHeight - sticky.offsetHeight);
+        progress = Math.max(0, Math.min(1, -tRect.top / range));
+      } else {
+        const startY = vh * 0.85;
+        const endY = vh * 0.25;
+        progress = Math.max(0, Math.min(1, (startY - hRect.top) / Math.max(1, startY - endY)));
+      }
+
+      // Soft rolling edge across ~3% of characters for silky smooth fill
+      const spread = 0.03;
+      const scaled = progress * (1 + spread);
+      for (let i = 0; i < total; i++) {
+        const threshold = i / total;
+        const local = Math.max(0, Math.min(1, (scaled - threshold) / spread));
+        const r = Math.round(startRGB[0] + (endRGB[0] - startRGB[0]) * local);
+        const g = Math.round(startRGB[1] + (endRGB[1] - startRGB[1]) * local);
+        const b = Math.round(startRGB[2] + (endRGB[2] - startRGB[2]) * local);
+        chars[i].style.color = `rgb(${r}, ${g}, ${b})`;
+      }
+    }
+
+    function onScroll() {
+      if (!rafId) rafId = window.requestAnimationFrame(updateReveal);
+    }
+
+    updateReveal();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+
   function initAboutTransition() {
     const about = document.getElementById('about');
-    if (!about || !window.IntersectionObserver) return;
-    const span = about.querySelector('#about-heading span');
+    if (!about) return;
+    const heading = about.querySelector('#about-heading');
+    if (heading) initAboutTextReveal(heading);
+
+    if (!window.IntersectionObserver) return;
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
@@ -248,10 +371,6 @@
         const active = entry.isIntersecting;
         about.classList.toggle('bg-white', active);
         about.classList.toggle('bg-[#edf2fa]', !active);
-        if (span) {
-          span.classList.toggle('text-[#4e5868]', active);
-          span.classList.toggle('text-[#626b78]', !active);
-        }
       },
       { rootMargin: '-18% 0px -22% 0px' }
     );
@@ -316,15 +435,48 @@
       });
     });
 
-    // Attach plan label to each pricing CTA button
+    // Interactive card selection — clicking any pricing card highlights it in blue
+    let selectedIdx = articles.findIndex((a) => a.classList.contains('is-selected'));
+    if (selectedIdx < 0) selectedIdx = Math.min(1, articles.length - 1);
+
+    function selectPlanCard(idx) {
+      selectedIdx = idx;
+      articles.forEach((article, i) => {
+        const active = i === selectedIdx;
+        article.classList.toggle('is-selected', active);
+        article.setAttribute('data-plan-active', String(active));
+      });
+    }
+
+    selectPlanCard(selectedIdx);
+
+    // Attach plan label to each pricing CTA button + click-to-select card handler
     articles.forEach((article, i) => {
       const plan = PLANS[i];
       if (!plan) return;
+      article.classList.add('rs-plan-card');
+      article.setAttribute('tabindex', '0');
+      article.setAttribute('role', 'group');
+      article.setAttribute('aria-label', `${plan.name} plan`);
+
+      article.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('button')) return;
+        selectPlanCard(i);
+      });
+      article.addEventListener('keydown', (e) => {
+        if (e.target !== article) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectPlanCard(i);
+        }
+      });
+
       const cta = article.querySelector('button');
       if (cta) {
         cta.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
+          selectPlanCard(i);
           const suffix = plan.cost === null ? '' : yearly ? ' · Yearly' : ' · Monthly';
           openDialog({ type: 'call', plan: `${plan.name}${suffix}` });
         });
@@ -561,9 +713,11 @@
         if (resetBtn) {
           resetBtn.addEventListener('click', () => openDialog(state));
         }
+        enhanceButtonsIn(wrap);
       });
     }
 
+    enhanceButtonsIn(dlg);
     if (!dlg.open) dlg.showModal();
   }
 
@@ -603,9 +757,7 @@
       mobileNav.hidden = true;
       mobileNav.innerHTML =
         NAV_ITEMS.map(([label, href]) =>
-          label === 'Blog'
-            ? `<button type="button" data-mobile-blog class="min-h-11 text-left hover:text-[#a5bfff]">${label}</button>`
-            : `<a href="${href}" class="flex min-h-11 items-center hover:text-[#a5bfff]">${label}</a>`
+          `<a href="${href}" class="flex min-h-11 items-center hover:text-[#a5bfff]">${label}</a>`
         ).join('') +
         `<button type="button" data-mobile-call class="inline-flex min-h-14 w-fit items-center justify-center rounded gap-2.5 py-1 pl-5 pr-1 text-center font-action font-medium text-[18px] leading-[1.4] transition-colors bg-accent text-white hover:bg-[#0d52d5] my-2 sm:hidden">${CALL_CTA}<span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" src="${ASSET_BASE}3a08ff8fa49761e1.svg" /></span></button>`;
       header.appendChild(mobileNav);
@@ -862,7 +1014,7 @@
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rafIds = new WeakMap();
-    let inView = false;
+    let hasTriggered = false;
 
     function formatValue(val, el) {
       const decimals = Math.max(0, Number(el.getAttribute('data-count-decimals') || '0') || 0);
@@ -875,18 +1027,6 @@
     function getTarget(el) {
       const raw = Number(el.getAttribute('data-count-to'));
       return Number.isFinite(raw) ? raw : 0;
-    }
-
-    function resetAllToZero() {
-      items.forEach((el) => {
-        const prevRaf = rafIds.get(el);
-        if (prevRaf) {
-          window.cancelAnimationFrame(prevRaf);
-          rafIds.delete(el);
-        }
-        el.textContent = formatValue(0, el);
-        el.setAttribute('data-current-value', '0');
-      });
     }
 
     function animateEl(el, fromVal, toVal, durationMs, delayMs) {
@@ -926,33 +1066,30 @@
     }
 
     function triggerCountAll() {
+      hasTriggered = true;
       items.forEach((el, idx) => {
         const target = getTarget(el);
-        animateEl(el, 0, target, 1500, idx * 80);
+        animateEl(el, 0, target, 1600, idx * 90);
       });
     }
 
-    // Start at 0 so every entry visibly counts from 0
+    // Initialize at 0 before first scroll-in so counting starts cleanly from 0 once
     if (!prefersReduced) {
-      resetAllToZero();
+      items.forEach((el) => {
+        el.textContent = formatValue(0, el);
+        el.setAttribute('data-current-value', '0');
+      });
     }
 
     if (window.IntersectionObserver && !prefersReduced) {
       const io = new IntersectionObserver(
         (entries) => {
-          const entry = entries[0];
-          if (!entry) return;
-          if (entry.isIntersecting) {
-            if (!inView) {
-              inView = true;
-              triggerCountAll();
-            }
-          } else if (inView) {
-            inView = false;
-            resetAllToZero();
+          if (entries.some((e) => e.isIntersecting) && !hasTriggered) {
+            triggerCountAll();
+            io.disconnect();
           }
         },
-        { threshold: 0.15 }
+        { threshold: 0.2 }
       );
       io.observe(group);
     } else {
@@ -977,7 +1114,7 @@
         }
         if (!Number.isFinite(nextVal)) return;
         el.setAttribute('data-count-to', String(nextVal));
-        if (inView || prefersReduced) {
+        if (hasTriggered || prefersReduced) {
           const cur = Number(el.getAttribute('data-current-value'));
           animateEl(el, Number.isFinite(cur) ? cur : 0, nextVal, 900, idx * 60);
         }
@@ -996,6 +1133,840 @@
     }
   }
 
+  // ---------- 14. Why RanSovie Bento Grid (Lighthouse 95 Ring + Endless Vertical Toggles) ----------
+  function initWhyBento() {
+    const section = document.getElementById('why-choose-us');
+    if (!section) return;
+
+    // 1. Build endless upward scroll loop for AI-assisted checklist while keeping interactive toggle sync
+    const aiPanel = section.querySelector('.rs-why-ai-panel');
+    if (aiPanel && aiPanel.dataset.rsLoopInit !== '1') {
+      aiPanel.dataset.rsLoopInit = '1';
+      const origRows = Array.from(aiPanel.querySelectorAll('.rs-why-toggle-row'));
+      if (origRows.length > 0) {
+        const viewport = document.createElement('div');
+        viewport.className = 'rs-why-ai-viewport';
+        const track = document.createElement('div');
+        track.className = 'rs-why-ai-track';
+
+        const groupA = document.createElement('div');
+        groupA.className = 'rs-why-ai-group';
+        origRows.forEach((btn, idx) => {
+          btn.dataset.rsToggleIdx = String(idx);
+          groupA.appendChild(btn);
+        });
+
+        const groupB = document.createElement('div');
+        groupB.className = 'rs-why-ai-group';
+        groupB.setAttribute('aria-hidden', 'true');
+        origRows.forEach((btn, idx) => {
+          const copy = btn.cloneNode(true);
+          copy.dataset.rsToggleIdx = String(idx);
+          copy.setAttribute('tabindex', '-1');
+          groupB.appendChild(copy);
+        });
+
+        track.appendChild(groupA);
+        track.appendChild(groupB);
+        viewport.appendChild(track);
+        aiPanel.appendChild(viewport);
+      }
+    }
+
+    // Keep original and cloned toggle rows synchronized on click
+    const allToggles = Array.from(section.querySelectorAll('.rs-why-toggle-row'));
+    allToggles.forEach((btn) => {
+      if (btn.dataset.rsToggleBound === '1') return;
+      btn.dataset.rsToggleBound = '1';
+      btn.addEventListener('click', () => {
+        const nextChecked = !(btn.getAttribute('aria-checked') === 'true');
+        const idx = btn.dataset.rsToggleIdx;
+        if (idx !== undefined) {
+          section
+            .querySelectorAll(`.rs-why-toggle-row[data-rs-toggle-idx="${idx}"]`)
+            .forEach((peer) => peer.setAttribute('aria-checked', String(nextChecked)));
+        } else {
+          btn.setAttribute('aria-checked', String(nextChecked));
+        }
+      });
+    });
+
+    // 2. Animated Lighthouse 95 ring & counter — replays BOTH on scroll down & scroll back up!
+    const arc = section.querySelector('.rs-why-gauge-arc');
+    const numEl = section.querySelector('.rs-why-gauge-num');
+    const gaugeEl = section.querySelector('.rs-why-perf-stage') || section;
+    if (arc && numEl) {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const TARGET = 95;
+      const CIRC = 2 * Math.PI * 60; // r=60 -> 376.99
+      const FINAL_OFFSET = CIRC * (1 - TARGET / 100);
+
+      if (prefersReduced || !window.IntersectionObserver) {
+        arc.style.strokeDashoffset = String(FINAL_OFFSET.toFixed(2));
+        numEl.textContent = String(TARGET);
+      } else {
+        let animRaf = 0;
+        let isVisible = false;
+
+        function resetGauge() {
+          if (animRaf) {
+            window.cancelAnimationFrame(animRaf);
+            animRaf = 0;
+          }
+          arc.style.transition = 'none';
+          arc.style.strokeDasharray = String(CIRC.toFixed(2));
+          arc.style.strokeDashoffset = String(CIRC.toFixed(2));
+          numEl.textContent = '0';
+          void arc.getBoundingClientRect();
+        }
+
+        function playGauge() {
+          resetGauge();
+          arc.style.transition = 'stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1)';
+          arc.style.strokeDashoffset = String(FINAL_OFFSET.toFixed(2));
+          const start = performance.now();
+          const dur = 1250;
+          function tick(now) {
+            const t = Math.min(1, (now - start) / dur);
+            const eased = 1 - Math.pow(1 - t, 3);
+            numEl.textContent = String(Math.round(TARGET * eased));
+            if (t < 1 && isVisible) {
+              animRaf = window.requestAnimationFrame(tick);
+            } else if (isVisible) {
+              numEl.textContent = String(TARGET);
+              animRaf = 0;
+            }
+          }
+          animRaf = window.requestAnimationFrame(tick);
+        }
+
+        resetGauge();
+        const io = new IntersectionObserver(
+          (entries) => {
+            const visibleNow = entries.some((e) => e.isIntersecting);
+            if (visibleNow && !isVisible) {
+              isVisible = true;
+              playGauge();
+            } else if (!visibleNow && isVisible) {
+              isVisible = false;
+              resetGauge();
+            }
+          },
+          { threshold: 0.22 }
+        );
+        io.observe(gaugeEl);
+      }
+    }
+
+    initScalableArchPulse(section);
+  }
+
+  // ---------- 14b. Scalable Architecture Smooth Unified Radial Wave ----------
+  function initScalableArchPulse(section) {
+    const stage = section.querySelector('.rs-why-arch-stage');
+    const core = stage ? stage.querySelector('.rs-why-arch-core') : null;
+    if (!stage || !core || stage.dataset.rsPulseInit === '1') return;
+    stage.dataset.rsPulseInit = '1';
+
+    const card = stage.closest('.rs-why-card') || stage;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'rs-why-arch-pulse-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    stage.insertBefore(canvas, stage.firstChild);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const apiPill = stage.querySelector('.rs-why-api-pill');
+    const nodes = Array.from(stage.querySelectorAll('.rs-why-arch-node'));
+    const dots = nodes.map((n) => n.querySelector('.rs-why-arch-dot'));
+    const iconSvgs = nodes.map((n) => n.querySelector('.rs-why-arch-icon svg'));
+
+    // Ensure Dashboard bars are split into 3 independent animated bars
+    const dashSvg = iconSvgs[3];
+    if (dashSvg && !dashSvg.querySelector('.rs-dash-bar')) {
+      dashSvg.innerHTML =
+        '<path class="rs-dash-bar rs-dash-bar-1" d="M6 19V11"/>' +
+        '<path class="rs-dash-bar rs-dash-bar-2" d="M12 19V6"/>' +
+        '<path class="rs-dash-bar rs-dash-bar-3" d="M18 19v-5"/>';
+    }
+    const dashBars = dashSvg ? Array.from(dashSvg.querySelectorAll('.rs-dash-bar')) : [];
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let cx = 0;
+    let cy = 0;
+    let maxR = 260;
+    let apiNormR = 0.28;
+    let nodeNormR = [0.64, 0.52, 0.52, 0.64];
+    let dotNormR = [0.54, 0.41, 0.41, 0.54];
+
+    // Subtle deterministic monochrome micro-stars
+    const stars = Array.from({ length: 20 }, (_, i) => ({
+      rx: ((i * 73 + 19) % 94) / 100 + 0.03,
+      ry: ((i * 41 + 11) % 86) / 100 + 0.05,
+      size: i % 4 === 0 ? 1.05 : 0.72,
+      phase: i * 1.17
+    }));
+
+    function measure() {
+      const sRect = stage.getBoundingClientRect();
+      const cRect = core.getBoundingClientRect();
+      if (!sRect.width || !sRect.height) return;
+      w = Math.ceil(sRect.width);
+      h = Math.ceil(sRect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      cx = cRect.width ? cRect.left - sRect.left + cRect.width / 2 : w / 2;
+      cy = cRect.height ? cRect.top - sRect.top + cRect.height / 2 : h - 75;
+      maxR = Math.max(240, Math.hypot(Math.max(cx, w - cx), cy));
+
+      if (apiPill) {
+        const pRect = apiPill.getBoundingClientRect();
+        if (pRect.width) {
+          const px = pRect.left - sRect.left + pRect.width / 2;
+          const py = pRect.top - sRect.top + pRect.height / 2;
+          apiNormR = Math.min(0.9, Math.max(0.12, Math.hypot(px - cx, py - cy) / maxR));
+        }
+      }
+
+      nodes.forEach((node, idx) => {
+        const iconBox = node.querySelector('.rs-why-arch-icon');
+        if (iconBox) {
+          const iRect = iconBox.getBoundingClientRect();
+          if (iRect.width) {
+            const ix = iRect.left - sRect.left + iRect.width / 2;
+            const iy = iRect.top - sRect.top + iRect.height / 2;
+            nodeNormR[idx] = Math.min(0.95, Math.max(0.3, Math.hypot(ix - cx, iy - cy) / maxR));
+          }
+        }
+        const dot = dots[idx];
+        if (dot) {
+          const dRect = dot.getBoundingClientRect();
+          if (dRect.width) {
+            const dx = dRect.left - sRect.left + dRect.width / 2;
+            const dy = dRect.top - sRect.top + dRect.height / 2;
+            dotNormR[idx] = Math.min(0.92, Math.max(0.22, Math.hypot(dx - cx, dy - cy) / maxR));
+          }
+        }
+      });
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    // Active expanding smooth radial waves from center hub
+    const waves = [{ r: 0.04, amp: 0.95, speed: 0.36, mobileTriggered: false, aiTriggered: false }];
+    let quiet = 0;
+    let hoverBoost = 0;
+    let hovering = false;
+    let visible = true;
+    let rafId = 0;
+    let lastTime = 0;
+
+    // Smoothed DOM pulse levels + state for Mobile vibration & AI twinkle spin
+    let coreLevel = 0;
+    let apiLevel = 0;
+    const nodeLevels = [0, 0, 0, 0];
+    const dotLevels = [0, 0, 0, 0];
+
+    let mobileVibActive = false;
+    let mobileVibP = 0;
+    let aiSpinActive = false;
+    let aiSpinP = 0;
+    let aiBaseDeg = 0;
+
+    function emitWave(amp, speed) {
+      if (waves.length > 4) waves.shift();
+      waves.push({ r: -0.02, amp, speed, mobileTriggered: false, aiTriggered: false });
+    }
+
+    function sampleWaveAt(normR, widthNorm) {
+      let sum = 0;
+      for (let k = 0; k < waves.length; k++) {
+        const wv = waves[k];
+        const diff = (normR - wv.r) / widthNorm;
+        sum += wv.amp * Math.exp(-diff * diff * 2.4);
+      }
+      return Math.max(0, Math.min(1, sum));
+    }
+
+    function updateSynchronizedNodes(dt, tSec) {
+      if (prefersReduced) {
+        core.style.setProperty('--rs-core-wave', '0');
+        if (apiPill) apiPill.style.setProperty('--rs-api-wave', '0');
+        nodes.forEach((node, idx) => {
+          node.style.setProperty('--rs-node-wave', '0');
+          if (dots[idx]) dots[idx].style.setProperty('--rs-dot-wave', '0');
+          if (iconSvgs[idx]) {
+            iconSvgs[idx].style.setProperty('--rs-icon-scale', '1');
+            iconSvgs[idx].style.setProperty('--rs-icon-rot', '0deg');
+            iconSvgs[idx].style.setProperty('--rs-icon-tx', '0px');
+            iconSvgs[idx].style.setProperty('--rs-icon-ty', '0px');
+          }
+        });
+        dashBars.forEach((bar) => bar.style.setProperty('--rs-bar-scale', '1'));
+        return;
+      }
+
+      const lerpRate = Math.min(1, dt * 8.5);
+      const coreTarget = sampleWaveAt(0.08, 0.16);
+      coreLevel += (coreTarget - coreLevel) * lerpRate;
+      core.style.setProperty('--rs-core-wave', coreLevel.toFixed(3));
+
+      if (apiPill) {
+        const apiTarget = sampleWaveAt(apiNormR, 0.13);
+        apiLevel += (apiTarget - apiLevel) * lerpRate;
+        apiPill.style.setProperty('--rs-api-wave', apiLevel.toFixed(3));
+      }
+
+      // Trigger smooth Mobile vibration rise & AI sparkle turn when wave reaches upper nodes
+      for (let k = 0; k < waves.length; k++) {
+        const wv = waves[k];
+        if (!wv.mobileTriggered && wv.r >= nodeNormR[1] - 0.06) {
+          wv.mobileTriggered = true;
+          if (!mobileVibActive) {
+            mobileVibActive = true;
+            mobileVibP = 0;
+          }
+        }
+        if (!wv.aiTriggered && wv.r >= nodeNormR[2] - 0.06) {
+          wv.aiTriggered = true;
+          if (!aiSpinActive) {
+            aiSpinActive = true;
+            aiSpinP = 0;
+          }
+        }
+      }
+
+      let mobileRot = 0;
+      let mobileTx = 0;
+      let mobileTy = 0;
+      let mobileScaleBoost = 0;
+      if (mobileVibActive) {
+        mobileVibP += dt / 0.72;
+        if (mobileVibP >= 1) {
+          mobileVibP = 0;
+          mobileVibActive = false;
+        } else {
+          const env = Math.sin(Math.PI * mobileVibP);
+          mobileRot = env * 9.5 * Math.sin(mobileVibP * Math.PI * 10);
+          mobileTx = env * 1.45 * Math.cos(mobileVibP * Math.PI * 10);
+          mobileTy = -env * 3.0;
+          mobileScaleBoost = 0.16 * env;
+        }
+      }
+
+      let aiDeg = aiBaseDeg;
+      let aiScaleBoost = 0;
+      if (aiSpinActive) {
+        aiSpinP += dt / 0.92;
+        if (aiSpinP >= 1) {
+          aiBaseDeg = (aiBaseDeg + 90) % 360;
+          aiDeg = aiBaseDeg;
+          aiSpinP = 0;
+          aiSpinActive = false;
+        } else {
+          const eased = easeInOutCubic(aiSpinP);
+          aiDeg = aiBaseDeg + eased * 90;
+          aiScaleBoost = 0.18 * Math.sin(Math.PI * aiSpinP);
+        }
+      }
+
+      for (let idx = 0; idx < nodes.length; idx++) {
+        const nTarget = sampleWaveAt(nodeNormR[idx], 0.15);
+        nodeLevels[idx] += (nTarget - nodeLevels[idx]) * lerpRate;
+        const nWave = nodeLevels[idx];
+        nodes[idx].style.setProperty('--rs-node-wave', nWave.toFixed(3));
+
+        if (dots[idx]) {
+          const dTarget = sampleWaveAt(dotNormR[idx], 0.13);
+          dotLevels[idx] += (dTarget - dotLevels[idx]) * lerpRate;
+          dots[idx].style.setProperty('--rs-dot-wave', dotLevels[idx].toFixed(3));
+        }
+
+        const svg = iconSvgs[idx];
+        if (!svg) continue;
+        if (idx === 0) {
+          // Web app monitor gentle zoom + lift
+          svg.style.setProperty('--rs-icon-scale', (1 + nWave * 0.15).toFixed(3));
+          svg.style.setProperty('--rs-icon-ty', `${(-nWave * 1.4).toFixed(2)}px`);
+          svg.style.setProperty('--rs-icon-tx', '0px');
+          svg.style.setProperty('--rs-icon-rot', '0deg');
+        } else if (idx === 1) {
+          // Mobile smartphone vibration shake + upward lift (no full spin)
+          const mScale = 1 + Math.max(mobileScaleBoost, nWave * 0.12);
+          const mTy = Math.min(mobileTy, -nWave * 1.5);
+          svg.style.setProperty('--rs-icon-scale', mScale.toFixed(3));
+          svg.style.setProperty('--rs-icon-rot', `${mobileRot.toFixed(2)}deg`);
+          svg.style.setProperty('--rs-icon-tx', `${mobileTx.toFixed(2)}px`);
+          svg.style.setProperty('--rs-icon-ty', `${mTy.toFixed(2)}px`);
+        } else if (idx === 2) {
+          // AI agents smooth sparkle rotation + twinkle scale
+          const aScale = 1 + Math.max(aiScaleBoost, nWave * 0.18);
+          svg.style.setProperty('--rs-icon-scale', aScale.toFixed(3));
+          svg.style.setProperty('--rs-icon-rot', `${aiDeg.toFixed(2)}deg`);
+          svg.style.setProperty('--rs-icon-tx', '0px');
+        } else if (idx === 3) {
+          // Dashboard container gentle scale + independent animated 3 bars
+          svg.style.setProperty('--rs-icon-scale', (1 + nWave * 0.11).toFixed(3));
+          svg.style.setProperty('--rs-icon-rot', '0deg');
+          svg.style.setProperty('--rs-icon-tx', '0px');
+          if (dashBars.length === 3) {
+            const b1 = Math.max(
+              0.52,
+              Math.min(1.28, 0.78 + 0.18 * Math.sin(tSec * 2.7) + nWave * (0.18 * (0.5 + 0.5 * Math.sin(tSec * 5.0))))
+            );
+            const b2 = Math.max(
+              0.54,
+              Math.min(1.06, 0.80 + 0.14 * Math.sin(tSec * 2.7 + 1.9) + nWave * (0.10 * (0.5 + 0.5 * Math.sin(tSec * 5.0 + 1.9))))
+            );
+            const b3 = Math.max(
+              0.56,
+              Math.min(1.44, 0.82 + 0.22 * Math.sin(tSec * 2.7 + 3.6) + nWave * (0.24 * (0.5 + 0.5 * Math.sin(tSec * 5.0 + 3.6))))
+            );
+            dashBars[0].style.setProperty('--rs-bar-scale', b1.toFixed(3));
+            dashBars[1].style.setProperty('--rs-bar-scale', b2.toFixed(3));
+            dashBars[2].style.setProperty('--rs-bar-scale', b3.toFixed(3));
+          }
+        }
+      }
+    }
+
+    function drawFrame(now) {
+      rafId = 0;
+      if (!w || !h) measure();
+      if (!w || !h) return;
+
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+      lastTime = now;
+
+      if (!prefersReduced) {
+        quiet += dt;
+        const interval = hovering ? 1.05 : 1.75;
+        if (quiet >= interval) {
+          quiet = 0;
+          emitWave(hovering ? 1.15 : 0.95, hovering ? 0.44 : 0.36);
+        }
+        hoverBoost += ((hovering ? 1 : 0) - hoverBoost) * Math.min(1, dt * 6);
+        for (let i = waves.length - 1; i >= 0; i--) {
+          waves[i].r += waves[i].speed * dt;
+          if (waves[i].r > 1.14) waves.splice(i, 1);
+        }
+      }
+
+      const tSec = now * 0.001;
+      updateSynchronizedNodes(dt, tSec);
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Subtle architectural background micro-stars
+      for (let i = 0; i < stars.length; i++) {
+        const st = stars[i];
+        const tw = prefersReduced ? 0.2 : 0.12 + 0.15 * (0.5 + 0.5 * Math.sin(tSec * 1.2 + st.phase));
+        ctx.fillStyle = `rgba(226, 232, 240, ${tw.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(st.rx * w, st.ry * h, st.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Clean subtle core edge halo (neutral dark center inside ring, soft brand-blue outer whisper)
+      let corePulse = 0.04 + hoverBoost * 0.03;
+      for (let k = 0; k < waves.length; k++) {
+        const wr = waves[k].r;
+        if (wr > -0.04 && wr < 0.28) {
+          corePulse += waves[k].amp * 0.045 * (1 - Math.abs(wr) / 0.28);
+        }
+      }
+      const coreGlow = ctx.createRadialGradient(cx, cy, 40, cx, cy, 108);
+      coreGlow.addColorStop(0, 'rgba(19, 91, 226, 0)');
+      coreGlow.addColorStop(0.35, `rgba(37, 99, 235, ${Math.min(0.14, corePulse).toFixed(3)})`);
+      coreGlow.addColorStop(1, 'rgba(19, 91, 226, 0)');
+      ctx.fillStyle = coreGlow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 108, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Soft feathered brand-blue light wave band (matching #60a5fa -> #2563eb -> #135be2)
+      if (!prefersReduced) {
+        for (let k = 0; k < waves.length; k++) {
+          const wv = waves[k];
+          if (wv.r <= 0.04 || wv.r >= 1.06) continue;
+          const radius = wv.r * maxR;
+          const innerR = Math.max(38, radius - maxR * 0.16);
+          const outerR = radius + maxR * 0.085;
+          const fade = Math.max(0, 1 - Math.max(0, wv.r - 0.12) * 0.85) * wv.amp;
+          const bandAlpha = Math.min(0.12, fade * (0.078 + hoverBoost * 0.03));
+          if (bandAlpha > 0.004 && outerR > innerR) {
+            const bandGrad = ctx.createRadialGradient(cx, cy, innerR, cx, cy, outerR);
+            bandGrad.addColorStop(0, 'rgba(19, 91, 226, 0)');
+            bandGrad.addColorStop(0.55, `rgba(37, 99, 235, ${bandAlpha.toFixed(4)})`);
+            bandGrad.addColorStop(1, 'rgba(96, 165, 250, 0)');
+            ctx.fillStyle = bandGrad;
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      // 4. Cohesive Unbox-style dense concentric LED dot-matrix wave in RanSovie brand blue
+      const RINGS = 22;
+      const ringGap = (maxR * 0.96) / RINGS;
+      const widthNorm = 0.115;
+      for (let i = 1; i <= RINGS; i++) {
+        const rr = i * ringGap;
+        const normR = rr / maxR;
+        if (normR > 0.98 || rr < 44) continue;
+
+        let intensity = 0;
+        if (!prefersReduced) {
+          for (let k = 0; k < waves.length; k++) {
+            const wv = waves[k];
+            const diff = (normR - wv.r) / widthNorm;
+            const asym = diff > 0 ? 3.8 : 1.75;
+            const fade = Math.max(0, 1 - Math.max(0, normR - 0.14) * 0.72);
+            intensity += wv.amp * fade * Math.exp(-diff * diff * asym);
+          }
+        }
+
+        const s = Math.max(0, Math.min(1, intensity));
+        const baseAlpha = Math.max(0.025, 0.065 * (1 - normR * 0.65));
+        const dotAlpha = Math.min(0.88, baseAlpha + s * (0.68 + hoverBoost * 0.16));
+        const dotRadius = 0.72 + s * 0.95;
+
+        // Smooth 3-stop RanSovie brand blue gradient: slate -> #135be2/#2563eb -> #60a5fa
+        let rCol, gCol, bCol;
+        if (s <= 0.5) {
+          const t = s * 2;
+          rCol = Math.round(120 + (37 - 120) * t);
+          gCol = Math.round(135 + (99 - 135) * t);
+          bCol = Math.round(160 + (235 - 160) * t);
+        } else {
+          const t = (s - 0.5) * 2;
+          rCol = Math.round(37 + (96 - 37) * t);
+          gCol = Math.round(99 + (165 - 99) * t);
+          bCol = Math.round(235 + (250 - 235) * t);
+        }
+        ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${dotAlpha.toFixed(3)})`;
+
+        const count = Math.max(20, Math.round((2 * Math.PI * rr) / 11));
+        const ringOffset = (i % 2) * (Math.PI / count);
+        ctx.beginPath();
+        for (let j = 0; j < count; j++) {
+          const ang = ringOffset + (j / count) * Math.PI * 2;
+          const dx = cx + rr * Math.cos(ang);
+          const dy = cy + rr * Math.sin(ang);
+          if (dx < -4 || dx > w + 4 || dy < -4 || dy > h + 4) continue;
+          ctx.moveTo(dx + dotRadius, dy);
+          ctx.arc(dx, dy, dotRadius, 0, Math.PI * 2);
+        }
+        ctx.fill();
+      }
+
+      if (!prefersReduced && visible) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    }
+
+    function startLoop() {
+      if (prefersReduced) {
+        measure();
+        drawFrame(performance.now());
+        return;
+      }
+      if (!rafId && visible) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    }
+
+    function stopLoop() {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(measure);
+      ro.observe(stage);
+    }
+
+    card.addEventListener('pointerenter', () => {
+      hovering = true;
+      emitWave(1.15, 0.45);
+    });
+    card.addEventListener('pointerleave', () => {
+      hovering = false;
+    });
+    card.addEventListener('click', () => {
+      emitWave(1.25, 0.5);
+    });
+
+    if (window.IntersectionObserver && !prefersReduced) {
+      const visIo = new IntersectionObserver(
+        (entries) => {
+          visible = entries.some((e) => e.isIntersecting);
+          if (visible) startLoop();
+          else stopLoop();
+        },
+        { threshold: 0.05 }
+      );
+      visIo.observe(stage);
+    } else {
+      startLoop();
+    }
+  }
+
+  // ---------- 15. Fivro-Style Button Roll & Diagonal Arrow Swap ----------
+  const RS_ARROW_SVG_PATH =
+    'M18 6L6 18M18 16V6H8';
+
+  function createArrowSwapStage() {
+    const stage = document.createElement('span');
+    stage.className = 'rs-arrow-swap-stage';
+    stage.setAttribute('aria-hidden', 'true');
+    stage.innerHTML =
+      `<svg class="rs-arrow-swap-icon rs-arrow-swap-icon--out" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="${RS_ARROW_SVG_PATH}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>` +
+      `<svg class="rs-arrow-swap-icon rs-arrow-swap-icon--in" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="${RS_ARROW_SVG_PATH}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return stage;
+  }
+
+  function enhanceArrowBox(el) {
+    const arrowImg = el.querySelector('img[src*="3a08ff8fa49761e1.svg"], img[src*="51c6d7fe1cee71d7.svg"]');
+    if (!arrowImg) return false;
+    const box = arrowImg.parentElement;
+    if (!box || box.classList.contains('rs-arrow-swap')) return false;
+    box.classList.add('rs-arrow-swap');
+    arrowImg.replaceWith(createArrowSwapStage());
+    return true;
+  }
+
+  function wrapFirstTextNodeForRoll(el) {
+    const wrapNode = (parent, node) => {
+      const raw = node.nodeValue || '';
+      const trimmed = raw.trim();
+      if (!trimmed) return false;
+      // Preserve single-character icon controls like "←", "→", "×"
+      if (trimmed.length <= 2 && !/[a-zA-Z0-9]/.test(trimmed)) return false;
+      const roll = document.createElement('span');
+      roll.className = 'rs-roll-text';
+      const main = document.createElement('span');
+      main.className = 'rs-roll-line rs-roll-line--main';
+      main.textContent = trimmed;
+      const clone = document.createElement('span');
+      clone.className = 'rs-roll-line rs-roll-line--clone';
+      clone.setAttribute('aria-hidden', 'true');
+      clone.textContent = trimmed;
+      roll.appendChild(main);
+      roll.appendChild(clone);
+      parent.replaceChild(roll, node);
+      return true;
+    };
+
+    for (let i = 0; i < el.childNodes.length; i++) {
+      const node = el.childNodes[i];
+      if (node.nodeType === 3 && wrapNode(el, node)) return true;
+    }
+
+    // Fallback for links/buttons whose label sits inside a plain child <span> (e.g. footer social links)
+    for (let i = 0; i < el.children.length; i++) {
+      const child = el.children[i];
+      if (child.tagName !== 'SPAN') continue;
+      if (child.classList.contains('rs-arrow-swap') || child.classList.contains('rs-roll-text')) continue;
+      if (child.children.length !== 0) continue;
+      const txtNode = child.firstChild;
+      if (txtNode && txtNode.nodeType === 3 && wrapNode(child, txtNode)) return true;
+    }
+    return false;
+  }
+
+  function isPlainTextNavOrFooterLink(el) {
+    if (!el) return false;
+    if (el.closest('header nav') || el.closest('#mobile-navigation') || el.closest('.rs-nav-dropdown-menu')) {
+      return el.tagName === 'A';
+    }
+    if (el.closest('footer')) {
+      // Keep CTA button ("Book a Discovery Call" with arrow) as a rolling button; all other footer links/legal buttons get underline
+      if (el.querySelector('img[src*="3a08ff8fa49761e1.svg"], .rs-arrow-swap')) return false;
+      return true;
+    }
+    return false;
+  }
+
+  function applyUnderlineToTextLink(el) {
+    if (!el || el.dataset.rsUnderlineInit === '1') return false;
+    const isFooter = Boolean(el.closest('footer'));
+    const ul = el.closest('ul');
+    const colBox = isFooter ? el.closest('footer > div > div') : null;
+    const colHeading = colBox ? (colBox.querySelector('h2')?.textContent || '').trim().toLowerCase() : '';
+
+    // Determine underline direction: center-out for Explore/Legal/Main Nav, left for Services/Dropdown, right for Follow us
+    let dirClass = 'rs-underline-center';
+    if (el.closest('.rs-nav-dropdown-menu') || colHeading === 'services') {
+      dirClass = 'rs-underline-left';
+    } else if (colHeading === 'follow us' || el.classList.contains('rs-social-link')) {
+      dirClass = 'rs-underline-right';
+    }
+
+    // Wrap label text cleanly in .rs-underline-label without duplicating or flipping
+    let wrapped = false;
+    for (let i = 0; i < el.children.length; i++) {
+      const child = el.children[i];
+      if (child.tagName === 'SPAN' && child.children.length === 0 && (child.textContent || '').trim()) {
+        child.classList.add('rs-underline-label');
+        wrapped = true;
+        break;
+      }
+    }
+    if (!wrapped) {
+      for (let i = 0; i < el.childNodes.length; i++) {
+        const node = el.childNodes[i];
+        if (node.nodeType !== 3) continue;
+        const trimmed = (node.nodeValue || '').trim();
+        if (!trimmed) continue;
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'rs-underline-label';
+        labelSpan.textContent = trimmed;
+        el.replaceChild(labelSpan, node);
+        wrapped = true;
+        break;
+      }
+    }
+    if (!wrapped) return false;
+
+    el.dataset.rsUnderlineInit = '1';
+    el.classList.add('rs-underline-link', dirClass);
+    return true;
+  }
+
+  function shouldEnhanceControl(el) {
+    if (!el || el.dataset.rsRollInit === '1' || el.dataset.rsUnderlineInit === '1') return false;
+    if (el.classList.contains('sr-only')) return false;
+    if (el.classList.contains('rs-brand-lockup')) return false;
+    if (el.classList.contains('rs-split-handle')) return false;
+    if (el.classList.contains('rs-why-toggle-row')) return false;
+    if (el.classList.contains('rs-pj-media')) return false;
+    if (el.classList.contains('rs-ct-privacy-btn')) return false;
+    if (el.classList.contains('rs-nav-dropdown-trigger')) return false;
+    if (el.classList.contains('rs-ab-member-connect')) return false;
+    if (el.closest('#services')) return false;
+    if (el.querySelector('img:not([src*="3a08ff8fa49761e1.svg"]):not([src*="51c6d7fe1cee71d7.svg"])')) return false;
+    if (el.closest('#faq, .rs-faq, .rs-sv-faq, .rs-ct-faq') && el.tagName === 'BUTTON' && el.hasAttribute('aria-expanded')) {
+      return false;
+    }
+    // Skip buttons whose text changes dynamically on click
+    const ariaControls = el.getAttribute('aria-controls') || '';
+    if (ariaControls === 'mobile-navigation') return false;
+    const label = (el.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!label || label.length > 48) return false;
+    if (
+      label === 'Pause logos' ||
+      label === 'Play logos' ||
+      label === 'Pause reviews' ||
+      label === 'Play reviews' ||
+      label === 'Menu' ||
+      label === 'Close'
+    ) {
+      return false;
+    }
+    // Skip multi-line FAQ accordion buttons anywhere
+    if (el.tagName === 'BUTTON' && el.classList.contains('w-full') && el.classList.contains('justify-between')) {
+      return false;
+    }
+    return true;
+  }
+
+  function enhanceButtonsIn(root) {
+    if (!root || !root.querySelectorAll) return;
+    const controls = root.querySelectorAll('a[href], button');
+    controls.forEach((el) => {
+      if (el.classList.contains('sr-only') || el.classList.contains('rs-brand-lockup')) return;
+      if (isPlainTextNavOrFooterLink(el)) {
+        applyUnderlineToTextLink(el);
+        return;
+      }
+      if (!shouldEnhanceControl(el)) return;
+      const hasArrow = enhanceArrowBox(el);
+      const hasRoll = wrapFirstTextNodeForRoll(el);
+      if (hasArrow || hasRoll) {
+        el.dataset.rsRollInit = '1';
+        el.classList.add('rs-roll-btn');
+      }
+    });
+  }
+
+  function initFivroButtons() {
+    enhanceButtonsIn(document);
+  }
+
+  // ---------- 16. Interactive Comparison Table Column Highlight ----------
+  function initComparisonTable() {
+    document.querySelectorAll('.rs-compare-table').forEach((table) => {
+      if (table.dataset.rsCompareInit === '1') return;
+      table.dataset.rsCompareInit = '1';
+
+      const rows = Array.from(table.querySelectorAll('tr'));
+      const headerRow = table.querySelector('thead tr');
+      if (!rows.length || !headerRow) return;
+
+      const headerCells = Array.from(headerRow.children);
+      let activeCol = headerCells.findIndex((th) => th.classList.contains('bg-accent'));
+      if (activeCol < 0) activeCol = 1;
+
+      function applyActiveColumn(nextCol) {
+        activeCol = nextCol;
+        rows.forEach((row) => {
+          Array.from(row.children).forEach((cell, colIdx) => {
+            cell.classList.toggle('is-compare-col-active', colIdx === activeCol);
+            if (row === headerRow) {
+              cell.setAttribute('aria-pressed', String(colIdx === activeCol));
+            }
+          });
+        });
+      }
+
+      function applyHoverColumn(hoverCol) {
+        rows.forEach((row) => {
+          Array.from(row.children).forEach((cell, colIdx) => {
+            cell.classList.toggle('is-compare-col-hover', colIdx === hoverCol);
+          });
+        });
+      }
+
+      rows.forEach((row) => {
+        Array.from(row.children).forEach((cell, colIdx) => {
+          cell.classList.add('is-compare-col-selectable');
+          if (row === headerRow) {
+            cell.setAttribute('tabindex', '0');
+            cell.setAttribute('role', 'button');
+            cell.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                applyActiveColumn(colIdx);
+              }
+            });
+          }
+          cell.addEventListener('click', () => applyActiveColumn(colIdx));
+          cell.addEventListener('pointerenter', () => applyHoverColumn(colIdx));
+        });
+      });
+
+      table.addEventListener('pointerleave', () => applyHoverColumn(-1));
+      applyActiveColumn(activeCol);
+    });
+  }
+
   function init() {
     initHeroPreview();
     initHeroLiveCoding();
@@ -1003,6 +1974,8 @@
     initAboutTransition();
     initServicesShowcase();
     initStatsCounter();
+    initWhyBento();
+    initComparisonTable();
     initPricingToggle();
     initVoicesMarquee();
     initHeaderDropdown();
@@ -1010,6 +1983,7 @@
     initSignupForm();
     initDialogTriggers();
     initMobileNav();
+    initFivroButtons();
   }
 
   if (document.readyState === 'loading') {

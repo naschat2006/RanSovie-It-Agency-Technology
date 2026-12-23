@@ -434,7 +434,7 @@
   }
 
   function initServicesDirectory() {
-    const switcher = document.getElementById('sv-switcher-list');
+    const switcherSection = document.getElementById('sv-switcher');
     const breadcrumbEl = document.querySelector('[data-sv-breadcrumb]');
     const heroTitleEl = document.querySelector('[data-sv-hero-title]');
     const heroDescEl = document.querySelector('[data-sv-hero-desc]');
@@ -450,15 +450,8 @@
 
     if (!heroTitleEl || !listBodyEl || !catalogEl || !phasesEl || !capGridEl) return;
 
-    // Build 12-item switcher bar (All Services + 11 dedicated services)
-    if (switcher) {
-      const items = [ALL_OVERVIEW, ...SERVICES];
-      switcher.innerHTML = items
-        .map((item) => {
-          const href = item.slug === 'all-services' ? '#all-services' : `#${item.slug}`;
-          return `<a href="${href}" class="rs-sv-tab" data-sv-slug="${item.slug}">${ICONS[item.icon] || ICONS.grid}<span>${escapeHtml(item.shortTitle)}</span></a>`;
-        })
-        .join('');
+    if (switcherSection) {
+      switcherSection.remove();
     }
 
     // Build 12-card overview catalog grid (11 services + All-in-One Custom Scope card)
@@ -501,16 +494,6 @@
     }
 
     function syncMenuAndTabs(activeSlug) {
-      document.querySelectorAll('.rs-sv-tab').forEach((tab) => {
-        const isActive = tab.getAttribute('data-sv-slug') === activeSlug;
-        tab.classList.toggle('is-active', isActive);
-        if (isActive) {
-          tab.setAttribute('aria-current', 'true');
-        } else {
-          tab.removeAttribute('aria-current');
-        }
-      });
-
       const menu = document.getElementById('desktop-services-menu');
       if (menu) {
         menu.querySelectorAll('.rs-nav-mega-tile').forEach((tile) => {
@@ -537,9 +520,9 @@
 
       // Hero copy
       if (breadcrumbEl) {
-        breadcrumbEl.textContent = svc
-          ? `Home / Services / ${svc.title}`
-          : 'Home / Services / All 12 Services';
+        breadcrumbEl.innerHTML = svc
+          ? `<a href="/" class="hover:underline">Home</a> / <a href="#all-services" class="hover:underline">Services</a> / ${escapeHtml(svc.title)}`
+          : `<a href="/" class="hover:underline">Home</a> / Services / All 12 Services`;
       }
       heroTitleEl.innerHTML = renderLines(data.heroLines);
       if (heroDescEl) heroDescEl.textContent = data.heroDesc;

@@ -67,8 +67,7 @@
     ['Service', '/services.html'],
     ['About', '/about.html'],
     ['Project', '/portfolio.html'],
-    ['Contact', '/contact.html'],
-    ['Blog', '/blog.html']
+    ['Contact', '/contact.html']
   ];
 
   let selectServiceExternal = null;
@@ -496,17 +495,87 @@
     });
   }
 
-  // ---------- 6. Client Voices 2-Row Marquee Pause / Play ----------
+  // ---------- 6. Client Voices 2-Row Seamless Infinite Marquee ----------
   function initVoicesMarquee() {
     const marquee = document.querySelector('[data-voices-marquee]');
     const toggle = document.querySelector('[data-voices-toggle]');
-    if (!marquee || !toggle) return;
-    let paused = false;
-    toggle.addEventListener('click', () => {
-      paused = !paused;
-      marquee.classList.toggle('rs-voices-paused', paused);
-      toggle.textContent = paused ? 'Play reviews' : 'Pause reviews';
+    if (!marquee) return;
+
+    const tracks = Array.from(marquee.querySelectorAll('.rs-voices-track'));
+    const trackSeedMap = new Map();
+
+    tracks.forEach((track) => {
+      const uniqueCards = [];
+      const seen = new Set();
+      Array.from(track.querySelectorAll('.rs-voice-card')).forEach((card) => {
+        const key = (card.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!seen.has(key)) {
+          seen.add(key);
+          uniqueCards.push(card.cloneNode(true));
+        }
+      });
+      if (uniqueCards.length > 0) {
+        trackSeedMap.set(track, uniqueCards);
+      }
     });
+
+    function fillTrack(track) {
+      const seeds = trackSeedMap.get(track);
+      if (!seeds || !seeds.length) return;
+
+      const sample = track.querySelector('.rs-voice-card');
+      const rectW = sample ? sample.getBoundingClientRect().width : 0;
+      const slotW = (rectW > 120 ? rectW : Math.min(window.innerWidth * 0.88, 474)) + 16;
+      const baseSetW = seeds.length * slotW;
+      const minHalfW = Math.max(2800, (window.innerWidth || 1440) * 1.75);
+      const repeatPerHalf = Math.max(3, Math.ceil(minHalfW / baseSetW));
+      const desiredTotal = repeatPerHalf * seeds.length * 2;
+
+      if (track.children.length === desiredTotal && track.dataset.rsFilled === String(desiredTotal)) {
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      for (let half = 0; half < 2; half++) {
+        for (let r = 0; r < repeatPerHalf; r++) {
+          seeds.forEach((seed) => {
+            const clone = seed.cloneNode(true);
+            if (half === 1) clone.setAttribute('aria-hidden', 'true');
+            frag.appendChild(clone);
+          });
+        }
+      }
+      track.replaceChildren(frag);
+      track.dataset.rsFilled = String(desiredTotal);
+
+      const halfWidthPx = repeatPerHalf * baseSetW;
+      const isRight = track.classList.contains('rs-voices-track-right');
+      const speedPxPerSec = isRight ? 96 : 108;
+      const durationSec = Math.max(24, Math.round(halfWidthPx / speedPxPerSec));
+      track.style.animationDuration = `${durationSec}s`;
+    }
+
+    const fillAllTracks = () => tracks.forEach(fillTrack);
+    fillAllTracks();
+
+    let resizeTimer = 0;
+    window.addEventListener(
+      'resize',
+      () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(fillAllTracks, 150);
+      },
+      { passive: true }
+    );
+
+    if (toggle) {
+      let paused = false;
+      toggle.addEventListener('click', () => {
+        paused = !paused;
+        marquee.classList.toggle('rs-voices-paused', paused);
+        toggle.textContent = paused ? 'Play reviews' : 'Pause reviews';
+      });
+    }
   }
 
   // ---------- 6b. Header Service Mega-Dropdown (Smooth Hover & Click) & Service Jump Links ----------
@@ -604,6 +673,87 @@
         }
       });
     });
+  }
+
+  // ---------- 6c. Scroll-Reactive Floating Dark Glass Header ----------
+  function initFloatingHeader() {
+    const header = document.querySelector('header');
+    if (!header || header.dataset.rsFloatInit === '1') return;
+    header.dataset.rsFloatInit = '1';
+
+    const parent = header.parentElement;
+    if (!parent) return;
+
+    const initialH = Math.ceil(header.getBoundingClientRect().height) || (window.innerWidth >= 1024 ? 95 : 80);
+    const spacer = document.createElement('div');
+    spacer.className = 'rs-header-spacer';
+    spacer.setAttribute('aria-hidden', 'true');
+    spacer.style.height = `${initialH}px`;
+    parent.insertBefore(spacer, header);
+
+    // Promote fixed header to root body stacking context so parent overflow/isolate never traps it under lower sections
+    if (header.parentElement !== document.body) {
+      const skipLink = document.body.querySelector('a.sr-only[href="#main"]');
+      if (skipLink && skipLink.parentElement === document.body) {
+        skipLink.after(header);
+      } else {
+        document.body.insertBefore(header, document.body.firstChild);
+      }
+    }
+
+    header.classList.add('rs-site-header');
+
+    let rafId = 0;
+    let lastY = window.scrollY || window.pageYOffset || 0;
+    let isCompact = false;
+
+    function syncSpacerHeight() {
+      const y = window.scrollY || window.pageYOffset || 0;
+      if (y <= 2) {
+        const h = Math.ceil(header.getBoundingClientRect().height);
+        if (h > 40) spacer.style.height = `${h}px`;
+      } else {
+        spacer.style.height = `${window.innerWidth >= 1024 ? 95 : 80}px`;
+      }
+    }
+
+    function applyScroll() {
+      rafId = 0;
+      const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      const delta = y - lastY;
+
+      if (y <= 24) {
+        isCompact = false;
+        header.classList.remove('rs-header-scrolled', 'rs-header-compact');
+      } else {
+        header.classList.add('rs-header-scrolled');
+        if (y <= 80) {
+          isCompact = false;
+        } else if (delta > 3) {
+          isCompact = true;
+        } else if (delta < -3) {
+          isCompact = false;
+        }
+        header.classList.toggle('rs-header-compact', isCompact);
+      }
+
+      lastY = y;
+    }
+
+    function onScroll() {
+      if (!rafId) rafId = window.requestAnimationFrame(applyScroll);
+    }
+
+    applyScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener(
+      'resize',
+      () => {
+        syncSpacerHeight();
+        onScroll();
+      },
+      { passive: true }
+    );
   }
 
   // ---------- 7. FAQ Accordion (CSS Chevron Rotation) ----------
@@ -1236,14 +1386,104 @@
       document.addEventListener('visibilitychange', updatePlayingState);
     }
 
-    // 1. Inject Card 3 transfer beam right before check badge (idempotent)
+    // 1. Inject Card 3 dashed road and transfer beam + keep aligned on resize
+    const pixelStage = section.querySelector('.rs-why-pixel-stage');
     const compare = section.querySelector('.rs-why-compare');
     const checkBadge = compare ? compare.querySelector('.rs-why-check-badge') : null;
-    if (compare && checkBadge && !compare.querySelector('.rs-why-transfer-beam')) {
-      const beam = document.createElement('span');
-      beam.className = 'rs-why-transfer-beam';
-      beam.setAttribute('aria-hidden', 'true');
-      compare.insertBefore(beam, checkBadge);
+    if (compare && checkBadge) {
+      const legacyOrigin = compare.querySelector('.rs-why-transfer-origin');
+      if (legacyOrigin) legacyOrigin.remove();
+
+      let roadSvg = compare.querySelector('.rs-why-compare-road-svg');
+      if (!roadSvg) {
+        roadSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        roadSvg.setAttribute('class', 'rs-why-compare-road-svg');
+        roadSvg.setAttribute('aria-hidden', 'true');
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('stroke', 'rgba(255, 255, 255, 0.28)');
+        line.setAttribute('stroke-width', '1.25');
+        line.setAttribute('stroke-dasharray', '4 4');
+        roadSvg.appendChild(line);
+        compare.insertBefore(roadSvg, compare.firstChild);
+      }
+
+      if (!compare.querySelector('.rs-why-transfer-beam')) {
+        const beam = document.createElement('span');
+        beam.className = 'rs-why-transfer-beam';
+        beam.setAttribute('aria-hidden', 'true');
+        compare.insertBefore(beam, checkBadge);
+      }
+
+      const figmaCard = compare.querySelector('.rs-why-mock-figma');
+      const liveCard = compare.querySelector('.rs-why-mock-live');
+      const roadLine = roadSvg.querySelector('line');
+
+      const measureCompareRoad = () => {
+        if (!figmaCard || !liveCard || !roadLine) return;
+        const cRect = compare.getBoundingClientRect();
+        const fRect = figmaCard.getBoundingClientRect();
+        const lRect = liveCard.getBoundingClientRect();
+        if (!cRect.width || !fRect.width || !lRect.width) return;
+
+        const isHorizontal = lRect.left > fRect.right + 8;
+        if (isHorizontal) {
+          const midY = (fRect.top + fRect.bottom) / 2 - cRect.top;
+          const xDashStart = fRect.right - cRect.left + 1.5;
+          const xOrigin = fRect.right - cRect.left + 3;
+          const xEnd = lRect.left - cRect.left - 1;
+          const len = Math.max(12, xEnd - xOrigin);
+
+          roadLine.setAttribute('x1', xDashStart.toFixed(1));
+          roadLine.setAttribute('y1', midY.toFixed(1));
+          roadLine.setAttribute('x2', xEnd.toFixed(1));
+          roadLine.setAttribute('y2', midY.toFixed(1));
+
+          compare.style.setProperty('--rs-road-x1', `${xOrigin.toFixed(1)}px`);
+          compare.style.setProperty('--rs-road-y1', `${midY.toFixed(1)}px`);
+          compare.style.setProperty('--rs-road-len', `${len.toFixed(1)}px`);
+
+          if (pixelStage) {
+            const sRect = pixelStage.getBoundingClientRect();
+            if (sRect.width && sRect.height) {
+              const gTop = Math.max(14, fRect.top - sRect.top - 22);
+              const gBottom = Math.min(sRect.height - 26, fRect.bottom - sRect.top + 14);
+              const gLeft = Math.max(16, fRect.left - sRect.left - 24);
+              const gRight = Math.min(sRect.width - 16, lRect.right - sRect.left + 24);
+              pixelStage.style.setProperty('--rs-px-top', `${gTop.toFixed(1)}px`);
+              pixelStage.style.setProperty('--rs-px-bottom', `${gBottom.toFixed(1)}px`);
+              pixelStage.style.setProperty('--rs-px-left', `${gLeft.toFixed(1)}px`);
+              pixelStage.style.setProperty('--rs-px-right', `${gRight.toFixed(1)}px`);
+              pixelStage.setAttribute('data-rs-grid-ready', 'true');
+            }
+          }
+        } else {
+          const midX = (fRect.left + fRect.right) / 2 - cRect.left;
+          const yDashStart = fRect.bottom - cRect.top + 1.5;
+          const yOrigin = fRect.bottom - cRect.top + 3;
+          const yEnd = lRect.top - cRect.top - 1;
+          const len = Math.max(12, yEnd - yOrigin);
+
+          roadLine.setAttribute('x1', midX.toFixed(1));
+          roadLine.setAttribute('y1', yDashStart.toFixed(1));
+          roadLine.setAttribute('x2', midX.toFixed(1));
+          roadLine.setAttribute('y2', yEnd.toFixed(1));
+
+          compare.style.setProperty('--rs-road-x1', `${midX.toFixed(1)}px`);
+          compare.style.setProperty('--rs-road-y1', `${yOrigin.toFixed(1)}px`);
+          compare.style.setProperty('--rs-road-len', `${len.toFixed(1)}px`);
+          if (pixelStage) {
+            pixelStage.removeAttribute('data-rs-grid-ready');
+          }
+        }
+      };
+
+      measureCompareRoad();
+      window.addEventListener('resize', measureCompareRoad, { passive: true });
+      if (window.ResizeObserver) {
+        const cro = new ResizeObserver(measureCompareRoad);
+        cro.observe(compare);
+        if (pixelStage) cro.observe(pixelStage);
+      }
     }
 
     // 2. Build endless upward scroll loop for AI-assisted checklist while keeping interactive toggle sync
@@ -1515,7 +1755,7 @@
 
       if (busEl) {
         const bRect = busEl.getBoundingClientRect();
-        busY = bRect.top - sRect.top + 0.5;
+        busY = bRect.top - sRect.top + bRect.height * 0.5;
       } else {
         busY = cy - 62;
       }
@@ -1532,7 +1772,7 @@
         }
         return {
           x: w * (0.2 + idx * 0.2),
-          y: busY - 12
+          y: busY - 14
         };
       });
 
@@ -1548,7 +1788,7 @@
                 { x: pt.x, y: busY },
                 { x: apiX, y: busY }
               ];
-        return buildRoundedPath(pts, 8);
+        return buildRoundedPath(pts, 0);
       });
 
       if (radarRingEls.length) {
@@ -1561,6 +1801,56 @@
 
     function easeInOutQuad(t) {
       return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    function drawStaticArchTracks() {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 1.25;
+      ctx.lineCap = 'butt';
+      ctx.setLineDash([4, 4]);
+
+      const snap = (v) => Math.round(v) + 0.5;
+      const by = snap(busY);
+      const ax = snap(apiX);
+
+      if (dotCoords.length === 4) {
+        const x0 = snap(dotCoords[0].x);
+        const y0 = dotCoords[0].y + 3.5;
+        const x1 = snap(dotCoords[1].x);
+        const y1 = dotCoords[1].y + 3.5;
+        const x2 = snap(dotCoords[2].x);
+        const y2 = dotCoords[2].y + 3.5;
+        const x3 = snap(dotCoords[3].x);
+        const y3 = dotCoords[3].y + 3.5;
+
+        // Sharp 90-degree vertical drops from Web app & Dashboard dots into horizontal dashed bus
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x0, by);
+        ctx.lineTo(x3, by);
+        ctx.lineTo(x3, y3);
+        ctx.stroke();
+
+        // Sharp vertical dashed drop from Mobile dot
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1, by);
+        ctx.stroke();
+
+        // Sharp vertical dashed drop from AI agents dot
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2, by);
+        ctx.stroke();
+      }
+
+      // Vertical dashed stem from center of bus straight through API pill into center Core
+      ctx.beginPath();
+      ctx.moveTo(ax, by);
+      ctx.lineTo(ax, cy);
+      ctx.stroke();
+      ctx.restore();
     }
 
     // Pure solid #377aff circular dot matching Figma Make's bg-primary size-[6px]/size-[7px] (no white core)
@@ -1594,16 +1884,18 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
+      drawStaticArchTracks();
+
       if (prefersReduced) return;
 
-      // 1. Phase 1 (0.00 -> 0.32): 4 clean 6px #377aff signals travel along bus to center
+      // 1. Phase 1 (0.00 -> 0.32): 4 clean 6px #377aff signals travel down from dots along bus to center
       if (u <= 0.32) {
         const p1 = easeInOutQuad(Math.min(1, u / 0.32));
-        let alpha = 0.76;
+        let alpha = 0.78;
         if (u < 0.07) {
-          alpha = 0.76 * (u / 0.07);
+          alpha = 0.78 * (u / 0.07);
         } else if (u > 0.27) {
-          alpha = 0.76 * Math.max(0, 1 - (u - 0.27) / 0.05);
+          alpha = 0.78 * Math.max(0, 1 - (u - 0.27) / 0.05);
         }
         for (let i = 0; i < busPaths.length; i++) {
           const head = busPaths[i].sample(p1);
@@ -1614,11 +1906,11 @@
       // 2. Phase 2 (0.31 -> 0.56): 1 merged 7px #377aff signal travels vertically through API stem into core
       if (u >= 0.31 && u <= 0.56) {
         const p2 = easeInOutQuad(Math.min(1, (u - 0.31) / 0.25));
-        let alpha = 0.78;
+        let alpha = 0.8;
         if (u < 0.33) {
-          alpha = 0.78 * ((u - 0.31) / 0.02);
+          alpha = 0.8 * ((u - 0.31) / 0.02);
         } else if (u > 0.51) {
-          alpha = 0.78 * Math.max(0, 1 - (u - 0.51) / 0.05);
+          alpha = 0.8 * Math.max(0, 1 - (u - 0.51) / 0.05);
         }
         const sy = busY + (cy - busY) * p2;
         drawSignalDot(apiX, sy, 3.5, alpha);
@@ -1658,17 +1950,27 @@
           lastStamp = performance.now();
           rafId = window.requestAnimationFrame(drawFrame);
         }
-      } else if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-        lastStamp = 0;
+      } else {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+          lastStamp = 0;
+        }
+        drawFrame(performance.now());
+      }
+    }
+
+    function handleResize() {
+      measure();
+      if (!rafId) {
+        drawFrame(performance.now());
       }
     }
 
     measure();
-    window.addEventListener('resize', measure, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     if (window.ResizeObserver) {
-      const ro = new ResizeObserver(measure);
+      const ro = new ResizeObserver(handleResize);
       ro.observe(stage);
     }
 
@@ -1855,7 +2157,7 @@
     enhanceButtonsIn(document);
   }
 
-  // ---------- 16. Interactive Comparison Table Column Highlight ----------
+  // ---------- 16. Comparison Table — Fixed Highlight on RanSovie Column Only ----------
   function initComparisonTable() {
     document.querySelectorAll('.rs-compare-table').forEach((table) => {
       if (table.dataset.rsCompareInit === '1') return;
@@ -1869,50 +2171,20 @@
       let activeCol = headerCells.findIndex((th) => th.classList.contains('bg-accent'));
       if (activeCol < 0) activeCol = 1;
 
-      function applyActiveColumn(nextCol) {
-        activeCol = nextCol;
-        rows.forEach((row) => {
-          Array.from(row.children).forEach((cell, colIdx) => {
-            cell.classList.toggle('is-compare-col-active', colIdx === activeCol);
-            if (row === headerRow) {
-              cell.setAttribute('aria-pressed', String(colIdx === activeCol));
-            }
-          });
-        });
-      }
-
-      function applyHoverColumn(hoverCol) {
-        rows.forEach((row) => {
-          Array.from(row.children).forEach((cell, colIdx) => {
-            cell.classList.toggle('is-compare-col-hover', colIdx === hoverCol);
-          });
-        });
-      }
-
       rows.forEach((row) => {
         Array.from(row.children).forEach((cell, colIdx) => {
-          cell.classList.add('is-compare-col-selectable');
-          if (row === headerRow) {
-            cell.setAttribute('tabindex', '0');
-            cell.setAttribute('role', 'button');
-            cell.addEventListener('keydown', (e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                applyActiveColumn(colIdx);
-              }
-            });
-          }
-          cell.addEventListener('click', () => applyActiveColumn(colIdx));
-          cell.addEventListener('pointerenter', () => applyHoverColumn(colIdx));
+          cell.classList.toggle('is-compare-col-active', colIdx === activeCol);
+          cell.classList.remove('is-compare-col-selectable', 'is-compare-col-hover');
+          cell.removeAttribute('tabindex');
+          cell.removeAttribute('role');
+          cell.removeAttribute('aria-pressed');
         });
       });
-
-      table.addEventListener('pointerleave', () => applyHoverColumn(-1));
-      applyActiveColumn(activeCol);
     });
   }
 
   function init() {
+    initFloatingHeader();
     initHeroPreview();
     initHeroLiveCoding();
     initLogoMarquee();

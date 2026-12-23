@@ -509,17 +509,41 @@
     });
   }
 
-  // ---------- 6b. Header Service Mega-Dropdown (Click to Open/Close) & Service Jump Links ----------
+  // ---------- 6b. Header Service Mega-Dropdown (Smooth Hover & Click) & Service Jump Links ----------
   function initHeaderDropdown() {
     const dropdown = document.querySelector('.rs-nav-dropdown');
     if (dropdown) {
       const trigger = dropdown.querySelector('.rs-nav-dropdown-trigger');
       const menu = dropdown.querySelector('.rs-nav-dropdown-menu');
       if (trigger && menu) {
+        let isOpen = false;
+        let closeTimer = 0;
+        let openedByHoverAt = 0;
+
+        // Remove [hidden] so CSS opacity/transform transitions animate smoothly
+        menu.removeAttribute('hidden');
+        menu.setAttribute('aria-hidden', 'true');
+        menu.inert = true;
+
+        const clearCloseTimer = () => {
+          if (closeTimer) {
+            window.clearTimeout(closeTimer);
+            closeTimer = 0;
+          }
+        };
+
         const setOpen = (open) => {
-          dropdown.setAttribute('data-open', String(open));
-          trigger.setAttribute('aria-expanded', String(open));
-          menu.hidden = !open;
+          clearCloseTimer();
+          isOpen = Boolean(open);
+          dropdown.setAttribute('data-open', String(isOpen));
+          trigger.setAttribute('aria-expanded', String(isOpen));
+          menu.setAttribute('aria-hidden', String(!isOpen));
+          menu.inert = !isOpen;
+        };
+
+        const scheduleClose = () => {
+          clearCloseTimer();
+          closeTimer = window.setTimeout(() => setOpen(false), 120);
         };
 
         // Sync active tile highlight when on /services.html#...
@@ -536,17 +560,31 @@
         syncActiveTile();
         window.addEventListener('hashchange', syncActiveTile);
 
+        // Instant smooth hover open on desktop pointer devices
+        const hoverMq = window.matchMedia('(hover: hover) and (pointer: fine)');
+        dropdown.addEventListener('mouseenter', () => {
+          if (!hoverMq.matches) return;
+          if (!isOpen) openedByHoverAt = Date.now();
+          setOpen(true);
+        });
+        dropdown.addEventListener('mouseleave', () => {
+          if (!hoverMq.matches) return;
+          scheduleClose();
+        });
+
         trigger.addEventListener('click', (e) => {
           e.preventDefault();
           e.stopPropagation();
-          setOpen(menu.hidden);
+          // Don't immediately close if mouseenter just opened it right before the click
+          if (isOpen && Date.now() - openedByHoverAt < 300) return;
+          setOpen(!isOpen);
         });
 
         document.addEventListener('click', (e) => {
           if (!dropdown.contains(e.target)) setOpen(false);
         });
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && !menu.hidden) {
+          if (e.key === 'Escape' && isOpen) {
             setOpen(false);
             trigger.focus();
           }

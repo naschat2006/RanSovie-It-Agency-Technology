@@ -435,52 +435,64 @@
       });
     });
 
-    // Interactive card selection — clicking any pricing card highlights it in blue
-    let selectedIdx = articles.findIndex((a) => a.classList.contains('is-selected'));
-    if (selectedIdx < 0) selectedIdx = Math.min(1, articles.length - 1);
+    // Keep the top big blue header strictly on the middle PROFESSIONAL card
+    const featuredIdx = Math.min(1, articles.length - 1);
+    articles.forEach((article, i) => {
+      const featured = i === featuredIdx;
+      article.classList.add('rs-plan-card');
+      article.classList.toggle('is-selected', featured);
+      article.setAttribute('data-plan-active', String(featured));
+      article.setAttribute('aria-label', `${PLANS[i] ? PLANS[i].name : ''} plan`);
+    });
 
-    function selectPlanCard(idx) {
-      selectedIdx = idx;
-      articles.forEach((article, i) => {
-        const active = i === selectedIdx;
-        article.classList.toggle('is-selected', active);
-        article.setAttribute('data-plan-active', String(active));
+    // Transfer active blue button highlight exclusively between the 3 CTA buttons on hover/focus/click
+    let activeCtaIdx = featuredIdx;
+    let hoverCtaIdx = null;
+    const ctaButtons = articles.map((article) => article.querySelector('button'));
+
+    function syncPricingButtons() {
+      const targetIdx = hoverCtaIdx !== null ? hoverCtaIdx : activeCtaIdx;
+      ctaButtons.forEach((btn, i) => {
+        if (btn) btn.classList.toggle('is-cta-blue', i === targetIdx);
       });
     }
 
-    selectPlanCard(selectedIdx);
+    syncPricingButtons();
 
-    // Attach plan label to each pricing CTA button + click-to-select card handler
     articles.forEach((article, i) => {
       const plan = PLANS[i];
-      if (!plan) return;
-      article.classList.add('rs-plan-card');
-      article.setAttribute('tabindex', '0');
-      article.setAttribute('role', 'group');
-      article.setAttribute('aria-label', `${plan.name} plan`);
+      const cta = ctaButtons[i];
+      if (!plan || !cta) return;
 
-      article.addEventListener('click', (e) => {
-        if (e.target && e.target.closest('button')) return;
-        selectPlanCard(i);
+      cta.addEventListener('pointerenter', () => {
+        hoverCtaIdx = i;
+        syncPricingButtons();
       });
-      article.addEventListener('keydown', (e) => {
-        if (e.target !== article) return;
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectPlanCard(i);
+      cta.addEventListener('pointerleave', () => {
+        if (hoverCtaIdx === i) {
+          hoverCtaIdx = null;
+          syncPricingButtons();
         }
       });
-
-      const cta = article.querySelector('button');
-      if (cta) {
-        cta.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          selectPlanCard(i);
-          const suffix = plan.cost === null ? '' : yearly ? ' · Yearly' : ' · Monthly';
-          openDialog({ type: 'call', plan: `${plan.name}${suffix}` });
-        });
-      }
+      cta.addEventListener('focus', () => {
+        hoverCtaIdx = i;
+        syncPricingButtons();
+      });
+      cta.addEventListener('blur', () => {
+        if (hoverCtaIdx === i) {
+          hoverCtaIdx = null;
+          syncPricingButtons();
+        }
+      });
+      cta.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        activeCtaIdx = i;
+        hoverCtaIdx = null;
+        syncPricingButtons();
+        const suffix = plan.cost === null ? '' : yearly ? ' · Yearly' : ' · Monthly';
+        openDialog({ type: 'call', plan: `${plan.name}${suffix}` });
+      });
     });
   }
 
@@ -497,7 +509,7 @@
     });
   }
 
-  // ---------- 6b. Header Service Dropdown & Service Jump Links ----------
+  // ---------- 6b. Header Service Mega-Dropdown (Click to Open/Close) & Service Jump Links ----------
   function initHeaderDropdown() {
     const dropdown = document.querySelector('.rs-nav-dropdown');
     if (dropdown) {
@@ -510,19 +522,34 @@
           menu.hidden = !open;
         };
 
+        // Sync active tile highlight when on /services.html#...
+        const syncActiveTile = () => {
+          const curPath = window.location.pathname;
+          const curHash = window.location.hash;
+          menu.querySelectorAll('.rs-nav-mega-tile').forEach((tile) => {
+            const href = tile.getAttribute('href') || '';
+            const matchesHash = curHash && (href === curHash || href.endsWith(curHash));
+            const matchesRoot = !curHash && curPath === '/services.html' && href === '/services.html';
+            tile.classList.toggle('is-active', Boolean(matchesHash || matchesRoot));
+          });
+        };
+        syncActiveTile();
+        window.addEventListener('hashchange', syncActiveTile);
+
         trigger.addEventListener('click', (e) => {
+          e.preventDefault();
           e.stopPropagation();
           setOpen(menu.hidden);
         });
-
-        dropdown.addEventListener('mouseenter', () => setOpen(true));
-        dropdown.addEventListener('mouseleave', () => setOpen(false));
 
         document.addEventListener('click', (e) => {
           if (!dropdown.contains(e.target)) setOpen(false);
         });
         document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') setOpen(false);
+          if (e.key === 'Escape' && !menu.hidden) {
+            setOpen(false);
+            trigger.focus();
+          }
         });
 
         menu.querySelectorAll('a').forEach((link) => {
@@ -910,7 +937,7 @@
     let typedSpan = null;
     let timerId = 0;
     const MAX_ROWS = 80;
-    const VISIBLE_HEIGHT = 650;
+    const mqDesktop = window.matchMedia('(min-width: 48rem)');
 
     function createRow(isActive) {
       const row = document.createElement('span');
@@ -921,8 +948,9 @@
 
     function updateScroll() {
       if (!activeRow) return;
+      const visibleHeight = mqDesktop.matches ? 900 : 650;
       const cursorBottom = activeRow.offsetTop + activeRow.offsetHeight;
-      const targetOffset = cursorBottom > VISIBLE_HEIGHT - 120 ? cursorBottom - (VISIBLE_HEIGHT - 120) : 0;
+      const targetOffset = cursorBottom > visibleHeight - 120 ? cursorBottom - (visibleHeight - 120) : 0;
       pre.style.transform = `translate3d(0, ${-targetOffset}px, 0)`;
     }
 
@@ -1133,12 +1161,54 @@
     }
   }
 
-  // ---------- 14. Why RanSovie Bento Grid (Lighthouse 95 Ring + Endless Vertical Toggles) ----------
+  // ---------- 14. Why RanSovie Bento Grid (Figma Make Synchronized Loops + Endless Toggles) ----------
   function initWhyBento() {
     const section = document.getElementById('why-choose-us');
     if (!section) return;
 
-    // 1. Build endless upward scroll loop for AI-assisted checklist while keeping interactive toggle sync
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 0. Viewport & tab visibility playback control for all 4 cards
+    const playListeners = new Set();
+    let inView = !window.IntersectionObserver;
+    let isPlaying = !prefersReduced && inView && !document.hidden;
+    section.setAttribute('data-why-playing', String(isPlaying));
+
+    function updatePlayingState() {
+      const next = !prefersReduced && inView && !document.hidden;
+      if (next === isPlaying) return;
+      isPlaying = next;
+      section.setAttribute('data-why-playing', String(isPlaying));
+      playListeners.forEach((fn) => fn(isPlaying));
+    }
+
+    if (window.IntersectionObserver && !prefersReduced) {
+      const sectionIo = new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((e) => e.isIntersecting);
+          updatePlayingState();
+        },
+        { threshold: 0.1 }
+      );
+      sectionIo.observe(section);
+    }
+
+    if (!prefersReduced) {
+      document.addEventListener('visibilitychange', updatePlayingState);
+    }
+
+    // 1. Inject Card 3 transfer beam right before check badge (idempotent)
+    const compare = section.querySelector('.rs-why-compare');
+    const checkBadge = compare ? compare.querySelector('.rs-why-check-badge') : null;
+    if (compare && checkBadge && !compare.querySelector('.rs-why-transfer-beam')) {
+      const beam = document.createElement('span');
+      beam.className = 'rs-why-transfer-beam';
+      beam.setAttribute('aria-hidden', 'true');
+      compare.insertBefore(beam, checkBadge);
+    }
+
+    // 2. Build endless upward scroll loop for AI-assisted checklist while keeping interactive toggle sync
     const aiPanel = section.querySelector('.rs-why-ai-panel');
     if (aiPanel && aiPanel.dataset.rsLoopInit !== '1') {
       aiPanel.dataset.rsLoopInit = '1';
@@ -1191,84 +1261,95 @@
       });
     });
 
-    // 2. Animated Lighthouse 95 ring & counter — replays BOTH on scroll down & scroll back up!
+    // 3. Card 1: Performance & SEO — 4.6s Figma Make continuous cycle (95 -> 61 -> 95)
     const arc = section.querySelector('.rs-why-gauge-arc');
     const numEl = section.querySelector('.rs-why-gauge-num');
-    const gaugeEl = section.querySelector('.rs-why-perf-stage') || section;
     if (arc && numEl) {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const TARGET = 95;
+      const DIP = 61;
+      const CYCLE_MS = 4600;
       const CIRC = 2 * Math.PI * 60; // r=60 -> 376.99
-      const FINAL_OFFSET = CIRC * (1 - TARGET / 100);
 
-      if (prefersReduced || !window.IntersectionObserver) {
-        arc.style.strokeDashoffset = String(FINAL_OFFSET.toFixed(2));
-        numEl.textContent = String(TARGET);
+      arc.style.transition = 'none';
+      arc.style.strokeDasharray = String(CIRC.toFixed(2));
+
+      function renderGaugeScore(score) {
+        const offset = CIRC * (1 - score / 100);
+        arc.style.strokeDashoffset = String(offset.toFixed(2));
+        numEl.textContent = String(Math.round(score));
+      }
+
+      function easeInOutQuad(t) {
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      if (prefersReduced) {
+        renderGaugeScore(TARGET);
       } else {
-        let animRaf = 0;
-        let isVisible = false;
+        let gaugeRaf = 0;
+        let elapsedMs = 0;
+        let lastStamp = 0;
+        let lastShown = -1;
 
-        function resetGauge() {
-          if (animRaf) {
-            window.cancelAnimationFrame(animRaf);
-            animRaf = 0;
+        function tickGauge(now) {
+          gaugeRaf = 0;
+          if (!isPlaying) return;
+          if (lastStamp) {
+            elapsedMs = (elapsedMs + Math.min(64, now - lastStamp)) % CYCLE_MS;
           }
-          arc.style.transition = 'none';
-          arc.style.strokeDasharray = String(CIRC.toFixed(2));
-          arc.style.strokeDashoffset = String(CIRC.toFixed(2));
-          numEl.textContent = '0';
-          void arc.getBoundingClientRect();
+          lastStamp = now;
+
+          const u = elapsedMs / CYCLE_MS;
+          let score = TARGET;
+          if (u < 0.3) {
+            score = TARGET - (TARGET - DIP) * easeInOutQuad(u / 0.3);
+          } else if (u < 0.79) {
+            score = DIP + (TARGET - DIP) * easeInOutQuad((u - 0.3) / 0.49);
+          }
+
+          const offset = CIRC * (1 - score / 100);
+          arc.style.strokeDashoffset = String(offset.toFixed(2));
+          const rounded = Math.round(score);
+          if (rounded !== lastShown) {
+            lastShown = rounded;
+            numEl.textContent = String(rounded);
+          }
+
+          gaugeRaf = window.requestAnimationFrame(tickGauge);
         }
 
-        function playGauge() {
-          resetGauge();
-          arc.style.transition = 'stroke-dashoffset 1.25s cubic-bezier(0.22, 1, 0.36, 1)';
-          arc.style.strokeDashoffset = String(FINAL_OFFSET.toFixed(2));
-          const start = performance.now();
-          const dur = 1250;
-          function tick(now) {
-            const t = Math.min(1, (now - start) / dur);
-            const eased = 1 - Math.pow(1 - t, 3);
-            numEl.textContent = String(Math.round(TARGET * eased));
-            if (t < 1 && isVisible) {
-              animRaf = window.requestAnimationFrame(tick);
-            } else if (isVisible) {
-              numEl.textContent = String(TARGET);
-              animRaf = 0;
+        function syncGaugePlayback(playing) {
+          if (playing) {
+            if (!gaugeRaf) {
+              lastStamp = performance.now();
+              gaugeRaf = window.requestAnimationFrame(tickGauge);
             }
+          } else if (gaugeRaf) {
+            window.cancelAnimationFrame(gaugeRaf);
+            gaugeRaf = 0;
+            lastStamp = 0;
           }
-          animRaf = window.requestAnimationFrame(tick);
         }
 
-        resetGauge();
-        const io = new IntersectionObserver(
-          (entries) => {
-            const visibleNow = entries.some((e) => e.isIntersecting);
-            if (visibleNow && !isVisible) {
-              isVisible = true;
-              playGauge();
-            } else if (!visibleNow && isVisible) {
-              isVisible = false;
-              resetGauge();
-            }
-          },
-          { threshold: 0.22 }
-        );
-        io.observe(gaugeEl);
+        renderGaugeScore(TARGET);
+        playListeners.add(syncGaugePlayback);
+        if (isPlaying) syncGaugePlayback(true);
       }
     }
 
-    initScalableArchPulse(section);
+    initScalableArchPulse(section, {
+      isPlaying: () => isPlaying,
+      onPlayChange: (fn) => playListeners.add(fn)
+    });
   }
 
-  // ---------- 14b. Scalable Architecture Smooth Unified Radial Wave ----------
-  function initScalableArchPulse(section) {
+  // ---------- 14b. Scalable Architecture: 3.8s Signal-to-API-to-Core-to-Ring Cycle ----------
+  function initScalableArchPulse(section, playback) {
     const stage = section.querySelector('.rs-why-arch-stage');
     const core = stage ? stage.querySelector('.rs-why-arch-core') : null;
     if (!stage || !core || stage.dataset.rsPulseInit === '1') return;
     stage.dataset.rsPulseInit = '1';
 
-    const card = stage.closest('.rs-why-card') || stage;
     const canvas = document.createElement('canvas');
     canvas.className = 'rs-why-arch-pulse-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -1281,37 +1362,98 @@
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const apiPill = stage.querySelector('.rs-why-api-pill');
+    const busEl = stage.querySelector('.rs-why-arch-bus');
     const nodes = Array.from(stage.querySelectorAll('.rs-why-arch-node'));
     const dots = nodes.map((n) => n.querySelector('.rs-why-arch-dot'));
-    const iconSvgs = nodes.map((n) => n.querySelector('.rs-why-arch-icon svg'));
+    const radarRingEls = Array.from(stage.querySelectorAll('.rs-why-radar-ring')).sort((a, b) => {
+      const ra = parseInt((a.className.match(/ring-(\d)/) || [])[1] || '0', 10);
+      const rb = parseInt((b.className.match(/ring-(\d)/) || [])[1] || '0', 10);
+      return ra - rb;
+    });
 
-    // Ensure Dashboard bars are split into 3 independent animated bars
-    const dashSvg = iconSvgs[3];
+    // Keep Dashboard bars static clean strokes (zero animation)
+    const dashSvg = nodes[3] ? nodes[3].querySelector('.rs-why-arch-icon svg') : null;
     if (dashSvg && !dashSvg.querySelector('.rs-dash-bar')) {
       dashSvg.innerHTML =
-        '<path class="rs-dash-bar rs-dash-bar-1" d="M6 19V11"/>' +
-        '<path class="rs-dash-bar rs-dash-bar-2" d="M12 19V6"/>' +
-        '<path class="rs-dash-bar rs-dash-bar-3" d="M18 19v-5"/>';
+        '<path class="rs-dash-bar" d="M6 19V11"/>' +
+        '<path class="rs-dash-bar" d="M12 19V6"/>' +
+        '<path class="rs-dash-bar" d="M18 19v-5"/>';
     }
-    const dashBars = dashSvg ? Array.from(dashSvg.querySelectorAll('.rs-dash-bar')) : [];
 
     let w = 0;
     let h = 0;
     let dpr = 1;
     let cx = 0;
     let cy = 0;
-    let maxR = 260;
-    let apiNormR = 0.28;
-    let nodeNormR = [0.64, 0.52, 0.52, 0.64];
-    let dotNormR = [0.54, 0.41, 0.41, 0.54];
+    let busY = 0;
+    let apiX = 0;
+    let dotCoords = [
+      { x: 0, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 0 },
+      { x: 0, y: 0 }
+    ];
+    let busPaths = [];
+    let ringRadii = [39, 65, 110, 165, 234];
 
-    // Subtle deterministic monochrome micro-stars
-    const stars = Array.from({ length: 20 }, (_, i) => ({
-      rx: ((i * 73 + 19) % 94) / 100 + 0.03,
-      ry: ((i * 41 + 11) % 86) / 100 + 0.05,
-      size: i % 4 === 0 ? 1.05 : 0.72,
-      phase: i * 1.17
-    }));
+    // Build rounded-corner orthogonal polyline lookup table matching Figma's M x 112 V 120 Q x 128 ... H 450
+    function buildRoundedPath(pts, cornerR) {
+      if (!pts.length) return { sample: () => ({ x: cx, y: cy }), len: 1 };
+      const out = [pts[0]];
+      for (let i = 1; i < pts.length - 1; i++) {
+        const prev = pts[i - 1];
+        const curr = pts[i];
+        const next = pts[i + 1];
+        const v1x = curr.x - prev.x;
+        const v1y = curr.y - prev.y;
+        const v2x = next.x - curr.x;
+        const v2y = next.y - curr.y;
+        const len1 = Math.hypot(v1x, v1y);
+        const len2 = Math.hypot(v2x, v2y);
+        if (len1 < 1 || len2 < 1) {
+          out.push(curr);
+          continue;
+        }
+        const r = Math.min(cornerR, len1 * 0.45, len2 * 0.45);
+        const pIn = { x: curr.x - (v1x / len1) * r, y: curr.y - (v1y / len1) * r };
+        const pOut = { x: curr.x + (v2x / len2) * r, y: curr.y + (v2y / len2) * r };
+        const steps = 6;
+        for (let s = 0; s <= steps; s++) {
+          const t = s / steps;
+          const mt = 1 - t;
+          out.push({
+            x: mt * mt * pIn.x + 2 * mt * t * curr.x + t * t * pOut.x,
+            y: mt * mt * pIn.y + 2 * mt * t * curr.y + t * t * pOut.y
+          });
+        }
+      }
+      out.push(pts[pts.length - 1]);
+
+      const cum = [0];
+      let total = 0;
+      for (let i = 1; i < out.length; i++) {
+        total += Math.hypot(out[i].x - out[i - 1].x, out[i].y - out[i - 1].y);
+        cum.push(total);
+      }
+
+      return {
+        len: Math.max(1, total),
+        sample(tNorm) {
+          const target = Math.max(0, Math.min(1, tNorm)) * total;
+          for (let i = 1; i < cum.length; i++) {
+            if (cum[i] >= target) {
+              const segLen = Math.max(0.0001, cum[i] - cum[i - 1]);
+              const f = (target - cum[i - 1]) / segLen;
+              return {
+                x: out[i - 1].x + (out[i].x - out[i - 1].x) * f,
+                y: out[i - 1].y + (out[i].y - out[i - 1].y) * f
+              };
+            }
+          }
+          return out[out.length - 1];
+        }
+      };
+    }
 
     function measure() {
       const sRect = stage.getBoundingClientRect();
@@ -1322,376 +1464,166 @@
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
+
       cx = cRect.width ? cRect.left - sRect.left + cRect.width / 2 : w / 2;
       cy = cRect.height ? cRect.top - sRect.top + cRect.height / 2 : h - 75;
-      maxR = Math.max(240, Math.hypot(Math.max(cx, w - cx), cy));
 
       if (apiPill) {
         const pRect = apiPill.getBoundingClientRect();
-        if (pRect.width) {
-          const px = pRect.left - sRect.left + pRect.width / 2;
-          const py = pRect.top - sRect.top + pRect.height / 2;
-          apiNormR = Math.min(0.9, Math.max(0.12, Math.hypot(px - cx, py - cy) / maxR));
-        }
+        apiX = pRect.left - sRect.left + pRect.width / 2;
+      } else {
+        apiX = cx;
       }
 
-      nodes.forEach((node, idx) => {
-        const iconBox = node.querySelector('.rs-why-arch-icon');
-        if (iconBox) {
-          const iRect = iconBox.getBoundingClientRect();
-          if (iRect.width) {
-            const ix = iRect.left - sRect.left + iRect.width / 2;
-            const iy = iRect.top - sRect.top + iRect.height / 2;
-            nodeNormR[idx] = Math.min(0.95, Math.max(0.3, Math.hypot(ix - cx, iy - cy) / maxR));
-          }
-        }
-        const dot = dots[idx];
+      if (busEl) {
+        const bRect = busEl.getBoundingClientRect();
+        busY = bRect.top - sRect.top + 0.5;
+      } else {
+        busY = cy - 62;
+      }
+
+      dotCoords = dots.map((dot, idx) => {
         if (dot) {
           const dRect = dot.getBoundingClientRect();
           if (dRect.width) {
-            const dx = dRect.left - sRect.left + dRect.width / 2;
-            const dy = dRect.top - sRect.top + dRect.height / 2;
-            dotNormR[idx] = Math.min(0.92, Math.max(0.22, Math.hypot(dx - cx, dy - cy) / maxR));
+            return {
+              x: dRect.left - sRect.left + dRect.width / 2,
+              y: dRect.top - sRect.top + dRect.height / 2
+            };
           }
         }
+        return {
+          x: w * (0.2 + idx * 0.2),
+          y: busY - 12
+        };
       });
-    }
 
-    function easeInOutCubic(t) {
-      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    }
+      busPaths = dotCoords.map((pt) => {
+        const pts =
+          Math.abs(pt.x - apiX) < 3
+            ? [
+                { x: pt.x, y: pt.y },
+                { x: apiX, y: busY }
+              ]
+            : [
+                { x: pt.x, y: pt.y },
+                { x: pt.x, y: busY },
+                { x: apiX, y: busY }
+              ];
+        return buildRoundedPath(pts, 8);
+      });
 
-    // Active expanding smooth radial waves from center hub
-    const waves = [{ r: 0.04, amp: 0.95, speed: 0.36, mobileTriggered: false, aiTriggered: false }];
-    let quiet = 0;
-    let hoverBoost = 0;
-    let hovering = false;
-    let visible = true;
-    let rafId = 0;
-    let lastTime = 0;
-
-    // Smoothed DOM pulse levels + state for Mobile vibration & AI twinkle spin
-    let coreLevel = 0;
-    let apiLevel = 0;
-    const nodeLevels = [0, 0, 0, 0];
-    const dotLevels = [0, 0, 0, 0];
-
-    let mobileVibActive = false;
-    let mobileVibP = 0;
-    let aiSpinActive = false;
-    let aiSpinP = 0;
-    let aiBaseDeg = 0;
-
-    function emitWave(amp, speed) {
-      if (waves.length > 4) waves.shift();
-      waves.push({ r: -0.02, amp, speed, mobileTriggered: false, aiTriggered: false });
-    }
-
-    function sampleWaveAt(normR, widthNorm) {
-      let sum = 0;
-      for (let k = 0; k < waves.length; k++) {
-        const wv = waves[k];
-        const diff = (normR - wv.r) / widthNorm;
-        sum += wv.amp * Math.exp(-diff * diff * 2.4);
-      }
-      return Math.max(0, Math.min(1, sum));
-    }
-
-    function updateSynchronizedNodes(dt, tSec) {
-      if (prefersReduced) {
-        core.style.setProperty('--rs-core-wave', '0');
-        if (apiPill) apiPill.style.setProperty('--rs-api-wave', '0');
-        nodes.forEach((node, idx) => {
-          node.style.setProperty('--rs-node-wave', '0');
-          if (dots[idx]) dots[idx].style.setProperty('--rs-dot-wave', '0');
-          if (iconSvgs[idx]) {
-            iconSvgs[idx].style.setProperty('--rs-icon-scale', '1');
-            iconSvgs[idx].style.setProperty('--rs-icon-rot', '0deg');
-            iconSvgs[idx].style.setProperty('--rs-icon-tx', '0px');
-            iconSvgs[idx].style.setProperty('--rs-icon-ty', '0px');
-          }
+      if (radarRingEls.length) {
+        ringRadii = radarRingEls.map((el, idx) => {
+          const rRect = el.getBoundingClientRect();
+          return rRect.width ? rRect.width / 2 : [39, 65, 110, 165, 234][idx];
         });
-        dashBars.forEach((bar) => bar.style.setProperty('--rs-bar-scale', '1'));
-        return;
-      }
-
-      const lerpRate = Math.min(1, dt * 8.5);
-      const coreTarget = sampleWaveAt(0.08, 0.16);
-      coreLevel += (coreTarget - coreLevel) * lerpRate;
-      core.style.setProperty('--rs-core-wave', coreLevel.toFixed(3));
-
-      if (apiPill) {
-        const apiTarget = sampleWaveAt(apiNormR, 0.13);
-        apiLevel += (apiTarget - apiLevel) * lerpRate;
-        apiPill.style.setProperty('--rs-api-wave', apiLevel.toFixed(3));
-      }
-
-      // Trigger smooth Mobile vibration rise & AI sparkle turn when wave reaches upper nodes
-      for (let k = 0; k < waves.length; k++) {
-        const wv = waves[k];
-        if (!wv.mobileTriggered && wv.r >= nodeNormR[1] - 0.06) {
-          wv.mobileTriggered = true;
-          if (!mobileVibActive) {
-            mobileVibActive = true;
-            mobileVibP = 0;
-          }
-        }
-        if (!wv.aiTriggered && wv.r >= nodeNormR[2] - 0.06) {
-          wv.aiTriggered = true;
-          if (!aiSpinActive) {
-            aiSpinActive = true;
-            aiSpinP = 0;
-          }
-        }
-      }
-
-      let mobileRot = 0;
-      let mobileTx = 0;
-      let mobileTy = 0;
-      let mobileScaleBoost = 0;
-      if (mobileVibActive) {
-        mobileVibP += dt / 0.72;
-        if (mobileVibP >= 1) {
-          mobileVibP = 0;
-          mobileVibActive = false;
-        } else {
-          const env = Math.sin(Math.PI * mobileVibP);
-          mobileRot = env * 9.5 * Math.sin(mobileVibP * Math.PI * 10);
-          mobileTx = env * 1.45 * Math.cos(mobileVibP * Math.PI * 10);
-          mobileTy = -env * 3.0;
-          mobileScaleBoost = 0.16 * env;
-        }
-      }
-
-      let aiDeg = aiBaseDeg;
-      let aiScaleBoost = 0;
-      if (aiSpinActive) {
-        aiSpinP += dt / 0.92;
-        if (aiSpinP >= 1) {
-          aiBaseDeg = (aiBaseDeg + 90) % 360;
-          aiDeg = aiBaseDeg;
-          aiSpinP = 0;
-          aiSpinActive = false;
-        } else {
-          const eased = easeInOutCubic(aiSpinP);
-          aiDeg = aiBaseDeg + eased * 90;
-          aiScaleBoost = 0.18 * Math.sin(Math.PI * aiSpinP);
-        }
-      }
-
-      for (let idx = 0; idx < nodes.length; idx++) {
-        const nTarget = sampleWaveAt(nodeNormR[idx], 0.15);
-        nodeLevels[idx] += (nTarget - nodeLevels[idx]) * lerpRate;
-        const nWave = nodeLevels[idx];
-        nodes[idx].style.setProperty('--rs-node-wave', nWave.toFixed(3));
-
-        if (dots[idx]) {
-          const dTarget = sampleWaveAt(dotNormR[idx], 0.13);
-          dotLevels[idx] += (dTarget - dotLevels[idx]) * lerpRate;
-          dots[idx].style.setProperty('--rs-dot-wave', dotLevels[idx].toFixed(3));
-        }
-
-        const svg = iconSvgs[idx];
-        if (!svg) continue;
-        if (idx === 0) {
-          // Web app monitor gentle zoom + lift
-          svg.style.setProperty('--rs-icon-scale', (1 + nWave * 0.15).toFixed(3));
-          svg.style.setProperty('--rs-icon-ty', `${(-nWave * 1.4).toFixed(2)}px`);
-          svg.style.setProperty('--rs-icon-tx', '0px');
-          svg.style.setProperty('--rs-icon-rot', '0deg');
-        } else if (idx === 1) {
-          // Mobile smartphone vibration shake + upward lift (no full spin)
-          const mScale = 1 + Math.max(mobileScaleBoost, nWave * 0.12);
-          const mTy = Math.min(mobileTy, -nWave * 1.5);
-          svg.style.setProperty('--rs-icon-scale', mScale.toFixed(3));
-          svg.style.setProperty('--rs-icon-rot', `${mobileRot.toFixed(2)}deg`);
-          svg.style.setProperty('--rs-icon-tx', `${mobileTx.toFixed(2)}px`);
-          svg.style.setProperty('--rs-icon-ty', `${mTy.toFixed(2)}px`);
-        } else if (idx === 2) {
-          // AI agents smooth sparkle rotation + twinkle scale
-          const aScale = 1 + Math.max(aiScaleBoost, nWave * 0.18);
-          svg.style.setProperty('--rs-icon-scale', aScale.toFixed(3));
-          svg.style.setProperty('--rs-icon-rot', `${aiDeg.toFixed(2)}deg`);
-          svg.style.setProperty('--rs-icon-tx', '0px');
-        } else if (idx === 3) {
-          // Dashboard container gentle scale + independent animated 3 bars
-          svg.style.setProperty('--rs-icon-scale', (1 + nWave * 0.11).toFixed(3));
-          svg.style.setProperty('--rs-icon-rot', '0deg');
-          svg.style.setProperty('--rs-icon-tx', '0px');
-          if (dashBars.length === 3) {
-            const b1 = Math.max(
-              0.52,
-              Math.min(1.28, 0.78 + 0.18 * Math.sin(tSec * 2.7) + nWave * (0.18 * (0.5 + 0.5 * Math.sin(tSec * 5.0))))
-            );
-            const b2 = Math.max(
-              0.54,
-              Math.min(1.06, 0.80 + 0.14 * Math.sin(tSec * 2.7 + 1.9) + nWave * (0.10 * (0.5 + 0.5 * Math.sin(tSec * 5.0 + 1.9))))
-            );
-            const b3 = Math.max(
-              0.56,
-              Math.min(1.44, 0.82 + 0.22 * Math.sin(tSec * 2.7 + 3.6) + nWave * (0.24 * (0.5 + 0.5 * Math.sin(tSec * 5.0 + 3.6))))
-            );
-            dashBars[0].style.setProperty('--rs-bar-scale', b1.toFixed(3));
-            dashBars[1].style.setProperty('--rs-bar-scale', b2.toFixed(3));
-            dashBars[2].style.setProperty('--rs-bar-scale', b3.toFixed(3));
-          }
-        }
       }
     }
+
+    function easeInOutQuad(t) {
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    // Pure solid #377aff circular dot matching Figma Make's bg-primary size-[6px]/size-[7px] (no white core)
+    function drawSignalDot(x, y, radius, alpha) {
+      if (alpha <= 0.01) return;
+      ctx.fillStyle = `rgba(55, 122, 255, ${Math.min(1, alpha).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const CYCLE_MS = 3800;
+    let elapsedMs = 0;
+    let lastStamp = 0;
+    let rafId = 0;
 
     function drawFrame(now) {
       rafId = 0;
       if (!w || !h) measure();
       if (!w || !h) return;
 
-      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
-      lastTime = now;
-
-      if (!prefersReduced) {
-        quiet += dt;
-        const interval = hovering ? 1.05 : 1.75;
-        if (quiet >= interval) {
-          quiet = 0;
-          emitWave(hovering ? 1.15 : 0.95, hovering ? 0.44 : 0.36);
-        }
-        hoverBoost += ((hovering ? 1 : 0) - hoverBoost) * Math.min(1, dt * 6);
-        for (let i = waves.length - 1; i >= 0; i--) {
-          waves[i].r += waves[i].speed * dt;
-          if (waves[i].r > 1.14) waves.splice(i, 1);
-        }
+      const playing = !prefersReduced && (!playback || playback.isPlaying());
+      if (playing && lastStamp) {
+        const dtMs = Math.min(64, now - lastStamp);
+        elapsedMs += dtMs;
       }
+      lastStamp = now;
 
-      const tSec = now * 0.001;
-      updateSynchronizedNodes(dt, tSec);
+      const u = (elapsedMs % CYCLE_MS) / CYCLE_MS;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      // 1. Subtle architectural background micro-stars
-      for (let i = 0; i < stars.length; i++) {
-        const st = stars[i];
-        const tw = prefersReduced ? 0.2 : 0.12 + 0.15 * (0.5 + 0.5 * Math.sin(tSec * 1.2 + st.phase));
-        ctx.fillStyle = `rgba(226, 232, 240, ${tw.toFixed(3)})`;
+      if (prefersReduced) return;
+
+      // 1. Phase 1 (0.00 -> 0.32): 4 clean 6px #377aff signals travel along bus to center
+      if (u <= 0.32) {
+        const p1 = easeInOutQuad(Math.min(1, u / 0.32));
+        let alpha = 0.76;
+        if (u < 0.07) {
+          alpha = 0.76 * (u / 0.07);
+        } else if (u > 0.27) {
+          alpha = 0.76 * Math.max(0, 1 - (u - 0.27) / 0.05);
+        }
+        for (let i = 0; i < busPaths.length; i++) {
+          const head = busPaths[i].sample(p1);
+          drawSignalDot(head.x, head.y, 3.0, alpha);
+        }
+      }
+
+      // 2. Phase 2 (0.31 -> 0.56): 1 merged 7px #377aff signal travels vertically through API stem into core
+      if (u >= 0.31 && u <= 0.56) {
+        const p2 = easeInOutQuad(Math.min(1, (u - 0.31) / 0.25));
+        let alpha = 0.78;
+        if (u < 0.33) {
+          alpha = 0.78 * ((u - 0.31) / 0.02);
+        } else if (u > 0.51) {
+          alpha = 0.78 * Math.max(0, 1 - (u - 0.51) / 0.05);
+        }
+        const sy = busY + (cy - busY) * p2;
+        drawSignalDot(apiX, sy, 3.5, alpha);
+      }
+
+      // 3. Phase 3 (0.56 -> 0.76 + stagger): 5 concentric #377aff radar rings pulse (0.13s stagger)
+      const STAGGER = 0.13 / 3.8; // 0.0342
+      const RING_DUR = 0.2;
+      for (let k = 0; k < ringRadii.length; k++) {
+        const rStart = 0.56 + k * STAGGER;
+        if (u < rStart || u > rStart + RING_DUR) continue;
+        const rp = (u - rStart) / RING_DUR;
+        const tri = rp <= 0.4 ? rp / 0.4 : Math.max(0, 1 - (rp - 0.4) / 0.6);
+        const alpha = 0.43 * tri;
+        if (alpha <= 0.005) continue;
+
+        ctx.strokeStyle = `rgba(55, 122, 255, ${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
-        ctx.arc(st.rx * w, st.ry * h, st.size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.arc(cx, cy, ringRadii[k], 0, Math.PI * 2);
+        ctx.stroke();
       }
 
-      // 2. Clean subtle core edge halo (neutral dark center inside ring, soft brand-blue outer whisper)
-      let corePulse = 0.04 + hoverBoost * 0.03;
-      for (let k = 0; k < waves.length; k++) {
-        const wr = waves[k].r;
-        if (wr > -0.04 && wr < 0.28) {
-          corePulse += waves[k].amp * 0.045 * (1 - Math.abs(wr) / 0.28);
-        }
-      }
-      const coreGlow = ctx.createRadialGradient(cx, cy, 40, cx, cy, 108);
-      coreGlow.addColorStop(0, 'rgba(19, 91, 226, 0)');
-      coreGlow.addColorStop(0.35, `rgba(37, 99, 235, ${Math.min(0.14, corePulse).toFixed(3)})`);
-      coreGlow.addColorStop(1, 'rgba(19, 91, 226, 0)');
-      ctx.fillStyle = coreGlow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 108, 0, Math.PI * 2);
-      ctx.fill();
-
-      // 3. Soft feathered brand-blue light wave band (matching #60a5fa -> #2563eb -> #135be2)
-      if (!prefersReduced) {
-        for (let k = 0; k < waves.length; k++) {
-          const wv = waves[k];
-          if (wv.r <= 0.04 || wv.r >= 1.06) continue;
-          const radius = wv.r * maxR;
-          const innerR = Math.max(38, radius - maxR * 0.16);
-          const outerR = radius + maxR * 0.085;
-          const fade = Math.max(0, 1 - Math.max(0, wv.r - 0.12) * 0.85) * wv.amp;
-          const bandAlpha = Math.min(0.12, fade * (0.078 + hoverBoost * 0.03));
-          if (bandAlpha > 0.004 && outerR > innerR) {
-            const bandGrad = ctx.createRadialGradient(cx, cy, innerR, cx, cy, outerR);
-            bandGrad.addColorStop(0, 'rgba(19, 91, 226, 0)');
-            bandGrad.addColorStop(0.55, `rgba(37, 99, 235, ${bandAlpha.toFixed(4)})`);
-            bandGrad.addColorStop(1, 'rgba(96, 165, 250, 0)');
-            ctx.fillStyle = bandGrad;
-            ctx.beginPath();
-            ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      }
-
-      // 4. Cohesive Unbox-style dense concentric LED dot-matrix wave in RanSovie brand blue
-      const RINGS = 22;
-      const ringGap = (maxR * 0.96) / RINGS;
-      const widthNorm = 0.115;
-      for (let i = 1; i <= RINGS; i++) {
-        const rr = i * ringGap;
-        const normR = rr / maxR;
-        if (normR > 0.98 || rr < 44) continue;
-
-        let intensity = 0;
-        if (!prefersReduced) {
-          for (let k = 0; k < waves.length; k++) {
-            const wv = waves[k];
-            const diff = (normR - wv.r) / widthNorm;
-            const asym = diff > 0 ? 3.8 : 1.75;
-            const fade = Math.max(0, 1 - Math.max(0, normR - 0.14) * 0.72);
-            intensity += wv.amp * fade * Math.exp(-diff * diff * asym);
-          }
-        }
-
-        const s = Math.max(0, Math.min(1, intensity));
-        const baseAlpha = Math.max(0.025, 0.065 * (1 - normR * 0.65));
-        const dotAlpha = Math.min(0.88, baseAlpha + s * (0.68 + hoverBoost * 0.16));
-        const dotRadius = 0.72 + s * 0.95;
-
-        // Smooth 3-stop RanSovie brand blue gradient: slate -> #135be2/#2563eb -> #60a5fa
-        let rCol, gCol, bCol;
-        if (s <= 0.5) {
-          const t = s * 2;
-          rCol = Math.round(120 + (37 - 120) * t);
-          gCol = Math.round(135 + (99 - 135) * t);
-          bCol = Math.round(160 + (235 - 160) * t);
-        } else {
-          const t = (s - 0.5) * 2;
-          rCol = Math.round(37 + (96 - 37) * t);
-          gCol = Math.round(99 + (165 - 99) * t);
-          bCol = Math.round(235 + (250 - 235) * t);
-        }
-        ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${dotAlpha.toFixed(3)})`;
-
-        const count = Math.max(20, Math.round((2 * Math.PI * rr) / 11));
-        const ringOffset = (i % 2) * (Math.PI / count);
-        ctx.beginPath();
-        for (let j = 0; j < count; j++) {
-          const ang = ringOffset + (j / count) * Math.PI * 2;
-          const dx = cx + rr * Math.cos(ang);
-          const dy = cy + rr * Math.sin(ang);
-          if (dx < -4 || dx > w + 4 || dy < -4 || dy > h + 4) continue;
-          ctx.moveTo(dx + dotRadius, dy);
-          ctx.arc(dx, dy, dotRadius, 0, Math.PI * 2);
-        }
-        ctx.fill();
-      }
-
-      if (!prefersReduced && visible) {
+      if (playing) {
         rafId = window.requestAnimationFrame(drawFrame);
       }
     }
 
-    function startLoop() {
+    function syncArchPlayback(playing) {
       if (prefersReduced) {
         measure();
         drawFrame(performance.now());
         return;
       }
-      if (!rafId && visible) {
-        lastTime = performance.now();
-        rafId = window.requestAnimationFrame(drawFrame);
-      }
-    }
-
-    function stopLoop() {
-      if (rafId) {
+      if (playing) {
+        if (!rafId) {
+          lastStamp = performance.now();
+          rafId = window.requestAnimationFrame(drawFrame);
+        }
+      } else if (rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
+        lastStamp = 0;
       }
     }
 
@@ -1702,29 +1634,11 @@
       ro.observe(stage);
     }
 
-    card.addEventListener('pointerenter', () => {
-      hovering = true;
-      emitWave(1.15, 0.45);
-    });
-    card.addEventListener('pointerleave', () => {
-      hovering = false;
-    });
-    card.addEventListener('click', () => {
-      emitWave(1.25, 0.5);
-    });
-
-    if (window.IntersectionObserver && !prefersReduced) {
-      const visIo = new IntersectionObserver(
-        (entries) => {
-          visible = entries.some((e) => e.isIntersecting);
-          if (visible) startLoop();
-          else stopLoop();
-        },
-        { threshold: 0.05 }
-      );
-      visIo.observe(stage);
+    if (playback && playback.onPlayChange) {
+      playback.onPlayChange(syncArchPlayback);
+      syncArchPlayback(playback.isPlaying());
     } else {
-      startLoop();
+      syncArchPlayback(true);
     }
   }
 
@@ -1793,7 +1707,8 @@
 
   function isPlainTextNavOrFooterLink(el) {
     if (!el) return false;
-    if (el.closest('header nav') || el.closest('#mobile-navigation') || el.closest('.rs-nav-dropdown-menu')) {
+    if (el.closest('.rs-nav-dropdown-menu')) return false;
+    if (el.closest('header nav') || el.closest('#mobile-navigation')) {
       return el.tagName === 'A';
     }
     if (el.closest('footer')) {
@@ -1806,18 +1721,9 @@
 
   function applyUnderlineToTextLink(el) {
     if (!el || el.dataset.rsUnderlineInit === '1') return false;
-    const isFooter = Boolean(el.closest('footer'));
-    const ul = el.closest('ul');
-    const colBox = isFooter ? el.closest('footer > div > div') : null;
-    const colHeading = colBox ? (colBox.querySelector('h2')?.textContent || '').trim().toLowerCase() : '';
 
-    // Determine underline direction: center-out for Explore/Legal/Main Nav, left for Services/Dropdown, right for Follow us
-    let dirClass = 'rs-underline-center';
-    if (el.closest('.rs-nav-dropdown-menu') || colHeading === 'services') {
-      dirClass = 'rs-underline-left';
-    } else if (colHeading === 'follow us' || el.classList.contains('rs-social-link')) {
-      dirClass = 'rs-underline-right';
-    }
+    // All nav, footer, dropdown, and social text links slide consistently from left to right
+    const dirClass = 'rs-underline-left';
 
     // Wrap label text cleanly in .rs-underline-label without duplicating or flipping
     let wrapped = false;
@@ -1859,6 +1765,7 @@
     if (el.classList.contains('rs-pj-media')) return false;
     if (el.classList.contains('rs-ct-privacy-btn')) return false;
     if (el.classList.contains('rs-nav-dropdown-trigger')) return false;
+    if (el.closest('.rs-nav-dropdown-menu')) return false;
     if (el.classList.contains('rs-ab-member-connect')) return false;
     if (el.closest('#services')) return false;
     if (el.querySelector('img:not([src*="3a08ff8fa49761e1.svg"]):not([src*="51c6d7fe1cee71d7.svg"])')) return false;

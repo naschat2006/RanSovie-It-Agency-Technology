@@ -728,7 +728,7 @@ void main() {
         .join('');
       sw.innerHTML =
         `<span class="rs-svc-tg rs-svc-si font-display" style="--i:0">${pad} / 0${total}</span>` +
-        `<h3 class="font-display font-medium text-[clamp(30px,3.6vw,48px)] leading-[1.12] tracking-[-0.04em] text-white rs-svc-nm rs-svc-si" style="--i:1">${svc.name}</h3>` +
+        `<h3 class="font-display font-medium text-[clamp(36px,3.8vw,54px)] leading-[1.08] tracking-[-0.03em] text-white rs-svc-nm rs-svc-si" style="--i:1">${svc.name}</h3>` +
         `<p class="text-[#b8b8b8] rs-svc-ds rs-svc-si" style="--i:2">${svc.desc}</p>` +
         `<ul class="rs-svc-cp">${chipsHtml}</ul>`;
       if (tileBottomKicker) tileBottomKicker.textContent = svc.kicker;

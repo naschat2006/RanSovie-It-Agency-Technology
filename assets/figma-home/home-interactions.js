@@ -550,7 +550,7 @@
 
       const halfWidthPx = repeatPerHalf * baseSetW;
       const isRight = track.classList.contains('rs-voices-track-right');
-      const speedPxPerSec = isRight ? 96 : 108;
+      const speedPxPerSec = isRight ? 62 : 70;
       const durationSec = Math.max(24, Math.round(halfWidthPx / speedPxPerSec));
       track.style.animationDuration = `${durationSec}s`;
     }

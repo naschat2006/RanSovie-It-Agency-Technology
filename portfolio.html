@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Jersey+15&family=JetBrains+Mono:wght@400;500&family=Roboto+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Urbanist:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/figma-home/figma-home.css?v=20261222-57" />
+    <link rel="stylesheet" href="/assets/figma-home/figma-home.css?v=20261222-73" />
     <title>Projects | RanSovie IT Agency &amp; Technology</title>
     <meta name="description" content="Explore selected web development, app development and web application case studies shipped by RanSovie IT Agency &amp; Technology." />
     <meta property="og:title" content="Projects | RanSovie IT Agency &amp; Technology" />
@@ -82,25 +82,33 @@
           <div class="mx-auto w-full max-w-[1440px] px-6 lg:px-10 py-12 lg:py-[72px]">
             <div class="rs-pj-toolbar">
               <div class="rs-pj-filters" role="group" aria-label="Filter projects by category">
+                <span class="rs-pj-filter-pill" aria-hidden="true"></span>
                 <button type="button" class="rs-pj-filter-btn" data-filter="all" aria-pressed="true">All</button>
-                <button type="button" class="rs-pj-filter-btn" data-filter="web-development" aria-pressed="false">Web Development</button>
+                <button type="button" class="rs-pj-filter-btn" data-filter="web-development" aria-pressed="false">Web development</button>
                 <button type="button" class="rs-pj-filter-btn" data-filter="app-development" aria-pressed="false">App Development</button>
                 <button type="button" class="rs-pj-filter-btn" data-filter="web-application" aria-pressed="false">Web Application</button>
               </div>
-              <div class="rs-pj-sort-wrap">
-                <label for="project-sort" class="sr-only">Sort projects</label>
-                <select id="project-sort" class="rs-pj-sort" aria-label="Sort projects">
-                  <option value="featured">Sort: Featured</option>
-                  <option value="newest">Sort: Newest First</option>
-                  <option value="oldest">Sort: Oldest First</option>
-                  <option value="title">Sort: Title A–Z</option>
-                </select>
-                <svg class="rs-pj-sort-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              <div class="rs-pj-ind-wrap" id="industry-dropdown" data-open="false">
+                <div class="rs-pj-ind-surface">
+                  <button type="button" class="rs-pj-ind-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="industry-listbox">
+                    <span class="rs-pj-ind-label">Industries</span>
+                    <svg class="rs-pj-ind-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+                <div id="industry-listbox" class="rs-pj-ind-menu" role="listbox" aria-label="Filter projects by industry">
+                  <button type="button" class="rs-pj-ind-option" role="option" data-industry="all" aria-selected="true">All industries</button>
+                  <button type="button" class="rs-pj-ind-option" role="option" data-industry="beauty" aria-selected="false">Beauty</button>
+                  <button type="button" class="rs-pj-ind-option" role="option" data-industry="fitness" aria-selected="false">Fitness</button>
+                  <button type="button" class="rs-pj-ind-option" role="option" data-industry="food-drink" aria-selected="false">Food &amp; Drink</button>
+                  <button type="button" class="rs-pj-ind-option" role="option" data-industry="interior-design" aria-selected="false">Interior Design</button>
+                  <button type="button" class="rs-pj-ind-option" role="option" data-industry="saas" aria-selected="false">SaaS</button>
+                  <button type="button" class="rs-pj-ind-option" role="option" data-industry="travel" aria-selected="false">Travel</button>
+                </div>
               </div>
             </div>
 
             <div id="project-grid" class="rs-pj-grid">
-              <article class="rs-pj-card" data-category="web-development" data-year="2026" data-title="Attitude Fashion DNJ" data-order="1">
+              <article class="rs-pj-card" data-category="web-development" data-industry="beauty" data-year="2026" data-title="Attitude Fashion DNJ" data-order="1">
                 <button type="button" class="rs-pj-media" aria-label="View Attitude Fashion DNJ case study">
                   <img src="/assets/figma-home/132cbc1c2663d71d.png" alt="Attitude Fashion DNJ project" loading="lazy" />
                   <span class="rs-pj-badge">+123% checkout</span>
@@ -116,7 +124,7 @@
                   <span class="rs-pj-year">2026</span>
                 </div>
               </article>
-              <article class="rs-pj-card" data-category="app-development" data-year="2026" data-title="Attitude Fashion DNJ" data-order="2">
+              <article class="rs-pj-card" data-category="app-development" data-industry="fitness" data-year="2026" data-title="Attitude Fashion DNJ" data-order="2">
                 <button type="button" class="rs-pj-media" aria-label="View Attitude Fashion DNJ case study">
                   <img src="/assets/figma-home/132cbc1c2663d71d.png" alt="Attitude Fashion DNJ project" loading="lazy" />
                   <span class="rs-pj-badge">+123% checkout</span>
@@ -132,7 +140,7 @@
                   <span class="rs-pj-year">2026</span>
                 </div>
               </article>
-              <article class="rs-pj-card" data-category="web-application" data-year="2026" data-title="Attitude Fashion DNJ" data-order="3">
+              <article class="rs-pj-card" data-category="web-application" data-industry="saas" data-year="2026" data-title="Attitude Fashion DNJ" data-order="3">
                 <button type="button" class="rs-pj-media" aria-label="View Attitude Fashion DNJ case study">
                   <img src="/assets/figma-home/132cbc1c2663d71d.png" alt="Attitude Fashion DNJ project" loading="lazy" />
                   <span class="rs-pj-badge">+123% checkout</span>
@@ -148,7 +156,7 @@
                   <span class="rs-pj-year">2026</span>
                 </div>
               </article>
-              <article class="rs-pj-card" data-category="web-development" data-year="2026" data-title="Attitude Fashion DNJ" data-order="4">
+              <article class="rs-pj-card" data-category="web-development" data-industry="food-drink" data-year="2026" data-title="Attitude Fashion DNJ" data-order="4">
                 <button type="button" class="rs-pj-media" aria-label="View Attitude Fashion DNJ case study">
                   <img src="/assets/figma-home/132cbc1c2663d71d.png" alt="Attitude Fashion DNJ project" loading="lazy" />
                   <span class="rs-pj-badge">+123% checkout</span>
@@ -164,7 +172,7 @@
                   <span class="rs-pj-year">2026</span>
                 </div>
               </article>
-              <article class="rs-pj-card" data-category="app-development" data-year="2026" data-title="Attitude Fashion DNJ" data-order="5">
+              <article class="rs-pj-card" data-category="app-development" data-industry="travel" data-year="2026" data-title="Attitude Fashion DNJ" data-order="5">
                 <button type="button" class="rs-pj-media" aria-label="View Attitude Fashion DNJ case study">
                   <img src="/assets/figma-home/132cbc1c2663d71d.png" alt="Attitude Fashion DNJ project" loading="lazy" />
                   <span class="rs-pj-badge">+123% checkout</span>
@@ -180,7 +188,7 @@
                   <span class="rs-pj-year">2026</span>
                 </div>
               </article>
-              <article class="rs-pj-card" data-category="web-application" data-year="2026" data-title="Attitude Fashion DNJ" data-order="6">
+              <article class="rs-pj-card" data-category="web-application" data-industry="interior-design" data-year="2026" data-title="Attitude Fashion DNJ" data-order="6">
                 <button type="button" class="rs-pj-media" aria-label="View Attitude Fashion DNJ case study">
                   <img src="/assets/figma-home/132cbc1c2663d71d.png" alt="Attitude Fashion DNJ project" loading="lazy" />
                   <span class="rs-pj-badge">+123% checkout</span>
@@ -196,7 +204,7 @@
                   <span class="rs-pj-year">2026</span>
                 </div>
               </article>
-              <article class="rs-pj-card" data-category="web-development" data-year="2026" data-title="Attitude Fashion DNJ" data-order="7">
+              <article class="rs-pj-card" data-category="web-development" data-industry="saas" data-year="2026" data-title="Attitude Fashion DNJ" data-order="7">
                 <button type="button" class="rs-pj-media" aria-label="View Attitude Fashion DNJ case study">
                   <img src="/assets/figma-home/132cbc1c2663d71d.png" alt="Attitude Fashion DNJ project" loading="lazy" />
                   <span class="rs-pj-badge">+123% checkout</span>
@@ -212,7 +220,7 @@
                   <span class="rs-pj-year">2026</span>
                 </div>
               </article>
-              <article class="rs-pj-card" data-category="web-application" data-year="2026" data-title="Attitude Fashion DNJ" data-order="8">
+              <article class="rs-pj-card" data-category="web-application" data-industry="beauty" data-year="2026" data-title="Attitude Fashion DNJ" data-order="8">
                 <button type="button" class="rs-pj-media" aria-label="View Attitude Fashion DNJ case study">
                   <img src="/assets/figma-home/132cbc1c2663d71d.png" alt="Attitude Fashion DNJ project" loading="lazy" />
                   <span class="rs-pj-badge">+123% checkout</span>
@@ -229,6 +237,7 @@
                 </div>
               </article>
             </div>
+            <p id="project-empty" hidden class="mt-8 text-center font-action text-[15px] text-[#52525b]">No projects listed in this industry yet.</p>
           </div>
         </section>
       </main>
@@ -237,37 +246,187 @@
 
     <dialog class="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-[620px] rounded-xl border border-neutral-700 bg-panel text-white backdrop:bg-black/70" aria-labelledby="dialog-title"></dialog>
   </div>
-  <script src="/assets/figma-home/home-interactions.js?v=20261222-57" defer></script>
+  <script src="/assets/figma-home/home-interactions.js?v=20261222-73" defer></script>
 
       <script>
         (() => {
           const grid = document.getElementById("project-grid");
           if (!grid) return;
           const cards = Array.from(grid.querySelectorAll(".rs-pj-card"));
+          const filterBar = document.querySelector(".rs-pj-filters");
+          const pill = filterBar ? filterBar.querySelector(".rs-pj-filter-pill") : null;
           const filterBtns = Array.from(document.querySelectorAll(".rs-pj-filter-btn"));
-          const sortSelect = document.getElementById("project-sort");
+          const indWrap = document.getElementById("industry-dropdown");
+          const indTrigger = indWrap ? indWrap.querySelector(".rs-pj-ind-trigger") : null;
+          const indLabel = indWrap ? indWrap.querySelector(".rs-pj-ind-label") : null;
+          const indOptions = indWrap ? Array.from(indWrap.querySelectorAll(".rs-pj-ind-option")) : [];
+          const emptyNote = document.getElementById("project-empty");
+
+          const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          let activeCategory = "all";
+          let activeIndustry = "all";
+
+          // Exact fabour.framer.ai/work damped spring pill solver (stiffness: 380, damping: 32)
+          const SPRING_K = 380;
+          const SPRING_C = 32;
+          let curX = 0, curY = 0, curW = 0, curH = 0;
+          let tgtX = 0, tgtY = 0, tgtW = 0, tgtH = 0;
+          let vx = 0, vy = 0, vw = 0, vh = 0;
+          let rafId = 0;
+          let lastTs = 0;
+
+          function applyPillRect() {
+            if (!pill) return;
+            pill.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+            pill.style.width = `${Math.max(0, curW).toFixed(2)}px`;
+            pill.style.height = `${Math.max(0, curH).toFixed(2)}px`;
+          }
+
+          function stepSpring(ts) {
+            if (!lastTs) lastTs = ts;
+            const dt = Math.min(0.033, Math.max(0.001, (ts - lastTs) / 1000));
+            lastTs = ts;
+
+            const ax = (tgtX - curX) * SPRING_K - vx * SPRING_C;
+            const ay = (tgtY - curY) * SPRING_K - vy * SPRING_C;
+            const aw = (tgtW - curW) * SPRING_K - vw * SPRING_C;
+            const ah = (tgtH - curH) * SPRING_K - vh * SPRING_C;
+
+            vx += ax * dt; curX += vx * dt;
+            vy += ay * dt; curY += vy * dt;
+            vw += aw * dt; curW += vw * dt;
+            vh += ah * dt; curH += vh * dt;
+
+            applyPillRect();
+
+            const done =
+              Math.abs(tgtX - curX) < 0.2 && Math.abs(vx) < 0.2 &&
+              Math.abs(tgtY - curY) < 0.2 && Math.abs(vy) < 0.2 &&
+              Math.abs(tgtW - curW) < 0.2 && Math.abs(vw) < 0.2 &&
+              Math.abs(tgtH - curH) < 0.2 && Math.abs(vh) < 0.2;
+
+            if (done) {
+              curX = tgtX; curY = tgtY; curW = tgtW; curH = tgtH;
+              vx = 0; vy = 0; vw = 0; vh = 0;
+              applyPillRect();
+              rafId = 0;
+              lastTs = 0;
+            } else {
+              rafId = window.requestAnimationFrame(stepSpring);
+            }
+          }
+
+          function movePillTo(btn, immediate) {
+            if (!filterBar || !pill || !btn) return;
+            tgtX = btn.offsetLeft;
+            tgtY = btn.offsetTop;
+            tgtW = btn.offsetWidth;
+            tgtH = btn.offsetHeight;
+            filterBar.classList.add("rs-pj-pill-ready");
+            pill.style.opacity = "1";
+
+            if (immediate || prefersReduced || curW === 0) {
+              if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+              curX = tgtX; curY = tgtY; curW = tgtW; curH = tgtH;
+              vx = 0; vy = 0; vw = 0; vh = 0;
+              applyPillRect();
+              return;
+            }
+            if (!rafId) {
+              lastTs = 0;
+              rafId = window.requestAnimationFrame(stepSpring);
+            }
+          }
+
+          function applyFilters(shouldAnimate) {
+            let visible = 0;
+            cards.forEach((card) => {
+              const catMatch = activeCategory === "all" || card.getAttribute("data-category") === activeCategory;
+              const indAttr = (card.getAttribute("data-industry") || "all").toLowerCase();
+              const indMatch = activeIndustry === "all" || indAttr === activeIndustry;
+              const show = catMatch && indMatch;
+              card.hidden = !show;
+              if (show) {
+                visible++;
+                if (shouldAnimate && !prefersReduced && typeof card.animate === "function") {
+                  card.animate(
+                    [
+                      { opacity: 0, transform: "translateY(24px)" },
+                      { opacity: 1, transform: "translateY(0)" }
+                    ],
+                    { duration: 500, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
+                  );
+                }
+              }
+            });
+            if (emptyNote) emptyNote.hidden = visible > 0;
+          }
 
           filterBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
-              const target = btn.getAttribute("data-filter") || "all";
+              const nextCat = btn.getAttribute("data-filter") || "all";
+              const changed = nextCat !== activeCategory;
+              activeCategory = nextCat;
               filterBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-              cards.forEach((card) => {
-                const match = target === "all" || card.getAttribute("data-category") === target;
-                card.hidden = !match;
-              });
+              movePillTo(btn, false);
+              if (changed) applyFilters(true);
             });
           });
 
-          if (sortSelect) {
-            sortSelect.addEventListener("change", () => {
-              const mode = sortSelect.value;
-              const sorted = [...cards].sort((a, b) => {
-                if (mode === "newest") return Number(b.dataset.year) - Number(a.dataset.year) || Number(a.dataset.order) - Number(b.dataset.order);
-                if (mode === "oldest") return Number(a.dataset.year) - Number(b.dataset.year) || Number(b.dataset.order) - Number(a.dataset.order);
-                if (mode === "title") return (a.dataset.title || "").localeCompare(b.dataset.title || "");
-                return Number(a.dataset.order) - Number(b.dataset.order);
+          const initialActive = filterBtns.find((b) => b.getAttribute("aria-pressed") === "true") || filterBtns[0];
+          if (initialActive) {
+            movePillTo(initialActive, true);
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(() => {
+                const curBtn = filterBtns.find((b) => b.getAttribute("aria-pressed") === "true") || filterBtns[0];
+                if (curBtn) movePillTo(curBtn, true);
               });
-              sorted.forEach((c) => grid.appendChild(c));
+            }
+          }
+
+          window.addEventListener("resize", () => {
+            const curBtn = filterBtns.find((b) => b.getAttribute("aria-pressed") === "true") || filterBtns[0];
+            if (curBtn) movePillTo(curBtn, true);
+          });
+
+          function setDropdownOpen(open) {
+            if (!indWrap || !indTrigger) return;
+            indWrap.dataset.open = open ? "true" : "false";
+            indTrigger.setAttribute("aria-expanded", String(open));
+          }
+
+          if (indWrap && indTrigger) {
+            indTrigger.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const isOpen = indWrap.dataset.open === "true";
+              setDropdownOpen(!isOpen);
+            });
+
+            indOptions.forEach((opt) => {
+              opt.addEventListener("click", () => {
+                const val = opt.getAttribute("data-industry") || "all";
+                const changed = val !== activeIndustry;
+                activeIndustry = val;
+                indOptions.forEach((o) => o.setAttribute("aria-selected", String(o === opt)));
+                if (indLabel) {
+                  indLabel.textContent = val === "all" ? "Industries" : (opt.textContent || "Industries").trim();
+                }
+                setDropdownOpen(false);
+                if (changed) applyFilters(true);
+              });
+            });
+
+            document.addEventListener("pointerdown", (e) => {
+              if (indWrap.dataset.open === "true" && !indWrap.contains(e.target)) {
+                setDropdownOpen(false);
+              }
+            });
+
+            document.addEventListener("keydown", (e) => {
+              if (e.key === "Escape" && indWrap.dataset.open === "true") {
+                setDropdownOpen(false);
+                indTrigger.focus();
+              }
             });
           }
         })();

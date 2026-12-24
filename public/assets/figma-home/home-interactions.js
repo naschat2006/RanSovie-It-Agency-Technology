@@ -705,6 +705,7 @@
 
     let rafId = 0;
     let lastY = window.scrollY || window.pageYOffset || 0;
+    let scrollAccum = 0;
     let isCompact = false;
 
     function syncSpacerHeight() {
@@ -721,23 +722,34 @@
       rafId = 0;
       const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
       const delta = y - lastY;
+      lastY = y;
 
-      if (y <= 24) {
+      if (y <= 30) {
         isCompact = false;
-        header.classList.remove('rs-header-scrolled', 'rs-header-compact');
-      } else {
-        header.classList.add('rs-header-scrolled');
-        if (y <= 80) {
-          isCompact = false;
-        } else if (delta > 3) {
-          isCompact = true;
-        } else if (delta < -3) {
-          isCompact = false;
-        }
-        header.classList.toggle('rs-header-compact', isCompact);
+        scrollAccum = 0;
+        header.classList.remove('rs-header-compact', 'rs-header-expanded', 'rs-header-scrolled');
+        return;
       }
 
-      lastY = y;
+      // Reset accumulator whenever scroll direction reverses
+      if ((delta > 0 && scrollAccum < 0) || (delta < 0 && scrollAccum > 0)) {
+        scrollAccum = 0;
+      }
+      scrollAccum += delta;
+
+      if (y <= 60) {
+        isCompact = false;
+      } else if (scrollAccum > 12) {
+        isCompact = true;
+        scrollAccum = 0;
+      } else if (scrollAccum < -12) {
+        isCompact = false;
+        scrollAccum = 0;
+      }
+
+      header.classList.toggle('rs-header-compact', isCompact);
+      header.classList.toggle('rs-header-expanded', !isCompact);
+      header.classList.remove('rs-header-scrolled');
     }
 
     function onScroll() {
@@ -2103,6 +2115,9 @@
     if (el.classList.contains('rs-split-handle')) return false;
     if (el.classList.contains('rs-why-toggle-row')) return false;
     if (el.classList.contains('rs-pj-media')) return false;
+    if (el.classList.contains('rs-pj-filter-btn')) return false;
+    if (el.classList.contains('rs-pj-ind-trigger')) return false;
+    if (el.classList.contains('rs-pj-ind-option')) return false;
     if (el.classList.contains('rs-ct-privacy-btn')) return false;
     if (el.classList.contains('rs-nav-dropdown-trigger')) return false;
     if (el.closest('.rs-nav-dropdown-menu')) return false;
@@ -2139,6 +2154,20 @@
     const controls = root.querySelectorAll('a[href], button');
     controls.forEach((el) => {
       if (el.classList.contains('sr-only') || el.classList.contains('rs-brand-lockup')) return;
+
+      // Exact Fivro Studio dual-layer vertical text roll hover for desktop header nav links & Service trigger
+      if (
+        el.closest('header nav.rs-header-nav') &&
+        !el.closest('.rs-nav-dropdown-menu') &&
+        (el.tagName === 'A' || el.classList.contains('rs-nav-dropdown-trigger'))
+      ) {
+        if (el.dataset.rsRollInit !== '1' && wrapFirstTextNodeForRoll(el)) {
+          el.dataset.rsRollInit = '1';
+          el.classList.add('rs-roll-btn');
+        }
+        return;
+      }
+
       if (isPlainTextNavOrFooterLink(el)) {
         applyUnderlineToTextLink(el);
         return;
@@ -2535,7 +2564,215 @@
     });
   }
 
+  // ---------- 13. Lenis-Style Smooth Momentum Scroll (Usarion Match: lerp 0.075, wheelMultiplier 0.8) ----------
+  function initSmoothScroll() {
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const LERP = 0.075;
+    const WHEEL_MULTIPLIER = 0.8;
+
+    let currentY = window.scrollY || window.pageYOffset || 0;
+    let targetY = currentY;
+    let rafId = 0;
+    let lastTime = 0;
+    let isAnimating = false;
+    let lastProgrammaticY = currentY;
+
+    const html = document.documentElement;
+    html.classList.add('rs-lenis');
+
+    function maxScrollY() {
+      return Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight);
+    }
+
+    function clampY(y) {
+      return Math.max(0, Math.min(maxScrollY(), y));
+    }
+
+    function hasScrollableAncestor(el, deltaY) {
+      let node = el;
+      while (node && node !== document.body && node !== document.documentElement) {
+        if (node.nodeType === 1) {
+          if (node.hasAttribute('data-lenis-prevent') || node.hasAttribute('data-lenis-prevent-wheel')) {
+            return true;
+          }
+          const tag = node.tagName;
+          if (tag === 'DIALOG' && node.hasAttribute('open')) {
+            return node.scrollHeight > node.clientHeight + 1;
+          }
+          if (tag === 'TEXTAREA' || tag === 'SELECT') {
+            if (node.scrollHeight > node.clientHeight + 1) return true;
+          }
+          const style = window.getComputedStyle(node);
+          const ov = style.overflowY;
+          if ((ov === 'auto' || ov === 'scroll' || ov === 'overlay') && node.scrollHeight > node.clientHeight + 1) {
+            const atTop = node.scrollTop <= 0;
+            const atBottom = node.scrollTop + node.clientHeight >= node.scrollHeight - 1;
+            if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atBottom)) {
+              return true;
+            }
+          }
+        }
+        node = node.parentElement;
+      }
+      return false;
+    }
+
+    function step(now) {
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+      lastTime = now;
+
+      const diff = targetY - currentY;
+      const alpha = 1 - Math.pow(1 - LERP, dt * 60);
+      currentY += diff * alpha;
+
+      if (Math.abs(targetY - currentY) < 0.35) {
+        currentY = Math.round(targetY);
+        lastProgrammaticY = currentY;
+        window.scrollTo({ top: currentY, behavior: 'instant' });
+        rafId = 0;
+        lastTime = 0;
+        isAnimating = false;
+        return;
+      }
+
+      lastProgrammaticY = currentY;
+      window.scrollTo({ top: currentY, behavior: 'instant' });
+      rafId = window.requestAnimationFrame(step);
+    }
+
+    function kick() {
+      if (!isAnimating) {
+        isAnimating = true;
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(step);
+      }
+    }
+
+    function normalizeDeltaY(e) {
+      if (e.deltaMode === 1) return e.deltaY * 16;
+      if (e.deltaMode === 2) return e.deltaY * window.innerHeight;
+      return e.deltaY;
+    }
+
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey) return;
+        if (document.querySelector('dialog[open]')) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+        const delta = normalizeDeltaY(e);
+        if (!delta) return;
+
+        if (hasScrollableAncestor(e.target, delta)) return;
+
+        e.preventDefault();
+        if (!isAnimating) {
+          const liveY = window.scrollY || window.pageYOffset || 0;
+          currentY = liveY;
+          targetY = liveY;
+        }
+        targetY = clampY(targetY + delta * WHEEL_MULTIPLIER);
+        kick();
+      },
+      { passive: false }
+    );
+
+    // Sync cleanly when user scrolls via native scrollbar, keyboard, or history jump
+    window.addEventListener(
+      'scroll',
+      () => {
+        const liveY = window.scrollY || window.pageYOffset || 0;
+        if (!isAnimating) {
+          currentY = liveY;
+          targetY = liveY;
+          lastProgrammaticY = liveY;
+          return;
+        }
+        if (Math.abs(liveY - lastProgrammaticY) > 6) {
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          isAnimating = false;
+          lastTime = 0;
+          currentY = liveY;
+          targetY = liveY;
+          lastProgrammaticY = liveY;
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      'resize',
+      () => {
+        const clamped = clampY(targetY);
+        if (clamped !== targetY) {
+          targetY = clamped;
+          currentY = Math.min(currentY, clamped);
+        }
+      },
+      { passive: true }
+    );
+
+    // Smoothly scroll in-page anchor links using the same momentum curve
+    document.addEventListener('click', (e) => {
+      const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      const href = link.getAttribute('href');
+      if (!href || href === '#') return;
+      const id = href.slice(1);
+      const targetEl = document.getElementById(id);
+      if (!targetEl) return;
+
+      e.preventDefault();
+      const liveY = window.scrollY || window.pageYOffset || 0;
+      if (!isAnimating) {
+        currentY = liveY;
+        targetY = liveY;
+      }
+      const topOffset = id === 'home' ? 0 : targetEl.getBoundingClientRect().top + liveY - 88;
+      targetY = clampY(topOffset);
+      if (window.history && window.history.pushState) {
+        window.history.pushState(null, '', href);
+      }
+      kick();
+    });
+
+    // Respect initial URL hash on page load without fighting the engine
+    window.addEventListener('hashchange', () => {
+      const liveY = window.scrollY || window.pageYOffset || 0;
+      currentY = liveY;
+      targetY = liveY;
+      lastProgrammaticY = liveY;
+    });
+
+    window.__rsLenis = {
+      scrollTo(y) {
+        const liveY = window.scrollY || window.pageYOffset || 0;
+        if (!isAnimating) currentY = liveY;
+        targetY = clampY(y);
+        kick();
+      }
+    };
+  }
+
+  // ---------- 14. Scroll Visibility Guard (Keep sections visible with zero blank voids) ----------
+  function initScrollReveals() {
+    // Sections stay immediately rendered (opacity: 1) so no blank gap opens during scrolling
+    // and sticky containers inside #process or #about are never disrupted by ancestor transforms.
+    document.querySelectorAll('.rs-reveal').forEach((el) => {
+      el.classList.add('is-inview', 'is-settled');
+    });
+  }
+
   function init() {
+    initSmoothScroll();
     initFloatingHeader();
     initHeroPreview();
     initHeroLiveCoding();
@@ -2554,6 +2791,7 @@
     initMobileNav();
     initFivroButtons();
     initDotWaveBubbles();
+    initScrollReveals();
   }
 
   if (document.readyState === 'loading') {

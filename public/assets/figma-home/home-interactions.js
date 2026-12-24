@@ -2205,7 +2205,6 @@
       uniform vec2 uRes;
       uniform vec4 uImgRect;
       uniform vec2 uTexAspect;
-      uniform float uOpacity;
       uniform float uTime;
       uniform float uDpr;
       uniform vec4 uRipples[6];
@@ -2266,7 +2265,7 @@
         // Subtle specular sheen only on ripples touched by the mouse
         float lum = dot(col.rgb, vec3(0.299, 0.587, 0.114));
         vec3 rgb = col.rgb * (1.0 + glowBoost * smoothstep(0.04, 0.35, lum));
-        gl_FragColor = vec4(rgb, col.a * uOpacity);
+        gl_FragColor = vec4(rgb * col.a, col.a);
       }
     `;
 
@@ -2295,8 +2294,8 @@
       let gl = null;
       try {
         gl =
-          canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false }) ||
-          canvas.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: false, antialias: false });
+          canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }) ||
+          canvas.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
       } catch {
         gl = null;
       }
@@ -2338,7 +2337,6 @@
       const uRes = gl.getUniformLocation(prog, 'uRes');
       const uImgRect = gl.getUniformLocation(prog, 'uImgRect');
       const uTexAspect = gl.getUniformLocation(prog, 'uTexAspect');
-      const uOpacity = gl.getUniformLocation(prog, 'uOpacity');
       const uTime = gl.getUniformLocation(prog, 'uTime');
       const uDpr = gl.getUniformLocation(prog, 'uDpr');
       const uRipples = gl.getUniformLocation(prog, 'uRipples');
@@ -2388,11 +2386,19 @@
         const cssH = parseFloat(window.getComputedStyle(img).height) || img.offsetHeight || 1;
         boxAspect = cssW / Math.max(1, cssH);
 
-        // Read opacity from original computed style before hiding source element
+        // Read opacity from original computed style before hiding source element,
+        // with strict fallback to exact Figma values (0.14 Hero, 0.34 CTA)
+        const isCta = Boolean(img.closest('div:has(> div > #contact)'));
+        const expectedOpacity = isCta ? 0.34 : 0.14;
         if (!img.classList.contains('rs-dotwave-source-hidden')) {
           const parsed = parseFloat(window.getComputedStyle(img).opacity);
-          if (!Number.isNaN(parsed) && parsed > 0) baseOpacity = parsed;
+          if (!Number.isNaN(parsed) && parsed > 0 && parsed < 0.99) {
+            baseOpacity = parsed;
+          } else {
+            baseOpacity = expectedOpacity;
+          }
         }
+        canvas.style.opacity = String(baseOpacity);
       }
 
       function render(now) {
@@ -2402,7 +2408,6 @@
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform4f(uImgRect, imgX, imgY, imgW, imgH);
         gl.uniform2f(uTexAspect, boxAspect, texAspect);
-        gl.uniform1f(uOpacity, baseOpacity);
         gl.uniform1f(uTime, (now - startTime) * 0.001);
         gl.uniform1f(uDpr, dpr);
         gl.uniform4fv(uRipples, ripples);
@@ -2453,6 +2458,15 @@
       }
 
       wrapper.appendChild(canvas);
+      canvas.addEventListener(
+        'webglcontextlost',
+        (ev) => {
+          ev.preventDefault();
+          img.classList.remove('rs-dotwave-source-hidden');
+          canvas.style.display = 'none';
+        },
+        false
+      );
       measure();
       render(performance.now());
       img.classList.add('rs-dotwave-source-hidden');

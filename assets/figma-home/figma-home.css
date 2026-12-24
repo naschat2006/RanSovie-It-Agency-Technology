@@ -535,20 +535,21 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   background: #0a0b0f !important;
   border-radius: 12px !important;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55) !important;
-  -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 60%, rgba(0, 0, 0, 0.55) 82%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000000 0%, #000000 60%, rgba(0, 0, 0, 0.55) 82%, transparent 98%);
+  overflow: hidden !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 #hero-preview::after {
   content: "";
   position: absolute;
   inset: auto 0 0 0;
-  height: 46%;
+  height: 48%;
   background: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.22) 24%,
-    rgba(0, 0, 0, 0.62) 54%,
-    rgba(0, 0, 0, 0.94) 80%,
+    rgba(0, 0, 0, 0.24) 22%,
+    rgba(0, 0, 0, 0.66) 52%,
+    rgba(0, 0, 0, 0.96) 78%,
     #000000 100%
   );
   pointer-events: none;
@@ -3832,11 +3833,17 @@ div:has(> div > #contact) {
   pointer-events: none;
   z-index: 0;
 }
-img.rs-dotwave-source-hidden,
-div:has(> div > #contact) > div[aria-hidden="true"] img.rs-dotwave-source-hidden {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
+main#main > div > div[aria-hidden="true"] img[src*="17bd935e97520feb.png"] {
+  position: absolute !important;
+  left: 50% !important;
+  top: 0 !important;
+  height: max(clamp(900px, 220vw, 3164px), 108vw) !important;
+  width: calc(max(clamp(900px, 220vw, 3164px), 108vw) * 0.5787037) !important;
+  max-width: none !important;
+  translate: -50% -21.065% !important;
+  rotate: -90deg !important;
+  object-fit: cover !important;
+  opacity: 0.14 !important;
 }
 div:has(> div > #contact) > div[aria-hidden="true"] {
   inset: 0 !important;
@@ -3847,14 +3854,21 @@ div:has(> div > #contact) > div[aria-hidden="true"] img {
   position: absolute !important;
   left: 50% !important;
   top: 480px !important;
-  width: clamp(920px, 84vw, 1280px) !important;
-  height: clamp(1600px, 145vw, 2220px) !important;
+  height: max(clamp(1600px, 145vw, 2220px), 108vw) !important;
+  width: calc(max(clamp(1600px, 145vw, 2220px), 108vw) * 0.5787037) !important;
   max-width: none !important;
   translate: -50% -50% !important;
   rotate: -90deg !important;
   object-fit: cover !important;
   object-position: center 50% !important;
   opacity: 0.34 !important;
+}
+img.rs-dotwave-source-hidden,
+main#main > div > div[aria-hidden="true"] img[src*="17bd935e97520feb.png"].rs-dotwave-source-hidden,
+div:has(> div > #contact) > div[aria-hidden="true"] img.rs-dotwave-source-hidden {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 div:has(> div > #contact)::before {
   content: "";

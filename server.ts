@@ -17,7 +17,10 @@ const PORT = Number(process.env.PORT) || 3000;
 app.use(
   helmet({
     contentSecurityPolicy: false,
-    crossOriginEmbedderPolicy: false
+    crossOriginEmbedderPolicy: false,
+    crossOriginOpenerPolicy: false,
+    crossOriginResourcePolicy: false,
+    frameguard: false
   })
 );
 
@@ -596,6 +599,11 @@ initDatabase()
       setTimeout(() => {
         buildOrGetPixabayPack().catch(() => null);
       }, 250);
+    });
+
+    server.on('error', (err) => {
+      console.error('Server failed to start:', err);
+      process.exit(1);
     });
 
     const shutdown = () => {

@@ -2183,6 +2183,344 @@
     });
   }
 
+  // ---------- 12. Localized WebGL Bubble-Ripple on Exact Figma Dot-Wave Image ----------
+  function initDotWaveBubbles() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const waveImgs = Array.from(document.querySelectorAll('img[src*="17bd935e97520feb.png"]'));
+    if (!waveImgs.length) return;
+
+    const VERT_SRC = `
+      attribute vec2 aPos;
+      void main() {
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }
+    `;
+
+    // Renders the exact original Figma PNG (-90deg CCW rotated with object-fit: cover)
+    // and applies localized radial ripple displacement strictly around recent cursor points
+    // so only the bubbles near the pointer move while the overall background stays 100% locked.
+    const FRAG_SRC = `
+      precision mediump float;
+      uniform sampler2D uTex;
+      uniform vec2 uRes;
+      uniform vec4 uImgRect;
+      uniform vec2 uTexAspect;
+      uniform float uOpacity;
+      uniform float uTime;
+      uniform float uDpr;
+      uniform vec4 uRipples[6];
+      uniform vec2 uVel[6];
+
+      void main() {
+        // Screen pixel relative to wrapper top-left
+        vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+
+        // Localized bubble displacement strictly near the cursor trail points
+        vec2 offset = vec2(0.0);
+        float glowBoost = 0.0;
+        for (int i = 0; i < 6; i++) {
+          vec4 r = uRipples[i];
+          if (r.w <= 0.001) continue;
+          vec2 d = px - r.xy;
+          float dist = length(d);
+          float rad = r.z;
+          if (dist < rad && dist > 0.5 * uDpr) {
+            float t = 1.0 - dist / rad;
+            float env = t * t * r.w;
+            vec2 dir = d / dist;
+            // Smooth concentric bubble ripple + subtle cursor-direction drag (DPR-normalized)
+            float wave = sin((dist / uDpr) * 0.075 - uTime * 7.0) * 6.5 * uDpr * env;
+            vec2 push = dir * (13.0 * uDpr * env + wave);
+            vec2 drag = uVel[i] * (0.65 * env);
+            offset -= (push + drag);
+            glowBoost += env * 0.14;
+          }
+        }
+
+        // Map displaced pixel back into the exact rotated (-90deg CCW) image rectangle
+        vec2 q = px + offset;
+        vec2 boxUV = (q - uImgRect.xy) / max(uImgRect.zw, vec2(1.0));
+
+        if (boxUV.x < 0.0 || boxUV.x > 1.0 || boxUV.y < 0.0 || boxUV.y > 1.0) {
+          gl_FragColor = vec4(0.0);
+          return;
+        }
+
+        // Undo CSS rotate(-90deg): screen (bx, by) -> unrotated CSS box (1 - by, bx)
+        vec2 uv = vec2(1.0 - boxUV.y, boxUV.x);
+
+        // Exact object-fit: cover math matching browser rendering
+        float ratio = uTexAspect.x / max(uTexAspect.y, 0.0001);
+        if (ratio > 1.0) {
+          uv.x = (uv.x - 0.5) / ratio + 0.5;
+        } else {
+          uv.y = (uv.y - 0.5) * ratio + 0.5;
+        }
+
+        if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+          gl_FragColor = vec4(0.0);
+          return;
+        }
+
+        vec4 col = texture2D(uTex, uv);
+        // Subtle specular sheen only on ripples touched by the mouse
+        float lum = dot(col.rgb, vec3(0.299, 0.587, 0.114));
+        vec3 rgb = col.rgb * (1.0 + glowBoost * smoothstep(0.04, 0.35, lum));
+        gl_FragColor = vec4(rgb, col.a * uOpacity);
+      }
+    `;
+
+    function compileShader(gl, type, src) {
+      const sh = gl.createShader(type);
+      if (!sh) return null;
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    function attachWebGLRipple(img) {
+      const wrapper = img.closest('div[aria-hidden="true"]');
+      const host = wrapper ? wrapper.parentElement : null;
+      if (!wrapper || !host) return;
+      if (wrapper.querySelector('.rs-dotwave-canvas')) return;
+
+      const canvas = document.createElement('canvas');
+      canvas.className = 'rs-dotwave-canvas';
+      canvas.setAttribute('aria-hidden', 'true');
+
+      let gl = null;
+      try {
+        gl =
+          canvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false }) ||
+          canvas.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: false, antialias: false });
+      } catch {
+        gl = null;
+      }
+      if (!gl) return;
+
+      const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
+      const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
+      if (!vs || !fs) return;
+
+      const prog = gl.createProgram();
+      if (!prog) return;
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+      const quad = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+      const aPos = gl.getAttribLocation(prog, 'aPos');
+      gl.useProgram(prog);
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      try {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+      } catch {
+        return;
+      }
+
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+      const uImgRect = gl.getUniformLocation(prog, 'uImgRect');
+      const uTexAspect = gl.getUniformLocation(prog, 'uTexAspect');
+      const uOpacity = gl.getUniformLocation(prog, 'uOpacity');
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uDpr = gl.getUniformLocation(prog, 'uDpr');
+      const uRipples = gl.getUniformLocation(prog, 'uRipples');
+      const uVel = gl.getUniformLocation(prog, 'uVel');
+
+      const MAX_RIPPLES = 6;
+      const ripples = new Float32Array(MAX_RIPPLES * 4);
+      const vels = new Float32Array(MAX_RIPPLES * 2);
+      let nextSlot = 0;
+
+      let dpr = 1;
+      let width = 1;
+      let height = 1;
+      let imgX = 0;
+      let imgY = 0;
+      let imgW = 1;
+      let imgH = 1;
+      let baseOpacity = 0.14;
+      let boxAspect = 0.5787;
+      const texAspect = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0.5787;
+
+      let raf = 0;
+      let startTime = performance.now();
+      let lastPointerMove = 0;
+      let prevX = -9999;
+      let prevY = -9999;
+      let smoothedX = 0;
+      let smoothedY = 0;
+      let liveCursor = false;
+
+      function measure() {
+        const wRect = wrapper.getBoundingClientRect();
+        const iRect = img.getBoundingClientRect();
+        width = Math.max(1, Math.round(wRect.width));
+        height = Math.max(1, Math.round(wRect.height));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+
+        imgX = (iRect.left - wRect.left) * dpr;
+        imgY = (iRect.top - wRect.top) * dpr;
+        imgW = Math.max(1, iRect.width * dpr);
+        imgH = Math.max(1, iRect.height * dpr);
+
+        const cssW = parseFloat(window.getComputedStyle(img).width) || img.offsetWidth || 1;
+        const cssH = parseFloat(window.getComputedStyle(img).height) || img.offsetHeight || 1;
+        boxAspect = cssW / Math.max(1, cssH);
+
+        // Read opacity from original computed style before hiding source element
+        if (!img.classList.contains('rs-dotwave-source-hidden')) {
+          const parsed = parseFloat(window.getComputedStyle(img).opacity);
+          if (!Number.isNaN(parsed) && parsed > 0) baseOpacity = parsed;
+        }
+      }
+
+      function render(now) {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(prog);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform4f(uImgRect, imgX, imgY, imgW, imgH);
+        gl.uniform2f(uTexAspect, boxAspect, texAspect);
+        gl.uniform1f(uOpacity, baseOpacity);
+        gl.uniform1f(uTime, (now - startTime) * 0.001);
+        gl.uniform1f(uDpr, dpr);
+        gl.uniform4fv(uRipples, ripples);
+        gl.uniform2fv(uVel, vels);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      function tick(now) {
+        let active = false;
+        for (let i = 0; i < MAX_RIPPLES; i++) {
+          const idx = i * 4;
+          const vIdx = i * 2;
+          if (ripples[idx + 3] > 0.004) {
+            ripples[idx + 3] *= 0.935;
+            ripples[idx + 2] += 1.45 * dpr;
+            vels[vIdx] *= 0.9;
+            vels[vIdx + 1] *= 0.9;
+            active = true;
+          } else {
+            ripples[idx + 3] = 0;
+            vels[vIdx] = 0;
+            vels[vIdx + 1] = 0;
+          }
+        }
+        render(now);
+        if (active) {
+          raf = window.requestAnimationFrame(tick);
+        } else {
+          raf = 0;
+        }
+      }
+
+      function kick() {
+        if (!raf) raf = window.requestAnimationFrame(tick);
+      }
+
+      function spawnRipple(x, y, vx, vy, radiusCss, strength) {
+        const idx = nextSlot * 4;
+        const vIdx = nextSlot * 2;
+        ripples[idx] = x * dpr;
+        ripples[idx + 1] = y * dpr;
+        ripples[idx + 2] = radiusCss * dpr;
+        ripples[idx + 3] = strength;
+        vels[vIdx] = vx * dpr;
+        vels[vIdx + 1] = vy * dpr;
+        nextSlot = (nextSlot + 1) % MAX_RIPPLES;
+        kick();
+      }
+
+      wrapper.appendChild(canvas);
+      measure();
+      render(performance.now());
+      img.classList.add('rs-dotwave-source-hidden');
+
+      host.addEventListener(
+        'pointermove',
+        (e) => {
+          if (e.pointerType === 'touch') return;
+          const wRect = wrapper.getBoundingClientRect();
+          const x = e.clientX - wRect.left;
+          const y = e.clientY - wRect.top;
+          const now = performance.now();
+
+          if (!liveCursor || prevX < -9000) {
+            smoothedX = x;
+            smoothedY = y;
+            prevX = x;
+            prevY = y;
+            liveCursor = true;
+          }
+
+          smoothedX += (x - smoothedX) * 0.45;
+          smoothedY += (y - smoothedY) * 0.45;
+          const vx = Math.max(-22, Math.min(22, smoothedX - prevX));
+          const vy = Math.max(-22, Math.min(22, smoothedY - prevY));
+          prevX = smoothedX;
+          prevY = smoothedY;
+
+          if (now - lastPointerMove > 34) {
+            const radiusCss = wRect.width < 640 ? 120 : 185;
+            spawnRipple(smoothedX, smoothedY, vx, vy, radiusCss, 0.95);
+            lastPointerMove = now;
+          }
+        },
+        { passive: true }
+      );
+
+      host.addEventListener('pointerleave', () => {
+        liveCursor = false;
+        prevX = -9999;
+        prevY = -9999;
+      });
+
+      let resizeTimer = 0;
+      const scheduleMeasure = () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          measure();
+          render(performance.now());
+        }, 120);
+      };
+      window.addEventListener('resize', scheduleMeasure, { passive: true });
+      window.addEventListener('load', scheduleMeasure, { once: true });
+      if (typeof window.ResizeObserver === 'function') {
+        const ro = new window.ResizeObserver(scheduleMeasure);
+        ro.observe(wrapper);
+      }
+    }
+
+    waveImgs.forEach((img) => {
+      if (img.complete && img.naturalWidth > 0) {
+        attachWebGLRipple(img);
+      } else {
+        img.addEventListener('load', () => attachWebGLRipple(img), { once: true });
+      }
+    });
+  }
+
   function init() {
     initFloatingHeader();
     initHeroPreview();
@@ -2201,6 +2539,7 @@
     initDialogTriggers();
     initMobileNav();
     initFivroButtons();
+    initDotWaveBubbles();
   }
 
   if (document.readyState === 'loading') {

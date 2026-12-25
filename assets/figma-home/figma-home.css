@@ -3762,15 +3762,11 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
 .rs-sv-faq-list > div,
 .rs-ct-faq-list > div {
   background-color: #0b0c0e;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 0 !important;
+  box-shadow: none !important;
   border-radius: 10px;
   overflow: hidden;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-#faq .grid.gap-2 > div:has(button[aria-expanded="true"]),
-.rs-sv-faq-list > div:has(button[aria-expanded="true"]),
-.rs-ct-faq-list > div:has(button[aria-expanded="true"]) {
-  border-color: rgba(255, 255, 255, 0.11);
+  transition: background-color 0.2s ease;
 }
 #faq button[aria-expanded],
 .rs-sv-faq-list button[aria-expanded],

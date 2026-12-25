@@ -504,10 +504,11 @@ header.rs-site-header.rs-header-compact::before {
   .rs-voices-track-left, .rs-voices-track-right { animation: none; }
 }
 
-/* FAQ Chevron Smooth Rotation */
+/* FAQ Chevron Smooth Spring Rotation (matches fabour.framer.ai/contact) */
 .rs-faq-chevron {
   width: 22px; height: 22px; flex-shrink: 0;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.42s cubic-bezier(0.34, 1.32, 0.64, 1);
+  will-change: transform;
 }
 button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
 
@@ -2331,7 +2332,7 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   gap: 16px;
   width: 100%;
   margin: 40px 0 0;
-  padding-bottom: clamp(44px, 5vw, 76px);
+  padding-bottom: 0;
   align-items: end;
 }
 @media (min-width: 48rem) {
@@ -2339,6 +2340,7 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
     grid-template-columns: 228fr 196fr 210fr;
     gap: 18px;
     margin-top: 48px;
+    padding-bottom: clamp(24px, 2.8vw, 40px);
   }
 }
 .rs-sv-hero-card {
@@ -2369,27 +2371,54 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0) 74%,
-    rgba(0, 0, 0, 0.22) 90%,
-    rgba(0, 0, 0, 0.52) 100%
+    rgba(0, 0, 0, 0.08) 80%,
+    rgba(0, 0, 0, 0.28) 85%,
+    rgba(0, 0, 0, 0.62) 90%,
+    rgba(0, 0, 0, 0.9) 93.5%,
+    #000000 96%,
+    #000000 100%
   );
   pointer-events: none;
+  z-index: 1;
 }
+/* Tight smooth bottom black dissolve matching Figma Rectangle 4 finish */
 .rs-sv-hero-fade {
   position: absolute;
   left: 50%;
-  bottom: 0;
+  bottom: -1px;
   transform: translateX(-50%);
   width: 100vw;
-  height: clamp(110px, 11vw, 160px);
+  height: 56px;
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0) 0%,
-    rgba(0, 0, 0, 0.32) 38%,
-    rgba(0, 0, 0, 0.84) 72%,
-    #000000 94%
+    rgba(0, 0, 0, 0.08) 18%,
+    rgba(0, 0, 0, 0.3) 38%,
+    rgba(0, 0, 0, 0.66) 58%,
+    rgba(0, 0, 0, 0.92) 74%,
+    #000000 84%,
+    #000000 100%
   );
   pointer-events: none;
   z-index: 2;
+}
+@media (min-width: 48rem) {
+  .rs-sv-hero-fade {
+    height: clamp(72px, 6.8vw, 98px);
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.08) 12%,
+      rgba(0, 0, 0, 0.3) 26%,
+      rgba(0, 0, 0, 0.64) 39%,
+      rgba(0, 0, 0, 0.92) 48%,
+      #000000 52%,
+      #000000 100%
+    );
+  }
+}
+.rs-sv-hero-fade::after {
+  content: none;
 }
 .rs-sv-logos-section {
   position: relative;
@@ -3753,7 +3782,7 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   font-size: 16.5px;
   font-weight: 500;
   line-height: 1.4;
-  transition: background-color 0.2s ease, padding 0.2s ease;
+  transition: background-color 0.2s ease, padding 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 #faq button[aria-expanded="true"],
 .rs-sv-faq-list button[aria-expanded="true"],
@@ -3780,12 +3809,25 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
 .rs-faq-chevron {
   width: 18px !important;
   height: 18px !important;
-  /* Closed = pointing UP (^), Open = pointing DOWN (v) */
-  transform: rotate(180deg);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Closed = pointing DOWN (v), Open = pointing UP (^) — matches fabour.framer.ai/contact */
+  transform: rotate(0deg);
+  transition: transform 0.42s cubic-bezier(0.34, 1.32, 0.64, 1);
+  will-change: transform;
 }
 button[aria-expanded="true"] .rs-faq-chevron {
-  transform: rotate(0deg) !important;
+  transform: rotate(180deg);
+}
+.rs-faq-panel-wrap {
+  overflow: hidden;
+  will-change: height;
+}
+.rs-faq-panel-wrap[hidden] {
+  display: none;
+}
+.rs-faq-answer-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  will-change: transform, opacity;
 }
 #faq p[id^="faq-"],
 .rs-sv-faq-list p[id^="faq-"],
@@ -3793,6 +3835,7 @@ button[aria-expanded="true"] .rs-faq-chevron {
   color: #a1a8b5;
   font-size: 15.5px;
   line-height: 1.75 !important;
+  margin: 0;
   padding: 6px 68px 28px 20px !important;
 }
 @media (min-width: 40rem) {
@@ -3800,6 +3843,14 @@ button[aria-expanded="true"] .rs-faq-chevron {
   .rs-sv-faq-list p[id^="faq-"],
   .rs-ct-faq-list p[id^="faq-"] {
     padding: 8px 92px 30px 24px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rs-faq-chevron,
+  #faq button[aria-expanded],
+  .rs-sv-faq-list button[aria-expanded],
+  .rs-ct-faq-list button[aria-expanded] {
+    transition: none !important;
   }
 }
 

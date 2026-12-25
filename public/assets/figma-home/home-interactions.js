@@ -768,28 +768,159 @@
     );
   }
 
-  // ---------- 7. FAQ Accordion (CSS Chevron Rotation) ----------
+  // ---------- 7. FAQ Accordion (Exact fabour.framer.ai/contact Spring Physics) ----------
   function initFaq() {
     const faq = document.getElementById('faq');
     if (!faq) return;
     const buttons = Array.from(faq.querySelectorAll('h3 button'));
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const panelId = btn.getAttribute('aria-controls');
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
+    if (!buttons.length) return;
 
-        buttons.forEach((other) => {
-          const otherId = other.getAttribute('aria-controls');
-          const otherPanel = otherId ? document.getElementById(otherId) : null;
-          const isThis = other === btn && !expanded;
-          other.setAttribute('aria-expanded', String(isThis));
-          if (otherPanel) otherPanel.hidden = !isThis;
-        });
+    const prefersReduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        if (panelId) {
-          const panel = document.getElementById(panelId);
-          if (panel) panel.hidden = expanded;
+    // Exact Framer spring from fabour.framer.ai/contact FaqAccordion
+    const SPRING_K = 200;
+    const SPRING_C = 30;
+    const SPRING_M = 1;
+    const SLIDE_PX = 14;
+
+    const items = buttons.map((btn) => {
+      const panelId = btn.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+      let wrap = null;
+      if (panel) {
+        wrap = document.createElement('div');
+        wrap.className = 'rs-faq-panel-wrap';
+        panel.parentNode.insertBefore(wrap, panel);
+        wrap.appendChild(panel);
+        panel.classList.add('rs-faq-answer-inner');
+        panel.hidden = false;
+
+        if (isExpanded) {
+          wrap.hidden = false;
+          wrap.style.height = 'auto';
+          panel.style.opacity = '1';
+          panel.style.transform = 'translate3d(0, 0, 0)';
+        } else {
+          wrap.hidden = true;
+          wrap.style.height = '0px';
+          panel.style.opacity = '0';
+          panel.style.transform = `translate3d(0, ${SLIDE_PX}px, 0)`;
         }
+      }
+
+      return {
+        btn,
+        panel,
+        wrap,
+        expanded: isExpanded,
+        progress: isExpanded ? 1 : 0,
+        velocity: 0,
+        targetHeight: 0,
+        rafId: 0,
+        lastTs: 0,
+      };
+    });
+
+    function measureHeight(item) {
+      if (!item.panel) return 0;
+      const h = item.panel.getBoundingClientRect().height || item.panel.scrollHeight || 0;
+      return Math.max(0, h);
+    }
+
+    function applyState(item) {
+      if (!item.wrap || !item.panel) return;
+      const p = Math.max(0, Math.min(1.06, item.progress));
+      const clamped = Math.max(0, Math.min(1, p));
+      const h = Math.max(0, p * item.targetHeight);
+      item.wrap.style.height = `${h.toFixed(2)}px`;
+      item.panel.style.opacity = clamped.toFixed(3);
+      const y = (1 - p) * SLIDE_PX;
+      item.panel.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+    }
+
+    function finishItem(item) {
+      item.rafId = 0;
+      item.lastTs = 0;
+      item.velocity = 0;
+      item.progress = item.expanded ? 1 : 0;
+      if (!item.wrap || !item.panel) return;
+      if (item.expanded) {
+        item.wrap.style.height = 'auto';
+        item.panel.style.opacity = '1';
+        item.panel.style.transform = 'translate3d(0, 0, 0)';
+      } else {
+        item.wrap.style.height = '0px';
+        item.wrap.hidden = true;
+        item.panel.style.opacity = '0';
+        item.panel.style.transform = `translate3d(0, ${SLIDE_PX}px, 0)`;
+      }
+    }
+
+    function setExpanded(item, open) {
+      if (item.expanded === open) return;
+      item.expanded = open;
+      item.btn.setAttribute('aria-expanded', String(open));
+      if (!item.wrap || !item.panel) return;
+
+      if (prefersReduced) {
+        item.wrap.hidden = !open;
+        finishItem(item);
+        return;
+      }
+
+      if (open) {
+        item.wrap.hidden = false;
+      }
+      // Measure full natural content height cleanly before stepping spring
+      const prevH = item.wrap.style.height;
+      item.wrap.style.height = 'auto';
+      item.targetHeight = measureHeight(item);
+      item.wrap.style.height = prevH === 'auto' ? `${item.targetHeight.toFixed(2)}px` : prevH;
+
+      const target = open ? 1 : 0;
+      if (item.rafId) {
+        window.cancelAnimationFrame(item.rafId);
+        item.rafId = 0;
+      }
+      item.lastTs = 0;
+
+      function step(ts) {
+        if (!item.lastTs) item.lastTs = ts;
+        const dt = Math.min(0.033, Math.max(0.001, (ts - item.lastTs) / 1000));
+        item.lastTs = ts;
+
+        const force = (target - item.progress) * SPRING_K;
+        const damping = item.velocity * SPRING_C;
+        const accel = (force - damping) / SPRING_M;
+        item.velocity += accel * dt;
+        item.progress += item.velocity * dt;
+
+        applyState(item);
+
+        if (Math.abs(target - item.progress) < 0.002 && Math.abs(item.velocity) < 0.004) {
+          finishItem(item);
+        } else {
+          item.rafId = window.requestAnimationFrame(step);
+        }
+      }
+
+      applyState(item);
+      item.rafId = window.requestAnimationFrame(step);
+    }
+
+    items.forEach((item) => {
+      item.btn.addEventListener('click', () => {
+        const shouldOpen = !item.expanded;
+        items.forEach((other) => {
+          if (other === item) {
+            setExpanded(other, shouldOpen);
+          } else if (other.expanded) {
+            setExpanded(other, false);
+          }
+        });
       });
     });
   }

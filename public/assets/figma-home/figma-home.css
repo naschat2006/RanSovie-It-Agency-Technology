@@ -77,13 +77,11 @@ header.rs-site-header::before {
   background: rgba(6, 7, 10, 0.84);
   backdrop-filter: blur(18px) saturate(145%);
   -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border: 1px solid transparent;
-  box-shadow: none;
+  border: 0 !important;
+  box-shadow: none !important;
   opacity: 0;
   pointer-events: none;
-  transition:
-    opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 header.rs-site-header.rs-header-expanded {
   top: 10px;
@@ -94,7 +92,7 @@ header.rs-site-header.rs-header-expanded {
 }
 header.rs-site-header.rs-header-expanded::before {
   opacity: 1;
-  border-color: rgba(255, 255, 255, 0.14);
+  border: 0 !important;
   box-shadow: none !important;
 }
 header.rs-site-header.rs-header-compact {
@@ -106,7 +104,7 @@ header.rs-site-header.rs-header-compact {
 }
 header.rs-site-header.rs-header-compact::before {
   opacity: 1;
-  border-color: rgba(255, 255, 255, 0.14);
+  border: 0 !important;
   box-shadow: none !important;
 }
 @media (min-width: 1024px) {

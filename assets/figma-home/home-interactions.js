@@ -1013,14 +1013,14 @@
         </form>`;
     } else if (state.type === 'project') {
       body = `
-        <img alt="Attitude Fashion DNJ project" class="w-full rounded bg-[#eaeaea]" src="${ASSET_BASE}132cbc1c2663d71d.png" />
+        <img alt="Attitude Fashion DNJ project" class="w-full rounded bg-[#eaeaea]" src="${ASSET_BASE}132cbc1c2663d71d.webp" />
         <p class="font-action text-[#a5bfff]">+123% checkout · E-COMMERCE · Dev. · 2026</p>
         <p class="text-neutral-300">A featured e-commerce project focused on the checkout experience.</p>`;
     } else if (state.type === 'blog') {
       body = `
         <article class="grid gap-3">
           <h3 class="font-display font-medium text-2xl leading-[1.2] tracking-[-0.04em]">Proofs by hand</h3>
-          <img alt="Studio material study" class="h-[250px] w-full rounded object-cover" src="${ASSET_BASE}65dc87540e2f7018.png" />
+          <img alt="Studio material study" class="h-[250px] w-full rounded object-cover" src="${ASSET_BASE}65dc87540e2f7018.webp" />
           <p>Every brand we make starts with two colours and a long argument about them. Working through those early choices by hand gives the team something concrete to discuss before a direction gets locked in.</p>
         </article>`;
     } else if (state.type === 'privacy') {
@@ -2346,7 +2346,7 @@
   // ---------- 12. Localized WebGL Bubble-Ripple on Exact Figma Dot-Wave Image ----------
   function initDotWaveBubbles() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const waveImgs = Array.from(document.querySelectorAll('img[src*="17bd935e97520feb.png"]'));
+    const waveImgs = Array.from(document.querySelectorAll('img[src*="17bd935e97520feb.webp"]'));
     if (!waveImgs.length) return;
 
     const VERT_SRC = `
@@ -2902,6 +2902,35 @@
     });
   }
 
+  // ---------- 15. Project Cards — Double-click to open live link ----------
+  function initProjectDoubleClick() {
+    document.querySelectorAll('[data-live-url]').forEach((el) => {
+      if (el.dataset.rsLiveBound === '1') return;
+      el.dataset.rsLiveBound = '1';
+      const openLive = () => {
+        const url = (el.getAttribute('data-live-url') || '').trim();
+        if (!/^https:\/\//i.test(url)) return;
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      el.addEventListener('dblclick', (e) => {
+        e.preventDefault();
+        openLive();
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLive();
+        }
+      });
+    });
+  }
+
   function init() {
     initSmoothScroll();
     initFloatingHeader();
@@ -2923,6 +2952,7 @@
     initFivroButtons();
     initDotWaveBubbles();
     initScrollReveals();
+    initProjectDoubleClick();
   }
 
   if (document.readyState === 'loading') {

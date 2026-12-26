@@ -1122,7 +1122,7 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
 .rs-why-card-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.025em;
@@ -1131,8 +1131,8 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
 .rs-why-card-desc {
   margin: 0;
   max-width: 46ch;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 18px;
+  line-height: 1.45;
   color: #9ca3af;
 }
 @media (min-width: 64rem) {
@@ -1251,7 +1251,7 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
 }
 .rs-why-gauge-label {
   margin-top: 4px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 400;
   color: #9ca3af;
   letter-spacing: 0.01em;
@@ -1367,7 +1367,7 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   height: 25px;
 }
 .rs-why-arch-label {
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.25;
   color: #a1a1aa;
   white-space: nowrap;
@@ -1886,7 +1886,7 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   align-items: center;
   gap: 10px;
   min-width: 0;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 400;
   white-space: nowrap;
   overflow: hidden;
@@ -3159,6 +3159,7 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   padding: 0;
   background: #d4d4d8;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 .rs-pj-media img {
@@ -4143,7 +4144,7 @@ div:has(> div > #contact) {
   pointer-events: none;
   z-index: 0;
 }
-main#main > div > div[aria-hidden="true"] img[src*="17bd935e97520feb.png"] {
+main#main > div > div[aria-hidden="true"] img[src*="17bd935e97520feb.webp"] {
   position: absolute !important;
   left: 50% !important;
   top: 0 !important;
@@ -4174,7 +4175,7 @@ div:has(> div > #contact) > div[aria-hidden="true"] img {
   opacity: 0.34 !important;
 }
 img.rs-dotwave-source-hidden,
-main#main > div > div[aria-hidden="true"] img[src*="17bd935e97520feb.png"].rs-dotwave-source-hidden,
+main#main > div > div[aria-hidden="true"] img[src*="17bd935e97520feb.webp"].rs-dotwave-source-hidden,
 div:has(> div > #contact) > div[aria-hidden="true"] img.rs-dotwave-source-hidden {
   opacity: 0 !important;
   visibility: hidden !important;

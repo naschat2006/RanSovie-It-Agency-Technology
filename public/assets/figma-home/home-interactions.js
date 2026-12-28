@@ -2902,11 +2902,20 @@
     });
   }
 
-  // ---------- 15. Project Cards — Double-click to open live link ----------
+  // ---------- 15. Project Cards — Single-tap on mobile/tablet, double-click on desktop ----------
   function initProjectDoubleClick() {
+    const isCoarseDefault = () =>
+      Boolean(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+
     document.querySelectorAll('[data-live-url]').forEach((el) => {
       if (el.dataset.rsLiveBound === '1') return;
       el.dataset.rsLiveBound = '1';
+
+      let lastPointerType = '';
+      el.addEventListener('pointerdown', (e) => {
+        lastPointerType = e.pointerType || '';
+      }, { passive: true });
+
       const openLive = () => {
         const url = (el.getAttribute('data-live-url') || '').trim();
         if (!/^https:\/\//i.test(url)) return;
@@ -2918,12 +2927,43 @@
         a.click();
         a.remove();
       };
+
+      const isTouchInteraction = (e) => {
+        if (lastPointerType === 'touch' || lastPointerType === 'pen') return true;
+        if (e && (e.pointerType === 'touch' || e.pointerType === 'pen')) return true;
+        if (isCoarseDefault()) return true;
+        return false;
+      };
+
+      el.addEventListener('click', (e) => {
+        // Allow modifier clicks (Ctrl/Cmd/Shift+click) and native keyboard Enter (detail === 0)
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.detail === 0) return;
+
+        // On mobile/tablet touch devices, let the native <a> open immediately on single tap
+        if (isTouchInteraction(e)) {
+          if (el.tagName !== 'A') {
+            e.preventDefault();
+            openLive();
+          }
+          return;
+        }
+
+        // On desktop mouse, single click waits for double-click
+        e.preventDefault();
+      });
+
       el.addEventListener('dblclick', (e) => {
+        // On touch devices single-tap already handled navigation
+        if (isTouchInteraction(e)) return;
         e.preventDefault();
         openLive();
       });
+
       el.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === ' ') {
+          e.preventDefault();
+          openLive();
+        } else if (e.key === 'Enter' && el.tagName !== 'A') {
           e.preventDefault();
           openLive();
         }

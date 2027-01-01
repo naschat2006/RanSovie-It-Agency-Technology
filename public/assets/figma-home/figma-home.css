@@ -84,7 +84,7 @@ header.rs-site-header::before {
   transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 header.rs-site-header.rs-header-expanded {
-  top: 10px;
+  top: 5px;
   width: calc(100% - 24px);
   padding: 10px;
   border-radius: 12px;
@@ -96,7 +96,7 @@ header.rs-site-header.rs-header-expanded::before {
   box-shadow: none !important;
 }
 header.rs-site-header.rs-header-compact {
-  top: 10px;
+  top: 5px;
   width: calc(100% - 24px);
   padding: 10px;
   border-radius: 12px;
@@ -119,14 +119,14 @@ header.rs-site-header.rs-header-compact::before {
     box-sizing: border-box;
   }
   header.rs-site-header.rs-header-expanded {
-    top: 14px;
+    top: 6px;
     width: min(1440px, calc(100% - 32px));
     padding: 10px;
     gap: 20px;
     border-radius: 12px;
   }
   header.rs-site-header.rs-header-compact {
-    top: 14px;
+    top: 6px;
     width: min(980px, calc(100% - 32px));
     padding: 10px;
     gap: 16px;
@@ -2183,6 +2183,10 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   .rs-ab-team-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
+  }
+  .rs-ab-team-grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: calc(66.666% - 8px);
   }
 }
 .rs-ab-member-card {

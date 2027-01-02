@@ -2200,8 +2200,8 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   flex-direction: column;
   gap: 0;
   border-radius: 16px;
-  background: #eaeaea;
-  border: 0;
+  background: #eaeaea !important;
+  border: 1px solid #eaeaea;
   padding: 4px 4px 0;
   overflow: hidden;
 }
@@ -2237,7 +2237,7 @@ button[aria-expanded="true"] .rs-faq-chevron { transform: rotate(180deg); }
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  background: transparent;
+  background: #eaeaea !important;
   padding: 22px 18px 24px;
 }
 .rs-ab-member-name {
@@ -4708,8 +4708,8 @@ html.rs-lenis body {
     background: #202024;
   }
   .rs-mob-hamburger svg {
-    width: 20px;
-    height: 20px;
+    width: 21px;
+    height: 21px;
     display: block;
   }
 
@@ -5353,6 +5353,75 @@ html.rs-lenis body {
 }
 
 @media (max-width: 1023px) {
+  /* Homepage #process ("How we work"): Move full-width Book a Discovery Call button below phase cards */
+  #process:not(.rs-sv-journey-section) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-inline: 20px;
+    padding-block: 56px;
+  }
+  #process:not(.rs-sv-journey-section) > div:first-child {
+    display: contents;
+  }
+  #process:not(.rs-sv-journey-section) > div:first-child > span {
+    order: 1;
+    margin-bottom: 14px;
+    background: #eaeaea;
+    color: #0a0a0a;
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  #process:not(.rs-sv-journey-section) > div:first-child > h2 {
+    order: 2;
+    font-size: clamp(28px, 7.8vw, 38px);
+    line-height: 1.14;
+    color: #0a0a0a;
+  }
+  #process:not(.rs-sv-journey-section) > div:first-child > p {
+    order: 3;
+    margin-top: 12px;
+    max-width: 100%;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #454545;
+  }
+  #process:not(.rs-sv-journey-section) > ol {
+    order: 4;
+    margin-top: 24px;
+    gap: 14px;
+  }
+  #process:not(.rs-sv-journey-section) > ol > li {
+    background: #eaeaea;
+    border-radius: 10px;
+    padding: 22px 20px;
+    gap: 20px;
+  }
+  #process:not(.rs-sv-journey-section) > ol > li h3 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  #process:not(.rs-sv-journey-section) > ol > li p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  #process:not(.rs-sv-journey-section) > div:first-child > button.bg-accent {
+    order: 5;
+    width: 100%;
+    min-height: 54px;
+    margin-top: 16px;
+    justify-content: space-between;
+    padding: 4px 4px 4px 20px;
+    font-size: 15.5px;
+    border-radius: 6px;
+  }
+  #process:not(.rs-sv-journey-section) > div:first-child > button.bg-accent > span.grid {
+    width: 46px;
+    height: 46px;
+    border-radius: 4px;
+  }
+
   /* Studio Journey: Move Book a Discovery Call button below the phase cards */
   #process > div {
     padding-inline: 20px;
@@ -5794,11 +5863,30 @@ html.rs-lenis body {
     aspect-ratio: 1 / 0.94 !important;
     width: 100% !important;
     height: auto !important;
-    border-radius: 12px !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-bottom-color: transparent !important;
+    background: #0a0b0f !important;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55) !important;
     touch-action: pan-y;
+  }
+  #hero-preview::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: -18px;
+    border-radius: 7px;
+    box-shadow: 0 0 0 20px #0a0b0f;
+    pointer-events: none;
+    z-index: 15;
   }
   .rs-split-divider {
     display: block !important;
+    top: 8px !important;
+    bottom: 0 !important;
+    z-index: 16 !important;
   }
   .rs-split-handle {
     width: 36px !important;
@@ -6043,9 +6131,276 @@ html.rs-lenis body {
   }
 }
 
+/* ---------- Legal Pages: Privacy Policy & Terms & Conditions ---------- */
+.rs-legal-hero {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 56px 24px 64px;
+}
+.rs-legal-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: #141416;
+  color: #e4e4e7;
+  font-family: var(--font-action);
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+.rs-legal-breadcrumb a {
+  color: #e4e4e7;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+.rs-legal-breadcrumb a:hover {
+  color: #a5bfff;
+}
+.rs-legal-breadcrumb span[aria-hidden="true"] {
+  color: #8a8a93;
+}
+.rs-legal-title {
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(38px, 5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+.rs-legal-subtitle {
+  margin: 18px 0 0;
+  max-width: 640px;
+  font-family: var(--font-sans);
+  font-size: clamp(15.5px, 1.3vw, 18px);
+  line-height: 1.55;
+  color: #e4e4e7;
+}
+.rs-legal-updated {
+  margin: 16px 0 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+  color: #a1a1aa;
+}
 
+.rs-legal-main {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+.rs-legal-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 52px 24px 72px;
+}
+.rs-legal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.rs-legal-toc {
+  display: none;
+}
+.rs-legal-content {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.rs-legal-block {
+  scroll-margin-top: 116px;
+}
+.rs-legal-block h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #0a0a0a;
+}
+.rs-legal-block h3 {
+  margin: 22px 0 8px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16.5px;
+  line-height: 1.4;
+  color: #0a0a0a;
+}
+.rs-legal-block p {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: #2f2f35;
+}
+.rs-legal-block p:last-child {
+  margin-bottom: 0;
+}
+.rs-legal-list {
+  margin: 10px 0 14px;
+  padding: 0 0 0 18px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rs-legal-list:last-child {
+  margin-bottom: 0;
+}
+.rs-legal-list li {
+  position: relative;
+  padding-left: 16px;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #2f2f35;
+}
+.rs-legal-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #2f2f35;
+}
+.rs-legal-list strong {
+  font-weight: 600;
+  color: #0a0a0a;
+}
+.rs-legal-email-link {
+  color: #135be2;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.18s ease;
+}
+.rs-legal-email-link:hover {
+  color: #0d45b0;
+}
 
+@media (min-width: 1024px) {
+  .rs-legal-hero {
+    padding: 84px 40px 92px;
+  }
+  .rs-legal-wrap {
+    padding: 84px 40px 104px;
+  }
+  .rs-legal-grid {
+    grid-template-columns: 270px minmax(0, 780px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 56px;
+  }
+  .rs-legal-toc {
+    display: block;
+    position: sticky;
+    top: 112px;
+    border-left: 1px solid #e4e6eb;
+    padding-left: 20px;
+  }
+  .rs-legal-toc-title {
+    margin: 0 0 12px;
+    font-family: var(--font-action);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #71717a;
+  }
+  .rs-legal-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .rs-legal-toc a {
+    position: relative;
+    display: block;
+    padding: 7px 0;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: #52525b;
+    text-decoration: none;
+    transition: color 0.18s ease, transform 0.18s ease;
+  }
+  .rs-legal-toc a::before {
+    content: "";
+    position: absolute;
+    left: -21.5px;
+    top: 6px;
+    bottom: 6px;
+    width: 2.5px;
+    border-radius: 9999px;
+    background: #135be2;
+    opacity: 0;
+    transform: scaleY(0.45);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .rs-legal-toc a:hover,
+  .rs-legal-toc a:focus-visible {
+    color: #135be2;
+    transform: translateX(3px);
+  }
+  .rs-legal-toc a.is-active {
+    color: #135be2;
+    font-weight: 600;
+    transform: translateX(4px);
+  }
+  .rs-legal-toc a.is-active::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  .rs-legal-content {
+    gap: 48px;
+  }
+  .rs-legal-block {
+    padding-bottom: 40px;
+    border-bottom: 1px solid #eceef2;
+  }
+  .rs-legal-block:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .rs-legal-block p,
+  .rs-legal-list li {
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+}
 
-
-
-
+@media (max-width: 767px) {
+  .rs-legal-hero {
+    padding: 36px 20px 44px;
+  }
+  .rs-legal-wrap {
+    padding: 40px 20px 56px;
+  }
+  .rs-legal-content {
+    gap: 32px;
+  }
+  .rs-legal-block h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+  }
+  .rs-legal-block p,
+  .rs-legal-list li {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .rs-legal-list {
+    padding-left: 14px;
+    gap: 6px;
+  }
+}

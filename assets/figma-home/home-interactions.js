@@ -1108,9 +1108,9 @@
           <p>Every brand we make starts with two colours and a long argument about them. Working through those early choices by hand gives the team something concrete to discuss before a direction gets locked in.</p>
         </article>`;
     } else if (state.type === 'privacy') {
-      body = `<p>Details entered into the forms are held in the current page session, are not transmitted, and are cleared when you reload. A brief you download is saved on your device.</p>`;
+      body = `<p>Read our full <a class="text-[#a5bfff] underline" href="/privacy-policy.html">Privacy Policy</a>. For any privacy questions, email <a class="text-[#a5bfff] underline" href="mailto:hello@ransovieitagency.com">hello@ransovieitagency.com</a>.</p>`;
     } else if (state.type === 'terms') {
-      body = `<p>This site is a preview. It does not take payments, make reservations or create subscriptions. Project scope, pricing and terms would be confirmed separately before work starts.</p>`;
+      body = `<p>Read our full <a class="text-[#a5bfff] underline" href="/terms.html">Terms &amp; Conditions</a>. For any questions, email <a class="text-[#a5bfff] underline" href="mailto:hello@ransovieitagency.com">hello@ransovieitagency.com</a>.</p>`;
     }
 
     dlg.innerHTML = `
@@ -1174,9 +1174,9 @@
       } else if (text === 'Blog') {
         btn.addEventListener('click', () => openDialog({ type: 'blog' }));
       } else if (text === 'Privacy Policy') {
-        btn.addEventListener('click', () => openDialog({ type: 'privacy' }));
-      } else if (text === 'Terms & Condition') {
-        btn.addEventListener('click', () => openDialog({ type: 'terms' }));
+        btn.addEventListener('click', () => { window.location.href = '/privacy-policy.html'; });
+      } else if (text === 'Terms & Condition' || text === 'Terms & Conditions') {
+        btn.addEventListener('click', () => { window.location.href = '/terms.html'; });
       } else if (aria === 'View Attitude Fashion DNJ case study') {
         btn.addEventListener('click', () => openDialog({ type: 'project' }));
       }
@@ -1194,10 +1194,10 @@
     toggleBtn.className = 'rs-mob-hamburger lg:hidden';
     toggleBtn.setAttribute('aria-label', 'Open menu');
     toggleBtn.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' +
-      '<line x1="4" y1="7" x2="20" y2="7"/>' +
-      '<line x1="4" y1="12" x2="20" y2="12"/>' +
-      '<line x1="4" y1="17" x2="20" y2="17"/>' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' +
+      '<line x1="3" y1="6" x2="21" y2="6"/>' +
+      '<line x1="9" y1="12" x2="21" y2="12"/>' +
+      '<line x1="3" y1="18" x2="15" y2="18"/>' +
       '</svg>';
 
     const MOBILE_SERVICES = [
@@ -1275,13 +1275,13 @@
       `<span class="rs-mob-cta-icon"><img alt="" src="${ASSET_BASE}3a08ff8fa49761e1.svg" /></span>` +
       `</button>` +
       `<div class="rs-mob-socials" aria-label="Social links">` +
-      `<a href="/contact.html" class="rs-mob-social" aria-label="Facebook">` +
+      `<a href="https://www.facebook.com/profile.php?id=61595368688854" target="_blank" rel="noopener noreferrer" class="rs-mob-social" aria-label="Facebook">` +
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M14 8h-1.2a2.2 2.2 0 0 0-2.2 2.2V21"/><path d="M8.8 13.5H14"/></svg>` +
       `</a>` +
       `<a href="/contact.html" class="rs-mob-social" aria-label="LinkedIn">` +
       `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0-4 0"/></svg>` +
       `</a>` +
-      `<a href="/contact.html" class="rs-mob-social" aria-label="X (Twitter)">` +
+      `<a href="https://x.com/RanSovieItAge" target="_blank" rel="noopener noreferrer" class="rs-mob-social" aria-label="X (Twitter)">` +
       `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>` +
       `</a>` +
       `<a href="/contact.html" class="rs-mob-social" aria-label="Instagram">` +
@@ -3302,6 +3302,99 @@
     document.addEventListener('pointercancel', release, { passive: true });
   }
 
+  function initLegalTocScrollSpy() {
+    const toc = document.querySelector('.rs-legal-toc');
+    if (!toc || toc.dataset.rsSpyInit === '1') return;
+    toc.dataset.rsSpyInit = '1';
+
+    const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+    const items = links
+      .map((link) => {
+        const id = (link.getAttribute('href') || '').slice(1);
+        const section = id ? document.getElementById(id) : null;
+        return section ? { id, link, section } : null;
+      })
+      .filter(Boolean);
+
+    if (!items.length) return;
+
+    let currentId = '';
+    let clickLockUntil = 0;
+
+    function setActive(id) {
+      if (!id || currentId === id) return;
+      currentId = id;
+      items.forEach((item) => {
+        const active = item.id === id;
+        item.link.classList.toggle('is-active', active);
+        if (active) {
+          item.link.setAttribute('aria-current', 'location');
+        } else {
+          item.link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function updateActive() {
+      if (Date.now() < clickLockUntil) return;
+      const vh = window.innerHeight || 800;
+      const triggerY = Math.min(200, Math.max(128, vh * 0.24));
+      let nextId = items[0].id;
+
+      for (let i = 0; i < items.length; i++) {
+        const rect = items[i].section.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          nextId = items[i].id;
+        } else {
+          break;
+        }
+      }
+
+      // Highlight final section when user reaches bottom of the document
+      const lastItem = items[items.length - 1];
+      const docBottom = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+      if ((window.scrollY || window.pageYOffset || 0) + vh >= docBottom - 40) {
+        nextId = lastItem.id;
+      }
+
+      setActive(nextId);
+    }
+
+    let rafId = 0;
+    function onScroll() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          updateActive();
+        });
+      }
+    }
+
+    items.forEach((item) => {
+      item.link.addEventListener('click', (e) => {
+        e.preventDefault();
+        clickLockUntil = Date.now() + 700;
+        setActive(item.id);
+        const targetTop = Math.max(0, item.section.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 116);
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + item.id);
+        }
+      });
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    const initialHash = window.location.hash ? window.location.hash.slice(1) : '';
+    const hasHashMatch = initialHash && items.some((it) => it.id === initialHash);
+    if (hasHashMatch) {
+      setActive(initialHash);
+    } else {
+      updateActive();
+    }
+  }
+
   function init() {
     initSmoothScroll();
     initFloatingHeader();
@@ -3325,6 +3418,7 @@
     initScrollReveals();
     initProjectDoubleClick();
     initTouchFeedback();
+    initLegalTocScrollSpy();
   }
 
   if (document.readyState === 'loading') {

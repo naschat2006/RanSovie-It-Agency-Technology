@@ -222,6 +222,8 @@ export default defineConfig(() => {
           blog: path.resolve(__dirname, 'blog.html'),
           contact: path.resolve(__dirname, 'contact.html'),
           pricing: path.resolve(__dirname, 'pricing.html'),
+          privacyPolicy: path.resolve(__dirname, 'privacy-policy.html'),
+          terms: path.resolve(__dirname, 'terms.html'),
         }
       }
     }

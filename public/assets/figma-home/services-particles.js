@@ -654,7 +654,7 @@ void main() {
     const total = SERVICES.length;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const mqSticky = window.matchMedia(
-      '(min-width: 64rem) and (min-height: 540px) and (prefers-reduced-motion: no-preference)'
+      '(min-height: 480px) and (prefers-reduced-motion: no-preference)'
     );
 
     // Stretch desktop scroll runway smoothly for all 7 services
@@ -786,6 +786,21 @@ void main() {
       if (clamped === currentIdx) return;
       currentIdx = clamped;
 
+      // On narrow mobile screens, keep the active tab scrolled smoothly into view
+      if (window.innerWidth < 1024 && buttons[clamped]) {
+        const activeBtn = buttons[clamped];
+        const bLeft = activeBtn.offsetLeft;
+        const bRight = bLeft + activeBtn.offsetWidth;
+        const vLeft = btnGroup.scrollLeft;
+        const vRight = vLeft + btnGroup.clientWidth;
+        if (bLeft < vLeft + 12 || bRight > vRight - 12) {
+          btnGroup.scrollTo({
+            left: Math.max(0, bLeft - (btnGroup.clientWidth - activeBtn.offsetWidth) / 2),
+            behavior: reduced ? 'auto' : 'smooth'
+          });
+        }
+      }
+
       // Crossfade gradient mesh
       const showEl = meshToggle ? meshA : meshB;
       const hideEl = meshToggle ? meshB : meshA;
@@ -871,7 +886,7 @@ void main() {
     // Hide static fallback SVG once WebGL2 is live
     if (oldSvg) oldSvg.style.opacity = '0';
 
-    const count = window.innerWidth <= 760 ? 2600 : 4200;
+    const count = window.innerWidth <= 760 ? 3400 : 4200;
     let seed = 1234567;
     const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -977,8 +992,30 @@ void main() {
       return [((cx - r.left) / r.width) * 2 - 1, -(((cy - r.top) / r.height) * 2 - 1)];
     };
 
+    let touchActive = false, touchDecided = false, touchMode = 'none', touchFadeTimer = 0;
+
     const onPtrMove = (e) => {
-      if (e.pointerType === 'touch') return;
+      if (e.pointerType === 'touch') {
+        if (!touchActive) return;
+        const totalDx = e.clientX - downX;
+        const totalDy = e.clientY - downY;
+        if (!touchDecided && Math.hypot(totalDx, totalDy) > 6) {
+          touchDecided = true;
+          touchMode = Math.abs(totalDx) >= Math.abs(totalDy) * 0.85 ? 'drag' : 'scroll';
+        }
+        ptrX = e.clientX;
+        ptrY = e.clientY;
+        if (touchMode === 'drag') {
+          const dx = e.clientX - dragX;
+          const dy = e.clientY - dragY;
+          dragX = e.clientX;
+          dragY = e.clientY;
+          rotY += dx * 0.014;
+          rotX = Math.max(-1.1, Math.min(0.7, rotX + dy * 0.007));
+          velY = velY * 0.5 + dx * 0.014 * 60 * 0.5;
+        }
+        return;
+      }
       ptrX = e.clientX;
       ptrY = e.clientY;
       if (dragging) {
@@ -996,11 +1033,27 @@ void main() {
       if (e.target.closest('button')) return;
       downX = e.clientX;
       downY = e.clientY;
-      if (e.pointerType !== 'touch') {
+      dragX = e.clientX;
+      dragY = e.clientY;
+      ptrX = e.clientX;
+      ptrY = e.clientY;
+      if (touchFadeTimer) { clearTimeout(touchFadeTimer); touchFadeTimer = 0; }
+      if (e.pointerType === 'touch') {
+        touchActive = true;
+        touchDecided = false;
+        touchMode = 'none';
+        velY = 0;
+        // Immediate ripple & scatter burst under the finger on touch
+        if (!reduced) {
+          const [rx, ry] = toNdc(e.clientX, e.clientY);
+          ripple.x = rx;
+          ripple.y = ry;
+          ripple.age = 0;
+          ripple.on = 1;
+        }
+      } else {
         dragging = true;
         velY = 0;
-        dragX = e.clientX;
-        dragY = e.clientY;
         tile.style.cursor = 'grabbing';
         try { tile.setPointerCapture(e.pointerId); } catch {}
       }
@@ -1008,11 +1061,20 @@ void main() {
 
     const onPtrUp = (e) => {
       if (e.target.closest('button')) return;
-      if (dragging) {
+      if (e.pointerType === 'touch') {
+        touchActive = false;
+        touchDecided = false;
+        touchMode = 'none';
+        // Keep finger trail glowing briefly before fading out
+        touchFadeTimer = window.setTimeout(() => {
+          ptrX = -9999;
+          ptrY = -9999;
+        }, 420);
+      } else if (dragging) {
         dragging = false;
         tile.style.cursor = 'grab';
       }
-      if (Math.hypot(e.clientX - downX, e.clientY - downY) < 8 && !reduced) {
+      if (e.pointerType !== 'touch' && Math.hypot(e.clientX - downX, e.clientY - downY) < 8 && !reduced) {
         const [rx, ry] = toNdc(e.clientX, e.clientY);
         ripple.x = rx;
         ripple.y = ry;
@@ -1022,9 +1084,9 @@ void main() {
     };
 
     window.addEventListener('pointermove', onPtrMove, { passive: true });
-    tile.addEventListener('pointerdown', onPtrDown);
-    tile.addEventListener('pointerup', onPtrUp);
-    tile.addEventListener('pointercancel', onPtrUp);
+    tile.addEventListener('pointerdown', onPtrDown, { passive: true });
+    tile.addEventListener('pointerup', onPtrUp, { passive: true });
+    tile.addEventListener('pointercancel', onPtrUp, { passive: true });
 
     let lastNow = performance.now();
     const startNow = lastNow;

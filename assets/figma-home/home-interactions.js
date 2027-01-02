@@ -134,16 +134,30 @@
           shiftLayer.classList.remove('-translate-x-[680px]', 'md:translate-x-0');
         }
       } else {
-        // Mobile toggle uses crisp full-width view per tab
-        const isCode = mobileMode === 'code';
-        preview.classList.toggle('rs-is-code-hidden', !isCode);
-        preview.classList.toggle('rs-is-site-hidden', isCode);
-        preview.style.setProperty('--rs-split', isCode ? '0%' : '100%');
-        preview.style.setProperty('--rs-line-opacity', '0');
+        // Mobile shows crisp centered 50/50 interactive split slider matching reference PNG
+        const rect = preview.getBoundingClientRect();
+        const w = rect.width || 350;
+        const h = rect.height || Math.round(w * 0.94);
+        const scale = Math.max(w / 1360, h / 820);
+        const tx = (w - 1360 * scale) / 2;
+        const hideCode = splitPct >= 99.5;
+        const hideSite = splitPct <= 0.5;
+        preview.classList.toggle('rs-is-code-hidden', hideCode);
+        preview.classList.toggle('rs-is-site-hidden', hideSite);
+        preview.style.setProperty('--rs-split', `${splitPct.toFixed(2)}%`);
+        preview.style.setProperty('--rs-line-opacity', hideCode || hideSite ? '0' : '1');
+        const splitPx = (splitPct / 100) * 1336;
+        const seamPx = tx + (12 + splitPx) * scale;
+        const handleLeftPct = Math.max(4, Math.min(96, (seamPx / w) * 100));
+        preview.style.setProperty('--rs-handle-left', `${handleLeftPct.toFixed(2)}%`);
+        if (handle) handle.setAttribute('aria-valuenow', String(Math.round(splitPct)));
         if (shiftLayer) shiftLayer.classList.remove('-translate-x-[680px]', 'md:translate-x-0');
         if (codePre) {
-          codePre.style.left = '24px';
-          codePre.style.width = '612px';
+          const padLeft = 24;
+          const leftPx = splitPx + padLeft;
+          const widthPx = Math.max(420, 1336 - leftPx - 24);
+          codePre.style.left = `${leftPx.toFixed(1)}px`;
+          codePre.style.width = `${widthPx.toFixed(1)}px`;
         }
       }
       if (typeof syncCodeSplitLayout === 'function') syncCodeSplitLayout();
@@ -151,24 +165,43 @@
 
     function updateScale() {
       if (!scaleLayer) return;
-      const w = preview.getBoundingClientRect().width;
-      const scale = w / (mq.matches ? 1360 : 680);
-      scaleLayer.style.transform = `scale(${scale})`;
+      const rect = preview.getBoundingClientRect();
+      const w = rect.width || 350;
+      const h = rect.height || Math.round(w * 0.94);
+      if (mq.matches) {
+        const scale = w / 1360;
+        scaleLayer.style.transformOrigin = 'top left';
+        scaleLayer.style.transform = `scale(${scale})`;
+      } else {
+        const scale = Math.max(w / 1360, h / 820);
+        const tx = (w - 1360 * scale) / 2;
+        scaleLayer.style.transformOrigin = 'top left';
+        scaleLayer.style.transform = `translate3d(${tx.toFixed(1)}px, 0, 0) scale(${scale.toFixed(4)})`;
+      }
       applySplit(splitPct);
     }
 
     function setSplitFromClientX(clientX) {
       const rect = preview.getBoundingClientRect();
       if (!rect.width) return;
-      const xOn1360 = ((clientX - rect.left) / rect.width) * 1360;
-      const pct = ((xOn1360 - 12) / 1336) * 100;
-      applySplit(pct);
+      if (mq.matches) {
+        const xOn1360 = ((clientX - rect.left) / rect.width) * 1360;
+        const pct = ((xOn1360 - 12) / 1336) * 100;
+        applySplit(pct);
+      } else {
+        const w = rect.width;
+        const h = rect.height || Math.round(w * 0.94);
+        const scale = Math.max(w / 1360, h / 820);
+        const tx = (w - 1360 * scale) / 2;
+        const xOn1360 = (clientX - rect.left - tx) / scale;
+        const pct = ((xOn1360 - 12) / 1336) * 100;
+        applySplit(pct);
+      }
     }
 
     let dragging = false;
     if (handle) {
       handle.addEventListener('pointerdown', (e) => {
-        if (!mq.matches) return;
         dragging = true;
         preview.classList.add('rs-is-dragging');
         try { handle.setPointerCapture(e.pointerId); } catch {}
@@ -193,6 +226,40 @@
         else if (e.key === 'End') { applySplit(100); e.preventDefault(); }
       });
     }
+
+    // Allow horizontal finger/pointer dragging anywhere on the hero preview stage
+    let stageDownX = 0;
+    let stageDownY = 0;
+    let stageActive = false;
+    let stageMode = 'none';
+    preview.addEventListener('pointerdown', (e) => {
+      if (handle && handle.contains(e.target)) return;
+      if (e.target && e.target.closest && e.target.closest('a, button')) return;
+      stageDownX = e.clientX;
+      stageDownY = e.clientY;
+      stageActive = true;
+      stageMode = 'none';
+    }, { passive: true });
+    preview.addEventListener('pointermove', (e) => {
+      if (!stageActive || dragging) return;
+      const dx = e.clientX - stageDownX;
+      const dy = e.clientY - stageDownY;
+      if (stageMode === 'none' && Math.hypot(dx, dy) > 8) {
+        stageMode = Math.abs(dx) >= Math.abs(dy) ? 'drag' : 'scroll';
+        if (stageMode === 'drag') preview.classList.add('rs-is-dragging');
+      }
+      if (stageMode === 'drag') {
+        setSplitFromClientX(e.clientX);
+      }
+    }, { passive: true });
+    const stopStageDrag = () => {
+      if (!stageActive) return;
+      stageActive = false;
+      stageMode = 'none';
+      preview.classList.remove('rs-is-dragging');
+    };
+    preview.addEventListener('pointerup', stopStageDrag, { passive: true });
+    preview.addEventListener('pointercancel', stopStageDrag, { passive: true });
 
     updateScale();
     if (window.ResizeObserver) {
@@ -234,6 +301,15 @@
       track.classList.toggle('[animation-play-state:paused]', paused);
       btn.textContent = paused ? 'Play logos' : 'Pause logos';
     });
+    const viewport = section.querySelector('.overflow-hidden');
+    if (viewport) {
+      viewport.addEventListener('touchstart', () => {
+        track.classList.add('is-touch-paused');
+      }, { passive: true });
+      const resumeLogo = () => track.classList.remove('is-touch-paused');
+      viewport.addEventListener('touchend', resumeLogo, { passive: true });
+      viewport.addEventListener('touchcancel', resumeLogo, { passive: true });
+    }
   }
 
   // ---------- 3. About Section Scroll Transition & Character-by-Character Reveal ----------
@@ -329,8 +405,8 @@
         const range = Math.max(1, track.offsetHeight - sticky.offsetHeight);
         progress = Math.max(0, Math.min(1, -tRect.top / range));
       } else {
-        const startY = vh * 0.85;
-        const endY = vh * 0.25;
+        const startY = vh * 0.90;
+        const endY = vh * 0.24;
         progress = Math.max(0, Math.min(1, (startY - hRect.top) / Math.max(1, startY - endY)));
       }
 
@@ -576,6 +652,14 @@
         toggle.textContent = paused ? 'Play reviews' : 'Pause reviews';
       });
     }
+
+    // Touch press-to-pause mirrors desktop hover pause on mobile devices
+    marquee.addEventListener('touchstart', () => {
+      marquee.classList.add('is-touch-paused');
+    }, { passive: true });
+    const resumeVoices = () => marquee.classList.remove('is-touch-paused');
+    marquee.addEventListener('touchend', resumeVoices, { passive: true });
+    marquee.addEventListener('touchcancel', resumeVoices, { passive: true });
   }
 
   // ---------- 6b. Header Service Mega-Dropdown (Smooth Hover & Click) & Service Jump Links ----------
@@ -1099,59 +1183,198 @@
     });
   }
 
-  // ---------- 10. Mobile Navigation Toggle ----------
+  // ---------- 10. Mobile Navigation Full-Screen Drawer (Matches Reference Design) ----------
   function initMobileNav() {
     const header = document.querySelector('header');
     if (!header) return;
     const toggleBtn = header.querySelector('button[aria-controls="mobile-navigation"]');
-    if (!toggleBtn) return;
+    if (!toggleBtn || toggleBtn.dataset.rsMobInit === '1') return;
+    toggleBtn.dataset.rsMobInit = '1';
+
+    toggleBtn.className = 'rs-mob-hamburger lg:hidden';
+    toggleBtn.setAttribute('aria-label', 'Open menu');
+    toggleBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' +
+      '<line x1="4" y1="7" x2="20" y2="7"/>' +
+      '<line x1="4" y1="12" x2="20" y2="12"/>' +
+      '<line x1="4" y1="17" x2="20" y2="17"/>' +
+      '</svg>';
+
+    const MOBILE_SERVICES = [
+      ['Web development', '/services.html#web-development'],
+      ['AI automation', '/services.html#ai-automation'],
+      ['App development', '/services.html#app-development'],
+      ['Motion graphics', '/services.html#motion-graphics'],
+      ['UI/UX design', '/services.html#ui-ux-design'],
+      ['API integration', '/services.html#api-integration']
+    ];
+
+    const CHEVRON_RIGHT =
+      '<svg class="rs-mob-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    const CHEVRON_DOWN =
+      '<svg class="rs-mob-chevron rs-mob-chevron--down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 
     let mobileNav = document.getElementById('mobile-navigation');
     if (!mobileNav) {
       mobileNav = document.createElement('nav');
       mobileNav.id = 'mobile-navigation';
-      mobileNav.setAttribute('aria-label', 'Mobile navigation');
-      mobileNav.className = 'grid w-full border border-neutral-700 bg-panel px-4 py-2 font-action lg:hidden';
-      mobileNav.hidden = true;
-      mobileNav.innerHTML =
-        NAV_ITEMS.map(([label, href]) =>
-          `<a href="${href}" class="flex min-h-11 items-center hover:text-[#a5bfff]">${label}</a>`
-        ).join('') +
-        `<button type="button" data-mobile-call class="inline-flex min-h-14 w-fit items-center justify-center rounded gap-2.5 py-1 pl-5 pr-1 text-center font-action font-medium text-[18px] leading-[1.4] transition-colors bg-accent text-white hover:bg-[#0d52d5] my-2 sm:hidden">${CALL_CTA}<span class="grid size-12 shrink-0 place-items-center bg-[#0d52d5]"><img alt="" src="${ASSET_BASE}3a08ff8fa49761e1.svg" /></span></button>`;
-      header.appendChild(mobileNav);
+    }
 
-      mobileNav.querySelectorAll('a').forEach((a) => {
-        a.addEventListener('click', () => {
-          mobileNav.hidden = true;
-          toggleBtn.setAttribute('aria-expanded', 'false');
-          toggleBtn.textContent = 'Menu';
-        });
+    // Mount directly on document.body so header transform/backdrop-filter never traps fixed overlay
+    if (mobileNav.parentElement !== document.body) {
+      document.body.appendChild(mobileNav);
+    }
+
+    mobileNav.setAttribute('aria-label', 'Mobile navigation');
+    mobileNav.setAttribute('role', 'dialog');
+    mobileNav.setAttribute('aria-modal', 'true');
+    mobileNav.className = 'rs-mob-drawer lg:hidden';
+    mobileNav.hidden = true;
+    mobileNav.setAttribute('data-open', 'false');
+
+    const currentPath = (window.location.pathname || '/').replace(/\/index\.html$/, '/') || '/';
+    const isCurrent = (href) => {
+      const clean = href.replace(/\/index\.html$/, '/') || '/';
+      return clean === currentPath;
+    };
+
+    const serviceItemsHtml = MOBILE_SERVICES.map(
+      ([label, href]) => `<a href="${href}" class="rs-mob-sublink">${label}</a>`
+    ).join('');
+
+    const navItemHtml = (label, href) =>
+      `<a href="${href}" class="rs-mob-row"${isCurrent(href) ? ' aria-current="page"' : ''}><span>${label}</span>${CHEVRON_RIGHT}</a>`;
+
+    mobileNav.innerHTML =
+      `<div class="rs-mob-inner">` +
+      `<div class="rs-mob-top">` +
+      `<a href="/" class="rs-mob-brand" aria-label="RanSovie home">` +
+      `<img src="${ASSET_BASE}d6873f06d4083483.svg" alt="RanSovie" width="44" height="44" />` +
+      `</a>` +
+      `<button type="button" class="rs-mob-close" data-mob-close aria-label="Close menu">` +
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>` +
+      `</button>` +
+      `</div>` +
+      `<div class="rs-mob-list">` +
+      navItemHtml('Home', '/') +
+      `<div class="rs-mob-service-wrap" data-mob-service-open="false">` +
+      `<button type="button" class="rs-mob-row rs-mob-row--btn" data-mob-service-toggle aria-expanded="false" aria-controls="rs-mob-services-panel">` +
+      `<span>Service</span>${CHEVRON_DOWN}` +
+      `</button>` +
+      `<div id="rs-mob-services-panel" class="rs-mob-subpanel" aria-hidden="true">` +
+      `<div class="rs-mob-subgrid">${serviceItemsHtml}</div>` +
+      `</div>` +
+      `</div>` +
+      navItemHtml('Project', '/portfolio.html') +
+      navItemHtml('About', '/about.html') +
+      navItemHtml('Contact', '/contact.html') +
+      `</div>` +
+      `<div class="rs-mob-bottom">` +
+      `<button type="button" data-mobile-call class="rs-mob-cta">` +
+      `<span>${CALL_CTA}</span>` +
+      `<span class="rs-mob-cta-icon"><img alt="" src="${ASSET_BASE}3a08ff8fa49761e1.svg" /></span>` +
+      `</button>` +
+      `<div class="rs-mob-socials" aria-label="Social links">` +
+      `<a href="/contact.html" class="rs-mob-social" aria-label="Facebook">` +
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M14 8h-1.2a2.2 2.2 0 0 0-2.2 2.2V21"/><path d="M8.8 13.5H14"/></svg>` +
+      `</a>` +
+      `<a href="/contact.html" class="rs-mob-social" aria-label="LinkedIn">` +
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0-4 0"/></svg>` +
+      `</a>` +
+      `<a href="/contact.html" class="rs-mob-social" aria-label="X (Twitter)">` +
+      `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>` +
+      `</a>` +
+      `<a href="/contact.html" class="rs-mob-social" aria-label="Instagram">` +
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none"/></svg>` +
+      `</a>` +
+      `</div>` +
+      `</div>` +
+      `</div>`;
+
+    const serviceWrap = mobileNav.querySelector('[data-mob-service-open]');
+    const serviceToggle = mobileNav.querySelector('[data-mob-service-toggle]');
+    const servicePanel = mobileNav.querySelector('#rs-mob-services-panel');
+    const closeBtn = mobileNav.querySelector('[data-mob-close]');
+    const callBtn = mobileNav.querySelector('[data-mobile-call]');
+
+    let prevOverflow = '';
+    function setServiceOpen(isOpen) {
+      if (!serviceWrap || !serviceToggle || !servicePanel) return;
+      serviceWrap.setAttribute('data-mob-service-open', String(isOpen));
+      serviceToggle.setAttribute('aria-expanded', String(isOpen));
+      servicePanel.setAttribute('aria-hidden', String(!isOpen));
+    }
+
+    function openDrawer() {
+      if (!mobileNav.hidden && mobileNav.getAttribute('data-open') === 'true') return;
+      prevOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      mobileNav.hidden = false;
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      window.requestAnimationFrame(() => {
+        mobileNav.setAttribute('data-open', 'true');
       });
-      const blogBtn = mobileNav.querySelector('[data-mobile-blog]');
-      if (blogBtn) {
-        blogBtn.addEventListener('click', () => {
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    }
+
+    function closeDrawer(restoreFocus) {
+      if (mobileNav.hidden) return;
+      mobileNav.setAttribute('data-open', 'false');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      document.documentElement.style.overflow = prevOverflow;
+      window.setTimeout(() => {
+        if (mobileNav.getAttribute('data-open') === 'false') {
           mobileNav.hidden = true;
-          toggleBtn.setAttribute('aria-expanded', 'false');
-          toggleBtn.textContent = 'Menu';
-          openDialog({ type: 'blog' });
-        });
-      }
-      const callBtn = mobileNav.querySelector('[data-mobile-call]');
-      if (callBtn) {
-        callBtn.addEventListener('click', () => {
-          mobileNav.hidden = true;
-          toggleBtn.setAttribute('aria-expanded', 'false');
-          toggleBtn.textContent = 'Menu';
-          openDialog({ type: 'call' });
-        });
-      }
+        }
+      }, 240);
+      if (restoreFocus) toggleBtn.focus({ preventScroll: true });
     }
 
     toggleBtn.addEventListener('click', () => {
-      const open = mobileNav.hidden;
-      mobileNav.hidden = !open;
-      toggleBtn.setAttribute('aria-expanded', String(open));
-      toggleBtn.textContent = open ? 'Close' : 'Menu';
+      if (mobileNav.hidden) {
+        openDrawer();
+      } else {
+        closeDrawer(true);
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => closeDrawer(true));
+    }
+
+    if (serviceToggle) {
+      serviceToggle.addEventListener('click', () => {
+        const openNow = serviceWrap.getAttribute('data-mob-service-open') === 'true';
+        setServiceOpen(!openNow);
+      });
+    }
+
+    mobileNav.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        closeDrawer(false);
+      });
+    });
+
+    if (callBtn) {
+      callBtn.addEventListener('click', () => {
+        closeDrawer(false);
+        window.setTimeout(() => openDialog({ type: 'call' }), 80);
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileNav.hidden) {
+        closeDrawer(true);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024 && !mobileNav.hidden) {
+        mobileNav.setAttribute('data-open', 'false');
+        mobileNav.hidden = true;
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        document.documentElement.style.overflow = prevOverflow;
+      }
     });
   }
 
@@ -2190,8 +2413,8 @@
 
   function isPlainTextNavOrFooterLink(el) {
     if (!el) return false;
-    if (el.closest('.rs-nav-dropdown-menu')) return false;
-    if (el.closest('header nav') || el.closest('#mobile-navigation')) {
+    if (el.closest('.rs-nav-dropdown-menu') || el.closest('.rs-mob-drawer')) return false;
+    if (el.closest('header nav')) {
       return el.tagName === 'A';
     }
     if (el.closest('footer')) {
@@ -2340,6 +2563,70 @@
           cell.removeAttribute('aria-pressed');
         });
       });
+
+      // Build responsive 2-column mobile comparison with Freelancers | Agencies toggle
+      const wrap = table.closest('.rs-compare-wrap');
+      if (!wrap || wrap.nextElementSibling?.classList.contains('rs-cmp-mobile')) return;
+
+      const bodyRows = Array.from(table.querySelectorAll('tbody tr')).map((tr) => {
+        const cells = Array.from(tr.children);
+        const feature = (cells[0]?.textContent || '').trim();
+        const brandHtml = cells[1]?.innerHTML || '';
+        const freeHtml = cells[2]?.innerHTML || '';
+        const agencyHtml = cells[3]?.innerHTML || '';
+        return { feature, brandHtml, freeHtml, agencyHtml };
+      });
+
+      if (!bodyRows.length) return;
+
+      const mobileBox = document.createElement('div');
+      mobileBox.className = 'rs-cmp-mobile';
+
+      const renderRows = (target) => {
+        const label = target === 'agencies' ? 'Agencies' : 'Freelancers';
+        const rowsHtml = bodyRows
+          .map(
+            (r) =>
+              `<div class="rs-cmp-m-group">` +
+              `<div class="rs-cmp-m-feature">${r.feature}</div>` +
+              `<div class="rs-cmp-m-pair">` +
+              `<div class="rs-cmp-m-cell rs-cmp-m-cell--brand">${r.brandHtml}</div>` +
+              `<div class="rs-cmp-m-cell rs-cmp-m-cell--other">${target === 'agencies' ? r.agencyHtml : r.freeHtml}</div>` +
+              `</div>` +
+              `</div>`
+          )
+          .join('');
+
+        return (
+          `<div class="rs-cmp-m-tabs" role="tablist" aria-label="Compare RanSovie against">` +
+          `<button type="button" role="tab" class="rs-cmp-m-tab${target === 'freelancers' ? ' is-active' : ''}" aria-selected="${target === 'freelancers'}" data-cmp-tab="freelancers">Freelancers</button>` +
+          `<button type="button" role="tab" class="rs-cmp-m-tab${target === 'agencies' ? ' is-active' : ''}" aria-selected="${target === 'agencies'}" data-cmp-tab="agencies">Agencies</button>` +
+          `</div>` +
+          `<div class="rs-cmp-m-table">` +
+          `<div class="rs-cmp-m-head">` +
+          `<div class="rs-cmp-m-hcell rs-cmp-m-hcell--brand">RanSovie</div>` +
+          `<div class="rs-cmp-m-hcell rs-cmp-m-hcell--other">${label}</div>` +
+          `</div>` +
+          `<div class="rs-cmp-m-body">${rowsHtml}</div>` +
+          `</div>`
+        );
+      };
+
+      let activeTab = 'freelancers';
+      mobileBox.innerHTML = renderRows(activeTab);
+
+      mobileBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cmp-tab]');
+        if (!btn) return;
+        const next = btn.getAttribute('data-cmp-tab');
+        if (!next || next === activeTab) return;
+        activeTab = next;
+        mobileBox.innerHTML = renderRows(activeTab);
+        const body = mobileBox.querySelector('.rs-cmp-m-body');
+        if (body) body.classList.add('is-switching');
+      });
+
+      wrap.insertAdjacentElement('afterend', mobileBox);
     });
   }
 
@@ -2631,44 +2918,81 @@
       render(performance.now());
       img.classList.add('rs-dotwave-source-hidden');
 
+      const triggerDotWaveAt = (clientX, clientY, forceBurst = false) => {
+        const wRect = wrapper.getBoundingClientRect();
+        const x = clientX - wRect.left;
+        const y = clientY - wRect.top;
+        if (x < -40 || y < -40 || x > wRect.width + 40 || y > wRect.height + 40) return;
+        const now = performance.now();
+
+        if (!liveCursor || prevX < -9000) {
+          smoothedX = x;
+          smoothedY = y;
+          prevX = x;
+          prevY = y;
+          liveCursor = true;
+        }
+
+        smoothedX += (x - smoothedX) * 0.45;
+        smoothedY += (y - smoothedY) * 0.45;
+        const vx = Math.max(-22, Math.min(22, smoothedX - prevX));
+        const vy = Math.max(-22, Math.min(22, smoothedY - prevY));
+        prevX = smoothedX;
+        prevY = smoothedY;
+
+        if (forceBurst || now - lastPointerMove > 34) {
+          const radiusCss = wRect.width < 640 ? 132 : 185;
+          spawnRipple(smoothedX, smoothedY, vx, vy, radiusCss, forceBurst ? 1.05 : 0.95);
+          lastPointerMove = now;
+        }
+      };
+
+      const resetDotWavePointer = () => {
+        liveCursor = false;
+        prevX = -9999;
+        prevY = -9999;
+      };
+
       host.addEventListener(
         'pointermove',
         (e) => {
-          if (e.pointerType === 'touch') return;
-          const wRect = wrapper.getBoundingClientRect();
-          const x = e.clientX - wRect.left;
-          const y = e.clientY - wRect.top;
-          const now = performance.now();
-
-          if (!liveCursor || prevX < -9000) {
-            smoothedX = x;
-            smoothedY = y;
-            prevX = x;
-            prevY = y;
-            liveCursor = true;
-          }
-
-          smoothedX += (x - smoothedX) * 0.45;
-          smoothedY += (y - smoothedY) * 0.45;
-          const vx = Math.max(-22, Math.min(22, smoothedX - prevX));
-          const vy = Math.max(-22, Math.min(22, smoothedY - prevY));
-          prevX = smoothedX;
-          prevY = smoothedY;
-
-          if (now - lastPointerMove > 34) {
-            const radiusCss = wRect.width < 640 ? 120 : 185;
-            spawnRipple(smoothedX, smoothedY, vx, vy, radiusCss, 0.95);
-            lastPointerMove = now;
+          triggerDotWaveAt(e.clientX, e.clientY, false);
+        },
+        { passive: true }
+      );
+      host.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+            triggerDotWaveAt(e.clientX, e.clientY, true);
           }
         },
         { passive: true }
       );
+      host.addEventListener(
+        'touchstart',
+        (e) => {
+          const t = e.touches && e.touches[0];
+          if (t) triggerDotWaveAt(t.clientX, t.clientY, true);
+        },
+        { passive: true }
+      );
+      host.addEventListener(
+        'touchmove',
+        (e) => {
+          const t = e.touches && e.touches[0];
+          if (t) triggerDotWaveAt(t.clientX, t.clientY, false);
+        },
+        { passive: true }
+      );
 
-      host.addEventListener('pointerleave', () => {
-        liveCursor = false;
-        prevX = -9999;
-        prevY = -9999;
-      });
+      host.addEventListener('pointerleave', resetDotWavePointer, { passive: true });
+      host.addEventListener('pointerup', (e) => {
+        if (e.pointerType === 'touch' || e.pointerType === 'pen') resetDotWavePointer();
+      }, { passive: true });
+      host.addEventListener('pointercancel', resetDotWavePointer, { passive: true });
+      host.addEventListener('touchend', resetDotWavePointer, { passive: true });
+      host.addEventListener('touchcancel', resetDotWavePointer, { passive: true });
 
       let resizeTimer = 0;
       const scheduleMeasure = () => {
@@ -2902,19 +3226,11 @@
     });
   }
 
-  // ---------- 15. Project Cards — Single-tap on mobile/tablet, double-click on desktop ----------
+  // ---------- 15. Project Cards — Single-click/tap opens immediately on desktop & mobile ----------
   function initProjectDoubleClick() {
-    const isCoarseDefault = () =>
-      Boolean(window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
-
     document.querySelectorAll('[data-live-url]').forEach((el) => {
       if (el.dataset.rsLiveBound === '1') return;
       el.dataset.rsLiveBound = '1';
-
-      let lastPointerType = '';
-      el.addEventListener('pointerdown', (e) => {
-        lastPointerType = e.pointerType || '';
-      }, { passive: true });
 
       const openLive = () => {
         const url = (el.getAttribute('data-live-url') || '').trim();
@@ -2928,35 +3244,12 @@
         a.remove();
       };
 
-      const isTouchInteraction = (e) => {
-        if (lastPointerType === 'touch' || lastPointerType === 'pen') return true;
-        if (e && (e.pointerType === 'touch' || e.pointerType === 'pen')) return true;
-        if (isCoarseDefault()) return true;
-        return false;
-      };
-
       el.addEventListener('click', (e) => {
-        // Allow modifier clicks (Ctrl/Cmd/Shift+click) and native keyboard Enter (detail === 0)
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.detail === 0) return;
-
-        // On mobile/tablet touch devices, let the native <a> open immediately on single tap
-        if (isTouchInteraction(e)) {
-          if (el.tagName !== 'A') {
-            e.preventDefault();
-            openLive();
-          }
-          return;
+        if (el.tagName !== 'A') {
+          e.preventDefault();
+          openLive();
         }
-
-        // On desktop mouse, single click waits for double-click
-        e.preventDefault();
-      });
-
-      el.addEventListener('dblclick', (e) => {
-        // On touch devices single-tap already handled navigation
-        if (isTouchInteraction(e)) return;
-        e.preventDefault();
-        openLive();
       });
 
       el.addEventListener('keydown', (e) => {
@@ -2969,6 +3262,44 @@
         }
       });
     });
+  }
+
+  // ---------- 16. Touch Feedback Mirroring Desktop Hover Animations ----------
+  function initTouchFeedback() {
+    const selector = '.rs-roll-btn, .rs-svc-tab, .rs-plan-card button, [data-live-url], .rs-ab-member, .rs-cmp-m-tab, .rs-split-handle';
+    const timers = new WeakMap();
+
+    const activate = (el) => {
+      const prev = timers.get(el);
+      if (prev) window.clearTimeout(prev);
+      el.classList.add('is-touch-active');
+    };
+    const deactivate = (el) => {
+      const prev = timers.get(el);
+      if (prev) window.clearTimeout(prev);
+      const id = window.setTimeout(() => {
+        el.classList.remove('is-touch-active');
+      }, 280);
+      timers.set(el, id);
+    };
+
+    document.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+      const el = e.target && e.target.closest ? e.target.closest(selector) : null;
+      if (el) activate(el);
+    }, { passive: true });
+
+    const release = (e) => {
+      if (e.pointerType !== 'touch' && e.pointerType !== 'pen') return;
+      const el = e.target && e.target.closest ? e.target.closest(selector) : null;
+      if (el) deactivate(el);
+      document.querySelectorAll('.is-touch-active').forEach((node) => {
+        if (node !== el) deactivate(node);
+      });
+    };
+
+    document.addEventListener('pointerup', release, { passive: true });
+    document.addEventListener('pointercancel', release, { passive: true });
   }
 
   function init() {
@@ -2993,6 +3324,7 @@
     initDotWaveBubbles();
     initScrollReveals();
     initProjectDoubleClick();
+    initTouchFeedback();
   }
 
   if (document.readyState === 'loading') {

@@ -5655,52 +5655,51 @@ html.rs-lenis body {
   }
   .rs-ab-team-grid,
   .rs-ab-team-grid--2 {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 14px;
-    width: calc(100% + 40px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    width: 100%;
     max-width: none;
-    margin-inline: -20px;
-    padding: 0 20px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .rs-ab-team-grid::-webkit-scrollbar,
-  .rs-ab-team-grid--2::-webkit-scrollbar {
-    display: none;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
   }
   .rs-ab-member-card {
-    flex: 0 0 78%;
-    max-width: 300px;
-    scroll-snap-align: start;
-    border-radius: 14px;
-    padding: 5px 5px 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 16px;
+    background: #eaeaea;
+    padding: 6px 6px 0;
   }
   .rs-ab-member-photo {
-    border-radius: 10px;
+    aspect-ratio: 1 / 0.98;
+    border-radius: 12px;
+    background: #ffffff;
   }
   .rs-ab-member-foot {
-    padding: 16px 12px 18px;
-    gap: 10px;
+    padding: 18px 14px 20px;
+    gap: 12px;
   }
   .rs-ab-member-name {
-    font-size: 19px;
+    font-size: 21px;
     line-height: 1.2;
   }
   .rs-ab-member-role {
-    font-size: 12.5px;
+    font-size: 13.5px;
     margin-top: 4px;
   }
   .rs-ab-member-social {
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+  .rs-ab-member-social.is-touch-active {
+    background: #135be2;
+    color: #ffffff;
   }
   .rs-ab-member-social svg {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
   }
 }
 
